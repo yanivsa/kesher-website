@@ -36,6 +36,16 @@ class MediaVoicePolicyContractTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"KESHER_ENABLE_FALLBACK_PROMOTION": "true"}):
             self.assertFalse(fallback.is_fallback_promotion_enabled())
 
+    def test_inconclusive_short_pitch_preserves_candidate_for_full_audio_review(self) -> None:
+        item = bound_short(120.0)
+        with tempfile.NamedTemporaryFile(suffix=".mp4") as handle:
+            with mock.patch.object(short_pipeline.core, "validate_female_voice",
+                                   return_value=(False, None, "Voice pitch analysis inconclusive")):
+                failures = short_pipeline.short_technical_failures(item["media"], Path(handle.name), item)
+        self.assertNotIn("Voice pitch analysis inconclusive", failures)
+        self.assertEqual(item["narration_qa_status"], "QA_PENDING")
+        self.assertFalse(item["narration_screening"]["passed"])
+
     def test_short_runtime_passes_generation_attempt_to_voice_validator(self) -> None:
         item = bound_short(120.0)
         item['fresh_generation_attempt'] = 3

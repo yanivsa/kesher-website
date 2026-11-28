@@ -207,8 +207,15 @@ def retry_technical_rejection(state: dict[str, Any], old: dict[str, Any]) -> dic
     if type(recorded) is not int or recorded < 1:
         raise pipeline.PipelineError('FRESH_GENERATION_ATTEMPT_INVALID')
     retries = max(int(old.get("technical_retry_count") or 0), recorded - 1)
+    technical_note = str((old.get('review_notes') or {}).get('technical', ''))
+    if 'Voice pitch analysis inconclusive' in technical_note:
+        old['upload_eligible'] = False
+        old['quality_status'] = 'QUALITY_HOLD'
+        old['narration_qa_status'] = 'QA_PENDING'
+        old['updated_at'] = pipeline.utc_now()
+        return None  # preserve legacy uncertain item; do not consume another attempt
     voice_rejection = (old.get('failure_signature') == 'wrong_narrator_gender'
-                       or any(marker in str((old.get('review_notes') or {}).get('technical', '')) for marker in ('Detected male voice', 'Suspected male voice', 'Voice pitch analysis inconclusive')))
+                       or any(marker in technical_note for marker in ('Detected male voice', 'Suspected male voice')))
     if voice_rejection:
         policy = json.loads(pipeline.PRODUCTION_CONTRACT_FILE.read_text())['video']['voice_policy']
         if recorded >= int(policy['female_attempts_before_fallback']):

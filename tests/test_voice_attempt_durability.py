@@ -26,6 +26,20 @@ class VoiceAttemptDurabilityTests(unittest.TestCase):
         with mock.patch.object(p, 'estimate_voice_pitch', return_value=None):
             for attempt in (1, 2, 3):
                 self.assertFalse(p.validate_female_voice(Path('fake.mp4'), self.item(attempt))[0])
+    def test_legacy_inconclusive_screening_does_not_consume_provider_attempt(self):
+        old = self.item(1)
+        old.update(failure_signature='wrong_narrator_gender', task_id='existing-task',
+                   review_notes={'technical': 'Voice pitch analysis inconclusive'})
+        state = {'version': 1, 'items': [old]}
+        with mock.patch.object(r, 'current_source_snapshot', return_value=self.source), \
+             mock.patch.object(p, 'new_item', side_effect=AssertionError('duplicate provider task')):
+            self.assertIsNone(r.retry_technical_rejection(state, old))
+        self.assertEqual(len(state['items']), 1)
+        self.assertEqual(old['fresh_generation_attempt'], 1)
+        self.assertEqual(old['task_id'], 'existing-task')
+        self.assertEqual(old['narration_qa_status'], 'QA_PENDING')
+        self.assertFalse(old['upload_eligible'])
+
     def test_full_audio_review_is_bound_to_protected_approval_and_final_bytes(self):
         from scripts.kesher_runtime import media_worker
         from scripts.kesher_runtime.state import StateInvalid

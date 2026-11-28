@@ -1518,11 +1518,15 @@ def validate_and_manifest(state: dict[str, Any], item: dict[str, Any], raw_path:
             f"יחס התמונה {media['width']}x{media['height']} אינו יחס אופקי טבעי 16:9"
         )
     female_ok, pitch_hz, pitch_msg = validate_female_voice(final_path, item)
-    if not female_ok:
+    item["narration_screening"] = {"passed": female_ok, "pitch_hz": pitch_hz, "message": pitch_msg}
+    item["narration_qa_status"] = "QA_PENDING"
+    if not female_ok and pitch_hz is not None:
         item["failure_signature"] = "wrong_narrator_gender"
         item["failure_fingerprint"] = voice_failure_fingerprint(item)
         technical_failures.append(pitch_msg)
     else:
+        # Inconclusive screening is not proof of a wrong narrator.
+        # Preserve the exact candidate for full-audio QA, which still gates every upload.
         item.pop("failure_signature", None)
         item.pop("failure_fingerprint", None)
     metadata = apply_enhancement_media_credits(item)
