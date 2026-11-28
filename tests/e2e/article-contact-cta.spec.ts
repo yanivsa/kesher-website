@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test';
-import publishedPosts from '../../src/data/publishedPosts';
+import { createRequire } from 'node:module';
+
+// Playwright runs in Node ESM, not through Vite's JSON import transform.
+const require = createRequire(import.meta.url);
+const { loadPosts } = require('../../scripts/load-posts.cjs') as {
+  loadPosts: () => Array<{ id: string; title: string; excerpt: string }>;
+};
 
 test.describe('Article contact CTA', () => {
   test('is the final article conversion block and uses contextual parenting copy', async ({ page }) => {
@@ -66,6 +72,7 @@ test('prerendered SEO metadata matches the authoritative source for all six prop
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL: 'http://127.0.0.1:4173' });
   try {
     const page = await context.newPage();
+    const publishedPosts = loadPosts();
     for (const slug of ['nighttime-potty-training', 'potty-training-age-3-problems', 'potty-training-regression', 'first-grade-readiness', 'stop-keeping-score-relationship', 'pacifier-weaning']) {
       const source = publishedPosts.find((post) => post.id === slug);
       if (!source) throw new Error('Missing authoritative post: ' + slug);
