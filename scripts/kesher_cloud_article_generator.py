@@ -220,16 +220,8 @@ TOPIC_RESERVOIR: list[dict[str, Any]] = [
 
 
 def load_all_posts() -> list[dict[str, Any]]:
-    posts: list[dict[str, Any]] = []
-    for path in (POSTS_FILE, RECENT_POSTS_FILE):
-        if path.is_file():
-            try:
-                data = json.loads(path.read_text(encoding="utf-8"))
-                if isinstance(data, list):
-                    posts.extend(data)
-            except Exception as exc:
-                print(f"Warning loading {path}: {exc}", file=sys.stderr)
-    return posts
+    from scripts.kesher_editorial_quality import load_catalog
+    return load_catalog(ROOT)
 
 
 def existing_slugs_and_titles(posts: list[dict[str, Any]]) -> tuple[set[str], set[str], set[str]]:
@@ -461,19 +453,11 @@ def build_article_html(sections: list[tuple[str, str]]) -> str:
 
 
 def reject_near_duplicate_content(post: dict[str, Any], posts: list[dict[str, Any]]) -> None:
-    """Reject copied prose even when a fresh slug/title/keyword disguises it."""
-    def shingles(value):
-        words = re.findall(r"[\u0590-\u05ff]+", re.sub(r"<[^>]+>", " ", str(value or "")))
-        if len(words) < 200:
-            return set()
-        return {tuple(words[i:i+5]) for i in range(len(words)-4)}
-    current = shingles(post.get("content"))
-    if not current:
-        return
-    for existing in posts:
-        previous = shingles(existing.get("content"))
-        if previous and len(current & previous) / len(current | previous) >= 0.75:
-            raise ValueError("ARTICLE_NEAR_DUPLICATE_CONTENT: reviewed original prose required")
+    from scripts.kesher_editorial_quality import pair_reason
+    for previous in posts:
+        reason = pair_reason(post, previous)
+        if reason:
+            raise ValueError(f"ARTICLE_NEAR_DUPLICATE_CONTENT: {reason[0]}:{previous.get('slug') or previous.get('id')}")
 
 
 def compute_article_sha256(post: Mapping[str, Any]) -> str:
@@ -534,6 +518,8 @@ def generate_article(
     posts = load_all_posts()
     slugs, titles, _ = existing_slugs_and_titles(posts)
 
+    if topic_brief and not article_json:
+        raise ValueError("EDITORIAL_ARTICLE_JSON_REQUIRED: prepare original full article using the pinned writing skills")
     if article_json:
         # Ingestion mode
         post = copy.deepcopy(article_json)
@@ -582,7 +568,10 @@ def generate_article(
 
     # Strict contract validation and semantic duplication guard before side effects
     validate_article_candidate(post)
-    reject_near_duplicate_content(post, posts)
+    from scripts.kesher_editorial_quality import candidate_errors
+    editorial_errors = candidate_errors(post, posts)
+    if editorial_errors:
+        raise ValueError(f"EDITORIAL_QUALITY_HOLD: {editorial_errors}")
 
     # Hero image creation
     # Public URL paths live under ROOT/public; never render outside the

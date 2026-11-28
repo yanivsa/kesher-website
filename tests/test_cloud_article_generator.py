@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 import scripts.kesher_cloud_article_generator as generator
+from tests.test_kesher_editorial_quality import EditorialQualityTests
 
 
 class CloudArticleGeneratorTests(unittest.TestCase):

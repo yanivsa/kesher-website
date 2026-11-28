@@ -203,6 +203,10 @@ def parse_issue(issue, slot, posts):
                 imageProvider="CuratedEditorial", imageIsFallback=False)
     from scripts.kesher_cloud_article_generator import validate_article_candidate
     validate_article_candidate(post)
+    from scripts.kesher_editorial_quality import candidate_errors
+    editorial_errors = candidate_errors(post, posts)
+    if editorial_errors:
+        raise ValueError(f"EDITORIAL_QUALITY_HOLD: {editorial_errors}")
     return post
 
 
