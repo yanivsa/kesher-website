@@ -74,6 +74,36 @@
   },
   "pacifier-weaning": {
     "title": "גמילה ממוצץ: באיזה גיל להתחיל ואיך נפרדים בלי מלחמות?",
-    "description": "איך גומלים ממוצץ בגיל שנתיים או שלוש? הכנה הדרגתית, פרידה ביום ובלילה, התמודדות עם בכי והתנגדות והימנעות ממאבקי כוח."
+    "description": "איך גומלים ממוצץ בגיל שנתיים או שלוש? הכנה הדרגתית, פרידה ביום ובלילה, התמודדות עם בכי והתנגדות והימנעות ממאבקי כוח.",
+    "related": [
+      "toddler-bed-transition",
+      "bedtime-battles-emotional-regulation"
+    ]
+  },
+  "toddler-bed-transition": {
+    "related": [
+      "pacifier-weaning"
+    ]
+  },
+  "bedtime-battles-emotional-regulation": {
+    "related": [
+      "pacifier-weaning"
+    ]
+  },
+  "20-second-hug-relationship-stress": {
+    "related": [
+      "couples-communication-distance",
+      "exhausted-couple-communication"
+    ]
+  },
+  "couples-communication-distance": {
+    "related": [
+      "20-second-hug-relationship-stress"
+    ]
+  },
+  "exhausted-couple-communication": {
+    "related": [
+      "20-second-hug-relationship-stress"
+    ]
   }
 }
