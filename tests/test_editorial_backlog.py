@@ -11,6 +11,7 @@ class EditorialBacklogTests(unittest.TestCase):
         self.assertEqual(len(rows), 240)
         self.assertEqual(len({r["id"] for r in rows}), 240)
         self.assertEqual(len({r["title"] for r in rows}), 240)
+        self.assertTrue(all(r["core_category"] in t.CATEGORIES and r["core_focus"] and r["partner_types"] for r in rows))
 
     def fixture(self):
         posts = [{"slug": "existing-article-" + str(i), "serviceUrl": "/services/parenting", "category": "הדרכת הורים"} for i in range(3)]
@@ -19,7 +20,7 @@ class EditorialBacklogTests(unittest.TestCase):
         content = "<p>חינוך כלכלי " + ("משפחה " * 1010) + "</p>" + "<h3>כותרת משנה</h3>" * 5 + "<p>" + links + "</p>"
         article = {k: "תוכן" for k in t.ARTICLE_FIELDS}
         article.update(slug="financial-learning-family", title="חינוך כלכלי לילדים", category="הדרכת הורים", primaryKeyword="חינוך כלכלי", tags=["חינוך"], serviceUrl="/services/parenting", evidence=[{"url":u} for u in urls], content=content)
-        packet = {"schema":t.SCHEMA,"slot":"2026-11-29","research":{"relevance":"מתאים למשפחות","selection_mode":"editorial_backlog","backlog_id":"KB-097","trend_check":{"outcome":"no_relevant_verified_trend","sources":["https://www.reddit.com/r/Parenting/top/?t=week","https://trends.google.com/trends/"]},"news":[]},"article":article}
+        packet = {"schema":t.SCHEMA,"slot":"2026-11-29","research":{"relevance":"מתאים למשפחות","selection_mode":"editorial_backlog","backlog_id":"KB-097","core_connection":"הורים מלמדים את הילדים קבלת החלטות על חיסכון תוך שיחה רגועה","trend_check":{"outcome":"no_relevant_verified_trend","sources":["https://www.reddit.com/r/Parenting/top/?t=week","https://trends.google.com/trends/"]},"news":[]},"article":article}
         issue = {"title":"[TrendBrief] 2026-11-29","state":"open","author_association":"OWNER","user":{"login":"yanivsa"},"created_at":"2026-11-28T22:30:00Z"}
         return issue, packet, posts
 
@@ -46,6 +47,16 @@ class EditorialBacklogTests(unittest.TestCase):
         p["research"]["trend_check"]["sources"]=["https://www.reddit.com/r/Parenting/","https://trends.google.com/trends/"]
         p["research"]["trend_signal"]={"url":"https://example.org","description":"fake"}
         with self.assertRaisesRegex(ValueError,"EDITORIAL_BACKLOG_MUST_NOT_CLAIM_TREND"):
+            self.parse(i,p,posts)
+
+    def test_backlog_requires_family_connection_and_matching_core_category(self):
+        i,p,posts=self.fixture()
+        p["research"]["core_connection"]=""
+        with self.assertRaisesRegex(ValueError,"EDITORIAL_CORE_CONNECTION"):
+            self.parse(i,p,posts)
+        p["research"]["core_connection"]="הורים מלמדים את הילדים קבלת החלטות על חיסכון תוך שיחה רגועה"
+        p["article"]["category"]="ייעוץ זוגי"
+        with self.assertRaisesRegex(ValueError,"EDITORIAL_CORE_CATEGORY"):
             self.parse(i,p,posts)
 
     def test_trend_still_requires_news(self):

@@ -103,11 +103,18 @@ def parse_issue(issue, slot, posts):
         raise ValueError("TREND_RELEVANCE")
     mode = research.get("selection_mode", "trend")
     backlog_id = None
+    backlog_entry = None
     if mode == "editorial_backlog":
         backlog_id = research.get("backlog_id")
         catalog = json.loads((Path(__file__).resolve().parents[1] / "docs" / "kesher-editorial-backlog.json").read_text(encoding="utf-8"))
-        if not isinstance(backlog_id, str) or backlog_id not in {row["id"] for row in catalog["entries"]}:
+        if not isinstance(backlog_id, str):
             raise ValueError("EDITORIAL_BACKLOG_ID")
+        backlog_entry = next((row for row in catalog["entries"] if row["id"] == backlog_id), None)
+        if not backlog_entry:
+            raise ValueError("EDITORIAL_BACKLOG_ID")
+        connection = research.get("core_connection")
+        if not isinstance(connection, str) or len(connection.strip()) < 25:
+            raise ValueError("EDITORIAL_CORE_CONNECTION")
         if any(p.get("editorialBacklogId") == backlog_id for p in posts):
             raise ValueError("EDITORIAL_BACKLOG_USED")
         check = research.get("trend_check")
@@ -149,6 +156,8 @@ def parse_issue(issue, slot, posts):
         raise ValueError("TREND_SLUG")
     if article.get("category") not in CATEGORIES:
         raise ValueError("TREND_CATEGORY")
+    if backlog_entry and article.get("category") != backlog_entry.get("core_category"):
+        raise ValueError("EDITORIAL_CORE_CATEGORY")
     keyword = normalized(article.get("primaryKeyword"))
     if not keyword or not re.search(r"[\u0590-\u05ff]", keyword) or keyword not in normalized(article.get("title")):
         raise ValueError("TREND_KEYWORD")

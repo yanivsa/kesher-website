@@ -1,14 +1,17 @@
 {
   "schema": "kesher-editorial-backlog-v1",
-  "policy": "Candidate headlines only; no verified search volume or commercial relationship. Daily live trend research takes precedence; before use verify search intent, sources, actual claims and distinct topic against live catalog and open requests. Revise headline responsibly. No generic synthesis, no direct publish.",
+  "policy": "Candidate headlines only; no verified search volume or commercial relationship. Daily live trend research takes precedence; before use verify search intent, sources, actual claims and distinct topic against live catalog and open requests. Revise headline responsibly. No generic synthesis, no direct publish. KESHER is not a general-interest or product-review site: every headline is assigned an existing couples or parenting category and a family-focused editorial lens. Financial and mediation lenses remain tied to relationship or parenting outcomes; the publication category must match the catalog and live service. Reject any topic whose commercial angle displaces the core problem.",
   "entries": [
     {
       "id": "KB-001",
       "domain": "פיננסים, השקעות וכלכלת המשפחה",
-      "title": "איך לחסוך כסף לילדים בלי לוותר על איכות החיים היום?",
-      "keyword_seed": "חיסכון לילדים",
+      "title": "איך לחסוך כסף לילדים בלי שההחלטות הכלכליות יהפכו לריב זוגי?",
+      "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, אפליקציות תקציב, בעלי רישיון השקעות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-002",
@@ -16,7 +19,10 @@
       "title": "אחד רוצה להשקיע והשני מפחד להפסיד: איך מקבלים החלטות בלי לריב?",
       "keyword_seed": "השקעות בזוגיות",
       "partner_types": "יועצי כלכלת משפחה, אפליקציות תקציב, בעלי רישיון השקעות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-003",
@@ -24,7 +30,10 @@
       "title": "איך לעבור את החגים בלי להיכנס לחובות ובלי לאכזב את הילדים?",
       "keyword_seed": "תקציב חגים למשפחה",
       "partner_types": "יועצי כלכלת משפחה, אפליקציות תקציב, בעלי רישיון השקעות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-004",
@@ -32,7 +41,10 @@
       "title": "איך לעזור לילד להצליח בלימודים עם ChatGPT בלי שהוא יפסיק לחשוב בעצמו?",
       "keyword_seed": "ChatGPT שיעורי בית",
       "partner_types": "EdTech, כלי AI, קורסי אוריינות דיגיטלית",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-005",
@@ -40,7 +52,10 @@
       "title": "בן הזוג מתייעץ עם AI במקום לדבר איתי: מתי זה הופך לבעיה?",
       "keyword_seed": "בינה מלאכותית בזוגיות",
       "partner_types": "EdTech, כלי AI, קורסי אוריינות דיגיטלית",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-006",
@@ -48,7 +63,10 @@
       "title": "איך להשתמש ב-AI כדי לחסוך זמן בבית בלי להפוך למנהלי הפרויקט המשפחתי?",
       "keyword_seed": "AI לניהול הבית",
       "partner_types": "EdTech, כלי AI, קורסי אוריינות דיגיטלית",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-007",
@@ -56,7 +74,10 @@
       "title": "איך לפתוח עסק מהבית בלי שהזוגיות תשלם את המחיר?",
       "keyword_seed": "עסק מהבית וזוגיות",
       "partner_types": "קהילות יזמים, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-008",
@@ -64,7 +85,10 @@
       "title": "הוא רוצה לעזוב עבודה ולהקים עסק ואת חוששת: איך מחליטים ביחד?",
       "keyword_seed": "יזמות בזוגיות",
       "partner_types": "קהילות יזמים, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-009",
@@ -72,7 +96,10 @@
       "title": "איך לגדל ילדים עם חשיבה יזמית בלי להפוך כל תחביב לעסק?",
       "keyword_seed": "יזמות לילדים",
       "partner_types": "קהילות יזמים, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-010",
@@ -80,7 +107,10 @@
       "title": "איך לקנות דירה ראשונה בלי שהמשכנתא תחנוק את הזוגיות?",
       "keyword_seed": "קניית דירה ראשונה בזוגיות",
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-011",
@@ -88,7 +118,10 @@
       "title": "ההורים נתנו כסף לדירה: איך מונעים מהעזרה להפוך להתערבות בזוגיות?",
       "keyword_seed": "עזרה מההורים בקניית דירה",
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-012",
@@ -96,7 +129,10 @@
       "title": "לקנות דירה או להמשיך לשכור? 7 שאלות שזוגות צריכים לשאול לפני ההחלטה",
       "keyword_seed": "קנייה או שכירות",
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-013",
@@ -104,7 +140,10 @@
       "title": "אחד מתחיל לרדת במשקל והשני לא: איך שומרים על הקרבה בלי לחץ?",
       "keyword_seed": "ירידה במשקל וזוגיות",
       "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-014",
@@ -112,7 +151,10 @@
       "title": "איך למצוא זמן לכושר כשיש ילדים בלי להרגיש שאתם מזניחים אותם?",
       "keyword_seed": "כושר להורים עסוקים",
       "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-015",
@@ -120,15 +162,21 @@
       "title": "איך לעודד ילדים לאורח חיים בריא בלי לפגוע בדימוי הגוף שלהם?",
       "keyword_seed": "דימוי גוף אצל ילדים",
       "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-016",
       "domain": "טיפוח ואנטי־אייג׳ינג",
-      "title": "איך להשקיע בעצמך בלי רגשות אשם ובלי להרגיש שאת אנוכית?",
-      "keyword_seed": "טיפוח עצמי לאימהות",
+      "title": "איך למצוא זמן לטיפוח עצמי כאמא בלי רגשות אשם ובלי לפגוע בזמן המשפחתי?",
+      "keyword_seed": null,
       "partner_types": "מותגי טיפוח, אנשי מקצוע, קהילות נשים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-017",
@@ -136,7 +184,10 @@
       "title": "מה עושים כששינויי הגוף עם הגיל משפיעים על הביטחון בזוגיות?",
       "keyword_seed": "דימוי גוף בזוגיות",
       "partner_types": "מותגי טיפוח, אנשי מקצוע, קהילות נשים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-018",
@@ -144,7 +195,10 @@
       "title": "הילדה מבקשת מוצרי אנטי־אייג׳ינג: איך מגיבים בלי לבייש אותה?",
       "keyword_seed": "טיפוח עור לילדות",
       "partner_types": "מותגי טיפוח, אנשי מקצוע, קהילות נשים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-019",
@@ -152,7 +206,10 @@
       "title": "איך לחזור להתגעגע לבן הזוג גם כשנמצאים יחד כל יום?",
       "keyword_seed": "שגרה זוגית",
       "partner_types": "משחקי זוגיות, סדנאות, אנשי מקצוע",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-020",
@@ -160,7 +217,10 @@
       "title": "איך להציב גבולות לחברים בלי לאבד אותם — ומה ללמד את הילדים?",
       "keyword_seed": "גבולות חברתיים לילדים",
       "partner_types": "משחקי זוגיות, סדנאות, אנשי מקצוע",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-021",
@@ -168,7 +228,10 @@
       "title": "למה הילד מפחד להישאר מחוץ לקבוצה גם כשלא טוב לו שם?",
       "keyword_seed": "לחץ חברתי אצל ילדים",
       "partner_types": "משחקי זוגיות, סדנאות, אנשי מקצוע",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-022",
@@ -176,7 +239,10 @@
       "title": "מתי לקנות לילד סמארטפון ראשון? איך מחליטים בלי להיכנע ללחץ חברתי?",
       "keyword_seed": "טלפון ראשון לילדים",
       "partner_types": "בקרת הורים, ציוד חינוכי, תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-023",
@@ -184,7 +250,10 @@
       "title": "שעון חכם לילדים: איך לשמור על הביטחון שלהם בלי לעקוב אחרי כל צעד?",
       "keyword_seed": "שעון חכם לילדים",
       "partner_types": "בקרת הורים, ציוד חינוכי, תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-024",
@@ -192,7 +261,10 @@
       "title": "איך לבחור משחקי מחשב שמעודדים למידה בלי להיגרר לעוד שעות מסך?",
       "keyword_seed": "משחקי מחשב חינוכיים",
       "partner_types": "בקרת הורים, ציוד חינוכי, תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-025",
@@ -200,7 +272,10 @@
       "title": "איך לצאת לחופשה עם הילדים ולחזור עם כוחות במקום עם עצבים?",
       "keyword_seed": "חופשה משפחתית עם ילדים",
       "partner_types": "מלונות, תיירות משפחתית, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-026",
@@ -208,7 +283,10 @@
       "title": "איך לצאת לחופשה זוגית בלי רגשות אשם על הילדים שנשארו בבית?",
       "keyword_seed": "חופשה זוגית בלי הילדים",
       "partner_types": "מלונות, תיירות משפחתית, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-027",
@@ -216,7 +294,10 @@
       "title": "איך מתכננים חופשה כשאחד רוצה לנוח והשני רוצה להספיק הכול?",
       "keyword_seed": "תכנון חופשה זוגית",
       "partner_types": "מלונות, תיירות משפחתית, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-028",
@@ -224,7 +305,10 @@
       "title": "איך להתקדם בקריירה בלי לוותר על הזמן עם הילדים?",
       "keyword_seed": "איזון עבודה ומשפחה",
       "partner_types": "מאמני קריירה, קורסים, גיוס והכשרה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-029",
@@ -232,7 +316,10 @@
       "title": "בת הזוג קיבלה קידום: למה לפעמים ההצלחה שלה מעוררת מתח בבית?",
       "keyword_seed": "הצלחה מקצועית בזוגיות",
       "partner_types": "מאמני קריירה, קורסים, גיוס והכשרה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-030",
@@ -240,7 +327,10 @@
       "title": "איך לחזור לעבודה אחרי חופשת לידה בלי להרגיש שנכשלים בשני המקומות?",
       "keyword_seed": "חזרה לעבודה אחרי לידה",
       "partner_types": "מאמני קריירה, קורסים, גיוס והכשרה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-031",
@@ -248,7 +338,10 @@
       "title": "הילד דורש מותגים כמו כולם: איך אומרים לא בלי לגרום לו להרגיש נחות?",
       "keyword_seed": "לחץ חברתי מותגים ילדים",
       "partner_types": "מותגי אופנה, סטייליסטים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-032",
@@ -256,7 +349,10 @@
       "title": "איך לחזור להרגיש מושכת אחרי הלידה בלי לרדוף אחרי הגוף שהיה פעם?",
       "keyword_seed": "ביטחון עצמי אחרי לידה",
       "partner_types": "מותגי אופנה, סטייליסטים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-033",
@@ -264,7 +360,10 @@
       "title": "איך לסדר בית עם ילדים בלי להפוך לנודניקים שכל היום דורשים סדר?",
       "keyword_seed": "סדר בבית עם ילדים",
       "partner_types": "מותגי אופנה, סטייליסטים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-034",
@@ -272,15 +371,21 @@
       "title": "הילד אוכל רק פסטה ושניצל: איך מרחיבים את התפריט בלי מלחמות?",
       "keyword_seed": "בררנות באוכל ילדים",
       "partner_types": "דיאטנים, כלי מטבח, סדנאות בישול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-035",
       "domain": "אוכל ובישול",
-      "title": "איך להכין ארוחות משפחתיות בלי לבלות את כל הערב במטבח?",
-      "keyword_seed": "ארוחות משפחתיות מהירות",
+      "title": "איך לחלק את הבישול בזוגיות כך שלאחד לא ייגמר כל הערב במטבח?",
+      "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, סדנאות בישול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-036",
@@ -288,487 +393,670 @@
       "title": "איך ללמד ילדים לבשל ולפתח עצמאות בלי לפחד מהבלגן?",
       "keyword_seed": "בישול עם ילדים",
       "partner_types": "דיאטנים, כלי מטבח, סדנאות בישול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-037",
       "domain": "כסף, השקעות וכלכלת המשפחה",
-      "title": "למה משפחות שמרוויחות 30 אלף שקל בחודש עדיין לא מצליחות לחסוך?",
+      "title": "מרוויחים 30 אלף שקל בחודש ועדיין לא חוסכים? איך מדברים בזוגיות על סדרי עדיפויות",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי כלכלת המשפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-038",
       "domain": "כסף, השקעות וכלכלת המשפחה",
       "title": "איך לגדל ילדים שיהיו חכמים עם כסף, גם אם אתם לא?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי כלכלת המשפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-039",
       "domain": "כסף, השקעות וכלכלת המשפחה",
       "title": "7 הרגלים כלכליים שאתם מעבירים לילדים בלי לשים לב.",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי כלכלת המשפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-040",
       "domain": "כסף, השקעות וכלכלת המשפחה",
-      "title": "איך לגרום לכסף לעבוד בשביל המשפחה במקום שהמשפחה תעבוד בשבילו?",
+      "title": "איך לבנות מטרות חיסכון והשקעה משותפות בלי שהכסף ינהל את הזוגיות?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי כלכלת המשפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-041",
       "domain": "כסף, השקעות וכלכלת המשפחה",
       "title": "מה הילדים שלכם לומדים כשאתם אומרים להם ״אין לנו כסף״?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי כלכלת המשפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-042",
       "domain": "כסף, השקעות וכלכלת המשפחה",
       "title": "האם כסף באמת קונה אושר בזוגיות?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי כלכלת המשפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-043",
       "domain": "כסף, השקעות וכלכלת המשפחה",
-      "title": "איך להפסיק לקנות דברים שאתם לא צריכים בלי להרגיש שאתם מוותרים על החיים?",
+      "title": "איך להפסיק קניות אימפולסיביות כזוג בלי להפוך אחד לשוטר של השני?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי כלכלת המשפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-044",
       "domain": "בינה מלאכותית והעתיד",
       "title": "מה כדאי ללמד ילדים היום כדי שיהיו מוכנים לעולם של בינה מלאכותית?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-045",
       "domain": "בינה מלאכותית והעתיד",
-      "title": "האם הילד שלכם מתכונן למקצוע שלא יהיה קיים בעוד 10 שנים?",
+      "title": "אילו כישורים כדאי לטפח אצל הילדים כשלא ברור אילו מקצועות ישרדו את מהפכת ה־AI?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-046",
       "domain": "בינה מלאכותית והעתיד",
       "title": "7 דברים שאפשר להפסיק לעשות ידנית כהורים בעידן ה־AI.",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-047",
       "domain": "בינה מלאכותית והעתיד",
-      "title": "האם ChatGPT הופך ילדים לחכמים יותר או לעצלנים יותר?",
+      "title": "הילד משתמש ב־ChatGPT: איך מזהים למידה אמיתית במקום תלות?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-048",
       "domain": "בינה מלאכותית והעתיד",
-      "title": "איך לזהות כישרונות אצל הילד באמצעות בינה מלאכותית?",
+      "title": "איך להשתמש בכלי AI כדי לעודד את תחומי העניין של הילד בלי לתייג אותו לפי האלגוריתם?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-049",
       "domain": "בינה מלאכותית והעתיד",
       "title": "מה קורה כשילדים מתחילים להעדיף חבר וירטואלי על חבר אמיתי?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-050",
       "domain": "בינה מלאכותית והעתיד",
-      "title": "האם בינה מלאכותית יכולה להציל זוגיות במשבר?",
+      "title": "האם AI יכול לסייע לשיחה זוגית במשבר — ומתי צריך לפנות לאיש מקצוע?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-051",
       "domain": "בינה מלאכותית והעתיד",
       "title": "איך להפוך את ChatGPT למורה פרטי בלי לפתח אצל הילד תלות בו?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-052",
       "domain": "פסיכולוגיה והצלחה בחיים",
-      "title": "למה דווקא ילדים חכמים לפעמים לא מצליחים בחיים?",
+      "title": "למה ציונים גבוהים לא מבטיחים לילד הצלחה בחיים — ואיך ההורים יכולים לעזור?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע מוסמכים, כלים חינוכיים, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-053",
       "domain": "פסיכולוגיה והצלחה בחיים",
       "title": "5 דברים שהורים עושים מתוך אהבה אבל עלולים לפגוע בביטחון העצמי של הילד.",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע מוסמכים, כלים חינוכיים, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-054",
       "domain": "פסיכולוגיה והצלחה בחיים",
       "title": "איך לגדל ילד שאפתן בלי להפוך אותו לחרדתי?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע מוסמכים, כלים חינוכיים, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-055",
       "domain": "פסיכולוגיה והצלחה בחיים",
       "title": "למה אנשים מצליחים מתקשים לפעמים לנהל זוגיות טובה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע מוסמכים, כלים חינוכיים, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-056",
       "domain": "פסיכולוגיה והצלחה בחיים",
       "title": "איך לגדל ילד שלא מפחד להיכשל?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע מוסמכים, כלים חינוכיים, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-057",
       "domain": "פסיכולוגיה והצלחה בחיים",
       "title": "האם אתם מגדלים ילדים עצמאיים או ילדים שמחכים להוראות?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע מוסמכים, כלים חינוכיים, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-058",
       "domain": "פסיכולוגיה והצלחה בחיים",
-      "title": "למה אנשים חכמים מקבלים לפעמים החלטות גרועות?",
+      "title": "למה ילדים נבונים מקבלים לפעמים החלטות לא טובות — ואיך מלמדים שיקול דעת?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע מוסמכים, כלים חינוכיים, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-059",
       "domain": "פסיכולוגיה והצלחה בחיים",
-      "title": "מה באמת חשוב יותר להצלחה בחיים: אינטליגנציה או משמעת עצמית?",
+      "title": "איך הורים יכולים לטפח משמעת עצמית אצל ילדים בלי להפוך את הלמידה ללחץ?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע מוסמכים, כלים חינוכיים, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-060",
       "domain": "זוגיות ואינטימיות",
       "title": "7 סימנים שבן הזוג מתחיל להתרחק מכם בלי לומר מילה.",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע, סדנאות זוגיות, משחקי שיחה",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-061",
       "domain": "זוגיות ואינטימיות",
       "title": "למה אנחנו מתייחסים יפה לזרים אבל פחות יפה לבני הזוג שלנו?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע, סדנאות זוגיות, משחקי שיחה",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-062",
       "domain": "זוגיות ואינטימיות",
-      "title": "איך לגרום לבן הזוג לרצות לבלות איתכם בלי לבקש ממנו?",
+      "title": "איך ליצור יותר רצון לזמן זוגי משותף בלי לחץ ובלי תחושת חובה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע, סדנאות זוגיות, משחקי שיחה",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-063",
       "domain": "זוגיות ואינטימיות",
       "title": "האם אפשר להתאהב מחדש באותו אדם?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע, סדנאות זוגיות, משחקי שיחה",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-064",
       "domain": "זוגיות ואינטימיות",
-      "title": "למה זוגות שנראים מאושרים כלפי חוץ מתגרשים פתאום?",
+      "title": "למה זוגות יכולים להיראות מאושרים מבחוץ גם כשהם במשבר — ואיך מזהים קושי אצלנו?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע, סדנאות זוגיות, משחקי שיחה",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-065",
       "domain": "זוגיות ואינטימיות",
       "title": "האם אתם באמת אוהבים את בן הזוג או פשוט מפחדים להיות לבד?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע, סדנאות זוגיות, משחקי שיחה",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-066",
       "domain": "זוגיות ואינטימיות",
       "title": "איך לדעת אם הזוגיות שלכם במשבר או שאתם פשוט בתקופה קשה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע, סדנאות זוגיות, משחקי שיחה",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-067",
       "domain": "זוגיות ואינטימיות",
       "title": "מה זוגות מאושרים עושים אחרת כשהם לא מסכימים?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "אנשי מקצוע, סדנאות זוגיות, משחקי שיחה",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-068",
       "domain": "עסקים, יזמות וקריירה",
       "title": "איך להגדיל את ההכנסה בלי להקטין את הזמן עם המשפחה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצים עסקיים, מאמני קריירה, קורסים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-069",
       "domain": "עסקים, יזמות וקריירה",
       "title": "האם אפשר להיות הורה מצוין ואיש עסקים מצליח בו־זמנית?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצים עסקיים, מאמני קריירה, קורסים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-070",
       "domain": "עסקים, יזמות וקריירה",
       "title": "למה חלק מהאנשים מצליחים בעבודה אבל מרגישים כישלון בבית?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצים עסקיים, מאמני קריירה, קורסים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-071",
       "domain": "עסקים, יזמות וקריירה",
       "title": "איך ללמד ילדים לזהות הזדמנויות במקום לחכות שיגידו להם מה לעשות?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצים עסקיים, מאמני קריירה, קורסים",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-072",
       "domain": "עסקים, יזמות וקריירה",
       "title": "מה קורה לזוגיות כשאחד מבני הזוג מצליח הרבה יותר מהשני?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצים עסקיים, מאמני קריירה, קורסים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-073",
       "domain": "עסקים, יזמות וקריירה",
-      "title": "איך לבנות חיים שאתם אוהבים בלי לחכות לפנסיה?",
+      "title": "איך לתכנן כזוג חיים מספקים כבר עכשיו בלי לחכות לפנסיה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצים עסקיים, מאמני קריירה, קורסים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-074",
       "domain": "נדל״ן ורמת חיים",
       "title": "האם בית גדול יותר באמת יהפוך את המשפחה שלכם למאושרת יותר?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי משכנתאות, מגשרים, עורכי דין",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-075",
       "domain": "נדל״ן ורמת חיים",
-      "title": "איך להעלות את רמת החיים בלי להעלות את רמת הלחץ?",
+      "title": "איך לשפר את רמת החיים של המשפחה בלי שהלחץ הכלכלי יפגע בקשר הזוגי?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי משכנתאות, מגשרים, עורכי דין",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-076",
       "domain": "נדל״ן ורמת חיים",
       "title": "5 טעויות זוגיות שאנשים עושים לפני רכישת דירה.",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי משכנתאות, מגשרים, עורכי דין",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-077",
       "domain": "נדל״ן ורמת חיים",
-      "title": "למה אנחנו משווים את הבית שלנו לבתים של אחרים?",
+      "title": "איך להפסיק להשוות את הבית שלנו לבתים של אחרים בלי להעביר את הלחץ לילדים?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי משכנתאות, מגשרים, עורכי דין",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-078",
       "domain": "נדל״ן ורמת חיים",
-      "title": "האם עדיף לילדים לגדול בבית קטן עם הורים פנויים או בבית גדול עם הורים עסוקים?",
+      "title": "בית גדול או יותר זמן עם הילדים? איך זוגות מחליטים מה חשוב למשפחה שלהם",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "יועצי משכנתאות, מגשרים, עורכי דין",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-079",
       "domain": "בריאות, כושר, הרזיה וטיפוח",
       "title": "איך לרדת במשקל בלי להפוך את כל הבית למשטר דיאטה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-080",
       "domain": "בריאות, כושר, הרזיה וטיפוח",
-      "title": "למה קשה לנו להתמיד בהרגלים בריאים דווקא כשאנחנו יודעים מה נכון לעשות?",
+      "title": "איך לבנות הרגלים בריאים כמשפחה בלי להפוך כל חריגה למקור אשמה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-081",
       "domain": "בריאות, כושר, הרזיה וטיפוח",
-      "title": "איך להרגיש צעירים יותר בלי לנסות להיראות בני 20?",
+      "title": "איך להתמודד בזוגיות עם שינויי הגוף והגיל בלי לנסות להיראות כמו בני 20?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-082",
       "domain": "בריאות, כושר, הרזיה וטיפוח",
       "title": "מה קורה לילדים ששומעים את אימא שלהם מתלוננת על המשקל שלה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-083",
       "domain": "בריאות, כושר, הרזיה וטיפוח",
       "title": "איך להחזיר את המשיכה בזוגיות כשהגוף משתנה עם השנים?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-084",
       "domain": "בריאות, כושר, הרזיה וטיפוח",
-      "title": "למה אנחנו מוצאים זמן לכולם חוץ מלעצמנו?",
+      "title": "למה הורים מוצאים זמן לכולם חוץ מלעצמם — ואיך מחלקים את העומס בבית?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-085",
       "domain": "בריאות, כושר, הרזיה וטיפוח",
       "title": "האם שינה טובה יכולה לשפר גם את הזוגיות שלכם?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-086",
       "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
       "title": "איך לגרום לילדים לרצות לעזוב את המסך בלי לקחת להם אותו בכוח?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, בקרת הורים, כלי דיגיטל",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-087",
       "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
       "title": "האם אינסטגרם גורם לנו לחשוב שהזוגיות שלנו לא מספיק טובה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, בקרת הורים, כלי דיגיטל",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-088",
       "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
       "title": "למה הילדים משתעממים למרות שיש להם יותר צעצועים מאי פעם?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, בקרת הורים, כלי דיגיטל",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-089",
       "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
       "title": "איך להפסיק לקנות לילדים דברים כפיצוי על הזמן שלא בילינו איתם?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, בקרת הורים, כלי דיגיטל",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-090",
       "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
       "title": "איך לזהות אם המשחק שהילד משחק בו מעודד חשיבה או רק מושך את תשומת ליבו?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "פלטפורמות למידה, בקרת הורים, כלי דיגיטל",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-091",
       "domain": "תיירות, אוכל ולייף סטייל",
-      "title": "למה הילדים זוכרים דווקא את החוויות שעלו לכם הכי מעט כסף?",
+      "title": "למה חוויות פשוטות עם ההורים יכולות להישאר בזיכרון של הילדים?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "תיירות משפחתית, כלי מטבח, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-092",
       "domain": "תיירות, אוכל ולייף סטייל",
-      "title": "איך ליהנות מהחיים בלי לחכות לחופשה הבאה?",
+      "title": "איך להכניס זמן איכות זוגי לשגרה בלי לחכות לחופשה הבאה?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "תיירות משפחתית, כלי מטבח, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-093",
       "domain": "תיירות, אוכל ולייף סטייל",
       "title": "למה אנחנו חוזרים מחופשה משפחתית עייפים יותר ממה שיצאנו?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "תיירות משפחתית, כלי מטבח, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-094",
       "domain": "תיירות, אוכל ולייף סטייל",
       "title": "איך להפוך את ארוחת הערב המשפחתית לזמן שהילדים באמת מחכים לו?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "תיירות משפחתית, כלי מטבח, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-095",
       "domain": "תיירות, אוכל ולייף סטייל",
       "title": "האם ילדים צריכים פחות צעצועים ויותר חוויות?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "תיירות משפחתית, כלי מטבח, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-096",
       "domain": "תיירות, אוכל ולייף סטייל",
       "title": "איך ליצור לילדים ילדות מאושרת בלי להוציא הון?",
       "keyword_seed": null,
-      "partner_types": null,
-      "status": "candidate_requires_research"
+      "partner_types": "תיירות משפחתית, כלי מטבח, סדנאות",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-097",
@@ -776,7 +1064,10 @@
       "title": "הילד קיבל כסף מסבא וסבתא: לבזבז עכשיו או לחסוך למטרה גדולה?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-098",
@@ -784,7 +1075,10 @@
       "title": "איך להסביר לילדים מהי ריבית בלי שיעור משעמם בחשבון?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-099",
@@ -792,7 +1086,10 @@
       "title": "האם כדאי לשלם לילדים על מטלות הבית?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-100",
@@ -800,7 +1097,10 @@
       "title": "הילד רוצה להתחיל להשקיע: מה אפשר ללמד אותו לפני שמסכנים שקל?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-101",
@@ -808,7 +1108,10 @@
       "title": "איך להחליט יחד על קרן חירום בלי לחיות בתחושת מחסור?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-102",
@@ -816,7 +1119,10 @@
       "title": "קיבלתם ירושה: למה כסף בלתי צפוי עלול לעורר מחלוקת במשפחה?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-103",
@@ -824,15 +1130,21 @@
       "title": "האם כדאי לספר לילדים כמה אתם מרוויחים?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-104",
       "domain": "פיננסים וכלכלת המשפחה",
-      "title": "איך להפסיק להשוות את רמת החיים שלכם לחברים?",
+      "title": "איך להפסיק להשוות את רמת החיים של המשפחה לחברים בלי להעביר לילדים תחושת נחיתות?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-105",
@@ -840,7 +1152,10 @@
       "title": "הילדים מבקשים מתנות יקרות לימי הולדת: איפה עובר הגבול?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-106",
@@ -848,15 +1163,21 @@
       "title": "איך לדבר על כסף עם מתבגר שמתחיל לעבוד בלי לנהל לו את הארנק?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-107",
       "domain": "פיננסים וכלכלת המשפחה",
-      "title": "האם כדאי לערוב להלוואה של בן משפחה? השיחה שצריך לקיים בבית",
+      "title": "בן משפחה מבקש שתערבו להלוואה: איך זוגות מציבים גבול כלכלי בלי לפרק קשרים?",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-108",
@@ -864,7 +1185,10 @@
       "title": "קניות בתשלומים: איך לזהות מתי הנוחות הופכת ללחץ משפחתי",
       "keyword_seed": null,
       "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-109",
@@ -872,15 +1196,21 @@
       "title": "הילד הגיש עבודה מושלמת עם AI: איך בודקים מה הוא באמת למד?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-110",
       "domain": "AI וחינוך",
-      "title": "איך להשתמש ב-AI לתרגול אנגלית בלי שהילד יפחד לדבר עם אנשים?",
+      "title": "איך הורים יכולים לתרגל אנגלית עם הילד באמצעות AI בלי לפגוע בביטחון שלו לדבר עם אנשים?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-111",
@@ -888,7 +1218,10 @@
       "title": "הילד שאל את הצ׳אט שאלה אישית: איך מדברים איתו על פרטיות?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-112",
@@ -896,7 +1229,10 @@
       "title": "האם כדאי לתת לבינה מלאכותית לכתוב ברכה לבן הזוג?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-113",
@@ -904,7 +1240,10 @@
       "title": "כשהילד מאמין לכל תשובה של AI: איך מלמדים אותו לבדוק עובדות?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-114",
@@ -912,7 +1251,10 @@
       "title": "איך לבנות עם הילד משחק באמצעות AI בלי לעשות בשבילו את כל העבודה?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-115",
@@ -920,7 +1262,10 @@
       "title": "מה עושים כשכל חברי הכיתה משתמשים ב-AI והמורה אוסר?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-116",
@@ -928,7 +1273,10 @@
       "title": "האם תמונות מזויפות ברשת משנות את הדרך שבה ילדים רואים את עצמם?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-117",
@@ -936,7 +1284,10 @@
       "title": "איך להתכונן עם הילדים לעולם של זיופי קול ווידאו?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-118",
@@ -944,7 +1295,10 @@
       "title": "האם רובוט בבית באמת יפנה יותר זמן איכות למשפחה?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-119",
@@ -952,15 +1306,21 @@
       "title": "איך להשתמש ב-AI לתכנון שגרה לילד עם קשיי קשב בלי לוותר על התאמה אישית?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-120",
       "domain": "AI וחינוך",
-      "title": "האם AI יכול לעזור לילד להתכונן לראיון עבודה ראשון?",
+      "title": "המתבגר מתכונן לראיון עבודה ראשון: איך הורים יכולים להיעזר ב־AI בלי לענות במקומו?",
       "keyword_seed": null,
       "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-121",
@@ -968,15 +1328,21 @@
       "title": "העסק המשפחתי נכנס הביתה: איך משאירים את ויכוחי העבודה מחוץ לסלון?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-122",
       "domain": "יזמות ועסקים",
-      "title": "איך להחליט אם להפוך תחביב להכנסה בלי להרוס את ההנאה?",
+      "title": "המתבגר רוצה להפוך תחביב להכנסה: איך תומכים בו בלי להרוס את ההנאה?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-123",
@@ -984,7 +1350,10 @@
       "title": "מה עושים כשבן הזוג משקיע את כל החסכונות בעסק?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-124",
@@ -992,7 +1361,10 @@
       "title": "איך לנהל עסק עם בן הזוג בלי שהישיבה העסקית תהפוך לריב?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-125",
@@ -1000,7 +1372,10 @@
       "title": "הילד רוצה למכור יצירות באינטרנט: איך עוזרים בלי להשתלט?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-126",
@@ -1008,7 +1383,10 @@
       "title": "איך מתמודדים עם כישלון עסקי בלי להרגיש שאכזבנו את המשפחה?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-127",
@@ -1016,7 +1394,10 @@
       "title": "עבודה מהבית: איך גורמים לילדים להבין שאתם לא תמיד זמינים?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-128",
@@ -1024,15 +1405,21 @@
       "title": "האם הילדים צריכים לדעת כשהעסק של ההורים בתקופה קשה?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-129",
       "domain": "יזמות ועסקים",
-      "title": "איך לתכנן חופשה כעצמאים בלי לבדוק הודעות כל שעה?",
+      "title": "איך יוצאים לחופשה משפחתית כעצמאים בלי שכל הודעה מהעסק תקטע את הזמן עם הילדים?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-130",
@@ -1040,7 +1427,10 @@
       "title": "מה קורה כשאחד עובד בשכר והשני בעסק המשפחתי ללא שכר?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-131",
@@ -1048,7 +1438,10 @@
       "title": "איך לבקש תמיכה מהמשפחה ברעיון עסקי בלי לדרוש שיסכימו איתכם?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-132",
@@ -1056,7 +1449,10 @@
       "title": "איך להתמודד עם ביקורת של קרובים על החלטה לפתוח עסק?",
       "keyword_seed": null,
       "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-133",
@@ -1064,7 +1460,10 @@
       "title": "אחד רוצה לגור ליד ההורים והשני רחוק: איך מחליטים איפה לקנות בית?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-134",
@@ -1072,7 +1471,10 @@
       "title": "איך לשפץ דירה בלי שכל בחירת אריח תהפוך למריבה?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-135",
@@ -1080,7 +1482,10 @@
       "title": "דירה על שם אחד מבני הזוג: אילו שאלות כדאי לברר לפני שמתחייבים?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-136",
@@ -1088,7 +1493,10 @@
       "title": "איך להכין ילדים למעבר דירה בלי להבטיח להם שהכול יהיה מושלם?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-137",
@@ -1096,15 +1504,21 @@
       "title": "הילד רוצה חדר לבד ואין מקום: איך מדברים על צפיפות ופרטיות?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-138",
       "domain": "נדל״ן ומשכנתאות",
-      "title": "האם כדאי לעבור דירה בשביל בית ספר טוב יותר?",
+      "title": "לעבור דירה בשביל בית ספר טוב יותר? איך זוגות שוקלים את צורכי הילד והמשפחה",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-139",
@@ -1112,7 +1526,10 @@
       "title": "מה עושים כשהמשפחה לא מצליחה לעמוד בתשלומי הדיור?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-140",
@@ -1120,7 +1537,10 @@
       "title": "איך לגור עם ההורים בתקופת חיסכון בלי לאבד עצמאות זוגית?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-141",
@@ -1128,15 +1548,21 @@
       "title": "אחים ירשו דירה: איך מקבלים החלטה בלי לפרק את המשפחה?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-142",
       "domain": "נדל״ן ומשכנתאות",
-      "title": "האם כדאי לקנות דירה עם חברים או בני משפחה? השאלות שלא כדאי לדלג עליהן",
+      "title": "רכישת דירה עם חברים או משפחה: איך מתאמים ציפיות מראש כדי להגן על הקשרים?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-143",
@@ -1144,7 +1570,10 @@
       "title": "בית חדש, שכונה חדשה: איך עוזרים לילד לבנות מעגל חברים?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-144",
@@ -1152,7 +1581,10 @@
       "title": "איך מנהלים משא ומתן עם בעל דירה בלי להעביר את המתח הביתה?",
       "keyword_seed": null,
       "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-145",
@@ -1160,15 +1592,21 @@
       "title": "אחד מבני הזוג נוחר והשני לא ישן: איך מדברים על פתרון בלי להעליב?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-146",
       "domain": "בריאות וכושר",
-      "title": "איך לחזור לפעילות גופנית אחרי הפסקה ארוכה בלי להפוך את זה למבחן?",
+      "title": "איך הורים חוזרים לכושר אחרי הפסקה בלי להפוך את התמיכה הזוגית ללחץ?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-147",
@@ -1176,7 +1614,10 @@
       "title": "הילד מפחד מבדיקת דם: איך מכינים אותו בלי לשקר שלא יכאב?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-148",
@@ -1184,7 +1625,10 @@
       "title": "מה עושים כשהמשפחה לא מסכימה על טיפול רפואי של הורה מבוגר?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-149",
@@ -1192,7 +1636,10 @@
       "title": "איך לתמוך בבן זוג עם כאב כרוני בלי להפוך למטפל היחיד שלו?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-150",
@@ -1200,7 +1647,10 @@
       "title": "הילד הפסיק ליהנות מחוג ספורט: מתי להתעקש ומתי לשחרר?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-151",
@@ -1208,7 +1658,10 @@
       "title": "איך להפחית ישיבה ממושכת בבית בלי להטיף לילדים?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-152",
@@ -1216,7 +1669,10 @@
       "title": "האם כדאי להתאמן יחד עם בן הזוג גם כשהכושר שלכם שונה?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-153",
@@ -1224,7 +1680,10 @@
       "title": "איך לדבר על תרופות להרזיה במשפחה בלי שיפוט ובלי הבטחות קסם?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-154",
@@ -1232,7 +1691,10 @@
       "title": "איך לשמור על קשר זוגי כשאחד מתמודד עם מחלה ממושכת?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-155",
@@ -1240,7 +1702,10 @@
       "title": "הילד מתבייש להתקלח אחרי חוג: איך שומרים על הכבוד שלו?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-156",
@@ -1248,15 +1713,21 @@
       "title": "איך להתכונן למרוץ משפחתי בלי להפוך אותו לתחרות בין אחים?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-157",
       "domain": "טיפוח ודימוי עצמי",
-      "title": "למה תמונות מסוננות גורמות לנו להרגיש לא מספיק טובים?",
+      "title": "איך מדברים עם מתבגרים על תמונות מסוננות בלי לפגוע בדימוי הגוף שלהם?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-158",
@@ -1264,7 +1735,10 @@
       "title": "הילד מתבייש באקנה: איך תומכים בו בלי להתמקד רק במראה?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-159",
@@ -1272,7 +1746,10 @@
       "title": "המתבגרת רוצה איפור לבית הספר: איך מגיעים להסכמה בלי שיימינג?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-160",
@@ -1280,7 +1757,10 @@
       "title": "איך להתמודד עם הערות של בני משפחה על המראה שלכם?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-161",
@@ -1288,15 +1768,21 @@
       "title": "בן הזוג העיר על הבגדים שלך: מתי זו העדפה ומתי זו שליטה?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-162",
       "domain": "טיפוח ודימוי עצמי",
-      "title": "האם מחמאות על מראה חיצוני יכולות לבוא על חשבון הערכה למאמץ?",
+      "title": "מה ילדים לומדים כשאנחנו מחמיאים רק על מראה חיצוני ולא על המאמץ שלהם?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-163",
@@ -1304,7 +1790,10 @@
       "title": "איך לבנות שגרת טיפוח עם המתבגרת בלי לבזבז כסף על כל טרנד?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-164",
@@ -1312,23 +1801,32 @@
       "title": "מה אומרים לילד שמבקש לשנות משהו בגוף שלו בגלל תגובות חברים?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-165",
       "domain": "טיפוח ודימוי עצמי",
-      "title": "האם צריך להסתיר שיער אפור כדי להרגיש נחשקים?",
+      "title": "שיער אפור ושינויי גיל: איך לשמור על תחושת משיכה וביטחון בתוך הזוגיות?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-166",
       "domain": "טיפוח ודימוי עצמי",
-      "title": "איך להצטלם עם הילדים גם כשלא מרוצים מהמראה שלנו?",
+      "title": "איך להצטלם עם הילדים בלי להעביר להם ביקורת על הגוף שלנו?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-167",
@@ -1336,7 +1834,10 @@
       "title": "מה לעשות כשהילדים צוחקים על המראה של מישהו אחר?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-168",
@@ -1344,7 +1845,10 @@
       "title": "איך לדבר בזוגיות על הזדקנות בלי לפחד מהשיחה?",
       "keyword_seed": null,
       "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-169",
@@ -1352,7 +1856,10 @@
       "title": "האם צריך לספר לבן הזוג כל מחשבה שעוברת בראש?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-170",
@@ -1360,7 +1867,10 @@
       "title": "איך חוזרים לסמוך על עצמנו אחרי קשר שלא הצליח?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-171",
@@ -1368,7 +1878,10 @@
       "title": "מה עושים כשבן הזוג מבטל תוכניות ברגע האחרון שוב ושוב?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-172",
@@ -1376,7 +1889,10 @@
       "title": "הילד לא רוצה לתת נשיקה לדודה: איך מלמדים גבולות בלי לפגוע במשפחה?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-173",
@@ -1384,7 +1900,10 @@
       "title": "איך להגיב כשילד מבקש שלא נשתף את הסוד שלו עם ההורה השני?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-174",
@@ -1392,7 +1911,10 @@
       "title": "האם בני זוג צריכים לבלות גם עם חברים בנפרד?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-175",
@@ -1400,7 +1922,10 @@
       "title": "מה עושים כשאחד רוצה עוד ילד והשני בטוח שלא?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-176",
@@ -1408,7 +1933,10 @@
       "title": "איך לשמור על זוגיות כשמטפלים במקביל בילדים ובהורים מזדקנים?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-177",
@@ -1416,7 +1944,10 @@
       "title": "הילד מסרב לבקש עזרה גם כשהוא מתקשה: איך פותחים פתח?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-178",
@@ -1424,15 +1955,21 @@
       "title": "האם שקט בזוגיות הוא סימן לנוחות או לריחוק?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-179",
       "domain": "זוגיות והורות",
-      "title": "איך יודעים מתי להתנצל ומתי להציב גבול?",
+      "title": "איך יודעים מתי להתנצל בפני בן הזוג ומתי להציב גבול בלי לפגוע בקשר?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-180",
@@ -1440,15 +1977,21 @@
       "title": "הילד תמיד מוותר לחברים: איך מלמדים אסרטיביות בלי ללמד תוקפנות?",
       "keyword_seed": null,
       "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-181",
       "domain": "טכנולוגיה וגאדג׳טים",
-      "title": "האם כדאי להתקין מצלמה בחדר של ילד בגיל בית ספר?",
+      "title": "מצלמה בחדר של ילד בגיל בית ספר: איך שוקלים בטיחות, פרטיות ואמון בהורות?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-182",
@@ -1456,7 +1999,10 @@
       "title": "איך להכין את הילד לקבוצת הוואטסאפ הראשונה שלו?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-183",
@@ -1464,7 +2010,10 @@
       "title": "הילד הוציא כסף במשחק בלי רשות: מה עושים לפני שמענישים?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-184",
@@ -1472,7 +2021,10 @@
       "title": "מה עושים כשהסבא והסבתא מעלים תמונות של הילדים בלי לשאול?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-185",
@@ -1480,7 +2032,10 @@
       "title": "איך לקבוע כללים לטאבלט משותף בלי שכל הילדים יריבו עליו?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-186",
@@ -1488,31 +2043,43 @@
       "title": "הילד רוצה אוזניות כל היום: איך מדברים על הקשבה וקשר בבית?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-187",
       "domain": "טכנולוגיה וגאדג׳טים",
-      "title": "איך להשתמש ביומן משפחתי דיגיטלי בלי להפוך כל פעילות לתזכורת?",
+      "title": "איך להשתמש ביומן משפחתי דיגיטלי כדי לחלק אחריות בזוגיות בלי שעוד הורה יהפוך למנהל?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-188",
       "domain": "טכנולוגיה וגאדג׳טים",
-      "title": "האם כדאי לקנות קונסולה לכל ילד או אחת לכל המשפחה?",
+      "title": "קונסולה לכל ילד או אחת משותפת? איך מחליטים בלי להדליק מריבות אחים?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-189",
       "domain": "טכנולוגיה וגאדג׳טים",
-      "title": "איך להחליט על רכישת מחשב ללימודים בלי לשלם על מפרט שלא צריך?",
+      "title": "הילד רוצה מחשב יקר ללימודים: איך הורים מבחינים בין צורך, לחץ חברתי ותקציב?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-190",
@@ -1520,7 +2087,10 @@
       "title": "מה עושים כשהילד מסתיר חשבון ברשת חברתית?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-191",
@@ -1528,7 +2098,10 @@
       "title": "איך מתמודדים עם הודעות מעליבות בקבוצת הכיתה אחרי שעות הלימודים?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-192",
@@ -1536,7 +2109,10 @@
       "title": "האם בקרת הורים יכולה להחליף שיחות על סיכונים ברשת?",
       "keyword_seed": null,
       "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-193",
@@ -1544,15 +2120,21 @@
       "title": "הילד מפחד מטיסה: איך מכינים אותו בלי להבטיח שלא יהיה מפחיד?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-194",
       "domain": "תיירות וחופשות",
-      "title": "איך יוצאים לחופשה עם משפחה נוספת בלי לאבד את הקצב שלכם?",
+      "title": "חופשה עם משפחה נוספת: איך מתאמים כללים בין ההורים בלי לפגוע בחברות?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-195",
@@ -1560,7 +2142,10 @@
       "title": "מה עושים כשבני הזוג לא מסכימים על תקציב הטיול?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-196",
@@ -1568,7 +2153,10 @@
       "title": "איך מתכננים יום טיול לילדים בגילים שונים בלי שכולם ישתעממו?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-197",
@@ -1576,7 +2164,10 @@
       "title": "הילד מתגעגע הביתה כבר ביום הראשון בחופשה: מה עוזר לו?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-198",
@@ -1584,7 +2175,10 @@
       "title": "איך לטייל עם מתבגר שלא רוצה לצאת מהמלון?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-199",
@@ -1592,7 +2186,10 @@
       "title": "חופשה עם סבא וסבתא: איך מחלקים אחריות בלי ציפיות סמויות?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-200",
@@ -1600,7 +2197,10 @@
       "title": "האם כדאי לתת לילדים תקציב מזכרות משלהם בחו״ל?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-201",
@@ -1608,15 +2208,21 @@
       "title": "איך בוחרים אטרקציות לילד רגיש לרעש ולעומס?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-202",
       "domain": "תיירות וחופשות",
-      "title": "האם צריך לתעד כל רגע בחופשה או לשים את הטלפון בצד?",
+      "title": "איך לשמור על זמן איכות עם הילדים בחופשה בלי לתעד כל רגע בטלפון?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-203",
@@ -1624,7 +2230,10 @@
       "title": "איך להתמודד עם ריב זוגי באמצע טיול בלי להרוס לכולם את היום?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-204",
@@ -1632,23 +2241,32 @@
       "title": "איך לבנות שגרת חזרה הביתה אחרי חופשה בלי להילחץ מהבלגן?",
       "keyword_seed": null,
       "partner_types": "מלונות, אתרי תיירות, אטרקציות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-205",
       "domain": "קריירה והתפתחות אישית",
-      "title": "איך להגיד לא למנהל שמצפה לזמינות בערב בלי לפגוע בקריירה?",
+      "title": "המנהל מצפה לזמינות בערב: איך מגינים על הזמן עם הילדים והזוגיות בלי להזניח את העבודה?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-206",
       "domain": "קריירה והתפתחות אישית",
-      "title": "האם כדאי לקחת תפקיד עם יותר שכר ופחות זמן פנוי?",
+      "title": "תפקיד עם יותר שכר ופחות זמן בבית: איך מקבלים החלטת קריירה כזוג?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "כלכלת המשפחה וקבלת החלטות משפחתיות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-207",
@@ -1656,7 +2274,10 @@
       "title": "איך לעזור למתבגר לבחור מגמה בלי להגשים דרכו את החלומות שלכם?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-208",
@@ -1664,15 +2285,21 @@
       "title": "בן הזוג פוטר: איך תומכים בו בלי לנהל לו את חיפוש העבודה?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-209",
       "domain": "קריירה והתפתחות אישית",
-      "title": "איך לחזור ללמוד בגיל מבוגר כשיש משפחה ועבודה?",
+      "title": "איך חוזרים ללמוד בגיל מבוגר בלי שכל האחריות בבית תיפול על בן הזוג?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-210",
@@ -1680,7 +2307,10 @@
       "title": "מה עושים כשהילדים לא רוצים שתסעו לכנס מקצועי?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-211",
@@ -1688,23 +2318,32 @@
       "title": "איך לבחור קריירה שנייה כשבן הזוג חושש מהשינוי?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-212",
       "domain": "קריירה והתפתחות אישית",
-      "title": "האם כדאי לספר למנהל על קשיים משפחתיים?",
+      "title": "קשיים במשפחה משפיעים על העבודה: איך בני זוג מתאמים מה לשתף עם המנהל?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-213",
       "domain": "קריירה והתפתחות אישית",
-      "title": "איך להציב יעד אישי בלי להפוך אותו למדד הערך העצמי שלכם?",
+      "title": "איך להציב יעד אישי כהורה בלי ללמד את הילדים שהערך העצמי תלוי בהישגים?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-214",
@@ -1712,31 +2351,43 @@
       "title": "מה עושים כשהילד בוחר מסלול לימודים שונה ממה שדמיינתם?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-215",
       "domain": "קריירה והתפתחות אישית",
-      "title": "איך לנהל שיחה על מעבר לעבודה חלקית בלי להרגיש שאתם מוותרים?",
+      "title": "איך לדבר כזוג על מעבר לעבודה חלקית בלי שוויתור מקצועי יהפוך לטינה?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-216",
       "domain": "קריירה והתפתחות אישית",
-      "title": "איך להכיר חברים חדשים בגיל מבוגר בלי להרגיש מוזרים?",
+      "title": "איך לבנות מחדש מעגל חברים כהורים בלי להזניח את הזוגיות?",
       "keyword_seed": null,
       "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-217",
       "domain": "אופנה ולייף סטייל",
-      "title": "איך לנהל ארון בגדים משפחתי בלי לקנות כל עונה מחדש?",
+      "title": "איך לתכנן עם הילדים קניית בגדים עונתית בלי להפוך מותגים למדד של ערך עצמי?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-218",
@@ -1744,7 +2395,10 @@
       "title": "הילד מסרב ללבוש את הבגד שבחרתם: מתי לתת לו להחליט?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-219",
@@ -1752,7 +2406,10 @@
       "title": "איך לבחור בגדי יד שנייה לילדים בלי שהם ירגישו פחות שווים?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-220",
@@ -1760,31 +2417,43 @@
       "title": "מה עושים כשהמתבגר משנה סגנון לבוש ומפתיע את ההורים?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-221",
       "domain": "אופנה ולייף סטייל",
-      "title": "איך לארגן פינת עבודה בבית קטן בלי להשתלט על המרחב המשותף?",
+      "title": "פינת עבודה בבית קטן: איך בני זוג מחלקים את המרחב בלי להרגיש מקופחים?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-222",
       "domain": "אופנה ולייף סטייל",
-      "title": "האם מתנות יקרות באמת מבטאות אהבה יותר ממתנות פשוטות?",
+      "title": "האם מתנה יקרה לבן הזוג באמת מבטאת יותר אהבה ממתנה פשוטה?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-223",
       "domain": "אופנה ולייף סטייל",
-      "title": "איך להיפרד מחפצים עם ערך רגשי בלי להרגיש שמוחקים זיכרונות?",
+      "title": "איך להיפרד מחפצים משפחתיים עם ערך רגשי בלי למחוק זיכרונות של הילדים?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-224",
@@ -1792,15 +2461,21 @@
       "title": "מה עושים כשאחד אוהב בית מינימליסטי והשני שומר הכול?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-225",
       "domain": "אופנה ולייף סטייל",
-      "title": "איך להפוך סופי שבוע לזמן מנוחה בלי לנהל רשימת משימות בלתי נגמרת?",
+      "title": "איך זוגות מחלקים מטלות בסוף השבוע כדי ששניהם יוכלו לנוח?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-226",
@@ -1808,23 +2483,32 @@
       "title": "האם חובה להתלבש חגיגי לאירוע משפחתי? איך מתווכים פערי ציפיות",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-227",
       "domain": "אופנה ולייף סטייל",
-      "title": "איך ליצור מסורת משפחתית בלי לקנות עוד מוצרים?",
+      "title": "איך ליצור מסורת משפחתית שמחברת בין הילדים להורים בלי לקנות עוד מוצרים?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-228",
       "domain": "אופנה ולייף סטייל",
-      "title": "למה אנחנו מתביישים להזמין חברים כשהבית לא מסודר?",
+      "title": "איך מפסיקים להתבייש להזמין חברים לבית לא מסודר בלי להעביר פרפקציוניזם לילדים?",
       "keyword_seed": null,
       "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-229",
@@ -1832,7 +2516,10 @@
       "title": "הילד רוצה ממתק לפני האוכל: איך מציבים גבול בלי להפוך ממתקים לפרס?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-230",
@@ -1840,7 +2527,10 @@
       "title": "איך מחלקים אחריות על בישול כשאחד מבני הזוג לא יודע לבשל?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-231",
@@ -1848,15 +2538,21 @@
       "title": "מה עושים כשסבא וסבתא נותנים לילדים אוכל שביקשתם להימנע ממנו?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-232",
       "domain": "אוכל ובישול",
-      "title": "איך מכינים קופסת אוכל שהילד באמת יאכל בלי להפוך כל בוקר לפרויקט?",
+      "title": "איך לערב את הילד בהכנת קופסת האוכל בלי להפוך כל בוקר למאבק?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-233",
@@ -1864,7 +2560,10 @@
       "title": "האם צריך לחייב ילדים לשבת ליד השולחן עד שכולם מסיימים?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-234",
@@ -1872,7 +2571,10 @@
       "title": "הילד רוצה להיות צמחוני: איך מדברים על הבחירה בלי לזלזל בה?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-235",
@@ -1880,7 +2582,10 @@
       "title": "איך להכניס ילדים לקניות בסופר בלי לצאת עם עגלה מלאה בממתקים?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-236",
@@ -1888,7 +2593,10 @@
       "title": "איך לארח בחגים כשיש פערים בהרגלי האכילה בין המשפחות?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "גישור משפחתי וניהול מחלוקות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-237",
@@ -1896,7 +2604,10 @@
       "title": "מה עושים כשאחד מבני הזוג מבקר את הבישול של השני?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "זוגיות, תקשורת וקבלת החלטות משותפות",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-238",
@@ -1904,7 +2615,10 @@
       "title": "איך לחסוך בבזבוז מזון בבית בלי לגרום לילדים לאכול בכוח?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-239",
@@ -1912,15 +2626,21 @@
       "title": "הילד מפחד לטעום אוכל חדש מחוץ לבית: איך מתרגלים בהדרגה?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     },
     {
       "id": "KB-240",
       "domain": "אוכל ובישול",
-      "title": "איך לתכנן תפריט שבועי כשכל בן משפחה אוהב משהו אחר?",
+      "title": "כל ילד אוהב אוכל אחר: איך קובעים תפריט משפחתי בלי לפתוח מסעדה בבית?",
       "keyword_seed": null,
       "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
-      "status": "candidate_requires_research"
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "הדרכת הורים והתפתחות הילד",
+      "editorial_requirement": "הבעיה הזוגית, ההורית או המשפחתית היא מרכז המאמר; התחום המסחרי הוא הקשר בלבד. להסביר מנגנון רלוונטי וכלי מעשי למשפחה."
     }
   ]
 }
