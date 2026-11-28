@@ -108,6 +108,21 @@ def require_owner_media_quality(item: dict, kind: str, *, approval_root: Path | 
            or len(rights[key]) > 2048
            for key in ("voice_license_url", "visual_license_url")):
         reject("EDITORIAL_QA_LICENSE_EVIDENCE_MISSING")
+    # The canonical worker must enforce the exact full-audio narration decision
+    # before ANY first upload, not just rely on the legacy upload helper.
+    narration = approval.get("narration")
+    if (
+        not isinstance(narration, dict)
+        or narration.get("status") != "approved"
+        or narration.get("female_only") is not True
+        or narration.get("language") != "he-IL"
+        or narration.get("full_audio_reviewed") is not True
+        or not str(item.get("task_id") or "").strip()
+        or narration.get("task_id") != item.get("task_id")
+        or item.get("final_attempt_fallback") is True
+        or item.get("voice_gate_waived_after_attempt")
+    ):
+        reject("FEMALE_NARRATION_QA_PENDING: reviewed full-audio female Hebrew evidence required")
     return approval
 
 
