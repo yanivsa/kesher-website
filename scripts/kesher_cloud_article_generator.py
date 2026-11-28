@@ -431,31 +431,11 @@ def select_original_topic(
         if c_slug not in slugs and c_title not in titles and c_kw not in keywords:
             return candidate
 
-    # 3. Dynamic synthesis if reservoir exhausted
-    fallback_topics = [
-        ("חיזוק שיתוף פעולה ותקשורת רגועה בבית מול אתגרי היומיום", "שיתוף פעולה ותקשורת"),
-        ("הצבת גבולות רגועים ועקביים לילדים בלי צעקות", "גבולות ללא צעקות"),
-        ("איך להתמודד עם ריחוק רגשי ושחיקה בזוגיות", "התקרבות ושחיקה בזוגיות"),
-        ("התמודדות עם התפרצויות זעם ותסכול אצל ילדים", "ויסות תסכול והתפרצויות"),
-        ("ניהול שגרת בוקר רגועה בלי לחץ ועצבים", "שגרת בוקר רגועה"),
-        ("תקשורת מקרבת עם מתבגרים ובניית אמון הדדי", "תקשורת עם מתבגרים"),
-    ]
-    for brief, kw in fallback_topics:
-        cand = synthesize_article_from_brief(
-            brief,
-            primary_keyword=kw,
-            idea_id=requested_id,
-            posts=posts,
-        )
-        if cand["slug"].lower() not in slugs and cand["title"].lower() not in titles:
-            return cand
+    # Never make a new daily article by renumbering an exhausted generic
+    # template. The existing daily trend bridge accepts a complete researched
+    # article; otherwise a genuinely unused curated topic is required.
+    raise ValueError("DAILY_EDITORIAL_INPUT_REQUIRED: no unused curated topic; supply a complete researched article")
 
-    return synthesize_article_from_brief(
-        fallback_topics[0][0],
-        primary_keyword=fallback_topics[0][1],
-        idea_id=requested_id,
-        posts=posts,
-    )
 
 
 def build_article_html(sections: list[tuple[str, str]]) -> str:

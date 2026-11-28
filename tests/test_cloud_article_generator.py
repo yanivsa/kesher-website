@@ -11,13 +11,45 @@ import scripts.kesher_cloud_article_generator as generator
 
 class CloudArticleGeneratorTests(unittest.TestCase):
     def test_topic_selection_anti_cannibalization(self):
-        posts = generator.load_all_posts()
-        slugs, titles, _ = generator.existing_slugs_and_titles(posts)
+        posts = [dict(generator.TOPIC_RESERVOIR[0])]
+        slugs, titles, keywords = generator.existing_slugs_and_titles(posts)
         topic = generator.select_original_topic(posts)
         self.assertNotIn(topic["slug"].lower(), slugs)
         self.assertNotIn(topic["title"].lower(), titles)
+        self.assertNotIn(topic["primaryKeyword"].lower(), keywords)
         self.assertTrue(len(topic["title"]) > 10)
         self.assertTrue(topic["slug"])
+
+    def test_exhausted_reservoir_never_creates_numbered_daily_template(self):
+        from unittest.mock import patch
+
+        posts = [dict(topic) for topic in generator.TOPIC_RESERVOIR]
+        posts.append({
+            "slug": "guidance-75a5ccf5-190",
+            "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 5)",
+            "primaryKeyword": "שיתוף פעולה ותקשורת",
+        })
+        with patch.object(generator, "synthesize_article_from_brief") as synth:
+            with self.assertRaisesRegex(ValueError, "DAILY_EDITORIAL_INPUT_REQUIRED"):
+                generator.select_original_topic(posts)
+            synth.assert_not_called()
+
+    def test_current_catalog_daily_selection_never_falls_back_to_generic(self):
+        from unittest.mock import patch
+
+        posts = generator.load_all_posts()
+        slugs, titles, keywords = generator.existing_slugs_and_titles(posts)
+        fresh = [topic for topic in generator.TOPIC_RESERVOIR
+                 if topic["slug"].lower() not in slugs
+                 and topic["title"].lower() not in titles
+                 and topic["primaryKeyword"].lower() not in keywords]
+        with patch.object(generator, "synthesize_article_from_brief") as synth:
+            if fresh:
+                self.assertEqual(generator.select_original_topic(posts)["slug"], fresh[0]["slug"])
+            else:
+                with self.assertRaisesRegex(ValueError, "DAILY_EDITORIAL_INPUT_REQUIRED"):
+                    generator.select_original_topic(posts)
+            synth.assert_not_called()
 
     def test_hero_image_generation_dimensions_and_size(self):
         with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
@@ -68,7 +100,9 @@ class CloudArticleGeneratorTests(unittest.TestCase):
 
     def test_dry_run_does_not_mutate_files(self):
         recent_text_before = generator.RECENT_POSTS_FILE.read_text(encoding="utf-8")
-        result = generator.generate_article("2026-11-21", dry_run=True)
+        from unittest.mock import patch
+        with patch.object(generator, "load_all_posts", return_value=[]):
+            result = generator.generate_article("2026-11-21", dry_run=True)
         self.assertEqual(result["status"], "dry_run_success")
         self.assertTrue(result["slug"])
         self.assertTrue(result["source_sha256"])
@@ -76,8 +110,7 @@ class CloudArticleGeneratorTests(unittest.TestCase):
         self.assertEqual(recent_text_before, recent_text_after)
 
     def test_article_structure_and_no_latin_characters_in_prose(self):
-        posts = generator.load_all_posts()
-        topic = generator.select_original_topic(posts)
+        topic = generator.select_original_topic([])
         html = generator.build_article_html(topic["content_sections"])
 
         # Strip html tags to inspect visible text
@@ -113,8 +146,7 @@ class CloudArticleGeneratorTests(unittest.TestCase):
             self.assertTrue(ev["url"].startswith("https://pubmed.ncbi.nlm.nih.gov/"))
 
     def test_publishable_word_and_section_count(self):
-        posts = generator.load_all_posts()
-        topic = generator.select_original_topic(posts)
+        topic = generator.select_original_topic([])
         html = generator.build_article_html(topic["content_sections"])
         import re
         words = len(re.sub(r"<[^>]+>", " ", html).split())
@@ -126,7 +158,7 @@ class CloudArticleGeneratorTests(unittest.TestCase):
         """Regression: no JSON-record hash can be substituted for media identity."""
         from scripts.kesher_daily_pipeline import source_metadata
 
-        topic = generator.select_original_topic(generator.load_all_posts())
+        topic = generator.select_original_topic([])
         post = {
             "id": topic["slug"],
             "slug": topic["slug"],
