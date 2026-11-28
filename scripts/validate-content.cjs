@@ -347,6 +347,7 @@ for (const check of compactReverseHierarchyChecks) {
 }
 
 if (require.main === module) {
+  require('../tests/article-links.test.cjs');
   if (errors.length) {
     console.error(errors.join('\n'));
     process.exit(1);
