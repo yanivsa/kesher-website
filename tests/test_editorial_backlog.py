@@ -6,11 +6,11 @@ from unittest.mock import patch
 from scripts import kesher_daily_trend as t
 
 class EditorialBacklogTests(unittest.TestCase):
-    def test_catalog_preserves_240_distinct_candidates(self):
+    def test_catalog_preserves_280_distinct_candidates(self):
         rows = json.loads((Path(__file__).resolve().parents[1] / "docs/kesher-editorial-backlog.json").read_text())["entries"]
-        self.assertEqual(len(rows), 240)
-        self.assertEqual(len({r["id"] for r in rows}), 240)
-        self.assertEqual(len({r["title"] for r in rows}), 240)
+        self.assertEqual(len(rows), 280)
+        self.assertEqual(len({r["id"] for r in rows}), 280)
+        self.assertEqual(len({r["title"] for r in rows}), 280)
         self.assertTrue(all(r["core_category"] in t.CATEGORIES and r["core_focus"] and r["partner_types"] for r in rows))
 
     def fixture(self):
