@@ -1,0 +1,1926 @@
+{
+  "schema": "kesher-editorial-backlog-v1",
+  "policy": "Candidate headlines only; no verified search volume or commercial relationship. Daily live trend research takes precedence; before use verify search intent, sources, actual claims and distinct topic against live catalog and open requests. Revise headline responsibly. No generic synthesis, no direct publish.",
+  "entries": [
+    {
+      "id": "KB-001",
+      "domain": "פיננסים, השקעות וכלכלת המשפחה",
+      "title": "איך לחסוך כסף לילדים בלי לוותר על איכות החיים היום?",
+      "keyword_seed": "חיסכון לילדים",
+      "partner_types": "יועצי כלכלת משפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-002",
+      "domain": "פיננסים, השקעות וכלכלת המשפחה",
+      "title": "אחד רוצה להשקיע והשני מפחד להפסיד: איך מקבלים החלטות בלי לריב?",
+      "keyword_seed": "השקעות בזוגיות",
+      "partner_types": "יועצי כלכלת משפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-003",
+      "domain": "פיננסים, השקעות וכלכלת המשפחה",
+      "title": "איך לעבור את החגים בלי להיכנס לחובות ובלי לאכזב את הילדים?",
+      "keyword_seed": "תקציב חגים למשפחה",
+      "partner_types": "יועצי כלכלת משפחה, אפליקציות תקציב, בעלי רישיון השקעות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-004",
+      "domain": "בינה מלאכותית",
+      "title": "איך לעזור לילד להצליח בלימודים עם ChatGPT בלי שהוא יפסיק לחשוב בעצמו?",
+      "keyword_seed": "ChatGPT שיעורי בית",
+      "partner_types": "EdTech, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-005",
+      "domain": "בינה מלאכותית",
+      "title": "בן הזוג מתייעץ עם AI במקום לדבר איתי: מתי זה הופך לבעיה?",
+      "keyword_seed": "בינה מלאכותית בזוגיות",
+      "partner_types": "EdTech, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-006",
+      "domain": "בינה מלאכותית",
+      "title": "איך להשתמש ב-AI כדי לחסוך זמן בבית בלי להפוך למנהלי הפרויקט המשפחתי?",
+      "keyword_seed": "AI לניהול הבית",
+      "partner_types": "EdTech, כלי AI, קורסי אוריינות דיגיטלית",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-007",
+      "domain": "עסקים ויזמות",
+      "title": "איך לפתוח עסק מהבית בלי שהזוגיות תשלם את המחיר?",
+      "keyword_seed": "עסק מהבית וזוגיות",
+      "partner_types": "קהילות יזמים, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-008",
+      "domain": "עסקים ויזמות",
+      "title": "הוא רוצה לעזוב עבודה ולהקים עסק ואת חוששת: איך מחליטים ביחד?",
+      "keyword_seed": "יזמות בזוגיות",
+      "partner_types": "קהילות יזמים, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-009",
+      "domain": "עסקים ויזמות",
+      "title": "איך לגדל ילדים עם חשיבה יזמית בלי להפוך כל תחביב לעסק?",
+      "keyword_seed": "יזמות לילדים",
+      "partner_types": "קהילות יזמים, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-010",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "איך לקנות דירה ראשונה בלי שהמשכנתא תחנוק את הזוגיות?",
+      "keyword_seed": "קניית דירה ראשונה בזוגיות",
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-011",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "ההורים נתנו כסף לדירה: איך מונעים מהעזרה להפוך להתערבות בזוגיות?",
+      "keyword_seed": "עזרה מההורים בקניית דירה",
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-012",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "לקנות דירה או להמשיך לשכור? 7 שאלות שזוגות צריכים לשאול לפני ההחלטה",
+      "keyword_seed": "קנייה או שכירות",
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-013",
+      "domain": "בריאות, כושר והרזיה",
+      "title": "אחד מתחיל לרדת במשקל והשני לא: איך שומרים על הקרבה בלי לחץ?",
+      "keyword_seed": "ירידה במשקל וזוגיות",
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-014",
+      "domain": "בריאות, כושר והרזיה",
+      "title": "איך למצוא זמן לכושר כשיש ילדים בלי להרגיש שאתם מזניחים אותם?",
+      "keyword_seed": "כושר להורים עסוקים",
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-015",
+      "domain": "בריאות, כושר והרזיה",
+      "title": "איך לעודד ילדים לאורח חיים בריא בלי לפגוע בדימוי הגוף שלהם?",
+      "keyword_seed": "דימוי גוף אצל ילדים",
+      "partner_types": "דיאטנים, מאמני כושר, אנשי מקצוע מוסמכים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-016",
+      "domain": "טיפוח ואנטי־אייג׳ינג",
+      "title": "איך להשקיע בעצמך בלי רגשות אשם ובלי להרגיש שאת אנוכית?",
+      "keyword_seed": "טיפוח עצמי לאימהות",
+      "partner_types": "מותגי טיפוח, אנשי מקצוע, קהילות נשים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-017",
+      "domain": "טיפוח ואנטי־אייג׳ינג",
+      "title": "מה עושים כששינויי הגוף עם הגיל משפיעים על הביטחון בזוגיות?",
+      "keyword_seed": "דימוי גוף בזוגיות",
+      "partner_types": "מותגי טיפוח, אנשי מקצוע, קהילות נשים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-018",
+      "domain": "טיפוח ואנטי־אייג׳ינג",
+      "title": "הילדה מבקשת מוצרי אנטי־אייג׳ינג: איך מגיבים בלי לבייש אותה?",
+      "keyword_seed": "טיפוח עור לילדות",
+      "partner_types": "מותגי טיפוח, אנשי מקצוע, קהילות נשים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-019",
+      "domain": "זוגיות, פסיכולוגיה והורות",
+      "title": "איך לחזור להתגעגע לבן הזוג גם כשנמצאים יחד כל יום?",
+      "keyword_seed": "שגרה זוגית",
+      "partner_types": "משחקי זוגיות, סדנאות, אנשי מקצוע",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-020",
+      "domain": "זוגיות, פסיכולוגיה והורות",
+      "title": "איך להציב גבולות לחברים בלי לאבד אותם — ומה ללמד את הילדים?",
+      "keyword_seed": "גבולות חברתיים לילדים",
+      "partner_types": "משחקי זוגיות, סדנאות, אנשי מקצוע",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-021",
+      "domain": "זוגיות, פסיכולוגיה והורות",
+      "title": "למה הילד מפחד להישאר מחוץ לקבוצה גם כשלא טוב לו שם?",
+      "keyword_seed": "לחץ חברתי אצל ילדים",
+      "partner_types": "משחקי זוגיות, סדנאות, אנשי מקצוע",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-022",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "מתי לקנות לילד סמארטפון ראשון? איך מחליטים בלי להיכנע ללחץ חברתי?",
+      "keyword_seed": "טלפון ראשון לילדים",
+      "partner_types": "בקרת הורים, ציוד חינוכי, תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-023",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "שעון חכם לילדים: איך לשמור על הביטחון שלהם בלי לעקוב אחרי כל צעד?",
+      "keyword_seed": "שעון חכם לילדים",
+      "partner_types": "בקרת הורים, ציוד חינוכי, תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-024",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "איך לבחור משחקי מחשב שמעודדים למידה בלי להיגרר לעוד שעות מסך?",
+      "keyword_seed": "משחקי מחשב חינוכיים",
+      "partner_types": "בקרת הורים, ציוד חינוכי, תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-025",
+      "domain": "תיירות וחופשות",
+      "title": "איך לצאת לחופשה עם הילדים ולחזור עם כוחות במקום עם עצבים?",
+      "keyword_seed": "חופשה משפחתית עם ילדים",
+      "partner_types": "מלונות, תיירות משפחתית, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-026",
+      "domain": "תיירות וחופשות",
+      "title": "איך לצאת לחופשה זוגית בלי רגשות אשם על הילדים שנשארו בבית?",
+      "keyword_seed": "חופשה זוגית בלי הילדים",
+      "partner_types": "מלונות, תיירות משפחתית, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-027",
+      "domain": "תיירות וחופשות",
+      "title": "איך מתכננים חופשה כשאחד רוצה לנוח והשני רוצה להספיק הכול?",
+      "keyword_seed": "תכנון חופשה זוגית",
+      "partner_types": "מלונות, תיירות משפחתית, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-028",
+      "domain": "התפתחות אישית וקריירה",
+      "title": "איך להתקדם בקריירה בלי לוותר על הזמן עם הילדים?",
+      "keyword_seed": "איזון עבודה ומשפחה",
+      "partner_types": "מאמני קריירה, קורסים, גיוס והכשרה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-029",
+      "domain": "התפתחות אישית וקריירה",
+      "title": "בת הזוג קיבלה קידום: למה לפעמים ההצלחה שלה מעוררת מתח בבית?",
+      "keyword_seed": "הצלחה מקצועית בזוגיות",
+      "partner_types": "מאמני קריירה, קורסים, גיוס והכשרה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-030",
+      "domain": "התפתחות אישית וקריירה",
+      "title": "איך לחזור לעבודה אחרי חופשת לידה בלי להרגיש שנכשלים בשני המקומות?",
+      "keyword_seed": "חזרה לעבודה אחרי לידה",
+      "partner_types": "מאמני קריירה, קורסים, גיוס והכשרה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-031",
+      "domain": "אופנה ולייף סטייל",
+      "title": "הילד דורש מותגים כמו כולם: איך אומרים לא בלי לגרום לו להרגיש נחות?",
+      "keyword_seed": "לחץ חברתי מותגים ילדים",
+      "partner_types": "מותגי אופנה, סטייליסטים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-032",
+      "domain": "אופנה ולייף סטייל",
+      "title": "איך לחזור להרגיש מושכת אחרי הלידה בלי לרדוף אחרי הגוף שהיה פעם?",
+      "keyword_seed": "ביטחון עצמי אחרי לידה",
+      "partner_types": "מותגי אופנה, סטייליסטים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-033",
+      "domain": "אופנה ולייף סטייל",
+      "title": "איך לסדר בית עם ילדים בלי להפוך לנודניקים שכל היום דורשים סדר?",
+      "keyword_seed": "סדר בבית עם ילדים",
+      "partner_types": "מותגי אופנה, סטייליסטים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-034",
+      "domain": "אוכל ובישול",
+      "title": "הילד אוכל רק פסטה ושניצל: איך מרחיבים את התפריט בלי מלחמות?",
+      "keyword_seed": "בררנות באוכל ילדים",
+      "partner_types": "דיאטנים, כלי מטבח, סדנאות בישול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-035",
+      "domain": "אוכל ובישול",
+      "title": "איך להכין ארוחות משפחתיות בלי לבלות את כל הערב במטבח?",
+      "keyword_seed": "ארוחות משפחתיות מהירות",
+      "partner_types": "דיאטנים, כלי מטבח, סדנאות בישול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-036",
+      "domain": "אוכל ובישול",
+      "title": "איך ללמד ילדים לבשל ולפתח עצמאות בלי לפחד מהבלגן?",
+      "keyword_seed": "בישול עם ילדים",
+      "partner_types": "דיאטנים, כלי מטבח, סדנאות בישול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-037",
+      "domain": "כסף, השקעות וכלכלת המשפחה",
+      "title": "למה משפחות שמרוויחות 30 אלף שקל בחודש עדיין לא מצליחות לחסוך?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-038",
+      "domain": "כסף, השקעות וכלכלת המשפחה",
+      "title": "איך לגדל ילדים שיהיו חכמים עם כסף, גם אם אתם לא?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-039",
+      "domain": "כסף, השקעות וכלכלת המשפחה",
+      "title": "7 הרגלים כלכליים שאתם מעבירים לילדים בלי לשים לב.",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-040",
+      "domain": "כסף, השקעות וכלכלת המשפחה",
+      "title": "איך לגרום לכסף לעבוד בשביל המשפחה במקום שהמשפחה תעבוד בשבילו?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-041",
+      "domain": "כסף, השקעות וכלכלת המשפחה",
+      "title": "מה הילדים שלכם לומדים כשאתם אומרים להם ״אין לנו כסף״?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-042",
+      "domain": "כסף, השקעות וכלכלת המשפחה",
+      "title": "האם כסף באמת קונה אושר בזוגיות?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-043",
+      "domain": "כסף, השקעות וכלכלת המשפחה",
+      "title": "איך להפסיק לקנות דברים שאתם לא צריכים בלי להרגיש שאתם מוותרים על החיים?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-044",
+      "domain": "בינה מלאכותית והעתיד",
+      "title": "מה כדאי ללמד ילדים היום כדי שיהיו מוכנים לעולם של בינה מלאכותית?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-045",
+      "domain": "בינה מלאכותית והעתיד",
+      "title": "האם הילד שלכם מתכונן למקצוע שלא יהיה קיים בעוד 10 שנים?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-046",
+      "domain": "בינה מלאכותית והעתיד",
+      "title": "7 דברים שאפשר להפסיק לעשות ידנית כהורים בעידן ה־AI.",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-047",
+      "domain": "בינה מלאכותית והעתיד",
+      "title": "האם ChatGPT הופך ילדים לחכמים יותר או לעצלנים יותר?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-048",
+      "domain": "בינה מלאכותית והעתיד",
+      "title": "איך לזהות כישרונות אצל הילד באמצעות בינה מלאכותית?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-049",
+      "domain": "בינה מלאכותית והעתיד",
+      "title": "מה קורה כשילדים מתחילים להעדיף חבר וירטואלי על חבר אמיתי?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-050",
+      "domain": "בינה מלאכותית והעתיד",
+      "title": "האם בינה מלאכותית יכולה להציל זוגיות במשבר?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-051",
+      "domain": "בינה מלאכותית והעתיד",
+      "title": "איך להפוך את ChatGPT למורה פרטי בלי לפתח אצל הילד תלות בו?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-052",
+      "domain": "פסיכולוגיה והצלחה בחיים",
+      "title": "למה דווקא ילדים חכמים לפעמים לא מצליחים בחיים?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-053",
+      "domain": "פסיכולוגיה והצלחה בחיים",
+      "title": "5 דברים שהורים עושים מתוך אהבה אבל עלולים לפגוע בביטחון העצמי של הילד.",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-054",
+      "domain": "פסיכולוגיה והצלחה בחיים",
+      "title": "איך לגדל ילד שאפתן בלי להפוך אותו לחרדתי?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-055",
+      "domain": "פסיכולוגיה והצלחה בחיים",
+      "title": "למה אנשים מצליחים מתקשים לפעמים לנהל זוגיות טובה?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-056",
+      "domain": "פסיכולוגיה והצלחה בחיים",
+      "title": "איך לגדל ילד שלא מפחד להיכשל?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-057",
+      "domain": "פסיכולוגיה והצלחה בחיים",
+      "title": "האם אתם מגדלים ילדים עצמאיים או ילדים שמחכים להוראות?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-058",
+      "domain": "פסיכולוגיה והצלחה בחיים",
+      "title": "למה אנשים חכמים מקבלים לפעמים החלטות גרועות?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-059",
+      "domain": "פסיכולוגיה והצלחה בחיים",
+      "title": "מה באמת חשוב יותר להצלחה בחיים: אינטליגנציה או משמעת עצמית?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-060",
+      "domain": "זוגיות ואינטימיות",
+      "title": "7 סימנים שבן הזוג מתחיל להתרחק מכם בלי לומר מילה.",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-061",
+      "domain": "זוגיות ואינטימיות",
+      "title": "למה אנחנו מתייחסים יפה לזרים אבל פחות יפה לבני הזוג שלנו?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-062",
+      "domain": "זוגיות ואינטימיות",
+      "title": "איך לגרום לבן הזוג לרצות לבלות איתכם בלי לבקש ממנו?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-063",
+      "domain": "זוגיות ואינטימיות",
+      "title": "האם אפשר להתאהב מחדש באותו אדם?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-064",
+      "domain": "זוגיות ואינטימיות",
+      "title": "למה זוגות שנראים מאושרים כלפי חוץ מתגרשים פתאום?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-065",
+      "domain": "זוגיות ואינטימיות",
+      "title": "האם אתם באמת אוהבים את בן הזוג או פשוט מפחדים להיות לבד?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-066",
+      "domain": "זוגיות ואינטימיות",
+      "title": "איך לדעת אם הזוגיות שלכם במשבר או שאתם פשוט בתקופה קשה?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-067",
+      "domain": "זוגיות ואינטימיות",
+      "title": "מה זוגות מאושרים עושים אחרת כשהם לא מסכימים?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-068",
+      "domain": "עסקים, יזמות וקריירה",
+      "title": "איך להגדיל את ההכנסה בלי להקטין את הזמן עם המשפחה?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-069",
+      "domain": "עסקים, יזמות וקריירה",
+      "title": "האם אפשר להיות הורה מצוין ואיש עסקים מצליח בו־זמנית?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-070",
+      "domain": "עסקים, יזמות וקריירה",
+      "title": "למה חלק מהאנשים מצליחים בעבודה אבל מרגישים כישלון בבית?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-071",
+      "domain": "עסקים, יזמות וקריירה",
+      "title": "איך ללמד ילדים לזהות הזדמנויות במקום לחכות שיגידו להם מה לעשות?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-072",
+      "domain": "עסקים, יזמות וקריירה",
+      "title": "מה קורה לזוגיות כשאחד מבני הזוג מצליח הרבה יותר מהשני?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-073",
+      "domain": "עסקים, יזמות וקריירה",
+      "title": "איך לבנות חיים שאתם אוהבים בלי לחכות לפנסיה?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-074",
+      "domain": "נדל״ן ורמת חיים",
+      "title": "האם בית גדול יותר באמת יהפוך את המשפחה שלכם למאושרת יותר?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-075",
+      "domain": "נדל״ן ורמת חיים",
+      "title": "איך להעלות את רמת החיים בלי להעלות את רמת הלחץ?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-076",
+      "domain": "נדל״ן ורמת חיים",
+      "title": "5 טעויות זוגיות שאנשים עושים לפני רכישת דירה.",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-077",
+      "domain": "נדל״ן ורמת חיים",
+      "title": "למה אנחנו משווים את הבית שלנו לבתים של אחרים?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-078",
+      "domain": "נדל״ן ורמת חיים",
+      "title": "האם עדיף לילדים לגדול בבית קטן עם הורים פנויים או בבית גדול עם הורים עסוקים?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-079",
+      "domain": "בריאות, כושר, הרזיה וטיפוח",
+      "title": "איך לרדת במשקל בלי להפוך את כל הבית למשטר דיאטה?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-080",
+      "domain": "בריאות, כושר, הרזיה וטיפוח",
+      "title": "למה קשה לנו להתמיד בהרגלים בריאים דווקא כשאנחנו יודעים מה נכון לעשות?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-081",
+      "domain": "בריאות, כושר, הרזיה וטיפוח",
+      "title": "איך להרגיש צעירים יותר בלי לנסות להיראות בני 20?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-082",
+      "domain": "בריאות, כושר, הרזיה וטיפוח",
+      "title": "מה קורה לילדים ששומעים את אימא שלהם מתלוננת על המשקל שלה?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-083",
+      "domain": "בריאות, כושר, הרזיה וטיפוח",
+      "title": "איך להחזיר את המשיכה בזוגיות כשהגוף משתנה עם השנים?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-084",
+      "domain": "בריאות, כושר, הרזיה וטיפוח",
+      "title": "למה אנחנו מוצאים זמן לכולם חוץ מלעצמנו?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-085",
+      "domain": "בריאות, כושר, הרזיה וטיפוח",
+      "title": "האם שינה טובה יכולה לשפר גם את הזוגיות שלכם?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-086",
+      "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
+      "title": "איך לגרום לילדים לרצות לעזוב את המסך בלי לקחת להם אותו בכוח?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-087",
+      "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
+      "title": "האם אינסטגרם גורם לנו לחשוב שהזוגיות שלנו לא מספיק טובה?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-088",
+      "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
+      "title": "למה הילדים משתעממים למרות שיש להם יותר צעצועים מאי פעם?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-089",
+      "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
+      "title": "איך להפסיק לקנות לילדים דברים כפיצוי על הזמן שלא בילינו איתם?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-090",
+      "domain": "טכנולוגיה, צרכנות ורשתות חברתיות",
+      "title": "איך לזהות אם המשחק שהילד משחק בו מעודד חשיבה או רק מושך את תשומת ליבו?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-091",
+      "domain": "תיירות, אוכל ולייף סטייל",
+      "title": "למה הילדים זוכרים דווקא את החוויות שעלו לכם הכי מעט כסף?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-092",
+      "domain": "תיירות, אוכל ולייף סטייל",
+      "title": "איך ליהנות מהחיים בלי לחכות לחופשה הבאה?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-093",
+      "domain": "תיירות, אוכל ולייף סטייל",
+      "title": "למה אנחנו חוזרים מחופשה משפחתית עייפים יותר ממה שיצאנו?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-094",
+      "domain": "תיירות, אוכל ולייף סטייל",
+      "title": "איך להפוך את ארוחת הערב המשפחתית לזמן שהילדים באמת מחכים לו?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-095",
+      "domain": "תיירות, אוכל ולייף סטייל",
+      "title": "האם ילדים צריכים פחות צעצועים ויותר חוויות?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-096",
+      "domain": "תיירות, אוכל ולייף סטייל",
+      "title": "איך ליצור לילדים ילדות מאושרת בלי להוציא הון?",
+      "keyword_seed": null,
+      "partner_types": null,
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-097",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "הילד קיבל כסף מסבא וסבתא: לבזבז עכשיו או לחסוך למטרה גדולה?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-098",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "איך להסביר לילדים מהי ריבית בלי שיעור משעמם בחשבון?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-099",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "האם כדאי לשלם לילדים על מטלות הבית?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-100",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "הילד רוצה להתחיל להשקיע: מה אפשר ללמד אותו לפני שמסכנים שקל?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-101",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "איך להחליט יחד על קרן חירום בלי לחיות בתחושת מחסור?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-102",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "קיבלתם ירושה: למה כסף בלתי צפוי עלול לעורר מחלוקת במשפחה?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-103",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "האם כדאי לספר לילדים כמה אתם מרוויחים?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-104",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "איך להפסיק להשוות את רמת החיים שלכם לחברים?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-105",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "הילדים מבקשים מתנות יקרות לימי הולדת: איפה עובר הגבול?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-106",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "איך לדבר על כסף עם מתבגר שמתחיל לעבוד בלי לנהל לו את הארנק?",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-107",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "האם כדאי לערוב להלוואה של בן משפחה? השיחה שצריך לקיים בבית",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-108",
+      "domain": "פיננסים וכלכלת המשפחה",
+      "title": "קניות בתשלומים: איך לזהות מתי הנוחות הופכת ללחץ משפחתי",
+      "keyword_seed": null,
+      "partner_types": "יועצי כלכלת משפחה, בעלי רישיון השקעות, אפליקציות תקציב",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-109",
+      "domain": "AI וחינוך",
+      "title": "הילד הגיש עבודה מושלמת עם AI: איך בודקים מה הוא באמת למד?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-110",
+      "domain": "AI וחינוך",
+      "title": "איך להשתמש ב-AI לתרגול אנגלית בלי שהילד יפחד לדבר עם אנשים?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-111",
+      "domain": "AI וחינוך",
+      "title": "הילד שאל את הצ׳אט שאלה אישית: איך מדברים איתו על פרטיות?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-112",
+      "domain": "AI וחינוך",
+      "title": "האם כדאי לתת לבינה מלאכותית לכתוב ברכה לבן הזוג?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-113",
+      "domain": "AI וחינוך",
+      "title": "כשהילד מאמין לכל תשובה של AI: איך מלמדים אותו לבדוק עובדות?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-114",
+      "domain": "AI וחינוך",
+      "title": "איך לבנות עם הילד משחק באמצעות AI בלי לעשות בשבילו את כל העבודה?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-115",
+      "domain": "AI וחינוך",
+      "title": "מה עושים כשכל חברי הכיתה משתמשים ב-AI והמורה אוסר?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-116",
+      "domain": "AI וחינוך",
+      "title": "האם תמונות מזויפות ברשת משנות את הדרך שבה ילדים רואים את עצמם?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-117",
+      "domain": "AI וחינוך",
+      "title": "איך להתכונן עם הילדים לעולם של זיופי קול ווידאו?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-118",
+      "domain": "AI וחינוך",
+      "title": "האם רובוט בבית באמת יפנה יותר זמן איכות למשפחה?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-119",
+      "domain": "AI וחינוך",
+      "title": "איך להשתמש ב-AI לתכנון שגרה לילד עם קשיי קשב בלי לוותר על התאמה אישית?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-120",
+      "domain": "AI וחינוך",
+      "title": "האם AI יכול לעזור לילד להתכונן לראיון עבודה ראשון?",
+      "keyword_seed": null,
+      "partner_types": "פלטפורמות למידה, כלי AI, קורסי אוריינות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-121",
+      "domain": "יזמות ועסקים",
+      "title": "העסק המשפחתי נכנס הביתה: איך משאירים את ויכוחי העבודה מחוץ לסלון?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-122",
+      "domain": "יזמות ועסקים",
+      "title": "איך להחליט אם להפוך תחביב להכנסה בלי להרוס את ההנאה?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-123",
+      "domain": "יזמות ועסקים",
+      "title": "מה עושים כשבן הזוג משקיע את כל החסכונות בעסק?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-124",
+      "domain": "יזמות ועסקים",
+      "title": "איך לנהל עסק עם בן הזוג בלי שהישיבה העסקית תהפוך לריב?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-125",
+      "domain": "יזמות ועסקים",
+      "title": "הילד רוצה למכור יצירות באינטרנט: איך עוזרים בלי להשתלט?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-126",
+      "domain": "יזמות ועסקים",
+      "title": "איך מתמודדים עם כישלון עסקי בלי להרגיש שאכזבנו את המשפחה?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-127",
+      "domain": "יזמות ועסקים",
+      "title": "עבודה מהבית: איך גורמים לילדים להבין שאתם לא תמיד זמינים?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-128",
+      "domain": "יזמות ועסקים",
+      "title": "האם הילדים צריכים לדעת כשהעסק של ההורים בתקופה קשה?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-129",
+      "domain": "יזמות ועסקים",
+      "title": "איך לתכנן חופשה כעצמאים בלי לבדוק הודעות כל שעה?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-130",
+      "domain": "יזמות ועסקים",
+      "title": "מה קורה כשאחד עובד בשכר והשני בעסק המשפחתי ללא שכר?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-131",
+      "domain": "יזמות ועסקים",
+      "title": "איך לבקש תמיכה מהמשפחה ברעיון עסקי בלי לדרוש שיסכימו איתכם?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-132",
+      "domain": "יזמות ועסקים",
+      "title": "איך להתמודד עם ביקורת של קרובים על החלטה לפתוח עסק?",
+      "keyword_seed": null,
+      "partner_types": "קהילות יזמות, יועצים עסקיים, כלי ניהול",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-133",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "אחד רוצה לגור ליד ההורים והשני רחוק: איך מחליטים איפה לקנות בית?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-134",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "איך לשפץ דירה בלי שכל בחירת אריח תהפוך למריבה?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-135",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "דירה על שם אחד מבני הזוג: אילו שאלות כדאי לברר לפני שמתחייבים?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-136",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "איך להכין ילדים למעבר דירה בלי להבטיח להם שהכול יהיה מושלם?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-137",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "הילד רוצה חדר לבד ואין מקום: איך מדברים על צפיפות ופרטיות?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-138",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "האם כדאי לעבור דירה בשביל בית ספר טוב יותר?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-139",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "מה עושים כשהמשפחה לא מצליחה לעמוד בתשלומי הדיור?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-140",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "איך לגור עם ההורים בתקופת חיסכון בלי לאבד עצמאות זוגית?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-141",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "אחים ירשו דירה: איך מקבלים החלטה בלי לפרק את המשפחה?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-142",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "האם כדאי לקנות דירה עם חברים או בני משפחה? השאלות שלא כדאי לדלג עליהן",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-143",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "בית חדש, שכונה חדשה: איך עוזרים לילד לבנות מעגל חברים?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-144",
+      "domain": "נדל״ן ומשכנתאות",
+      "title": "איך מנהלים משא ומתן עם בעל דירה בלי להעביר את המתח הביתה?",
+      "keyword_seed": null,
+      "partner_types": "יועצי משכנתאות, מתווכים, עורכי דין",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-145",
+      "domain": "בריאות וכושר",
+      "title": "אחד מבני הזוג נוחר והשני לא ישן: איך מדברים על פתרון בלי להעליב?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-146",
+      "domain": "בריאות וכושר",
+      "title": "איך לחזור לפעילות גופנית אחרי הפסקה ארוכה בלי להפוך את זה למבחן?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-147",
+      "domain": "בריאות וכושר",
+      "title": "הילד מפחד מבדיקת דם: איך מכינים אותו בלי לשקר שלא יכאב?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-148",
+      "domain": "בריאות וכושר",
+      "title": "מה עושים כשהמשפחה לא מסכימה על טיפול רפואי של הורה מבוגר?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-149",
+      "domain": "בריאות וכושר",
+      "title": "איך לתמוך בבן זוג עם כאב כרוני בלי להפוך למטפל היחיד שלו?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-150",
+      "domain": "בריאות וכושר",
+      "title": "הילד הפסיק ליהנות מחוג ספורט: מתי להתעקש ומתי לשחרר?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-151",
+      "domain": "בריאות וכושר",
+      "title": "איך להפחית ישיבה ממושכת בבית בלי להטיף לילדים?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-152",
+      "domain": "בריאות וכושר",
+      "title": "האם כדאי להתאמן יחד עם בן הזוג גם כשהכושר שלכם שונה?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-153",
+      "domain": "בריאות וכושר",
+      "title": "איך לדבר על תרופות להרזיה במשפחה בלי שיפוט ובלי הבטחות קסם?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-154",
+      "domain": "בריאות וכושר",
+      "title": "איך לשמור על קשר זוגי כשאחד מתמודד עם מחלה ממושכת?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-155",
+      "domain": "בריאות וכושר",
+      "title": "הילד מתבייש להתקלח אחרי חוג: איך שומרים על הכבוד שלו?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-156",
+      "domain": "בריאות וכושר",
+      "title": "איך להתכונן למרוץ משפחתי בלי להפוך אותו לתחרות בין אחים?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, מאמני כושר, פיזיותרפיסטים, רופאים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-157",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "למה תמונות מסוננות גורמות לנו להרגיש לא מספיק טובים?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-158",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "הילד מתבייש באקנה: איך תומכים בו בלי להתמקד רק במראה?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-159",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "המתבגרת רוצה איפור לבית הספר: איך מגיעים להסכמה בלי שיימינג?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-160",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "איך להתמודד עם הערות של בני משפחה על המראה שלכם?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-161",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "בן הזוג העיר על הבגדים שלך: מתי זו העדפה ומתי זו שליטה?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-162",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "האם מחמאות על מראה חיצוני יכולות לבוא על חשבון הערכה למאמץ?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-163",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "איך לבנות שגרת טיפוח עם המתבגרת בלי לבזבז כסף על כל טרנד?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-164",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "מה אומרים לילד שמבקש לשנות משהו בגוף שלו בגלל תגובות חברים?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-165",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "האם צריך להסתיר שיער אפור כדי להרגיש נחשקים?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-166",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "איך להצטלם עם הילדים גם כשלא מרוצים מהמראה שלנו?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-167",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "מה לעשות כשהילדים צוחקים על המראה של מישהו אחר?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-168",
+      "domain": "טיפוח ודימוי עצמי",
+      "title": "איך לדבר בזוגיות על הזדקנות בלי לפחד מהשיחה?",
+      "keyword_seed": null,
+      "partner_types": "אנשי טיפוח, רופאי עור, מותגים, קהילות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-169",
+      "domain": "זוגיות והורות",
+      "title": "האם צריך לספר לבן הזוג כל מחשבה שעוברת בראש?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-170",
+      "domain": "זוגיות והורות",
+      "title": "איך חוזרים לסמוך על עצמנו אחרי קשר שלא הצליח?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-171",
+      "domain": "זוגיות והורות",
+      "title": "מה עושים כשבן הזוג מבטל תוכניות ברגע האחרון שוב ושוב?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-172",
+      "domain": "זוגיות והורות",
+      "title": "הילד לא רוצה לתת נשיקה לדודה: איך מלמדים גבולות בלי לפגוע במשפחה?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-173",
+      "domain": "זוגיות והורות",
+      "title": "איך להגיב כשילד מבקש שלא נשתף את הסוד שלו עם ההורה השני?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-174",
+      "domain": "זוגיות והורות",
+      "title": "האם בני זוג צריכים לבלות גם עם חברים בנפרד?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-175",
+      "domain": "זוגיות והורות",
+      "title": "מה עושים כשאחד רוצה עוד ילד והשני בטוח שלא?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-176",
+      "domain": "זוגיות והורות",
+      "title": "איך לשמור על זוגיות כשמטפלים במקביל בילדים ובהורים מזדקנים?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-177",
+      "domain": "זוגיות והורות",
+      "title": "הילד מסרב לבקש עזרה גם כשהוא מתקשה: איך פותחים פתח?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-178",
+      "domain": "זוגיות והורות",
+      "title": "האם שקט בזוגיות הוא סימן לנוחות או לריחוק?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-179",
+      "domain": "זוגיות והורות",
+      "title": "איך יודעים מתי להתנצל ומתי להציב גבול?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-180",
+      "domain": "זוגיות והורות",
+      "title": "הילד תמיד מוותר לחברים: איך מלמדים אסרטיביות בלי ללמד תוקפנות?",
+      "keyword_seed": null,
+      "partner_types": "אנשי מקצוע, משחקי שיחה, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-181",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "האם כדאי להתקין מצלמה בחדר של ילד בגיל בית ספר?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-182",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "איך להכין את הילד לקבוצת הוואטסאפ הראשונה שלו?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-183",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "הילד הוציא כסף במשחק בלי רשות: מה עושים לפני שמענישים?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-184",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "מה עושים כשהסבא והסבתא מעלים תמונות של הילדים בלי לשאול?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-185",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "איך לקבוע כללים לטאבלט משותף בלי שכל הילדים יריבו עליו?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-186",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "הילד רוצה אוזניות כל היום: איך מדברים על הקשבה וקשר בבית?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-187",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "איך להשתמש ביומן משפחתי דיגיטלי בלי להפוך כל פעילות לתזכורת?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-188",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "האם כדאי לקנות קונסולה לכל ילד או אחת לכל המשפחה?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-189",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "איך להחליט על רכישת מחשב ללימודים בלי לשלם על מפרט שלא צריך?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-190",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "מה עושים כשהילד מסתיר חשבון ברשת חברתית?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-191",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "איך מתמודדים עם הודעות מעליבות בקבוצת הכיתה אחרי שעות הלימודים?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-192",
+      "domain": "טכנולוגיה וגאדג׳טים",
+      "title": "האם בקרת הורים יכולה להחליף שיחות על סיכונים ברשת?",
+      "keyword_seed": null,
+      "partner_types": "בקרת הורים, ציוד חינוכי, ספקי תקשורת",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-193",
+      "domain": "תיירות וחופשות",
+      "title": "הילד מפחד מטיסה: איך מכינים אותו בלי להבטיח שלא יהיה מפחיד?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-194",
+      "domain": "תיירות וחופשות",
+      "title": "איך יוצאים לחופשה עם משפחה נוספת בלי לאבד את הקצב שלכם?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-195",
+      "domain": "תיירות וחופשות",
+      "title": "מה עושים כשבני הזוג לא מסכימים על תקציב הטיול?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-196",
+      "domain": "תיירות וחופשות",
+      "title": "איך מתכננים יום טיול לילדים בגילים שונים בלי שכולם ישתעממו?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-197",
+      "domain": "תיירות וחופשות",
+      "title": "הילד מתגעגע הביתה כבר ביום הראשון בחופשה: מה עוזר לו?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-198",
+      "domain": "תיירות וחופשות",
+      "title": "איך לטייל עם מתבגר שלא רוצה לצאת מהמלון?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-199",
+      "domain": "תיירות וחופשות",
+      "title": "חופשה עם סבא וסבתא: איך מחלקים אחריות בלי ציפיות סמויות?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-200",
+      "domain": "תיירות וחופשות",
+      "title": "האם כדאי לתת לילדים תקציב מזכרות משלהם בחו״ל?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-201",
+      "domain": "תיירות וחופשות",
+      "title": "איך בוחרים אטרקציות לילד רגיש לרעש ולעומס?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-202",
+      "domain": "תיירות וחופשות",
+      "title": "האם צריך לתעד כל רגע בחופשה או לשים את הטלפון בצד?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-203",
+      "domain": "תיירות וחופשות",
+      "title": "איך להתמודד עם ריב זוגי באמצע טיול בלי להרוס לכולם את היום?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-204",
+      "domain": "תיירות וחופשות",
+      "title": "איך לבנות שגרת חזרה הביתה אחרי חופשה בלי להילחץ מהבלגן?",
+      "keyword_seed": null,
+      "partner_types": "מלונות, אתרי תיירות, אטרקציות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-205",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "איך להגיד לא למנהל שמצפה לזמינות בערב בלי לפגוע בקריירה?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-206",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "האם כדאי לקחת תפקיד עם יותר שכר ופחות זמן פנוי?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-207",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "איך לעזור למתבגר לבחור מגמה בלי להגשים דרכו את החלומות שלכם?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-208",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "בן הזוג פוטר: איך תומכים בו בלי לנהל לו את חיפוש העבודה?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-209",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "איך לחזור ללמוד בגיל מבוגר כשיש משפחה ועבודה?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-210",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "מה עושים כשהילדים לא רוצים שתסעו לכנס מקצועי?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-211",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "איך לבחור קריירה שנייה כשבן הזוג חושש מהשינוי?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-212",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "האם כדאי לספר למנהל על קשיים משפחתיים?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-213",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "איך להציב יעד אישי בלי להפוך אותו למדד הערך העצמי שלכם?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-214",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "מה עושים כשהילד בוחר מסלול לימודים שונה ממה שדמיינתם?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-215",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "איך לנהל שיחה על מעבר לעבודה חלקית בלי להרגיש שאתם מוותרים?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-216",
+      "domain": "קריירה והתפתחות אישית",
+      "title": "איך להכיר חברים חדשים בגיל מבוגר בלי להרגיש מוזרים?",
+      "keyword_seed": null,
+      "partner_types": "מאמני קריירה, קורסים, ארגוני עובדים",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-217",
+      "domain": "אופנה ולייף סטייל",
+      "title": "איך לנהל ארון בגדים משפחתי בלי לקנות כל עונה מחדש?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-218",
+      "domain": "אופנה ולייף סטייל",
+      "title": "הילד מסרב ללבוש את הבגד שבחרתם: מתי לתת לו להחליט?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-219",
+      "domain": "אופנה ולייף סטייל",
+      "title": "איך לבחור בגדי יד שנייה לילדים בלי שהם ירגישו פחות שווים?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-220",
+      "domain": "אופנה ולייף סטייל",
+      "title": "מה עושים כשהמתבגר משנה סגנון לבוש ומפתיע את ההורים?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-221",
+      "domain": "אופנה ולייף סטייל",
+      "title": "איך לארגן פינת עבודה בבית קטן בלי להשתלט על המרחב המשותף?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-222",
+      "domain": "אופנה ולייף סטייל",
+      "title": "האם מתנות יקרות באמת מבטאות אהבה יותר ממתנות פשוטות?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-223",
+      "domain": "אופנה ולייף סטייל",
+      "title": "איך להיפרד מחפצים עם ערך רגשי בלי להרגיש שמוחקים זיכרונות?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-224",
+      "domain": "אופנה ולייף סטייל",
+      "title": "מה עושים כשאחד אוהב בית מינימליסטי והשני שומר הכול?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-225",
+      "domain": "אופנה ולייף סטייל",
+      "title": "איך להפוך סופי שבוע לזמן מנוחה בלי לנהל רשימת משימות בלתי נגמרת?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-226",
+      "domain": "אופנה ולייף סטייל",
+      "title": "האם חובה להתלבש חגיגי לאירוע משפחתי? איך מתווכים פערי ציפיות",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-227",
+      "domain": "אופנה ולייף סטייל",
+      "title": "איך ליצור מסורת משפחתית בלי לקנות עוד מוצרים?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-228",
+      "domain": "אופנה ולייף סטייל",
+      "title": "למה אנחנו מתביישים להזמין חברים כשהבית לא מסודר?",
+      "keyword_seed": null,
+      "partner_types": "מותגי אופנה, ארגון הבית, יד שנייה",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-229",
+      "domain": "אוכל ובישול",
+      "title": "הילד רוצה ממתק לפני האוכל: איך מציבים גבול בלי להפוך ממתקים לפרס?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-230",
+      "domain": "אוכל ובישול",
+      "title": "איך מחלקים אחריות על בישול כשאחד מבני הזוג לא יודע לבשל?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-231",
+      "domain": "אוכל ובישול",
+      "title": "מה עושים כשסבא וסבתא נותנים לילדים אוכל שביקשתם להימנע ממנו?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-232",
+      "domain": "אוכל ובישול",
+      "title": "איך מכינים קופסת אוכל שהילד באמת יאכל בלי להפוך כל בוקר לפרויקט?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-233",
+      "domain": "אוכל ובישול",
+      "title": "האם צריך לחייב ילדים לשבת ליד השולחן עד שכולם מסיימים?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-234",
+      "domain": "אוכל ובישול",
+      "title": "הילד רוצה להיות צמחוני: איך מדברים על הבחירה בלי לזלזל בה?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-235",
+      "domain": "אוכל ובישול",
+      "title": "איך להכניס ילדים לקניות בסופר בלי לצאת עם עגלה מלאה בממתקים?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-236",
+      "domain": "אוכל ובישול",
+      "title": "איך לארח בחגים כשיש פערים בהרגלי האכילה בין המשפחות?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-237",
+      "domain": "אוכל ובישול",
+      "title": "מה עושים כשאחד מבני הזוג מבקר את הבישול של השני?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-238",
+      "domain": "אוכל ובישול",
+      "title": "איך לחסוך בבזבוז מזון בבית בלי לגרום לילדים לאכול בכוח?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-239",
+      "domain": "אוכל ובישול",
+      "title": "הילד מפחד לטעום אוכל חדש מחוץ לבית: איך מתרגלים בהדרגה?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    },
+    {
+      "id": "KB-240",
+      "domain": "אוכל ובישול",
+      "title": "איך לתכנן תפריט שבועי כשכל בן משפחה אוהב משהו אחר?",
+      "keyword_seed": null,
+      "partner_types": "דיאטנים, כלי מטבח, מותגי מזון, סדנאות",
+      "status": "candidate_requires_research"
+    }
+  ]
+}

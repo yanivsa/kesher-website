@@ -11,6 +11,7 @@ import re
 import urllib.request
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
@@ -100,12 +101,34 @@ def parse_issue(issue, slot, posts):
     research = data.get("research")
     if not isinstance(research, dict) or not str(research.get("relevance") or "").strip():
         raise ValueError("TREND_RELEVANCE")
-    signal = research.get("trend_signal")
-    if not isinstance(signal, dict) or not valid_https(signal.get("url")) or not str(signal.get("description") or "").strip():
-        raise ValueError("TREND_SIGNAL")
-    news = research.get("news")
-    if not isinstance(news, list) or not 2 <= len(news) <= 8:
-        raise ValueError("TREND_NEWS_COUNT")
+    mode = research.get("selection_mode", "trend")
+    backlog_id = None
+    if mode == "editorial_backlog":
+        backlog_id = research.get("backlog_id")
+        catalog = json.loads((Path(__file__).resolve().parents[1] / "docs" / "kesher-editorial-backlog.json").read_text(encoding="utf-8"))
+        if not isinstance(backlog_id, str) or backlog_id not in {row["id"] for row in catalog["entries"]}:
+            raise ValueError("EDITORIAL_BACKLOG_ID")
+        if any(p.get("editorialBacklogId") == backlog_id for p in posts):
+            raise ValueError("EDITORIAL_BACKLOG_USED")
+        check = research.get("trend_check")
+        sources = check.get("sources") if isinstance(check, dict) else None
+        if not isinstance(check, dict) or check.get("outcome") != "no_relevant_verified_trend" or not isinstance(sources, list) or not 2 <= len(sources) <= 8 or not all(valid_https(u) for u in sources):
+            raise ValueError("EDITORIAL_TREND_CHECK")
+        domains = {urlsplit(u).hostname.removeprefix("www.") for u in sources}
+        if len(domains) < 2 or not any(d in {"reddit.com", "trends.google.com"} for d in domains):
+            raise ValueError("EDITORIAL_TREND_CHECK")
+        if research.get("trend_signal") is not None or research.get("news") != []:
+            raise ValueError("EDITORIAL_BACKLOG_MUST_NOT_CLAIM_TREND")
+        news = []
+    elif mode == "trend":
+        signal = research.get("trend_signal")
+        if not isinstance(signal, dict) or not valid_https(signal.get("url")) or not str(signal.get("description") or "").strip():
+            raise ValueError("TREND_SIGNAL")
+        news = research.get("news")
+        if not isinstance(news, list) or not 2 <= len(news) <= 8:
+            raise ValueError("TREND_NEWS_COUNT")
+    else:
+        raise ValueError("TREND_SELECTION_MODE")
     news_urls = set()
     hosts = set()
     for row in news:
@@ -116,7 +139,7 @@ def parse_issue(issue, slot, posts):
             raise ValueError("TREND_NEWS_STALE")
         news_urls.add(row["url"])
         hosts.add(urlsplit(row["url"]).hostname.removeprefix("www."))
-    if len(hosts) < 2:
+    if mode == "trend" and len(hosts) < 2:
         raise ValueError("TREND_NEWS_INDEPENDENCE")
     article = data.get("article")
     if not isinstance(article, dict):
@@ -161,7 +184,11 @@ def parse_issue(issue, slot, posts):
         raise ValueError("TREND_KEYWORD_OPENING")
     if len(html.links & internal) < 3 or service not in html.links or not news_urls <= html.links:
         raise ValueError("TREND_REQUIRED_LINKS")
+    if backlog_id and len(html.links & {e["url"] for e in evidence}) < 2:
+        raise ValueError("EDITORIAL_BACKLOG_REQUIRED_EVIDENCE_LINKS")
     post = {k: article[k] for k in ARTICLE_FIELDS}
+    if backlog_id:
+        post["editorialBacklogId"] = backlog_id
     post.update(id=slug, slug=slug, date=slot, updatedAt=slot, author="שירה סהרוני",
                 controllerManaged=True, image=f"/images/generated/blog/{slug}.jpg",
                 imageProvider="CuratedEditorial", imageIsFallback=False)
