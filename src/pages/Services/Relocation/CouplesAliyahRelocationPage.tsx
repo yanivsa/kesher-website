@@ -78,6 +78,9 @@ const CouplesAliyahRelocationPage: React.FC = () => (
           <p className={styles.lead}>
             מעבר למדינה חדשה משנה יותר מהכתובת. הוא יכול לשנות מי עובד, מי תלוי במי, מי כבר מרגיש בבית ומי עדיין מתגעגע. בייעוץ נותנים מקום לשני הסיפורים ובונים הסכמות שמתאימות לחיים החדשים — לפני המעבר, במהלכו או אחרי החזרה.
           </p>
+          <div className={styles.note} role="region" aria-label="תמצית מענה על זוגיות ברילוקיישן">
+            <p><strong>מענה ישיר:</strong> מעבר רילוקיישן או עלייה מפגיש זוגות עם פערי הסתגלות, שינויי תפקידים ואובדן רשת תמיכה טבעית. ליווי זוגי ממוקד מסייע לבסס תיאום ציפיות מחודש, לחלק מחדש עומסים רגשיים ומעשיים, ולשמור על הזוגיות כעוגן יציב בתקופת המעבר.</p>
+          </div>
           <div className={styles.heroActions}>
             <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>קביעת פגישה זוגית</Link>
             <Link to="/services/aliyah-families" className={styles.secondaryButton}>ליווי הורי למשפחות עולים</Link>
@@ -172,6 +175,10 @@ const CouplesAliyahRelocationPage: React.FC = () => (
           <Link to="/blog/relocation-couple-conversations-before-moving" className={styles.articleLink}>
             <strong>רילוקיישן זוגי: 7 שיחות שחייבים לעשות לפני שאורזים</strong>
             <span>מתפקידים וכסף ועד ביקורים, קריירה ותוכנית יציאה.</span>
+          </Link>
+          <Link to="/blog/returning-to-israel-after-relocation-relationship" className={styles.articleLink}>
+            <strong>חזרה לישראל אחרי רילוקיישן</strong>
+            <span>איך בונים עוגן זוגי כשחוזרים לסביבה מוכרת שהשתנתה.</span>
           </Link>
           <Link to="/blog/aliyah-partners-different-adjustment-pace" className={styles.articleLink}>
             <strong>אחד כבר בבית והשני עדיין אורח</strong>
