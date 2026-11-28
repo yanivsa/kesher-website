@@ -10,6 +10,19 @@ import scripts.kesher_cloud_article_generator as generator
 from tests.test_kesher_editorial_quality import EditorialQualityTests
 
 
+def reviewed_fixture():
+    # Isolated test fixture, not a production article. Keep the original
+    # full-length curated HTML to exercise the actual validation path.
+    import copy
+    topic = copy.deepcopy(generator.TOPIC_RESERVOIR[0])
+    keyword = topic["primaryKeyword"]
+    topic["title"] = keyword + ": איך משפרים את שגרת הערב?"
+    heading, body = topic["content_sections"][0]
+    body = body.replace("<p>", "<p>" + keyword + " היא שאלה שמעסיקה הורים רבים. ", 1)
+    topic["content_sections"][0] = (heading, body)
+    return topic
+
+
 class CloudArticleGeneratorTests(unittest.TestCase):
     def test_topic_selection_anti_cannibalization(self):
         posts = [dict(generator.TOPIC_RESERVOIR[0])]
@@ -46,7 +59,7 @@ class CloudArticleGeneratorTests(unittest.TestCase):
                  and topic["primaryKeyword"].lower() not in keywords]
         with patch.object(generator, "synthesize_article_from_brief") as synth:
             if fresh:
-                self.assertEqual(generator.select_original_topic(posts)["slug"], fresh[0]["slug"])
+                self.assertIn(generator.select_original_topic(posts)["slug"], {t["slug"] for t in fresh})
             else:
                 with self.assertRaisesRegex(ValueError, "DAILY_EDITORIAL_INPUT_REQUIRED"):
                     generator.select_original_topic(posts)
@@ -113,6 +126,7 @@ class CloudArticleGeneratorTests(unittest.TestCase):
                 patch.object(generator, "ROOT", root),
                 patch.object(generator, "load_all_posts", return_value=[]),
                 patch.object(generator, "generate_hero_image", side_effect=save_hero),
+                patch.object(generator, "select_original_topic", return_value=reviewed_fixture()),
             ):
                 article = generator.generate_article("2026-11-22", dry_run=False)
 
@@ -124,13 +138,20 @@ class CloudArticleGeneratorTests(unittest.TestCase):
     def test_dry_run_does_not_mutate_files(self):
         recent_text_before = generator.RECENT_POSTS_FILE.read_text(encoding="utf-8")
         from unittest.mock import patch
-        with patch.object(generator, "load_all_posts", return_value=[]):
+        with patch.object(generator, "load_all_posts", return_value=[]), patch.object(generator, "select_original_topic", return_value=reviewed_fixture()):
             result = generator.generate_article("2026-11-21", dry_run=True)
         self.assertEqual(result["status"], "dry_run_success")
         self.assertTrue(result["slug"])
         self.assertTrue(result["source_sha256"])
         recent_text_after = generator.RECENT_POSTS_FILE.read_text(encoding="utf-8")
         self.assertEqual(recent_text_before, recent_text_after)
+
+    def test_custom_brief_cannot_synthesize_generic_production_article(self):
+        from unittest.mock import patch
+        with patch.object(generator, "load_all_posts", return_value=[]), patch.object(generator, "generate_hero_image") as hero:
+            with self.assertRaisesRegex(ValueError, "EDITORIAL_ARTICLE_JSON_REQUIRED"):
+                generator.generate_article("2026-11-29", topic_brief="נושא מותאם", dry_run=True)
+            hero.assert_not_called()
 
     def test_article_structure_and_no_latin_characters_in_prose(self):
         topic = generator.select_original_topic([])

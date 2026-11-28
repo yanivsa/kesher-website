@@ -1,0 +1,199 @@
+{
+  "base_head": "698e99eeb5218a0b0164314f0c831136553b78bf",
+  "scope": "Candidate call-chain digest reconciliation; no independent sign-off claimed. Existing protected review and CI still required.",
+  "review": {
+    "publisher": "Existing daily dispatch owner; owner-authored bounded JSON intake; stage_only, no new media side effects. No additional dispatch targets.",
+    "editorial_gate": "Deterministic read-only checks; fixed Node command reads trusted catalog, no shell or caller-supplied command. Existing canonical primary keyword and image/merge admission remain.",
+    "dependencies": "Pin new editorial quality, primary keyword, daily intake and catalog loader dependencies where called; exact existing changed files only.",
+    "length": "Daily 1000–1100 words matches existing protected PR maximum; no weakening.",
+    "tests": "Seven isolated editorial tests passed; custom topic fail-closed regression passed. Broader local test run timed out; require exact GitHub CI."
+  },
+  "changes": [
+    {
+      "workflow": ".github/workflows/kesher-article-merge.yml",
+      "path": ".github/scripts/validate-article-pr.py",
+      "old": "2f175c5a6067b039755409a19bf1858f2fc56c922413ff94d6052d8ad4572ff3",
+      "new": "1e47cc7a62c81fc217c4d185137c475178475517726e02b3d1382a0ca9d011a9"
+    },
+    {
+      "workflow": ".github/workflows/kesher-article-merge.yml",
+      "path": "scripts/kesher_editorial_quality.py",
+      "old": null,
+      "new": "e876f048e4138f0930dae43ced72618d4df5cf1b6c0c639441d34178ecd2dce5"
+    },
+    {
+      "workflow": ".github/workflows/kesher-article-merge.yml",
+      "path": "scripts/kesher_primary_keyword_contract.py",
+      "old": null,
+      "new": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d"
+    },
+    {
+      "workflow": ".github/workflows/kesher-article-validation.yml",
+      "path": ".github/scripts/validate-article-pr.py",
+      "old": "2f175c5a6067b039755409a19bf1858f2fc56c922413ff94d6052d8ad4572ff3",
+      "new": "1e47cc7a62c81fc217c4d185137c475178475517726e02b3d1382a0ca9d011a9"
+    },
+    {
+      "workflow": ".github/workflows/kesher-article-validation.yml",
+      "path": "scripts/kesher_editorial_quality.py",
+      "old": null,
+      "new": "e876f048e4138f0930dae43ced72618d4df5cf1b6c0c639441d34178ecd2dce5"
+    },
+    {
+      "workflow": ".github/workflows/kesher-article-validation.yml",
+      "path": "scripts/kesher_primary_keyword_contract.py",
+      "old": null,
+      "new": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d"
+    },
+    {
+      "workflow": ".github/workflows/kesher-content-controller.yml",
+      "path": ".github/scripts/validate-article-pr.py",
+      "old": "2f175c5a6067b039755409a19bf1858f2fc56c922413ff94d6052d8ad4572ff3",
+      "new": "1e47cc7a62c81fc217c4d185137c475178475517726e02b3d1382a0ca9d011a9"
+    },
+    {
+      "workflow": ".github/workflows/kesher-content-controller.yml",
+      "path": "scripts/content-policy.cjs",
+      "old": null,
+      "new": "c9802ef5eb368006e27aa7664b5761aab91c5f100f54a02bb52c91f9f4f9064b"
+    },
+    {
+      "workflow": ".github/workflows/kesher-content-controller.yml",
+      "path": "scripts/kesher_cloud_article_generator.py",
+      "old": null,
+      "new": "00d8839767584452a376b4feba608584884d6d855048563de4f605ee4d09815c"
+    },
+    {
+      "workflow": ".github/workflows/kesher-content-controller.yml",
+      "path": "scripts/kesher_cloud_publisher.py",
+      "old": "e54c859b6433a6ee3a8794865dd3855b13f0ca30bc20494b133d91b12f268f89",
+      "new": "ba743c107b1aac0f298fe5b2a8e19512e912b444f7a86af3f9a5c86e3a3838c6"
+    },
+    {
+      "workflow": ".github/workflows/kesher-content-controller.yml",
+      "path": "scripts/kesher_daily_trend.py",
+      "old": null,
+      "new": "2bf6f680962c4b99ed2358404b8e48ba06c352822b1172b2b5193526b12f6682"
+    },
+    {
+      "workflow": ".github/workflows/kesher-content-controller.yml",
+      "path": "scripts/kesher_editorial_quality.py",
+      "old": null,
+      "new": "e876f048e4138f0930dae43ced72618d4df5cf1b6c0c639441d34178ecd2dce5"
+    },
+    {
+      "workflow": ".github/workflows/kesher-content-controller.yml",
+      "path": "scripts/kesher_primary_keyword_contract.py",
+      "old": null,
+      "new": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d"
+    },
+    {
+      "workflow": ".github/workflows/kesher-content-controller.yml",
+      "path": "scripts/load-posts.cjs",
+      "old": null,
+      "new": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b"
+    },
+    {
+      "workflow": ".github/workflows/kesher-stability-pr.yml",
+      "path": ".github/scripts/validate-article-pr.py",
+      "old": "2f175c5a6067b039755409a19bf1858f2fc56c922413ff94d6052d8ad4572ff3",
+      "new": "1e47cc7a62c81fc217c4d185137c475178475517726e02b3d1382a0ca9d011a9"
+    },
+    {
+      "workflow": ".github/workflows/kesher-stability-pr.yml",
+      "path": "scripts/kesher_editorial_quality.py",
+      "old": null,
+      "new": "e876f048e4138f0930dae43ced72618d4df5cf1b6c0c639441d34178ecd2dce5"
+    },
+    {
+      "workflow": ".github/workflows/kesher-stability-pr.yml",
+      "path": "scripts/kesher_primary_keyword_contract.py",
+      "old": null,
+      "new": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d"
+    },
+    {
+      "workflow": ".github/workflows/kesher-stability-pr.yml",
+      "path": "tests/test_article_image_contract.py",
+      "old": "f6c36c9d8d0c27a864f4b68600cb8772330e52b9eb214b27e89d46cd6855607c",
+      "new": "a17dc563be398c694cee21d9680105a68bb7f9d22e4d14a180ca03832edb9e14"
+    },
+    {
+      "workflow": ".github/workflows/kesher-master-intent-shadow.yml",
+      "path": ".github/scripts/validate-article-pr.py",
+      "old": "2f175c5a6067b039755409a19bf1858f2fc56c922413ff94d6052d8ad4572ff3",
+      "new": "1e47cc7a62c81fc217c4d185137c475178475517726e02b3d1382a0ca9d011a9"
+    },
+    {
+      "workflow": ".github/workflows/kesher-master-intent-shadow.yml",
+      "path": "scripts/kesher_editorial_quality.py",
+      "old": null,
+      "new": "e876f048e4138f0930dae43ced72618d4df5cf1b6c0c639441d34178ecd2dce5"
+    },
+    {
+      "workflow": ".github/workflows/kesher-master-intent-shadow.yml",
+      "path": "scripts/kesher_primary_keyword_contract.py",
+      "old": null,
+      "new": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d"
+    },
+    {
+      "workflow": ".github/workflows/kesher-master-owner-foundation-ci.yml",
+      "path": ".github/scripts/validate-article-pr.py",
+      "old": "2f175c5a6067b039755409a19bf1858f2fc56c922413ff94d6052d8ad4572ff3",
+      "new": "1e47cc7a62c81fc217c4d185137c475178475517726e02b3d1382a0ca9d011a9"
+    },
+    {
+      "workflow": ".github/workflows/kesher-master-owner-foundation-ci.yml",
+      "path": "scripts/kesher_editorial_quality.py",
+      "old": null,
+      "new": "e876f048e4138f0930dae43ced72618d4df5cf1b6c0c639441d34178ecd2dce5"
+    },
+    {
+      "workflow": ".github/workflows/kesher-master-owner-foundation-ci.yml",
+      "path": "scripts/kesher_primary_keyword_contract.py",
+      "old": null,
+      "new": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d"
+    },
+    {
+      "workflow": ".github/workflows/kesher-publish-request.yml",
+      "path": "scripts/content-policy.cjs",
+      "old": null,
+      "new": "c9802ef5eb368006e27aa7664b5761aab91c5f100f54a02bb52c91f9f4f9064b"
+    },
+    {
+      "workflow": ".github/workflows/kesher-publish-request.yml",
+      "path": "scripts/kesher_cloud_article_generator.py",
+      "old": "901d80b3bef0bf2713f5a467c772acc3f7ce8227b734c7341f798d5f0415cd07",
+      "new": "00d8839767584452a376b4feba608584884d6d855048563de4f605ee4d09815c"
+    },
+    {
+      "workflow": ".github/workflows/kesher-publish-request.yml",
+      "path": "scripts/kesher_cloud_publisher.py",
+      "old": "e54c859b6433a6ee3a8794865dd3855b13f0ca30bc20494b133d91b12f268f89",
+      "new": "ba743c107b1aac0f298fe5b2a8e19512e912b444f7a86af3f9a5c86e3a3838c6"
+    },
+    {
+      "workflow": ".github/workflows/kesher-publish-request.yml",
+      "path": "scripts/kesher_daily_trend.py",
+      "old": null,
+      "new": "2bf6f680962c4b99ed2358404b8e48ba06c352822b1172b2b5193526b12f6682"
+    },
+    {
+      "workflow": ".github/workflows/kesher-publish-request.yml",
+      "path": "scripts/kesher_editorial_quality.py",
+      "old": null,
+      "new": "e876f048e4138f0930dae43ced72618d4df5cf1b6c0c639441d34178ecd2dce5"
+    },
+    {
+      "workflow": ".github/workflows/kesher-publish-request.yml",
+      "path": "scripts/kesher_primary_keyword_contract.py",
+      "old": null,
+      "new": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d"
+    },
+    {
+      "workflow": ".github/workflows/kesher-publish-request.yml",
+      "path": "scripts/load-posts.cjs",
+      "old": null,
+      "new": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b"
+    }
+  ]
+}

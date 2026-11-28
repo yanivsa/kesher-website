@@ -187,7 +187,7 @@ def parse_issue(issue, slot, posts):
     html.feed(article["content"])
     html.close()
     words = " ".join(html.text).split()
-    if not 1000 <= len(words) <= 1200 or html.headings < 5:
+    if not 1000 <= len(words) <= 1100 or html.headings < 5:
         raise ValueError("TREND_ARTICLE_LENGTH")
     if keyword not in normalized(" ".join(words[:100])):
         raise ValueError("TREND_KEYWORD_OPENING")
