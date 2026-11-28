@@ -1,0 +1,109 @@
+{
+  "nighttime-potty-training": {
+    "title": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+    "description": "גמילת לילה שונה מגמילה ביום. איך מזהים מוכנות לשינה בלי חיתול, מתמודדים עם הרטבה בלי לחץ ויודעים מתי כדאי להתייעץ עם רופא ילדים?",
+    "related": [
+      "potty-training-toddlers",
+      "potty-training-regression",
+      "potty-training-age-4"
+    ]
+  },
+  "potty-training-toddlers": {
+    "related": [
+      "potty-training-age-3-problems",
+      "nighttime-potty-training",
+      "potty-training-regression",
+      "potty-training-age-4"
+    ]
+  },
+  "potty-training-age-3-problems": {
+    "title": "גמילה מחיתולים בגיל 3 נתקעה? מה עושים כשיש התנגדות ופספוסים",
+    "description": "הילד עדיין מתקשה להיגמל בגיל שלוש? כך מבינים מוכנות, מפחיתים מאבקים, מתמודדים עם פער בין פיפי לקקי ויודעים מתי להאט או לפנות לבדיקה.",
+    "related": [
+      "potty-training-toddlers",
+      "potty-training-regression",
+      "potty-training-age-4"
+    ]
+  },
+  "potty-training-regression": {
+    "title": "רגרסיה בגמילה מחיתולים: הילד כבר נגמל וחזר לפספס?",
+    "description": "הילד כבר השתמש בשירותים וחזר לפספס? הבינו מה עשוי לגרום לרגרסיה, איך להגיב בלי ביקורת ומתי לפנות לבדיקה רפואית.",
+    "related": [
+      "potty-training-age-3-problems",
+      "nighttime-potty-training",
+      "potty-training-age-4"
+    ]
+  },
+  "potty-training-age-4": {
+    "related": [
+      "potty-training-regression",
+      "potty-training-age-3-problems",
+      "nighttime-potty-training"
+    ]
+  },
+  "first-grade-readiness": {
+    "title": "מוכנות לכיתה א׳: איך יודעים מה הילד צריך לפני המעבר?",
+    "description": "מהי מוכנות לכיתה א׳ מעבר לאותיות ולמספרים? סימנים רגשיים, חברתיים, מוטוריים ותפקודיים, דרכי התבוננות והכנה יומיומית בלי לחץ.",
+    "related": [
+      "first-grade-maturity",
+      "school-entry-readiness-emotional-regulation-skills",
+      "prepare-for-first-grade",
+      "first-grade-adjustment-difficulties"
+    ]
+  },
+  "first-grade-maturity": {
+    "related": [
+      "first-grade-readiness",
+      "school-entry-readiness-emotional-regulation-skills"
+    ]
+  },
+  "school-entry-readiness-emotional-regulation-skills": {
+    "related": [
+      "first-grade-readiness",
+      "first-grade-maturity",
+      "prepare-for-first-grade"
+    ]
+  },
+  "stop-keeping-score-relationship": {
+    "title": "פנקסנות בזוגיות: איך מפסיקים לספור מי עושה יותר?",
+    "description": "מי קם לילדים, מי עושה יותר ומי מוותר? הבינו איך פנקסנות שוחקת את הקשר, מתי חלוקת הנטל באמת דורשת שינוי ותרגיל זוגי לשבוע הקרוב.",
+    "related": [
+      "cognitive-household-labor-mental-load-couples",
+      "how-to-repair-after-couple-fight"
+    ]
+  },
+  "pacifier-weaning": {
+    "title": "גמילה ממוצץ: באיזה גיל להתחיל ואיך נפרדים בלי מלחמות?",
+    "description": "איך גומלים ממוצץ בגיל שנתיים או שלוש? הכנה הדרגתית, פרידה ביום ובלילה, התמודדות עם בכי והתנגדות והימנעות ממאבקי כוח.",
+    "related": [
+      "toddler-bed-transition",
+      "bedtime-battles-emotional-regulation"
+    ]
+  },
+  "toddler-bed-transition": {
+    "related": [
+      "pacifier-weaning"
+    ]
+  },
+  "bedtime-battles-emotional-regulation": {
+    "related": [
+      "pacifier-weaning"
+    ]
+  },
+  "20-second-hug-relationship-stress": {
+    "related": [
+      "couples-communication-distance",
+      "exhausted-couple-communication"
+    ]
+  },
+  "couples-communication-distance": {
+    "related": [
+      "20-second-hug-relationship-stress"
+    ]
+  },
+  "exhausted-couple-communication": {
+    "related": [
+      "20-second-hug-relationship-stress"
+    ]
+  }
+}
