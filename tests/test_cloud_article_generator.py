@@ -51,6 +51,28 @@ class CloudArticleGeneratorTests(unittest.TestCase):
                     generator.select_original_topic(posts)
             synth.assert_not_called()
 
+    def test_daily_selection_prefers_underrepresented_domain(self):
+        from unittest.mock import patch
+
+        def topic(slug, category):
+            return {"slug": slug, "title": slug, "primaryKeyword": slug, "category": category}
+        parenting = topic("fresh-parenting-topic", "הדרכת הורים")
+        couples = topic("fresh-couples-topic", "ייעוץ זוגי")
+        recent = [dict(topic(f"prior-parenting-{i}", "הדרכת הורים"), date=f"2026-11-{20+i}")
+                  for i in range(5)]
+        with patch.object(generator, "TOPIC_RESERVOIR", [parenting, couples]):
+            self.assertEqual(generator.select_original_topic(recent), couples)
+
+    def test_near_duplicate_prose_rejected_even_with_new_slug(self):
+        words = ["משפחה", "ילדים", "הקשבה", "הורים", "שיחה", "קשר", "אמון"]
+        content = "<p>" + " ".join(words * 60) + "</p>"
+        old = {"slug": "prior-article", "content": content}
+        with self.assertRaisesRegex(ValueError, "ARTICLE_NEAR_DUPLICATE_CONTENT"):
+            generator.reject_near_duplicate_content(
+                {"slug": "new-numbered-article", "content": content.replace("משפחה", "זוגיות", 1)}, [old])
+        generator.reject_near_duplicate_content(
+            {"slug": "different-article", "content": "<p>" + "התפתחות רגשית ויסות תרגול " * 100 + "</p>"}, [old])
+
     def test_hero_image_generation_dimensions_and_size(self):
         with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
             tmp_path = Path(tmp.name)

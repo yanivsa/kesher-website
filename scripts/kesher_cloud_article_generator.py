@@ -423,13 +423,26 @@ def select_original_topic(
             posts=posts,
         )
 
-    # 2. Check reservoir for fresh unused topics
-    for candidate in TOPIC_RESERVOIR:
-        c_slug = candidate["slug"].lower()
-        c_title = candidate["title"].lower()
-        c_kw = candidate["primaryKeyword"].lower()
-        if c_slug not in slugs and c_title not in titles and c_kw not in keywords:
-            return candidate
+    # 2. Prefer the least represented domain in the last seven distinct posts.
+    # Never sacrifice topic uniqueness to fill a category quota.
+    recent = {}
+    for post in sorted(posts, key=lambda row: str(row.get("date") or ""), reverse=True):
+        identity = str(post.get("slug") or post.get("id") or "")
+        if identity and identity not in recent:
+            recent[identity] = post
+        if len(recent) == 7:
+            break
+    def category_count(candidate):
+        return sum(row.get("category") == candidate["category"] for row in recent.values())
+
+    eligible = [
+        candidate for candidate in TOPIC_RESERVOIR
+        if candidate["slug"].lower() not in slugs
+        and candidate["title"].lower() not in titles
+        and candidate["primaryKeyword"].lower() not in keywords
+    ]
+    if eligible:
+        return min(eligible, key=category_count)
 
     # Never make a new daily article by renumbering an exhausted generic
     # template. The existing daily trend bridge accepts a complete researched
@@ -445,6 +458,22 @@ def build_article_html(sections: list[tuple[str, str]]) -> str:
         parts.append(f"<h3>{heading}</h3>")
         parts.append(body)
     return "\n\n".join(parts)
+
+
+def reject_near_duplicate_content(post: dict[str, Any], posts: list[dict[str, Any]]) -> None:
+    """Reject copied prose even when a fresh slug/title/keyword disguises it."""
+    def shingles(value):
+        words = re.findall(r"[\u0590-\u05ff]+", re.sub(r"<[^>]+>", " ", str(value or "")))
+        if len(words) < 200:
+            return set()
+        return {tuple(words[i:i+5]) for i in range(len(words)-4)}
+    current = shingles(post.get("content"))
+    if not current:
+        return
+    for existing in posts:
+        previous = shingles(existing.get("content"))
+        if previous and len(current & previous) / len(current | previous) >= 0.75:
+            raise ValueError("ARTICLE_NEAR_DUPLICATE_CONTENT: reviewed original prose required")
 
 
 def compute_article_sha256(post: Mapping[str, Any]) -> str:
@@ -551,8 +580,9 @@ def generate_article(
             "primaryKeyword": topic.get("primaryKeyword", ""),
         }
 
-    # Strict contract validation
+    # Strict contract validation and semantic duplication guard before side effects
     validate_article_candidate(post)
+    reject_near_duplicate_content(post, posts)
 
     # Hero image creation
     # Public URL paths live under ROOT/public; never render outside the
