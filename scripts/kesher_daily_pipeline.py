@@ -2649,7 +2649,6 @@ def upload_only(slug: str | None = None, item_id: str | None = None, *, state: d
         raise PipelineError("Final MP4 SHA-256 mismatch")
     if item.get("manifest_sha256") and sha256_file(manifest_path) != item["manifest_sha256"]:
         raise PipelineError("Manifest SHA-256 mismatch")
-    require_verified_female_narration(item, video_path)
     metadata = item.get("youtube_metadata") or {}
     title = str(metadata.get("title", ""))
     description = str(metadata.get("description", ""))
@@ -2668,6 +2667,7 @@ def upload_only(slug: str | None = None, item_id: str | None = None, *, state: d
     verify_authenticated_channel(token)
     session_uri = item.get("upload_session_uri")
     if not session_uri:
+        require_verified_female_narration(item, video_path)
         session_uri = start_resumable_upload(state, item, token, video_path)
         offset = 0
         video_id = None
@@ -2675,6 +2675,17 @@ def upload_only(slug: str | None = None, item_id: str | None = None, *, state: d
         resumed = resume_upload_status(session_uri, token, video_path.stat().st_size)
         offset = resumed["offset"]
         video_id = resumed["video_id"]
+        if video_id is None:
+            require_verified_female_narration(item, video_path)
+        else:
+            # A completed remote upload is a receipt, not permission to upload again.
+            # Preserve the ID while leaving unverified narration pending review.
+            try:
+                require_verified_female_narration(item, video_path)
+            except PipelineError as exc:
+                if not str(exc).startswith("FEMALE_NARRATION_QA_PENDING:"):
+                    raise
+                item["narration_qa_status"] = "QA_PENDING"
     if video_id is None:
         from scripts.kesher_runtime.media_state import CanonicalMediaState
 

@@ -647,24 +647,24 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(saved[0]["superseded_reason"], "unpublished_article_draft")
         self.assertEqual(saved[1]["source"]["slug"], "today")
 
-    def test_prepare_generation_supersedes_unverified_upload_and_initializes_fresh_item(self) -> None:
+    def test_prepare_generation_requires_reconciliation_of_unverified_short_upload(self) -> None:
         today = post("today")
         self.write_posts([today])
         source = pipeline.source_metadata(today)
         # Stale item with uploaded=True but failing valid delivery guard (no video signature, no valid public verification)
         legacy_item = pipeline.new_item(source)
+        legacy_item["type"] = "article_short"
+        legacy_item["source_mode"] = "direct-short"
         legacy_item["uploaded"] = True
         legacy_item["status"] = "uploaded"
         pipeline.save_state({"version": 1, "items": [legacy_item], "updated_at": pipeline.utc_now()})
 
-        self.assertEqual(reconcile.prepare_generation("today"), 0)
+        with self.assertRaisesRegex(pipeline.PipelineError, "EXACT_SHORT_HISTORY_REQUIRES_RECONCILIATION"):
+            reconcile.prepare_generation("today")
         saved = pipeline.load_state()["items"]
-        self.assertEqual(len(saved), 2)
-        self.assertEqual(saved[0]["status"], "superseded")
-        self.assertEqual(saved[0]["superseded_reason"], "unverified_or_legacy_short")
-        self.assertFalse(saved[0]["uploaded"])
-        self.assertEqual(saved[1]["status"], "source_selected")
-        self.assertEqual(saved[1]["source_mode"], "direct-short")
+        self.assertEqual(len(saved), 1)
+        self.assertEqual(saved[0]["status"], "uploaded")
+        self.assertTrue(saved[0]["uploaded"])
 
     def test_active_item_returns_none_when_target_slug_does_not_match(self) -> None:
         today = post("today")
@@ -716,6 +716,8 @@ class VideoReconcileTests(unittest.TestCase):
         self.write_posts([today])
         source = pipeline.source_metadata(today)
         item = pipeline.new_item(source)
+        item["type"] = "article_short"
+        item["source_mode"] = "direct-short"
         item["status"] = "downloaded"
         item["technical_verified"] = False
         manifest_path = pipeline.STATE_DIR / f"{item['id']}-short-manifest.json"
