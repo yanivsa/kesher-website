@@ -237,6 +237,9 @@ def retry_technical_rejection(state: dict[str, Any], old: dict[str, Any]) -> dic
         replacement["type"] = old["type"]
     if old.get("source_mode"):
         replacement["source_mode"] = old["source_mode"]
+    if old.get("replacement_lineage"):
+        replacement["replacement_lineage"] = old["replacement_lineage"]
+        replacement["replacement_of"] = old.get("replacement_of") or old.get("id")
     replacement["technical_retry_count"] = retries + 1
     replacement["fresh_generation_attempt"] = retries + 2
     replacement["id"] += f"-a{retries + 2}"
@@ -309,6 +312,8 @@ def is_uploaded_unverified_short(item: dict[str, Any], source: dict[str, Any]) -
 def is_verified_public_overview(item: dict[str, Any], source: dict[str, Any]) -> bool:
     if not isinstance(item, dict) or item.get("type") != "video_overview":
         return False
+    if item.get("status") == "superseded" or item.get("upload_eligible") is False:
+        return False
     if source_slug(item) != str(source.get("slug") or "").strip():
         return False
     if str((item.get("source") or {}).get("content_sha256") or "") != str(source.get("content_sha256") or ""):
@@ -320,6 +325,8 @@ def is_verified_public_overview(item: dict[str, Any], source: dict[str, Any]) ->
 
 def is_uploaded_unverified_overview(item: dict[str, Any], source: dict[str, Any]) -> bool:
     if not isinstance(item, dict) or item.get("type") != "video_overview":
+        return False
+    if item.get("status") == "superseded" or item.get("upload_eligible") is False:
         return False
     if source_slug(item) != str(source.get("slug") or "").strip():
         return False
@@ -373,6 +380,78 @@ def _reconcile_item_technical_rejection(state: dict[str, Any], item: dict[str, A
             pipeline.save_state(state)
 
 
+def authorize_defective_replacement(
+    state: dict[str, Any],
+    item_id: str,
+    *,
+    reason: str = "defective_male_narration_replacement_authorized"
+) -> dict[str, Any] | None:
+    matches = [
+        item for item in state.get("items") or []
+        if isinstance(item, dict) and str(item.get("id") or "").strip() == item_id
+    ]
+    if len(matches) != 1:
+        raise pipeline.PipelineError(f"DEFECTIVE_REPLACEMENT_ITEM_NOT_FOUND: {item_id}")
+    old = matches[0]
+    slug = source_slug(old)
+    if not slug:
+        raise pipeline.PipelineError("Defective item has no source slug")
+    source = current_source_snapshot(slug)
+    if str((old.get("source") or {}).get("content_sha256") or "") != source["content_sha256"]:
+        raise pipeline.PipelineError(f"Published source changed for {slug}")
+
+    lineage_id = str(old.get("replacement_lineage") or f"replacement-{old['id']}")
+
+    same_source = [
+        row for row in state.get("items") or []
+        if isinstance(row, dict) and source_slug(row) == slug
+        and str((row.get("source") or {}).get("content_sha256") or "") == source["content_sha256"]
+    ]
+    lineage_items = [
+        row for row in same_source
+        if row.get("replacement_lineage") == lineage_id and row.get("id") != old["id"]
+    ]
+    if lineage_items:
+        # Check if attempts in replacement lineage are already exhausted
+        if any(row.get("status") == RELEASED_STATUS or int(row.get("fresh_generation_attempt") or 0) >= 3
+               for row in lineage_items if row.get("status") in {"rejected", "superseded", RELEASED_STATUS}):
+            return None
+        unresolved_lineage = [row for row in lineage_items if row.get("status") in UNRESOLVED_STATUSES]
+        if unresolved_lineage:
+            rep_item = unresolved_lineage[0]
+            _reconcile_item_technical_rejection(state, rep_item)
+            if rep_item.get("status") == "rejected" and rep_item.get("technical_verified") is not True:
+                next_rep = retry_technical_rejection(state, rep_item)
+                pipeline.save_state(state)
+                return next_rep
+            return rep_item
+        uploaded_rep = [row for row in lineage_items if is_verified_public_overview(row, source) or is_uploaded_unverified_overview(row, source)]
+        if uploaded_rep:
+            return uploaded_rep[-1]
+
+    # Supersede defective item without erasing any historical receipt
+    old["status"] = "superseded"
+    old["superseded_reason"] = reason
+    old["superseded_at"] = pipeline.utc_now()
+    old["updated_at"] = pipeline.utc_now()
+    old["upload_eligible"] = False
+    old["quality_status"] = "QUALITY_HOLD"
+    old["replacement_lineage"] = lineage_id
+
+    replacement = pipeline.new_item(source)
+    if old.get("type"):
+        replacement["type"] = old["type"]
+    replacement["replacement_lineage"] = lineage_id
+    replacement["replacement_of"] = old["id"]
+    replacement["replacement_attempt"] = 1
+    replacement["fresh_generation_attempt"] = 1
+    replacement["id"] += "-rep1"
+
+    state.setdefault("items", []).append(replacement)
+    pipeline.save_state(state)
+    return replacement
+
+
 def prepare_generation(target_slug: str = "") -> int:
     state = pipeline.load_state()
     target_slug = (target_slug or os.environ.get("TARGET_SLUG") or os.environ.get("DERIVE_SLUG") or "").strip()
@@ -392,6 +471,25 @@ def prepare_generation(target_slug: str = "") -> int:
             and source_slug(item) == target_slug
             and str((item.get("source") or {}).get("content_sha256") or "") == source["content_sha256"]
         ]
+
+        replace_item_id = (os.environ.get("REPLACE_ITEM_ID") or "").strip()
+        operation = (os.environ.get("OPERATION") or "").strip()
+        if replace_item_id or operation == "replace-defective":
+            target_defective_id = replace_item_id or requested_item_id
+            if target_defective_id:
+                rep_item = authorize_defective_replacement(state, target_defective_id)
+                if rep_item is None:
+                    workflow_output("skip_generation", "true")
+                    print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug} lineage_exhausted=yes")
+                    return 0
+                export_target(rep_item)
+                workflow_output("skip_generation", "false")
+                print(
+                    f"VIDEO_RECONCILED_GENERATION slug={target_slug} "
+                    f"replacement_lineage_init=yes item={rep_item.get('id')} attempt={rep_item.get('fresh_generation_attempt', 1)}"
+                )
+                return 0
+
         verified_public = [row for row in same_source if is_verified_public_overview(row, source)]
         uploaded_unverified = [row for row in same_source if is_uploaded_unverified_overview(row, source)]
         if verified_public or uploaded_unverified:
@@ -532,12 +630,27 @@ def prepare_generation(target_slug: str = "") -> int:
             return 0
         # Match the Short's consumed-budget guard: repeated slug-only recovery
         # must not reset an exhausted exact Overview lineage.
-        if any(row.get("status") == RELEASED_STATUS or
-               int(row.get("fresh_generation_attempt") or 0) >= 3
-               for row in same_source):
-            workflow_output("skip_generation", "true")
-            print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug}")
-            return 0
+        active_replacement_items = [
+            row for row in same_source
+            if row.get("replacement_lineage") and (
+                row.get("status") != "superseded"
+                or row.get("superseded_reason") == "technical_retry_same_source"
+            )
+        ]
+        if active_replacement_items:
+            if any(row.get("status") == RELEASED_STATUS or
+                   int(row.get("fresh_generation_attempt") or 0) >= 3
+                   for row in active_replacement_items):
+                workflow_output("skip_generation", "true")
+                print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug} lineage_exhausted=yes")
+                return 0
+        else:
+            if any(row.get("status") == RELEASED_STATUS or
+                   int(row.get("fresh_generation_attempt") or 0) >= 3
+                   for row in same_source):
+                workflow_output("skip_generation", "true")
+                print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug}")
+                return 0
         workflow_output("skip_generation", "false")
         print(
             "VIDEO_RECONCILED_GENERATION "
@@ -1372,10 +1485,13 @@ def main() -> int:
     mode.add_argument("--adopt-long-form-state", metavar="STATE_PATH")
     mode.add_argument("--bind-short-overview-identity", metavar="STATE_PATH")
     mode.add_argument("--adopt-verified-public-overview-id", metavar="YOUTUBE_ID")
+    mode.add_argument("--authorize-replacement", metavar="ITEM_ID")
+    mode.add_argument("--set-youtube-privacy", metavar="YOUTUBE_ID")
     parser.add_argument("--slug", default="")
     parser.add_argument("--content-sha256", default="")
     parser.add_argument("--item-id", default="")
     parser.add_argument("--long-item-id", default="")
+    parser.add_argument("--privacy", default="unlisted", choices=["public", "unlisted", "private"])
     args = parser.parse_args()
     if args.prepare_generation:
         return prepare_generation(args.slug)
@@ -1391,6 +1507,17 @@ def main() -> int:
         return bind_short_overview_identity(
             args.bind_short_overview_identity, args.slug, args.content_sha256, args.long_item_id, args.item_id
         )
+    if args.authorize_replacement:
+        state = pipeline.load_state()
+        rep = authorize_defective_replacement(state, args.authorize_replacement)
+        if rep is None:
+            print("REPLACEMENT_BUDGET_EXHAUSTED")
+            return 1
+        print(f"AUTHORIZED_REPLACEMENT_READY item={rep.get('id')}")
+        return 0
+    if args.set_youtube_privacy:
+        pipeline.update_youtube_privacy(args.set_youtube_privacy, args.privacy)
+        return 0
     return release_without_short(str(args.release_without_short))
 
 

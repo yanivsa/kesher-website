@@ -2067,6 +2067,27 @@ def verify_authenticated_channel(token: str) -> None:
         raise PipelineError("Authenticated YouTube channel does not match the Kesher channel")
 
 
+def update_youtube_privacy(video_id: str, privacy_status: str = "unlisted") -> dict[str, Any]:
+    token = youtube_access_token()
+    verify_authenticated_channel(token)
+    response = requests.put(
+        "https://www.googleapis.com/youtube/v3/videos",
+        params={"part": "status"},
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={
+            "id": video_id,
+            "status": {
+                "privacyStatus": privacy_status
+            }
+        },
+        timeout=30,
+    )
+    if response.status_code != 200:
+        raise PipelineError(f"Failed to update YouTube video privacy for {video_id}: HTTP {response.status_code} {response.text}")
+    print(f"YOUTUBE_VIDEO_PRIVACY_UPDATED id={video_id} privacy={privacy_status}")
+    return response.json()
+
+
 def start_resumable_upload(state: dict[str, Any], item: dict[str, Any], token: str, video_path: Path) -> str:
     from scripts.kesher_runtime.media_state import CanonicalMediaState
     from scripts.kesher_runtime.legacy_retirement import media_mutation
@@ -2493,6 +2514,7 @@ def verify_single_upload_authority(
     uploaded = [
         row for row in items
         if row.get("uploaded") is True and bool(str(row.get("youtube_id") or "").strip())
+        and row.get("status") != "superseded" and row.get("upload_eligible") is not False
     ]
     if len(uploaded) > 1:
         raise PipelineError(
