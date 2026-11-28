@@ -201,8 +201,16 @@ def short_technical_failures(
         )
     if video_path and video_path.exists():
         female_ok, pitch_hz, pitch_msg = core.validate_female_voice(video_path, item)
-        if not female_ok:
+        if item is not None:
+            item["narration_screening"] = {"passed": female_ok, "pitch_hz": pitch_hz, "message": pitch_msg}
+            item["narration_qa_status"] = "QA_PENDING"
+        if not female_ok and pitch_hz is not None:
+            if item is not None:
+                item['failure_signature'] = 'wrong_narrator_gender'
+                item['failure_fingerprint'] = core.voice_failure_fingerprint(item)
             failures.append(pitch_msg)
+        # An inconclusive pitch estimate is held at the exact audio review gate,
+        # not converted into a new provider task.
 
     if item is not None:
         if item.get("source_mode") == "overview-segment":
