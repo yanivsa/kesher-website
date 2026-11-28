@@ -134,6 +134,10 @@ class OutputArtifactTests(unittest.TestCase):
             'source_file_sha256': self.item['source_file_sha256'],
             'frame_sha256': self.item['frame_sha256'],
             'reviewed_by': 'OWNER',
+            'narration': {
+                'status': 'approved', 'female_only': True, 'language': 'he-IL',
+                'full_audio_reviewed': True, 'task_id': self.item['task_id'],
+            },
             'reviewed_at': '2026-11-09T15:00:00Z',
             'checks': {x: 'approved' for x in ('visual', 'semantic', 'audio', 'metadata', 'licensing')},
             'methods': {

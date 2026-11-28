@@ -192,7 +192,7 @@ class PipelineTestCase(unittest.TestCase):
             f"wrong_narrator_gender:prompt-sha:{source['content_sha256']}",
         )
 
-    def test_voice_runtime_rejects_early_male_audio_then_accepts_configured_fallback(self) -> None:
+    def test_voice_runtime_rejects_male_audio_on_all_attempts(self) -> None:
         with mock.patch.object(pipeline, "estimate_voice_pitch", return_value=129.0):
             early = pipeline.validate_female_voice(
                 Path("unused.mp4"),
@@ -204,8 +204,8 @@ class PipelineTestCase(unittest.TestCase):
             )
 
         self.assertFalse(early[0])
-        self.assertTrue(fallback[0])
-        self.assertIn("fallback accepted", fallback[2])
+        self.assertFalse(fallback[0])
+        self.assertIn("Israeli female voice required", fallback[2])
 
     def test_latin_visible_metadata_is_rejected(self) -> None:
         post = hebrew_post()
@@ -1303,7 +1303,7 @@ class PipelineTestCase(unittest.TestCase):
         self.assertEqual(blocked["status"], "rejected")
         self.assertNotIn("youtube_url", blocked)
 
-    def test_jules_valid_approved_review_preserves_review_and_upload_eligible(self) -> None:
+    def test_advisory_review_alone_cannot_authorize_upload(self) -> None:
         _, item = self.make_pending_item()
         args = SimpleNamespace(
             review_item=item["id"],
@@ -1327,10 +1327,13 @@ class PipelineTestCase(unittest.TestCase):
         ), mock.patch.object(
             pipeline, "verify_public_upload", return_value={"privacy_status": "public", "processing_status": "succeeded"}
         ):
-            self.assertEqual(pipeline.upload_only(item_id=item["id"]), 0)
+            with self.assertRaisesRegex(pipeline.PipelineError, "FEMALE_NARRATION_QA_PENDING"):
+                pipeline.upload_only(item_id=item["id"])
+            pipeline.start_resumable_upload.assert_not_called()
+            pipeline.upload_bytes.assert_not_called()
 
         uploaded = pipeline.load_state()["items"][0]
-        self.assertTrue(uploaded["uploaded"])
+        self.assertFalse(uploaded["uploaded"])
 
     def test_technical_verification_failure_fatal_and_blocks_upload(self) -> None:
         state, item = self.make_pending_item()
@@ -1689,9 +1692,11 @@ class YoutubeMetadataRecoveryTest(unittest.TestCase):
                  pipeline.PipelineError("PUBLIC_METADATA_INVALID: remote tags differ from source-derived tags"),
                  {"channel_id": pipeline.YOUTUBE_CHANNEL_ID, "privacy_status": "public", "processing_status": "succeeded"},
              ]), \
-             mock.patch.object(pipeline, "repair_persisted_youtube_metadata", mock_repair):
+             mock.patch.object(pipeline, "repair_persisted_youtube_metadata", mock_repair), \
+             mock.patch.object(pipeline, "require_verified_female_narration") as narration_gate:
             res = pipeline.upload_only(item_id=item["id"], state=state)
 
+        narration_gate.assert_called_once_with(item, video_file)
         self.assertEqual(res, 0)
         self.assertEqual(item["youtube_id"], "new-yt-id")
         self.assertTrue(item["uploaded"])
