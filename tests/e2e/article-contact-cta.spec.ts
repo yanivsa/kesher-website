@@ -40,3 +40,24 @@ test('search pilot preserves original visible title, canonical and source while 
   await expect(page.getByRole('region', { name: 'פנייה לשירה סהרוני' })).toHaveAttribute('data-analytics-location', 'article_bottom');
   await expect(page.locator('[data-analytics-location="article_sidebar"]')).toBeVisible();
 });
+
+test('pacifier and couple-closeness navigation links are reciprocal and unique', async ({ page }) => {
+  const routes: Record<string, string[]> = {
+    'pacifier-weaning': ['toddler-bed-transition', 'bedtime-battles-emotional-regulation'],
+    'toddler-bed-transition': ['pacifier-weaning'],
+    'bedtime-battles-emotional-regulation': ['pacifier-weaning'],
+    '20-second-hug-relationship-stress': ['couples-communication-distance', 'exhausted-couple-communication'],
+    'couples-communication-distance': ['20-second-hug-relationship-stress'],
+    'exhausted-couple-communication': ['20-second-hug-relationship-stress'],
+  };
+  for (const [slug, targets] of Object.entries(routes)) {
+    const response = await page.goto('/blog/' + slug);
+    expect(response?.ok()).toBeTruthy();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kesher.saharoni.com/blog/' + slug);
+    const region = page.getByRole('region', { name: 'מאמרים נוספים בנושא' });
+    for (const target of targets) {
+      await expect(region.locator('a[href="/blog/' + target + '"]')).toHaveCount(1);
+    }
+    await expect(region.locator('a[href="/blog/' + slug + '"]')).toHaveCount(0);
+  }
+});
