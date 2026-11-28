@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { ROOT, STATIC_ROUTES, isPublishable, blogRoute, wordCount, headingCount, stripHtml } = require('./content-policy.cjs');
 const { loadPosts } = require('./load-posts.cjs');
+const { validateArticleLinks } = require('./validate-article-links.cjs');
 
 const posts = loadPosts();
 const published = posts.filter(isPublishable);
@@ -10,7 +11,7 @@ const published = posts.filter(isPublishable);
 // A valid deploy must never silently exclude a newly merged entry from routes.
 const recentCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/postsRecent.json'), 'utf8'));
 const postSummaries = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/postSummaries.json'), 'utf8'));
-const errors = [];
+const errors = validateArticleLinks(published, fs.readFileSync(path.join(ROOT, 'public/_redirects'), 'utf8'));
 for (const post of recentCatalog) {
   if (!isPublishable(post)) {
     errors.push(`Unpublishable recent article excluded from prerender and sitemap: ${post.id}. Require >=500 words and >=5 h3 headings.`);
