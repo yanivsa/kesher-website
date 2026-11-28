@@ -381,6 +381,58 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(saved["release_reason"], "fresh_generation_budget_exhausted")
         self.assertEqual(reconcile.unresolved_items(pipeline.load_state()), [])
 
+    def test_exact_overview_recovery_records_third_voice_hold_and_never_restarts(self) -> None:
+        today = post("today")
+        self.write_posts([today])
+        source = pipeline.source_metadata(today)
+        rejected = pipeline.new_item(source)
+        rejected.update(type="video_overview", status="rejected",
+                        technical_verified=False, fresh_generation_attempt=3,
+                        technical_retry_count=2, failure_signature="wrong_narrator_gender",
+                        task_id="third-native-overview")
+        pipeline.save_state({"version": 1, "items": [rejected]})
+        with mock.patch.dict(os.environ, {"KESHER_MEDIA_MODE": "video_overview",
+                                         "TARGET_CONTENT_SHA256": source["content_sha256"],
+                                         "TARGET_ITEM_ID": rejected["id"],
+                                         "KESHER_RECOVERY_MODE": "true"}):
+            self.assertEqual(reconcile.prepare_generation("today"), 0)
+        with mock.patch.dict(os.environ, {"KESHER_MEDIA_MODE": "video_overview",
+                                         "TARGET_CONTENT_SHA256": source["content_sha256"],
+                                         "TARGET_ITEM_ID": ""}):
+            with mock.patch.object(reconcile, "workflow_output") as output:
+                self.assertEqual(reconcile.prepare_generation("today"), 0)
+                output.assert_any_call("skip_generation", "true")
+        rows = pipeline.load_state()["items"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["fresh_generation_attempt"], 3)
+        self.assertEqual(rows[0]["task_id"], "third-native-overview")
+        self.assertFalse(rows[0]["upload_eligible"])
+        self.assertEqual(rows[0]["quality_status"], "QUALITY_HOLD")
+        self.assertEqual(rows[0]["release_reason"], "female_narration_attempts_exhausted_no_upload")
+
+    def test_exact_overview_uncertain_pitch_holds_without_new_task(self) -> None:
+        today = post("today")
+        self.write_posts([today])
+        source = pipeline.source_metadata(today)
+        rejected = pipeline.new_item(source)
+        rejected.update(type="video_overview", status="rejected",
+                        technical_verified=False, fresh_generation_attempt=1,
+                        task_id="original-native-overview",
+                        review_notes={"technical": "Voice pitch analysis inconclusive"})
+        pipeline.save_state({"version": 1, "items": [rejected]})
+        with mock.patch.dict(os.environ, {"KESHER_MEDIA_MODE": "video_overview",
+                                         "TARGET_CONTENT_SHA256": source["content_sha256"],
+                                         "TARGET_ITEM_ID": rejected["id"],
+                                         "KESHER_RECOVERY_MODE": "true"}):
+            self.assertEqual(reconcile.prepare_generation("today"), 0)
+        rows = pipeline.load_state()["items"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["fresh_generation_attempt"], 1)
+        self.assertEqual(rows[0]["task_id"], "original-native-overview")
+        self.assertFalse(rows[0]["upload_eligible"])
+        self.assertEqual(rows[0]["quality_status"], "QUALITY_HOLD")
+        self.assertEqual(rows[0]["narration_qa_status"], "QA_PENDING")
+
     def test_targeted_short_never_restarts_exhausted_voice_budget(self) -> None:
         today = post("today")
         self.write_posts([today])
