@@ -426,16 +426,33 @@ def prepare_generation(target_slug: str = "") -> int:
             item = exact[0]
             _reconcile_item_technical_rejection(state, item)
 
-            is_voice_retry = (
-                not is_recovery_mode()
-                and item.get("status") == "rejected"
+            technical_note = str((item.get("review_notes") or {}).get("technical", ""))
+            voice_rejected = (
+                item.get("status") == "rejected"
                 and item.get("technical_verified") is not True
                 and (
                     item.get("failure_signature") == "wrong_narrator_gender"
-                    or any(marker in str((item.get("review_notes") or {}).get("technical", "")) for marker in ("Detected male voice", "Suspected male voice", "Voice pitch analysis inconclusive"))
+                    or any(marker in technical_note for marker in ("Detected male voice", "Suspected male voice", "Voice pitch analysis inconclusive"))
                 )
-                and int(item.get("fresh_generation_attempt") or 1) < 3
             )
+            if voice_rejected:
+                attempt = item.get("fresh_generation_attempt", 1)
+                if type(attempt) is not int or attempt < 1:
+                    raise pipeline.PipelineError("FRESH_GENERATION_ATTEMPT_INVALID")
+                uncertain = "Voice pitch analysis inconclusive" in technical_note
+                if uncertain or attempt >= 3:
+                    item["upload_eligible"] = False
+                    item["quality_status"] = "QUALITY_HOLD"
+                    if uncertain:
+                        item["narration_qa_status"] = "QA_PENDING"
+                        item["updated_at"] = pipeline.utc_now()
+                    else:
+                        _mark_released(item, "female_narration_attempts_exhausted_no_upload")
+                    pipeline.save_state(state)
+                    export_target(item)
+                    workflow_output("skip_generation", "true")
+                    return 0
+            is_voice_retry = voice_rejected and not is_recovery_mode()
             if is_voice_retry:
                 replacement = retry_technical_rejection(state, item)
                 pipeline.save_state(state)
@@ -512,6 +529,14 @@ def prepare_generation(target_slug: str = "") -> int:
                 "VIDEO_RECONCILED_GENERATION "
                 f"slug={target_slug} backlog_resume=yes status={item.get('status')}"
             )
+            return 0
+        # Match the Short's consumed-budget guard: repeated slug-only recovery
+        # must not reset an exhausted exact Overview lineage.
+        if any(row.get("status") == RELEASED_STATUS or
+               int(row.get("fresh_generation_attempt") or 0) >= 3
+               for row in same_source):
+            workflow_output("skip_generation", "true")
+            print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug}")
             return 0
         workflow_output("skip_generation", "false")
         print(
