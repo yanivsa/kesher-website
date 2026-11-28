@@ -2776,7 +2776,7 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--report-json", action="store_true")
     parser.add_argument("--slug")
     parser.add_argument("--item-id")
-    parser.add_argument("--operation", choices=("full", "generate", "recovery", "upload", "rebuild", "preflight"))
+    parser.add_argument("--operation", choices=("full", "generate", "recovery", "upload", "rebuild", "preflight", "replace-defective"))
     parser.add_argument("--max-wait-seconds", type=int, default=3600)
     parser.add_argument("--require-israel-hour", type=int, choices=range(24))
     parser.add_argument("--visual-status", choices=sorted(ALLOWED_REVIEW))

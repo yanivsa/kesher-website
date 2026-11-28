@@ -682,7 +682,7 @@ jobs:
 
       - name: Prepare technically verified upload
         id: prepare_upload
-        if: ${{ !cancelled() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
+        if: ${{ !cancelled() && !failed() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
         env:
           KESHER_REQUESTED_TARGET_SLUG: ${{ inputs.target_slug }}
           KESHER_REQUESTED_TARGET_CONTENT_SHA256: ${{ inputs.target_content_sha256 }}
