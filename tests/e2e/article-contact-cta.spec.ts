@@ -24,3 +24,19 @@ test.describe('Article contact CTA', () => {
     await expect(cta).toContainText('הקשר');
   });
 });
+
+
+test('search pilot preserves original visible title, canonical and source while adding relevant navigation', async ({ page }) => {
+  await page.goto('/blog/nighttime-potty-training');
+  await expect(page.locator('h1')).toHaveText('גמילה מחיתולים בלילה: מתי לנסות ואיך להגיב לתאונות?');
+  await expect(page).toHaveTitle(/גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /גמילת לילה שונה מגמילה ביום/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kesher.saharoni.com/blog/nighttime-potty-training');
+  const links = page.getByRole('region', { name: 'מאמרים נוספים בנושא' });
+  for (const slug of ['potty-training-toddlers', 'potty-training-regression', 'potty-training-age-4']) {
+    await expect(links.locator('a[href="/blog/' + slug + '"]')).toHaveCount(1);
+  }
+  await expect(page.locator('[data-kesher-article-body]')).not.toContainText('להעמקה בנושא');
+  await expect(page.getByRole('region', { name: 'פנייה לשירה סהרוני' })).toHaveAttribute('data-analytics-location', 'article_bottom');
+  await expect(page.locator('[data-analytics-location="article_sidebar"]')).toBeVisible();
+});
