@@ -240,10 +240,14 @@ def run_media(context: WorkerContext, *, encryption_key: str = '', phase: str = 
         engine.validate_and_manifest(state, item, raw)
     if item.get('technical_verified') is not True or item.get('status') == 'rejected':
         final = _file(core.STATE_DIR, item.get('final_mp4'))
-        if final and final.is_file() and not core.validate_female_voice(final, item)[0]:
-            item['generation_rejection'] = {'reason': 'voice', 'attempt': attempt,
-                                           'raw_sha256': item['raw_sha256'], 'artifact_id': item['artifact_id']}
-            state.persist()
+        if final and final.is_file():
+            female_ok, pitch_hz, _ = core.validate_female_voice(final, item)
+            # Inconclusive pitch is not a confirmed wrong-voice rejection.
+            # Do not convert another technical defect into a fresh voice attempt.
+            if not female_ok and pitch_hz is not None:
+                item['generation_rejection'] = {'reason': 'voice', 'attempt': attempt,
+                                               'raw_sha256': item['raw_sha256'], 'artifact_id': item['artifact_id']}
+                state.persist()
         raise StateInvalid('TECHNICAL_REJECTION: output did not satisfy the publication gate')
 
     if target.kind == 'short':
