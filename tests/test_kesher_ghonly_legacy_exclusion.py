@@ -1,9 +1,12 @@
 """Fail-closed regression: no old mutator may cross an activated GH-only owner."""
 from __future__ import annotations
 import base64
+import os
 import unittest
 from pathlib import Path
+from unittest import mock
 
+from scripts.kesher_runtime import bridge_admission
 from scripts.kesher_runtime.github_only_legacy_exclusion import (
     require_legacy_bridge_not_superseded,
 )
@@ -70,6 +73,52 @@ class GHOnlyLegacyExclusionTests(unittest.TestCase):
             setattr(github, flag, True)
             with self.subTest(flag=flag), self.assertRaises(StateInvalid):
                 require_legacy_bridge_not_superseded(github)
+
+    def test_bridge_entry_refuses_unproven_owner_without_gateway(self):
+        # A live ledger at an older reviewed main, even without an activation
+        # receipt or pending command, is not evidence that legacy may execute.
+        live = FakeGitHub("PROTECTED_VERIFIED")
+        live.record.update(protected_live=None, reviewed_main_sha="c" * 40)
+        missing = FakeGitHub()
+        missing.missing = True
+        corrupted = FakeGitHub()
+        corrupted.bad_blob = True
+        cases = (live, missing, corrupted, FakeGitHub("unknown"),
+                 FakeGitHub(commands={"unreconciled": {}}))
+        worker_paths = (".github/workflows/kesher-article-image.yml",
+                        ".github/workflows/auto-merge-article-prs.yml")
+        invocations = [(path, "workflow_dispatch", []) for path in worker_paths]
+        invocations += [(bridge_admission.PRE_CUTOVER_CONTROLLER_WORKFLOW,
+                         "schedule", ["--controller"]),
+                        (".github/workflows/kesher-targeted-media-recovery-dispatch.yml",
+                         "push", ["--dispatcher"])]
+        for gateway in ({}, {"KESHER_CUTOVER_GATEWAY_URL": "https://example.invalid"}):
+            for path, event, args in invocations:
+                env = {"GITHUB_REPOSITORY": bridge_admission.REPOSITORY,
+                       "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": event,
+                       "GITHUB_WORKFLOW_REF": f"{bridge_admission.REPOSITORY}/{path}@refs/heads/main",
+                       "KESHER_PRE_CUTOVER_DAILY_AUTHORITY": "true", **gateway}
+                for github in cases:
+                    with self.subTest(path=path, gateway=bool(gateway),
+                                      activation=github.record["activation"], missing=github.missing,
+                                      bad_blob=github.bad_blob), mock.patch.dict(os.environ, env, clear=True), \
+                            mock.patch.object(bridge_admission, "GitHub", return_value=github), \
+                            mock.patch.object(bridge_admission, "GitHubHandover") as handover:
+                        handover.return_value.read_snapshot.return_value.state = {"schema_version": 5}
+                        self.assertEqual(bridge_admission.main(args), 1)
+                        handover.assert_not_called()
+
+    def test_bridge_entry_still_admits_prepared_empty_ledger_and_schema5(self):
+        path = ".github/workflows/kesher-article-image.yml"
+        env = {"GITHUB_REPOSITORY": bridge_admission.REPOSITORY,
+               "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "workflow_dispatch",
+               "GITHUB_WORKFLOW_REF": f"{bridge_admission.REPOSITORY}/{path}@refs/heads/main"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(bridge_admission, "GitHub", return_value=FakeGitHub()), \
+                mock.patch.object(bridge_admission, "GitHubHandover") as handover:
+            handover.return_value.read_snapshot.return_value.state = {"schema_version": 5}
+            self.assertEqual(bridge_admission.main([]), 0)
+            handover.return_value.read_snapshot.assert_called_once()
 
     def test_existing_worker_admission_calls_exclusion_first(self):
         source = (ROOT / "scripts/kesher_runtime/bridge_admission.py").read_text()
