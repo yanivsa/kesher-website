@@ -1,0 +1,83 @@
+from __future__ import annotations
+
+import importlib.util
+import unittest
+from pathlib import Path
+
+from scripts import ci_candidate_article_word_limit as gate
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def candidate(slug: str, count: int, *, date: str = "2026-11-29", managed: bool = True) -> dict:
+    return dict(slug=slug, id=slug, date=date, controllerManaged=managed,
+                content="<p>" + " ".join(["דוגמה"] * count) + "</p>")
+
+
+class CandidateArticleWordLimitTests(unittest.TestCase):
+    def test_new_article_accepts_exact_contract_endpoints(self):
+        for count in (700, 1100):
+            with self.subTest(count=count):
+                checked, errors = gate.validate_candidates([], [candidate("new-article", count)])
+                self.assertEqual((checked, errors), (1, []))
+
+    def test_rejects_new_article_one_word_above_and_below(self):
+        for count in (699, 1101):
+            with self.subTest(count=count):
+                checked, errors = gate.validate_candidates([], [candidate("new-article", count)])
+                self.assertEqual(checked, 1)
+                self.assertIn(f"{count} words", errors[0])
+
+    def test_historical_main_and_nonmanaged_posts_do_not_block_new_article(self):
+        prior = candidate("existing-short", 567, date="2026-11-28")
+        prior2 = candidate("old-short", 300, date="2025-10-01")
+        legacy = candidate("legacy-unmanaged", 250, managed=False)
+        checked, errors = gate.validate_candidates(
+            [prior, prior2], [prior, prior2, legacy, candidate("new-compliant", 950)])
+        self.assertEqual((checked, errors), (1, []))
+
+    def test_edited_content_fails_but_metadata_only_edits_do_not(self):
+        base = candidate("prior", 990)
+        new = candidate("prior", 1102)
+        self.assertEqual(gate.validate_candidates([base], [new])[0], 1)
+        self.assertIn("1102 words", gate.validate_candidates([base], [new])[1][0])
+        metadata = dict(base, imageAlt="new photo description")
+        self.assertEqual(gate.validate_candidates([base], [metadata]), (0, []))
+
+    def test_checks_all_new_articles_not_just_latest_slot(self):
+        rows = [candidate("one", 901, date="2026-11-28"),
+                candidate("two", 1101, date="2026-11-29")]
+        checked, errors = gate.validate_candidates([], rows)
+        self.assertEqual(checked, 2)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("two", errors[0])
+
+    def test_duplicate_identity_rejected(self):
+        with self.assertRaisesRegex(ValueError, "DUPLICATED"):
+            gate.validate_candidates([], [candidate("same", 800), candidate("same", 850)])
+
+    def test_invalid_new_article_body_fails_closed(self):
+        invalid = dict(candidate("invalid", 800), content=None)
+        checked, errors = gate.validate_candidates([], [invalid])
+        self.assertEqual(checked, 1)
+        self.assertIn("must be an HTML string", errors[0])
+
+    def test_word_count_matches_protected_article_validator(self):
+        spec = importlib.util.spec_from_file_location(
+            "kesher_protected_article_validator",
+            ROOT / ".github/scripts/validate-article-pr.py")
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for html in ("<p>שלום &amp; עולם</p>", "<h3>דוגמה</h3><p>טקסט  שני</p>", ""):
+            self.assertEqual(gate.protected_word_count(html), module.word_count(html))
+
+    def test_bad_sha_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, "INVALID_GIT_SHA"):
+            gate.read_posts_at("not-a-sha")
+
+
+if __name__ == "__main__":
+    unittest.main()
