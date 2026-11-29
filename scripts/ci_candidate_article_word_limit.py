@@ -2,8 +2,9 @@
 """Fail CI on newly staged article prose outside the protected word contract.
 
 The production catalogue contains historical articles shorter than the current
-700–1100-word contract. Inspect only new/edited controller-managed articles in
-the PR's exact head relative to its exact base, rather than rejecting main.
+700–1100-word contract. Inspect all new articles and content edits to existing
+controller-managed articles in the PR's exact head relative to its exact base,
+rather than rejecting unchanged historical content on main.
 """
 
 from __future__ import annotations
