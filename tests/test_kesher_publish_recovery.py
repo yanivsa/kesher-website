@@ -73,6 +73,31 @@ class RecoveryTest(unittest.TestCase):
         daily = dict(run(), event='workflow_dispatch', display_title='Kesher Publish (daily) - '+SLOT, conclusion='cancelled', actor={'login':'owner'})
         self.assertIsNone(r.unstarted_receipt(daily, {'total_count':0, 'jobs':[]}, lambda _:None))
 
+    def test_daily_candidate_guard_excludes_only_exact_custom_stage_receipt(self):
+        branch = f'content/kesher-{SLUG}-{SHA[:12]}'
+        pr = {'number': 123, 'head': {'ref': branch},
+              'body': f'Publication slot: `{SLOT}`\nSource slug: `{SLUG}`\nNotebookLM source SHA256: `{SHA}`'}
+        root = dict(run(), conclusion='success')
+        staged = receipt(pr_number=123, stage_only=True,
+                         status='candidate_pr_pending_ci_and_authority')
+        classify = lambda data, runs=None: r.daily_candidate_blockers(
+            [pr], [root] if runs is None else runs, lambda item: data,
+            slot=SLOT, now=NOW)
+        self.assertEqual(classify(staged), [])
+        for changes in ({'action':'daily'}, {'stage_only':False},
+                        {'dry_run':True}, {'contract_complete':True},
+                        {'request_issue':'43'}, {'request_root':'11'},
+                        {'source_sha256':'b'*64}, {'slot':'2026-11-24'},
+                        {'pr_number':124}, {'recovery_attempt':1}):
+            self.assertEqual(classify(dict(staged, **changes)), [pr], changes)
+        self.assertEqual(classify(None), [pr])
+        self.assertEqual(classify(staged, []), [pr])
+        self.assertEqual(classify(staged, [dict(root, conclusion='failure')]), [pr])
+        self.assertEqual(classify(staged, [dict(root, updated_at='2026-11-20T19:00:00Z')]), [pr])
+        self.assertEqual(r.daily_candidate_blockers([pr], [root, dict(root,id=11)],
+            lambda item: staged if item['id']==10 else dict(staged,action='daily'),
+            slot=SLOT, now=NOW), [pr])
+
     def test_missing_receipt_cannot_report_success(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d)/'missing.json'
