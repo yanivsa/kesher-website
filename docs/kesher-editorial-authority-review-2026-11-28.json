@@ -6,7 +6,8 @@
     "editorial_gate": "Deterministic read-only checks; fixed Node command reads trusted catalog, no shell or caller-supplied command. Existing canonical primary keyword and image/merge admission remain.",
     "dependencies": "Pin new editorial quality, primary keyword, daily intake and catalog loader dependencies where called; exact existing changed files only.",
     "length": "Daily 1000–1100 words matches existing protected PR maximum; no weakening.",
-    "tests": "Seven isolated editorial tests passed; custom topic fail-closed regression passed. Broader local test run timed out; require exact GitHub CI."
+    "tests": "Seven isolated editorial tests passed; custom topic fail-closed regression passed. Broader local test run timed out; require exact GitHub CI.",
+    "daily_candidate_guard": "2026-11-29 candidate-only review of exact recovery diff at 7c46ba2: read-only classification of successful custom staged IssueOps receipts, exact root/slot/PR/slug/source binding; unknown or conflicting candidates block; active publisher/child, occupied-slot, daily_seen and bounded recovery gates remain. No new token, permission, dispatch target or runtime authority. Existing CI 46228877720 reported exactly these two stale leaves; update candidate leaves only, independent review and full CI still required."
   },
   "changes": [
     {
@@ -194,6 +195,18 @@
       "path": "scripts/load-posts.cjs",
       "old": null,
       "new": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b"
+    },
+    {
+      "workflow": ".github/workflows/kesher-content-controller.yml",
+      "path": "scripts/kesher_publish_recovery.py",
+      "old": "355036a7ca779a2ae9d5719078adf1467ae517125c3c97982630dbaa4486e6d2",
+      "new": "2a1b5542f43205d6287401aadefbde8bc6d8b3052c86160e6f3f40da9bcf3c37"
+    },
+    {
+      "workflow": ".github/workflows/kesher-publish-request.yml",
+      "path": "scripts/kesher_publish_recovery.py",
+      "old": "355036a7ca779a2ae9d5719078adf1467ae517125c3c97982630dbaa4486e6d2",
+      "new": "2a1b5542f43205d6287401aadefbde8bc6d8b3052c86160e6f3f40da9bcf3c37"
     }
   ]
 }
