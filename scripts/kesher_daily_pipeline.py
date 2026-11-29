@@ -1241,31 +1241,42 @@ def validate_female_voice(
 ) -> tuple[bool, float | None, str]:
     pitch = estimate_voice_pitch(media_path)
     if pitch is None:
-        return True, None, "Voice pitch analysis inconclusive (insufficient voiced segments)"
+        return False, None, "Voice pitch analysis inconclusive; female Hebrew narration not verified"
     if pitch < FEMALE_PITCH_MIN_HZ:
-        try:
-            contract = json.loads(PRODUCTION_CONTRACT_FILE.read_text(encoding="utf-8"))
-            policy = contract["video"]["voice_policy"]
-            attempt = max(1, int((item or {}).get("fresh_generation_attempt") or 1))
-            female_attempts = int(policy["female_attempts_before_fallback"])
-            allow_fallback = (
-                policy["fallback_voice_after_failed_female_attempts"] == "male"
-                and policy["accept_male_on_final_female_attempt"] is True
-                and attempt >= female_attempts
-            )
-        except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-            raise PipelineError(
-                f"Voice fallback policy is unreadable: {type(exc).__name__}"
-            ) from exc
-        if allow_fallback:
-            return (
-                True,
-                pitch,
-                f"Male voice fallback accepted on attempt {attempt} after "
-                f"{female_attempts - 1} rejected female-voice attempts",
-            )
-        return False, pitch, f"Detected male voice pitch ({pitch:.1f} Hz < {FEMALE_PITCH_MIN_HZ:.0f} Hz threshold); Israeli female voice required"
-    return True, pitch, f"Female voice pitch verified ({pitch:.1f} Hz)"
+        return False, pitch, f"Suspected male voice: pitch {pitch:.1f} Hz below {FEMALE_PITCH_MIN_HZ:.0f} Hz screening threshold; Israeli female voice required"
+    return True, pitch, f"Voice pitch screening passed ({pitch:.1f} Hz); full audio review still required"
+
+
+def require_verified_female_narration(item: dict[str, Any], media_path: Path) -> None:
+    """Check the exact reviewed approval file from the protected checkout.
+
+    No mutable state flag, pitch estimate or transcript can substitute for a
+    full audio review. Reuse the canonical media-quality approval verifier.
+    """
+    from scripts.kesher_runtime.media_worker import require_owner_media_quality
+    from scripts.kesher_runtime.state import StateInvalid
+
+    kind = "short" if item.get("type") == "article_short" else "overview"
+    try:
+        approval = require_owner_media_quality(item, kind)
+    except StateInvalid as exc:
+        raise PipelineError(f"FEMALE_NARRATION_QA_PENDING: {exc}") from exc
+    review = approval.get("narration") if isinstance(approval, dict) else None
+    digest = sha256_file(media_path)
+    if (
+        not isinstance(review, dict)
+        or review.get("status") != "approved"
+        or review.get("female_only") is not True
+        or review.get("language") != "he-IL"
+        or review.get("full_audio_reviewed") is not True
+        or not str(item.get("task_id") or "").strip()
+        or review.get("task_id") != item.get("task_id")
+        or approval.get("final_sha256") != digest
+        or item.get("final_sha256") != digest
+        or item.get("final_attempt_fallback") is True
+        or item.get("voice_gate_waived_after_attempt")
+    ):
+        raise PipelineError("FEMALE_NARRATION_QA_PENDING: exact full-audio female Hebrew review required")
 
 
 def _render_context():
@@ -1507,11 +1518,15 @@ def validate_and_manifest(state: dict[str, Any], item: dict[str, Any], raw_path:
             f"יחס התמונה {media['width']}x{media['height']} אינו יחס אופקי טבעי 16:9"
         )
     female_ok, pitch_hz, pitch_msg = validate_female_voice(final_path, item)
-    if not female_ok:
+    item["narration_screening"] = {"passed": female_ok, "pitch_hz": pitch_hz, "message": pitch_msg}
+    item["narration_qa_status"] = "QA_PENDING"
+    if not female_ok and pitch_hz is not None:
         item["failure_signature"] = "wrong_narrator_gender"
         item["failure_fingerprint"] = voice_failure_fingerprint(item)
         technical_failures.append(pitch_msg)
     else:
+        # Inconclusive screening is not proof of a wrong narrator.
+        # Preserve the exact candidate for full-audio QA, which still gates every upload.
         item.pop("failure_signature", None)
         item.pop("failure_fingerprint", None)
     metadata = apply_enhancement_media_credits(item)
@@ -1906,7 +1921,7 @@ def durable_media_restore_required(
     The lightweight state is sufficient for provider polling and fresh technical
     retries. Local MP4/evidence bytes are required only when the next legal step
     consumes those bytes directly (render/review/upload), plus the explicit final
-    wrong-voice fallback which revalidates the third provider artifact in place.
+    no fallback may waive a voice rejection.
     """
     op = (operation or os.environ.get("OPERATION") or "").strip().lower()
     if op in {"upload", "rebuild"}:
@@ -1942,37 +1957,6 @@ def durable_media_restore_required(
            for row in candidates):
         return True
 
-    try:
-        contract = json.loads(PRODUCTION_CONTRACT_FILE.read_text(encoding="utf-8"))
-        voice_policy = contract["video"]["voice_policy"]
-        female_attempts = int(voice_policy["female_attempts_before_fallback"])
-        final_male_fallback = (
-            voice_policy["fallback_voice_after_failed_female_attempts"] == "male"
-            and voice_policy["accept_male_on_final_female_attempt"] is True
-        )
-    except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-        raise PipelineError(f"Voice fallback policy is unreadable: {type(exc).__name__}") from exc
-
-    if final_male_fallback:
-        for row in candidates:
-            technical_note = str((row.get("review_notes") or {}).get("technical") or "")
-            wrong_voice = (
-                row.get("failure_signature") == "wrong_narrator_gender"
-                or "Detected male voice" in technical_note
-            )
-            try:
-                attempt = int(row.get("fresh_generation_attempt") or 1)
-            except (TypeError, ValueError):
-                attempt = 1
-            if (
-                row.get("status") == "rejected"
-                and row.get("technical_verified") is not True
-                and wrong_voice
-                and attempt >= female_attempts
-                and bool(str(row.get("raw_mp4") or "").strip())
-                and bool(str(row.get("task_id") or "").strip())
-            ):
-                return True
 
     return False
 
@@ -2081,6 +2065,27 @@ def verify_authenticated_channel(token: str) -> None:
     ids = [row.get("id") for row in payload.get("items", [])]
     if ids != [YOUTUBE_CHANNEL_ID]:
         raise PipelineError("Authenticated YouTube channel does not match the Kesher channel")
+
+
+def update_youtube_privacy(video_id: str, privacy_status: str = "unlisted") -> dict[str, Any]:
+    token = youtube_access_token()
+    verify_authenticated_channel(token)
+    response = requests.put(
+        "https://www.googleapis.com/youtube/v3/videos",
+        params={"part": "status"},
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={
+            "id": video_id,
+            "status": {
+                "privacyStatus": privacy_status
+            }
+        },
+        timeout=30,
+    )
+    if response.status_code != 200:
+        raise PipelineError(f"Failed to update YouTube video privacy for {video_id}: HTTP {response.status_code} {response.text}")
+    print(f"YOUTUBE_VIDEO_PRIVACY_UPDATED id={video_id} privacy={privacy_status}")
+    return response.json()
 
 
 def start_resumable_upload(state: dict[str, Any], item: dict[str, Any], token: str, video_path: Path) -> str:
@@ -2509,6 +2514,7 @@ def verify_single_upload_authority(
     uploaded = [
         row for row in items
         if row.get("uploaded") is True and bool(str(row.get("youtube_id") or "").strip())
+        and row.get("status") != "superseded" and row.get("upload_eligible") is not False
     ]
     if len(uploaded) > 1:
         raise PipelineError(
@@ -2687,6 +2693,7 @@ def upload_only(slug: str | None = None, item_id: str | None = None, *, state: d
     verify_authenticated_channel(token)
     session_uri = item.get("upload_session_uri")
     if not session_uri:
+        require_verified_female_narration(item, video_path)
         session_uri = start_resumable_upload(state, item, token, video_path)
         offset = 0
         video_id = None
@@ -2694,6 +2701,17 @@ def upload_only(slug: str | None = None, item_id: str | None = None, *, state: d
         resumed = resume_upload_status(session_uri, token, video_path.stat().st_size)
         offset = resumed["offset"]
         video_id = resumed["video_id"]
+        if video_id is None:
+            require_verified_female_narration(item, video_path)
+        else:
+            # A completed remote upload is a receipt, not permission to upload again.
+            # Preserve the ID while leaving unverified narration pending review.
+            try:
+                require_verified_female_narration(item, video_path)
+            except PipelineError as exc:
+                if not str(exc).startswith("FEMALE_NARRATION_QA_PENDING:"):
+                    raise
+                item["narration_qa_status"] = "QA_PENDING"
     if video_id is None:
         from scripts.kesher_runtime.media_state import CanonicalMediaState
 
@@ -2758,7 +2776,7 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--report-json", action="store_true")
     parser.add_argument("--slug")
     parser.add_argument("--item-id")
-    parser.add_argument("--operation", choices=("full", "generate", "recovery", "upload", "rebuild", "preflight"))
+    parser.add_argument("--operation", choices=("full", "generate", "recovery", "upload", "rebuild", "preflight", "replace-defective"))
     parser.add_argument("--max-wait-seconds", type=int, default=3600)
     parser.add_argument("--require-israel-hour", type=int, choices=range(24))
     parser.add_argument("--visual-status", choices=sorted(ALLOWED_REVIEW))

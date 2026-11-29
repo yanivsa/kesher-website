@@ -5,6 +5,7 @@ import { FiCalendar } from 'react-icons/fi';
 import DOMPurify from 'dompurify';
 import posts from '../../data/publishedPosts';
 import articleVideos from '../../data/articleVideos.json';
+import articleSearchPresentation from '../../data/articleSearchPresentation.json';
 import ArticleVideoCard from '../../components/ArticleVideoCard/ArticleVideoCard';
 import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
@@ -154,7 +155,10 @@ const BlogPost: React.FC = () => {
   const configuredRelatedPostIds = 'relatedPostIds' in post && Array.isArray(post.relatedPostIds)
     ? post.relatedPostIds.filter((relatedId): relatedId is string => typeof relatedId === 'string')
     : [];
+  // Related navigation is presentation-only. Metadata must match the verified article source.
+  const searchPresentation = (articleSearchPresentation as Record<string, { related?: string[] }>)[post.id];
   const relatedPostIds = Array.from(new Set([
+    ...(searchPresentation?.related ?? []),
     ...configuredRelatedPostIds,
     ...(isGiftedArticle && post.id !== giftedPillarId ? [giftedPillarId] : []),
   ])).filter((relatedId) => relatedId !== post.id);
@@ -314,7 +318,7 @@ const BlogPost: React.FC = () => {
               </div>
             </div>
           )}
-          <div className={styles.ctaCard}>
+          <div className={styles.ctaCard} data-analytics-location="article_sidebar">
             <h3>צריכים עזרה עם הנושא הזה?</h3>
             <p>{isCoordinationArticle ? 'לפני תחילת תיאום הורי נבדוק התאמה, בטיחות ומסגרת מתאימה.' : 'אני כאן כדי ללוות אתכם בתהליך אישי ומותאם לכם.'}</p>
             {relatedService && (
@@ -325,7 +329,7 @@ const BlogPost: React.FC = () => {
         </aside>
       </div>
       <div className={`container ${styles.finalCtaContainer}`}>
-        <section className={styles.articleContactCta} aria-label="פנייה לשירה סהרוני">
+        <section className={styles.articleContactCta} aria-label="פנייה לשירה סהרוני" data-analytics-location="article_bottom">
           <h3>זה פוגש משהו שקורה אצלכם?</h3>
           <p>{ctaCopy}</p>
           <div className={styles.contactActions}>
