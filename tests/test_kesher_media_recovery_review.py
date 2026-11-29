@@ -97,3 +97,46 @@ class RecoveryTests(unittest.TestCase):
     def test_wrong_source_no_recovery(self,_):
         self.long['source']['content_sha256']='b'*64
         self.assertIn('NO_EXACT_ITEM',self.run_plan()['rows'][0]['long_holds'])
+
+
+class ExactReadbackTests(unittest.TestCase):
+    def client(self, records, channel=CHANNEL):
+        from unittest.mock import Mock
+        y = Mock()
+        y.channels.return_value.list.return_value.execute.return_value = {
+            'items': [{'id': channel}]}
+        def query(**kw):
+            q = Mock()
+            q.execute.return_value = {'items': [records[k] for k in kw['id'].split(',') if k in records]}
+            return q
+        y.videos.return_value.list.side_effect = query
+        return y
+
+    def test_exact_readback_batches_and_redacts_unused_fields(self):
+        from scripts.kesher_media_recovery_review import fetch_exact_youtube_readback
+        ids = [f'{i:011d}' for i in range(63)]
+        records = {i: {**live(i), 'unused': 'do not retain'} for i in ids}
+        client = self.client(records)
+        self.assertEqual(fetch_exact_youtube_readback(client, ids), {i: live(i) for i in ids})
+        self.assertEqual(client.videos.return_value.list.call_count, 2)
+        client.videos.return_value.insert.assert_not_called()
+        client.videos.return_value.update.assert_not_called()
+
+    def test_wrong_account_never_queries_video(self):
+        from scripts.kesher_media_recovery_review import fetch_exact_youtube_readback
+        client = self.client({}, channel='wrong')
+        with self.assertRaisesRegex(ValueError, 'WRONG_AUTHENTICATED'):
+            fetch_exact_youtube_readback(client, ['ABCDEFGHIJK'])
+        client.videos.assert_not_called()
+
+    def test_missing_id_is_hold(self):
+        from scripts.kesher_media_recovery_review import fetch_exact_youtube_readback
+        with self.assertRaisesRegex(ValueError, 'INCOMPLETE_EXACT_YOUTUBE_READBACK'):
+            fetch_exact_youtube_readback(self.client({}), ['ABCDEFGHIJK'])
+
+    def test_foreign_record_rejected(self):
+        from scripts.kesher_media_recovery_review import fetch_exact_youtube_readback
+        r = live('ABCDEFGHIJK')
+        r['snippet']['channelId'] = 'wrong'
+        with self.assertRaisesRegex(ValueError, 'IDENTITY_MISMATCH'):
+            fetch_exact_youtube_readback(self.client({'ABCDEFGHIJK': r}), ['ABCDEFGHIJK'])

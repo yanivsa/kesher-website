@@ -19,6 +19,54 @@ VIDEO_ID = re.compile(r'[A-Za-z0-9_-]{11}')
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 
 
+def fetch_exact_youtube_readback(youtube, video_ids):
+    """Read-only adapter for an already authorized authenticated client.
+
+    Never opens credentials, uploads, changes metadata, or grants authority.
+    The caller must use the approved invocation and retain trusted run evidence.
+    A missing/foreign/duplicate record is a hard hold, not permission to create.
+    """
+    ids = list(video_ids)
+    if (not ids or len(ids) > 500 or len(ids) != len(set(ids))
+            or any(not isinstance(v, str) or not VIDEO_ID.fullmatch(v) for v in ids)):
+        raise ValueError('INVALID_EXACT_YOUTUBE_ID_SET')
+    account = youtube.channels().list(part='id', mine=True).execute()
+    rows = account.get('items') if isinstance(account, dict) else None
+    if (not isinstance(rows, list) or len(rows) != 1
+            or not isinstance(rows[0], dict) or rows[0].get('id') != CHANNEL):
+        raise ValueError('WRONG_AUTHENTICATED_YOUTUBE_CHANNEL')
+    records = {}
+    for i in range(0, len(ids), 50):
+        chunk = ids[i:i+50]
+        result = youtube.videos().list(
+            part='snippet,status,processingDetails', id=','.join(chunk)).execute()
+        rows = result.get('items') if isinstance(result, dict) else None
+        if (not isinstance(rows, list) or result.get('nextPageToken')):
+            raise ValueError('INCOMPLETE_EXACT_YOUTUBE_PAGE')
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError('INVALID_EXACT_YOUTUBE_RECORD')
+            vid = row.get('id')
+            if (vid not in chunk or vid in records
+                    or (row.get('snippet') or {}).get('channelId') != CHANNEL):
+                raise ValueError('YOUTUBE_RECORD_IDENTITY_MISMATCH')
+            # Keep only fields the review planner consumes.
+            snippet = row.get('snippet') or {}
+            status = row.get('status') or {}
+            processing = row.get('processingDetails') or {}
+            records[vid] = {
+                'id': vid,
+                'snippet': {'channelId': snippet.get('channelId'),
+                            'description': snippet.get('description')},
+                'status': {'privacyStatus': status.get('privacyStatus'),
+                           'uploadStatus': status.get('uploadStatus')},
+                'processingDetails': {'processingStatus': processing.get('processingStatus')},
+            }
+    if set(records) != set(ids):
+        raise ValueError('INCOMPLETE_EXACT_YOUTUBE_READBACK')
+    return records
+
+
 def _exact_item(items, slug, sha, kind):
     found = [i for i in items if isinstance(i, dict)
              and (i.get('source') or {}).get('slug') == slug

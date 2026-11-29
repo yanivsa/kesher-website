@@ -106,5 +106,12 @@
   },
   "transcript": "שלום לכולם, אני שמחה שאתם איתי.\nבזכירה שלנו היום, נדבר על עומס מנטלי בזוגיות.\nנכון שלפעמים יש חושה של פרדוקס היפות?\nכאילו, יש חלוקה שווה של מטלות פיזיות בבית,\nאז למה השחיקה עדיין שם?\nקחו את השאלה המוקרת שמופיעה כאן.\nהוא שתפקלים אז למה עד עדיין היפה?\nובכן, התשובה היא שגם אם צד אחד מסיע או שותף,\nהמוח של הצד השני פשוט אף פעם לא מפסיק לנהל את העניינים.\nלמה אנחנו עדיין היפים?\nעבודה תניעו לשקופה של הבית.\nהסיבה האמיתית מסתתרת במאמץ אדיר שקורה כל הזמן, ממש מאחורק להים.\nולדבר הזה יש שם, אומס מנטלי.\nזו עבודה הבילתי פוסקת הזו של לזכור, לצפות מראש ולתחנן,\nהכל כדי שהחיים פשוט יזרמו.\nוזה, תסכימו איתי, שונה לגמרי מסתם לבצע המשימה הפיזית.\nארבעת שלבי העבודה השקופה, לפי המחקר של אליסון דומינגר,\nהמחקר הזה באמת נותן תוקף מדעי לתחושת השחיקה שכולנו כל כך מכירים.\nאז אלוהם השלבים, צפייה מראש, איתור אפשרויות, קבלת החלטה ומהקב, הפנצ'וק הזה.\nרוב הזוגות אולי חולקים את שלב קבלת ההחלטה, אבל שלושת השלבים האחרים הם נופלים בשקט על עדם אחד.\nדוגמה, תור לרופא, מביצוע המשימות לניעול תהליך.\nבואו נוריד את זה לקרקה עם משהו שקורה כמעט בכל בית.\nתראו איזה הבדל.\nבמודל המתיש צד אחד מתכנן, מתזכר ודואג, והשני רק מסיע בפועל.\nאבל, בשותפות אמיתית, צד אחד פשוט לוקח אחריות מלאה על התהליך מאלף ועד תף.\nתרגיל להעברת אחריות מלאה.\nתרגיל מעשי של רבע שעה.\nהנה משהו שאפשר לנסות יחד כדי להרגיש הקלה כמעט מידית.\nהמשפט הבא יכול לעשות פלאים.\nאני מעריכה את מה שאתה עושה.\nהאם נוכל לבחור תחום אחד שתנהל מתחילתו והצופו?\nרק תחום אחד, נגיד, חוגים או קניות ולשבוע אחד בלבד.\nמאזרה לשותפות אמיתית.\nהמטרה כאני לעבור לשותפות קוגניטיבית מוחלטת.\nאחריות על כל ארבעת השלבים היא המפתח לשכרור.\nמעניין לחשוב, איזה תחום בבית הייתם מאבירים לאחריות מלאה כבר הערב?\n",
   "semantic_review_observation": "Transcript covers four cognitive labor stages, doctor appointment example, and bounded responsibility transfer exercise; transcription contains many recognition errors. Full playback and pronunciation, visual motion, rights and female-only Hebrew review are still required; no OWNER approval created.",
-  "status": "EDITORIAL_QA_HOLD"
+  "status": "EDITORIAL_QA_HOLD",
+  "sampled_visual_review": {
+    "reviewer": "assistant advisory, not OWNER",
+    "scope": "eight exact archived frames in contact sheet; no full-motion or audio review",
+    "observation": "The visible Hebrew slides are legible and thematically relevant, including the definition, four-stage framework, doctor appointment example and shared-responsibility prompt. Illustration and right-to-left layout are coherent in these samples. The final frame is an illustration of partnership, not proof of the final signature or full playback quality.",
+    "status": "SAMPLED_FRAMES_REVIEWED_FULL_QA_PENDING",
+    "publication_authorized": false
+  }
 }
