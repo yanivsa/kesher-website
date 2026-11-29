@@ -1,6 +1,9 @@
 """Exact, non-publishing recovery of an editorially corrected cloud article PR."""
 
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -199,6 +202,34 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         self.assertIn('expected_source_sha=expected_source_sha', source)
         self.assertIn('EXPECTED_SOURCE_SHA: ${{ steps.params.outputs.expected_source_sha }}', source)
         self.assertIn('if [ -n "$EXPECTED_SOURCE_SHA" ]; then extra_args+=(--expected-source-sha "$EXPECTED_SOURCE_SHA"); fi', source)
+
+    def test_workflow_parameter_resolver_blocks_sha_on_resume(self):
+        """Execute the actual workflow resolver, not a reimplemented policy."""
+        import yaml
+        workflow = Path(__file__).resolve().parents[1] / '.github/workflows/kesher-publish-request.yml'
+        data = yaml.safe_load(workflow.read_text(encoding='utf-8'))
+        step = next(s for s in data['jobs']['publish']['steps']
+                    if s['name'] == 'Resolve execution parameters')
+        code = step['run'].split("python3 - <<'PY'\n", 1)[1].split('\nPY\n', 1)[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            def resolve(action, source_sha):
+                env = {**os.environ, 'EVENT_NAME': 'workflow_dispatch',
+                       'INPUT_ACTION': action, 'INPUT_SLOT': self.slot,
+                       'INPUT_TARGET_SLUG': self.slug,
+                       'INPUT_EXPECTED_SOURCE_SHA': source_sha,
+                       'GITHUB_OUTPUT': str(Path(tmp)/'out'), 'GITHUB_RUN_ID': '42'}
+                return subprocess.run([sys.executable, '-c', code], env=env,
+                                      text=True, capture_output=True, timeout=10)
+            denied = resolve('resume', self.sha)
+            self.assertNotEqual(denied.returncode, 0)
+            self.assertIn('EXPLICIT_SOURCE_SHA_AUDIT_ONLY', denied.stderr)
+            self.assertEqual(resolve('audit_candidate', self.sha).returncode, 0)
+            missing = resolve('audit_candidate', '')
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn('CANDIDATE_AUDIT_REQUIRES_EXACT_SLOT_SLUG_SHA', missing.stderr)
+            # Existing receipt-resolved resume inputs (no manually provided
+            # source SHA in the direct dispatch parser) remain accepted.
+            self.assertEqual(resolve('resume', '').returncode, 0)
 
     def test_explicit_audit_cli_reaches_existing_pr_without_media(self):
         import sys
