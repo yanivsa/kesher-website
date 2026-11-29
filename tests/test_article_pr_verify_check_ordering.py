@@ -33,15 +33,16 @@ class ArticlePrVerifyCheckOrderingTests(unittest.TestCase):
 
         content = "<p>תקשורת זוגית היא הבסיס החשוב ביותר לכל זוג בישראל. " + ("מילה " * 750) + "</p>" + ("<h3>כותרת משנה</h3>" * 5)
         self.post = {
-            "id": "couples-communication",
+            "id": "couples-communication-tools",
             "title": "תקשורת זוגית בישראל",
             "date": "2026-10-14",
             "category": "זוגיות",
             "excerpt": "תקציר ברור ומפורט העומד בכללי השער",
             "content": content,
-            "image": "/images/generated/blog/couples-communication.png",
+            "image": "/images/generated/blog/couples-communication-tools.png",
             "imageAlt": "זוג בשיחה פנים אל פנים המדגישה הקשבה ותקשורת באופן ברור",
             "primaryKeyword": "תקשורת זוגית",
+            "directAnswer": "אפשר להתחיל בהקשבה לשאלה אחת ובתגובה עניינית.",
         }
         post_sha = hashlib.sha256(
             json.dumps(self.post, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
@@ -56,21 +57,21 @@ Image Source URL: local://public/images/generated/blog/listening-in-relationship
 Image SHA-256: {self.image_sha}
 Image Dimensions: 1200x675
 Image Visual Match: זוג בשיחה פנים אל פנים המדגישה הקשבה ותקשורת באופן ברור
-Image Article ID: couples-communication
+Image Article ID: couples-communication-tools
 Image Article SHA-256: {post_sha}
 Image Evidence Head: {self.head_sha}"""
 
         self.pr = {
             "state": "open",
             "draft": False,
-            "title": "Publish Kesher article: couples-communication",
+            "title": "Publish Kesher article: couples-communication-tools",
             "body": self.body,
             "base": {"ref": "main", "sha": self.base_sha, "repo": {"full_name": "yanivsa/kesher-website"}},
             "head": {"sha": self.head_sha, "repo": {"full_name": "yanivsa/kesher-website"}},
         }
         self.files = [
             {"filename": "src/data/posts.json"},
-            {"filename": "public/images/generated/blog/couples-communication.png"},
+            {"filename": "public/images/generated/blog/couples-communication-tools.png"},
         ]
         self.base_posts: list[dict] = []
         self.head_posts: list[dict] = [self.post]
