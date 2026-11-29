@@ -27,22 +27,32 @@ class FakeGitHub:
             "commands": {} if commands is None else commands,
             "activation": status,
             "inventory_complete": False,
+            "migration_basis": {"legacy_blob_sha": "c" * 40, "legacy_cycle": None,
+                                "approved_review_run": "123:1", "readiness_sha256": "d" * 64,
+                                "quarantined_old_orphans": []},
         }
         self.calls = []
         self.bad_blob = False
         self.missing = False
+        self.main = "a" * 40
+        self.legacy_blob = "c" * 40
+        self.moved = False
 
     def request(self, method, path, body=None, **kwargs):
         self.calls.append((method, path))
         assert method == "GET", "Legacy exclusion may never mutate GitHub"
         if path == "/repos/yanivsa/kesher-website/git/ref/heads/automation-state":
-            return {"object": {"sha": "b" * 40}}
+            return {"object": {"sha": "e" * 40 if self.moved and len(self.calls) > 1 else "b" * 40}}
         if path == "/repos/yanivsa/kesher-website/contents/.kesher-controller/github-only-owner.json?ref=" + "b" * 40:
             if self.missing:
                 return None
             raw = (canonical_json(self.record) + "\n").encode("utf-8")
             return {"sha": "0" * 40 if self.bad_blob else _blob_sha(raw),
                     "encoding": "base64", "content": base64.b64encode(raw).decode("ascii")}
+        if path == "/repos/yanivsa/kesher-website/git/ref/heads/main":
+            return {"object": {"sha": self.main}}
+        if path == "/repos/yanivsa/kesher-website/contents/.kesher-controller/state.json?ref=" + "b" * 40:
+            return {"sha": self.legacy_blob}
         raise AssertionError(path)
 
 
@@ -50,8 +60,24 @@ class GHOnlyLegacyExclusionTests(unittest.TestCase):
     def test_prepared_does_not_claim_live_exclusion(self):
         github = FakeGitHub()
         require_legacy_bridge_not_superseded(github)
-        self.assertEqual(len(github.calls), 2)
+        self.assertEqual(len(github.calls), 5)
         self.assertTrue(all(method == "GET" for method, _ in github.calls))
+
+    def test_malformed_prepared_fields_fail_closed(self):
+        for key, value in (("schema_version", True), ("epoch", ""), ("reviewed_main_sha", "not-a-sha"),
+                           ("inventory_complete", True), ("migration_basis", {}),
+                           ("protected_live", None)):
+            github = FakeGitHub()
+            github.record[key] = value
+            with self.subTest(key=key), self.assertRaises(StateInvalid):
+                require_legacy_bridge_not_superseded(github)
+
+    def test_prepared_stale_or_moved_state_fails_closed(self):
+        for key, value in (("main", "f" * 40), ("legacy_blob", "0" * 40), ("moved", True)):
+            github = FakeGitHub()
+            setattr(github, key, value)
+            with self.subTest(key=key), self.assertRaises(StateInvalid):
+                require_legacy_bridge_not_superseded(github)
 
     def test_live_owner_blocks_legacy_dispatch_before_credentials(self):
         github = FakeGitHub("PROTECTED_VERIFIED")
