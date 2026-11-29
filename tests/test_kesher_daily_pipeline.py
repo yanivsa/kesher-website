@@ -213,6 +213,48 @@ class PipelineTestCase(unittest.TestCase):
         with self.assertRaisesRegex(pipeline.PipelineError, "Latin"):
             pipeline.source_metadata(post)
 
+    def test_gta6_owner_keyword_only_in_exact_article_title(self) -> None:
+        post = hebrew_post("gta-6-parental-boundaries")
+        post["title"] = "GTA 6 לילדים: למה דווקא לי אסור?"
+        post["videoTitle"] = "איך מדברים עם ילדים על משחקים וגבולות?"
+        post["shortTitle"] = "גבולות משחקים בקצרה"
+        source = pipeline.source_metadata(post)
+        self.assertEqual(source["title"], post["title"])
+        self.assertTrue(source["body"].startswith(post["title"]))
+        self.assertEqual(source["video_title"], post["videoTitle"])
+        self.assertEqual(source["short_title"], post["shortTitle"])
+        self.assertEqual(source["youtube_metadata"]["title"], post["videoTitle"])
+        self.assertEqual(source["short_youtube_metadata"]["title"], post["shortTitle"])
+        self.assertNotIn("GTA", source["youtube_metadata"]["title"])
+        self.assertIn(post["videoTitle"], pipeline.generation_prompt(source))
+
+    def test_gta6_title_exception_never_weakens_other_language_guards(self) -> None:
+        original = hebrew_post("gta-6-parental-boundaries")
+        original.update({
+            "title": "GTA 6 לילדים: למה דווקא לי אסור?",
+            "videoTitle": "שיחה עם ילדים על משחקים",
+            "shortTitle": "גבולות במשחקים",
+        })
+        cases = [
+            ("different article", {"id": "different-article", "slug": "different-article"}),
+            ("divergent slug", {"slug": "unrelated-article"}),
+            ("lowercase", {"title": "gta 6 לילדים?"}),
+            ("not at start", {"title": "האם GTA 6 מתאים לילדים?"}),
+            ("changed number", {"title": "GTA 7 לילדים?"}),
+            ("missing separator", {"title": "GTA 6לילדים?"}),
+            ("no Hebrew after acronym", {"title": "GTA 6 !"}),
+            ("extra title Latin", {"title": "GTA 6 לילדים – online"}),
+            ("excerpt Latin", {"excerpt": "הדרכה על screen time"}),
+            ("visible body Latin", {"content": "<p>דיון על GTA 6 בבית</p>"}),
+            ("media title Latin", {"videoTitle": "GTA 6 סרטון"}),
+            ("short media title Latin", {"shortTitle": "GTA 6 בקצרה"}),
+            ("tags Latin", {"videoTags": ["GTA 6"]}),
+        ]
+        for label, changed in cases:
+            with self.subTest(label=label):
+                with self.assertRaisesRegex(pipeline.PipelineError, "Latin|no Hebrew"):
+                    pipeline.source_metadata({**original, **changed})
+
     def test_auth_json_must_be_nonempty_storage_state(self) -> None:
         with mock.patch.dict(os.environ, {"NOTEBOOKLM_HOME": str(self.root / "missing")}, clear=True):
             with self.assertRaisesRegex(pipeline.PipelineError, "missing"):
