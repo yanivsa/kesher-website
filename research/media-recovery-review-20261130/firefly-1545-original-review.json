@@ -1,0 +1,44 @@
+{
+  "review_only": true,
+  "publication_authorized": false,
+  "provider_receipt": false,
+  "target_pr": 1545,
+  "target_pr_head": "a5a5f68d836f3006ffbb918870c199d6374ca6ff",
+  "source_slug": "family-gathering-conflict-children",
+  "source_sha256": "d32dc4ff9228c6ce1c9e3c8d1293bc6cb0778fb2011edc90c8b7cbb0507f5c56",
+  "provider": "Adobe Firefly",
+  "provider_request_id": "02b07d51-85ff-42c7-aeed-377dcb537fe2",
+  "original_sha256": "87e3c55c80825890a2276b8803f20bf4575af9ab09ff5c35d474b7830d3ad0bf",
+  "bytes": 944713,
+  "dimensions": [
+    2688,
+    1536
+  ],
+  "exact_16_9": false,
+  "visual_advisory_review": "Photorealistic adults having a calm conversation at a family dining table, child playing with blocks nearby, no text or logos. Suitable for article theme. Original bytes preserved locally; no production image attachment.",
+  "temporary_trust_policy": "CAI interim trust anchors, not approved production policy",
+  "validation_state": "Trusted",
+  "active_manifest": "urn:c2pa:999f9bc6-7daa-4d5d-b6e5-dfa78cb00b2e",
+  "signature_info": {
+    "alg": "Ps256",
+    "cert_serial_number": "66526903033657871118958679079750705322082740819",
+    "common_name": "Adobe Firefly C2PA",
+    "issuer": "Adobe Inc.",
+    "time": "2026-11-29T23:30:51+00:00"
+  },
+  "screening": {
+    "review_only": true,
+    "publication_authorized": false,
+    "provider_receipt": false,
+    "eligible_for_independent_review": true,
+    "active_manifest": "urn:c2pa:999f9bc6-7daa-4d5d-b6e5-dfa78cb00b2e",
+    "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+  },
+  "verifier_report_sha256": "fdf949c489b57ad142e9b2d1cf4b5ac216a41fc9dfe3f4faf788055b43e13f29",
+  "original_preserved_locally": true,
+  "release_hold": [
+    "FIREFLY_PROVIDER_NOT_IN_CANONICAL_CONTRACT",
+    "EXACT_TRUST_POLICY_AND_ATTACH_IMAGE_RECEIPT_REQUIRED",
+    "APPROVED_16_9_DERIVATION_REQUIRED"
+  ]
+}
