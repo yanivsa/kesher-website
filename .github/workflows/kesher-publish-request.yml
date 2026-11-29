@@ -73,6 +73,7 @@ permissions:
 concurrency:
   group: kesher-publish-request
   cancel-in-progress: false
+  queue: max
 
 jobs:
   publish:
