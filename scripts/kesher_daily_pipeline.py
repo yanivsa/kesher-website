@@ -212,6 +212,20 @@ def require_hebrew(value: str, field: str, allow_url: bool = False) -> None:
         raise PipelineError(f"{field} contains no Hebrew")
 
 
+def require_article_title_hebrew(title: str, post: dict[str, Any]) -> None:
+    """Allow one owner-approved SEO proper noun only in one article title.
+
+    The original complete title remains in the canonical source SHA. This
+    exception must never flow to article prose, excerpts or media metadata.
+    """
+    if (post.get("id") == "gta-6-parental-boundaries"
+            and (post.get("slug") or post.get("id")) == post.get("id")
+            and title.startswith("GTA 6 ")):
+        require_hebrew(title[len("GTA 6 "):], "title")
+    else:
+        require_hebrew(title, "title")
+
+
 def validate_youtube_description_links(description: str, canonical_url: str, category: str = "") -> None:
     lines = [line.strip() for line in str(description).splitlines() if line.strip()]
     if not canonical_url or canonical_url not in lines:
@@ -271,8 +285,8 @@ def source_metadata(post: dict[str, Any]) -> dict[str, Any]:
     short_title = str(post.get("shortTitle") or title).strip()
     short_hook = str(post.get("shortHook") or "").strip()
     canonical_url = f"{SITE_URL}/blog/{slug}"
+    require_article_title_hebrew(title, post)
     for field, value in (
-        ("title", title),
         ("excerpt", excerpt),
         ("article", article_text),
         ("category", category),
