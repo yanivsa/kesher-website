@@ -34,8 +34,32 @@ class CandidateArticleWordLimitTests(unittest.TestCase):
         prior2 = candidate("old-short", 300, date="2025-10-01")
         legacy = candidate("legacy-unmanaged", 250, managed=False)
         checked, errors = gate.validate_candidates(
-            [prior, prior2], [prior, prior2, legacy, candidate("new-compliant", 950)])
+            [prior, prior2, legacy], [prior, prior2, legacy, candidate("new-compliant", 950)])
         self.assertEqual((checked, errors), (1, []))
+
+    def test_new_unmanaged_article_cannot_opt_out_of_contract(self):
+        checked, errors = gate.validate_candidates([], [candidate("new-unmanaged", 1101, managed=False)])
+        self.assertEqual(checked, 1)
+        self.assertIn("1101 words", errors[0])
+
+    def test_modified_old_managed_post_is_checked_but_untouched_legacy_is_not(self):
+        old = candidate("older-managed", 567, date="2026-09-05")
+        edited = candidate("older-managed", 1101, date="2026-09-05")
+        self.assertEqual(gate.validate_candidates([old], [old]), (0, []))
+        checked, errors = gate.validate_candidates([old], [edited])
+        self.assertEqual(checked, 1)
+        self.assertIn("1101 words", errors[0])
+
+    def test_cannot_bypass_by_stripping_marker_or_backdating(self):
+        previously_managed = candidate("previous", 950)
+        stripped = candidate("previous", 1101, managed=False, date="2025-01-01")
+        checked, errors = gate.validate_candidates([previously_managed], [stripped])
+        self.assertEqual(checked, 1)
+        self.assertIn("1101 words", errors[0])
+        backdated_new = candidate("new-backdated", 1101, date="2020-01-01")
+        checked, errors = gate.validate_candidates([], [backdated_new])
+        self.assertEqual(checked, 1)
+        self.assertIn("1101 words", errors[0])
 
     def test_edited_content_fails_but_metadata_only_edits_do_not(self):
         base = candidate("prior", 990)
@@ -56,6 +80,12 @@ class CandidateArticleWordLimitTests(unittest.TestCase):
     def test_duplicate_identity_rejected(self):
         with self.assertRaisesRegex(ValueError, "DUPLICATED"):
             gate.validate_candidates([], [candidate("same", 800), candidate("same", 850)])
+
+    def test_different_slugs_cannot_claim_same_id(self):
+        first = candidate("slug-a", 800)
+        second = dict(candidate("slug-b", 800), id="slug-a")
+        with self.assertRaisesRegex(ValueError, "DUPLICATED"):
+            gate.validate_candidates([], [first, second])
 
     def test_invalid_new_article_body_fails_closed(self):
         invalid = dict(candidate("invalid", 800), content=None)

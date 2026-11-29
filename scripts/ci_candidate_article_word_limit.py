@@ -35,12 +35,18 @@ def article_id(row: dict) -> str:
 
 def by_article_id(rows: list[dict]) -> dict[str, dict]:
     result: dict[str, dict] = {}
+    aliases: set[str] = set()
     for row in rows:
         if not isinstance(row, dict):
             raise ValueError("ARTICLE_CANDIDATE_CATALOG_INVALID")
         identity = article_id(row)
         if not identity or identity in result:
             raise ValueError("ARTICLE_CANDIDATE_IDENTITY_INVALID_OR_DUPLICATED")
+        row_aliases = {str(row.get(key) or "").strip() for key in ("slug", "id")}
+        row_aliases.discard("")
+        if row_aliases & aliases:
+            raise ValueError("ARTICLE_CANDIDATE_IDENTITY_INVALID_OR_DUPLICATED")
+        aliases.update(row_aliases)
         result[identity] = row
     return result
 
@@ -51,11 +57,16 @@ def validate_candidates(base: list[dict], head: list[dict]) -> tuple[int, list[s
     checked = 0
     errors: list[str] = []
     for slug, candidate in current.items():
-        if candidate.get("controllerManaged") is not True:
-            continue
-        if str(candidate.get("date") or "") < "2026-10-20":
-            continue
         existing = previous.get(slug)
+        # A previously controller-managed article remains in scope even if a
+        # PR strips its marker. Never trust an editable publication date as a
+        # way to exempt new/rewritten controller content from the gate.
+        # Any new published post is subject to the article contract; a PR
+        # cannot opt out by omitting the controllerManaged marker altogether.
+        if existing is not None and candidate.get("controllerManaged") is not True and (
+            existing.get("controllerManaged") is not True
+        ):
+            continue
         if existing is not None and existing.get("content") == candidate.get("content"):
             continue
         checked += 1
