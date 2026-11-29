@@ -46,6 +46,42 @@ function testContentValidatorContracts() {
   }
 }
 
+function testGta6TitleLiteralException() {
+  const { hasUnsupportedLatinVisibleProse } = require('../scripts/validate-content.cjs');
+  const post = {
+    id: 'gta-6-parental-boundaries',
+    slug: 'gta-6-parental-boundaries',
+    title: 'GTA 6 לילדים: למה דווקא לי אסור?',
+    excerpt: 'איך מציבים גבולות במשחקים בלי לפגוע בקשר?',
+    content: '<h3>גבולות מותאמים</h3><p>מדברים עם הילד בעברית בלבד.</p>',
+  };
+  assert.strictEqual(hasUnsupportedLatinVisibleProse(post), false);
+  for (const [name, changes] of [
+    ['different article', { id: 'other-article', slug: 'other-article' }],
+    ['divergent slug', { slug: 'different-article' }],
+    ['lowercase acronym', { title: 'gta 6 לילדים?' }],
+    ['acronym elsewhere', { title: 'האם GTA 6 מתאים לילדים?' }],
+    ['different number', { title: 'GTA 7 לילדים?' }],
+    ['missing separator', { title: 'GTA 6לילדים?' }],
+    ['no Hebrew remainder', { title: 'GTA 6 !' }],
+    ['extra English in title', { title: 'GTA 6 לילדים – online' }],
+    ['English in excerpt', { excerpt: 'איך מציבים גבולות? screen time' }],
+    ['English in visible body', { content: '<p>גבולות GTA 6 לילדים</p>' }],
+    ['English in heading', { content: '<h3>online</h3><p>גבולות לילדים</p>' }],
+  ]) {
+    assert.strictEqual(
+      hasUnsupportedLatinVisibleProse({ ...post, ...changes }),
+      true,
+      `Unsupported Latin prose slipped through: ${name}`,
+    );
+  }
+  // HTML attributes/URLs are not visible prose and retain their old treatment.
+  assert.strictEqual(
+    hasUnsupportedLatinVisibleProse({ ...post, content: '<p><a href="https://example.com">הקשבה</a></p>' }),
+    false,
+  );
+}
+
 function testTrustedArticleImageV2() {
   const workflow = read('.github/workflows/kesher-article-image.yml');
   const trigger = workflow.split('permissions:', 1)[0];
@@ -294,6 +330,7 @@ function testTechnicalVideoPublicationCannotBeRegressed() {
 
 testControllerHardening();
 testContentValidatorContracts();
+testGta6TitleLiteralException();
 testTrustedArticleImageV2();
 testIndependentArticlePrGateRuntime();
 testArticleAutomergeAndRepairContracts();
