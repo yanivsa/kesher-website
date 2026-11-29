@@ -1,0 +1,117 @@
+{
+  "review_only": true,
+  "owner_approval": false,
+  "publication_authorized": false,
+  "artifact_id": 15297520370,
+  "run_id": 46228173707,
+  "item_id": "video-20261129-071400-f020913c2f",
+  "task_id": "49e2d986-d03c-4391-a7b7-34960fb1ef32",
+  "source_sha256": "f020913c2f2ff0a45283c7b07b7a25ef75c78634bc31b823a8740ff62923aa5c",
+  "verified_artifact_files": {
+    "raw_mp4": {
+      "sha256": "418a50f0dc7e5edd585f965a636ef93b5fc5386f25212ec93d71f3121900ea3b",
+      "matches": true,
+      "bytes": 11066765
+    },
+    "final_mp4": {
+      "sha256": "ce7d95abae64a1aa6248803b1afc6c6fa17e411080812df6a12b7797e4802985",
+      "matches": true,
+      "bytes": 4151913
+    },
+    "transcript_path": {
+      "sha256": "ef1a0725ab8291812a3e36c97115835d6ad29ea39465d264e94fcc862f055f08",
+      "matches": true,
+      "bytes": 2845
+    },
+    "manifest_path": {
+      "sha256": "b9819b3fd1fa66ef37999a01c24b9361faaebfb217c2840df7d74a6e23359e97",
+      "matches": true,
+      "bytes": 10668
+    },
+    "visual_review_path": {
+      "sha256": "abe024450351acbc8037d18a72e5fadcd408e77a9be7e680818be8ebc590da6c",
+      "matches": true,
+      "bytes": 2259373
+    },
+    "source_path": {
+      "sha256": "84d2ffcbae9f6d0dd56109f74cad2f81b60640aab79e0804bec36f2382d0a20e",
+      "matches": true,
+      "bytes": 10418
+    },
+    "video-20261129-071400-f020913c2f-frames/frame-1.png": {
+      "sha256": "710941411624bdb483c49e1f8c966a91159c1fb15f68b80c6d030c8a5a6af9d5",
+      "matches": true
+    },
+    "video-20261129-071400-f020913c2f-frames/frame-2.png": {
+      "sha256": "82b66c6498aa1b55a2ed3c61992f09add37067bc606e707e73d2aae7a75d03d3",
+      "matches": true
+    },
+    "video-20261129-071400-f020913c2f-frames/frame-3.png": {
+      "sha256": "37016cd57e88949543ff6662de54aececeaefb319f57606bf7e9d5961e938882",
+      "matches": true
+    },
+    "video-20261129-071400-f020913c2f-frames/frame-4.png": {
+      "sha256": "7e6e90d66113c6d5b62e1cf66b1aab5caea6f0165c00d998974b019f3edff668",
+      "matches": true
+    },
+    "video-20261129-071400-f020913c2f-frames/frame-5.png": {
+      "sha256": "2830084e7c6ea75e236050a761d7caa45bfb8f936ebe80a2610683db29b2e94f",
+      "matches": true
+    },
+    "video-20261129-071400-f020913c2f-frames/frame-6.png": {
+      "sha256": "d808e88807660fe4d014ca069eb832477b83e544e18cc4e5d6904f609562363d",
+      "matches": true
+    },
+    "video-20261129-071400-f020913c2f-frames/frame-7.png": {
+      "sha256": "28676833dd7f20fd18e412097af1c48f03b45784c7a513382c0a10d735d58bd6",
+      "matches": true
+    },
+    "video-20261129-071400-f020913c2f-frames/frame-8.png": {
+      "sha256": "833c88040ce29f3a9153ed84b238a6f12fe3fa16077934fb2447f785b948b326",
+      "matches": true
+    }
+  },
+  "source_body_matches": true,
+  "media": {
+    "codec": "h264",
+    "audio_codec": "aac",
+    "width": 1280,
+    "height": 720,
+    "duration": 135.333,
+    "format": "mov,mp4,m4a,3gp,3g2,mj2"
+  },
+  "technical_verified": true,
+  "signature_verified": true,
+  "audio_provenance": {
+    "schema_version": 1,
+    "mode": "stream_copy",
+    "raw_sha256": "418a50f0dc7e5edd585f965a636ef93b5fc5386f25212ec93d71f3121900ea3b",
+    "final_sha256": "ce7d95abae64a1aa6248803b1afc6c6fa17e411080812df6a12b7797e4802985",
+    "raw_audio_sha256": "90bb7718dca8cca9a98ad30471a8a626bc6b1928fc45a9c1582c68d12ee401bc",
+    "final_audio_sha256": "90bb7718dca8cca9a98ad30471a8a626bc6b1928fc45a9c1582c68d12ee401bc",
+    "raw_timing": {
+      "codec": "aac",
+      "sample_rate": 44100,
+      "channels": 1,
+      "start_seconds": 0.0,
+      "duration_seconds": 135.349116
+    },
+    "final_timing": {
+      "codec": "aac",
+      "sample_rate": 44100,
+      "channels": 1,
+      "start_seconds": 0.0,
+      "duration_seconds": 135.349116
+    }
+  },
+  "transcript": "שלום לכולם, אני שמחה שאתם איתי.\nבזכירה שלנו היום, נדבר על עומס מנטלי בזוגיות.\nנכון שלפעמים יש חושה של פרדוקס היפות?\nכאילו, יש חלוקה שווה של מטלות פיזיות בבית,\nאז למה השחיקה עדיין שם?\nקחו את השאלה המוקרת שמופיעה כאן.\nהוא שתפקלים אז למה עד עדיין היפה?\nובכן, התשובה היא שגם אם צד אחד מסיע או שותף,\nהמוח של הצד השני פשוט אף פעם לא מפסיק לנהל את העניינים.\nלמה אנחנו עדיין היפים?\nעבודה תניעו לשקופה של הבית.\nהסיבה האמיתית מסתתרת במאמץ אדיר שקורה כל הזמן, ממש מאחורק להים.\nולדבר הזה יש שם, אומס מנטלי.\nזו עבודה הבילתי פוסקת הזו של לזכור, לצפות מראש ולתחנן,\nהכל כדי שהחיים פשוט יזרמו.\nוזה, תסכימו איתי, שונה לגמרי מסתם לבצע המשימה הפיזית.\nארבעת שלבי העבודה השקופה, לפי המחקר של אליסון דומינגר,\nהמחקר הזה באמת נותן תוקף מדעי לתחושת השחיקה שכולנו כל כך מכירים.\nאז אלוהם השלבים, צפייה מראש, איתור אפשרויות, קבלת החלטה ומהקב, הפנצ'וק הזה.\nרוב הזוגות אולי חולקים את שלב קבלת ההחלטה, אבל שלושת השלבים האחרים הם נופלים בשקט על עדם אחד.\nדוגמה, תור לרופא, מביצוע המשימות לניעול תהליך.\nבואו נוריד את זה לקרקה עם משהו שקורה כמעט בכל בית.\nתראו איזה הבדל.\nבמודל המתיש צד אחד מתכנן, מתזכר ודואג, והשני רק מסיע בפועל.\nאבל, בשותפות אמיתית, צד אחד פשוט לוקח אחריות מלאה על התהליך מאלף ועד תף.\nתרגיל להעברת אחריות מלאה.\nתרגיל מעשי של רבע שעה.\nהנה משהו שאפשר לנסות יחד כדי להרגיש הקלה כמעט מידית.\nהמשפט הבא יכול לעשות פלאים.\nאני מעריכה את מה שאתה עושה.\nהאם נוכל לבחור תחום אחד שתנהל מתחילתו והצופו?\nרק תחום אחד, נגיד, חוגים או קניות ולשבוע אחד בלבד.\nמאזרה לשותפות אמיתית.\nהמטרה כאני לעבור לשותפות קוגניטיבית מוחלטת.\nאחריות על כל ארבעת השלבים היא המפתח לשכרור.\nמעניין לחשוב, איזה תחום בבית הייתם מאבירים לאחריות מלאה כבר הערב?\n",
+  "semantic_review_observation": "Transcript covers four cognitive labor stages, doctor appointment example, and bounded responsibility transfer exercise; transcription contains many recognition errors. Full playback and pronunciation, visual motion, rights and female-only Hebrew review are still required; no OWNER approval created.",
+  "status": "EDITORIAL_QA_HOLD",
+  "sampled_visual_review": {
+    "reviewer": "assistant advisory, not OWNER",
+    "scope": "eight exact archived frames in contact sheet; no full-motion or audio review",
+    "observation": "The visible Hebrew slides are legible and thematically relevant, including the definition, four-stage framework, doctor appointment example and shared-responsibility prompt. Illustration and right-to-left layout are coherent in these samples. The final frame is an illustration of partnership, not proof of the final signature or full playback quality.",
+    "status": "SAMPLED_FRAMES_REVIEWED_FULL_QA_PENDING",
+    "publication_authorized": false
+  }
+}

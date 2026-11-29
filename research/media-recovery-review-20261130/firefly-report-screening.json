@@ -1,0 +1,64 @@
+{
+  "review_only": true,
+  "trust_policy": "CAI interim list, not approved production policy",
+  "report_origin": "previous exact c2patool checks recorded in #1428",
+  "publication_authorized": false,
+  "rows": {
+    "1501": {
+      "review_only": true,
+      "publication_authorized": false,
+      "provider_receipt": false,
+      "eligible_for_independent_review": true,
+      "active_manifest": "urn:c2pa:33ccc36d-4bf1-4dbe-88e5-d48563333758",
+      "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+    },
+    "1503": {
+      "review_only": true,
+      "publication_authorized": false,
+      "provider_receipt": false,
+      "eligible_for_independent_review": true,
+      "active_manifest": "urn:c2pa:485c3477-8944-47d9-bbf7-1613567e2fdb",
+      "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+    },
+    "1506": {
+      "review_only": true,
+      "publication_authorized": false,
+      "provider_receipt": false,
+      "eligible_for_independent_review": true,
+      "active_manifest": "urn:c2pa:e680c197-5cfb-4f12-96cb-36912acbb2a4",
+      "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+    },
+    "1509": {
+      "review_only": true,
+      "publication_authorized": false,
+      "provider_receipt": false,
+      "eligible_for_independent_review": true,
+      "active_manifest": "urn:c2pa:f386cfae-919a-480c-a07d-f5c39eb0edf0",
+      "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+    },
+    "1524": {
+      "review_only": true,
+      "publication_authorized": false,
+      "provider_receipt": false,
+      "eligible_for_independent_review": true,
+      "active_manifest": "urn:c2pa:bd37d77e-2585-44b5-a11a-b8428dd91ad6",
+      "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+    },
+    "1532": {
+      "review_only": true,
+      "publication_authorized": false,
+      "provider_receipt": false,
+      "eligible_for_independent_review": true,
+      "active_manifest": "urn:c2pa:68a5f59e-9ca1-4f09-886d-91ca1fe503a4",
+      "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+    },
+    "1537": {
+      "review_only": true,
+      "publication_authorized": false,
+      "provider_receipt": false,
+      "eligible_for_independent_review": true,
+      "active_manifest": "urn:c2pa:f35abcd8-1948-4e36-a132-a69b9cf35b39",
+      "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+    }
+  }
+}
