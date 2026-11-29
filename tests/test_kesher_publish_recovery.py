@@ -60,6 +60,27 @@ class RecoveryTest(unittest.TestCase):
         self.assertIsNone(r.retry_identity(receipt(recovery_attempt=3), run(), lambda _:run()))
         self.assertIsNone(r.retry_identity(receipt(request_issue='43'), run(), lambda _:run()))
 
+    def test_editorial_exhaustion_and_protected_holds_do_not_auto_retry(self):
+        daily = dict(run(), event='workflow_dispatch', display_title='Kesher Publish (daily) - '+SLOT)
+        data = receipt(action='daily', request_issue='', slug='', source_sha256='',
+                       error='DAILY_EDITORIAL_INPUT_REQUIRED: no unused curated topic')
+        self.assertIsNone(r.retry_identity(data, daily, lambda _: daily))
+        for state in ('candidate_pr_pending_ci_and_authority',
+                      'published_article_pending_protected_authority'):
+            self.assertIsNone(r.retry_identity(receipt(status=state), run(), lambda _:run()))
+
+    def test_retired_mutators_refuse_before_effect(self):
+        with patch.object(p.urllib.request, 'urlopen') as net, patch.object(p.subprocess, 'run') as shell:
+            with self.assertRaisesRegex(RuntimeError, 'PROTECTED_MERGE_REQUIRED'):
+                p.GitHubActionsClient('unused').merge_pr(1, SHA[:40])
+            with self.assertRaisesRegex(RuntimeError, 'PROTECTED_DEPLOY_REQUIRED'):
+                p.deploy_to_cloudflare(Mock())
+            with self.assertRaisesRegex(RuntimeError, 'PROTECTED_MEDIA_BINDING_REQUIRED'):
+                p.update_article_videos(SLUG, 'abcdefghijk', 'lmnopqrstuv')
+            self.assertFalse(p.handle_repair()['contract_complete'])
+            net.assert_not_called()
+            shell.assert_not_called()
+
     def test_planning_issue_preserves_original_topic(self):
         data = receipt(slug='', source_sha256='', request_payload={'topic_brief':'topic'})
         self.assertEqual(r.retry_identity(data, run(), lambda _:run())['topic_brief'], 'topic')

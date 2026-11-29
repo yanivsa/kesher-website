@@ -153,6 +153,16 @@ def retry_identity(receipt, run, lookup_run):
         return None
     if receipt.get('dry_run') is not False or receipt.get('stage_only') is not False:
         return None
+    # These are input/authority holds, not transient runner failures. A new
+    # researched TrendBrief or genuine protected admission is required.
+    if (receipt.get('action') == 'daily'
+            and str(receipt.get('error') or '').startswith('DAILY_EDITORIAL_INPUT_REQUIRED')):
+        return None
+    if receipt.get('status') in {'candidate_pr_pending_ci_and_authority',
+                                 'candidate_pr_exists',
+                                 'published_article_pending_protected_authority',
+                                 'protected_repair_authority_required'}:
+        return None
     root = str(receipt.get('request_root', ''))
     issue = str(receipt.get('request_issue', ''))
     attempt = receipt.get('recovery_attempt')

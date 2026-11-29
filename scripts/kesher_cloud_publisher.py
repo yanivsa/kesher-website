@@ -143,23 +143,8 @@ class GitHubActionsClient:
         return pr
 
     def merge_pr(self, pr_number: int, head_sha: str, commit_title: str | None = None) -> dict[str, Any]:
-        """Squash merge a validated candidate PR into main."""
-        url = f"{self.base_url}/pulls/{pr_number}/merge"
-        payload = {
-            "sha": head_sha,
-            "merge_method": "squash",
-            "commit_title": commit_title or f"Publish Kesher article PR #{pr_number}",
-        }
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={**self._headers(), "Content-Type": "application/json"},
-            method="PUT",
-        )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            if resp.status not in (200, 201):
-                raise RuntimeError(f"PR_MERGE_FAILED: status {resp.status}")
-            return json.loads(resp.read().decode("utf-8"))
+        """Retired release helper; kept as a fail-closed compatibility boundary."""
+        raise RuntimeError("CLOUD_PUBLISHER_PROTECTED_MERGE_REQUIRED")
 
     def get_run_artifact_zip(self, run_id: int, artifact_name: str) -> bytes:
         """Download artifact archive bytes for a completed workflow run."""
@@ -363,25 +348,8 @@ def verify_live_article(article_url: str, expected_sha: str, max_wait_seconds: i
 
 
 def deploy_to_cloudflare(client: GitHubActionsClient, max_retries: int = 3, max_wait_seconds: int = 600) -> dict:
-    """Dispatches and waits for deploy.yml on main, retrying upon transient failure."""
-    last_run = None
-    for attempt in range(1, max_retries + 1):
-        deploy_start_iso = datetime.now(timezone.utc).isoformat()
-        print(f"Deploying to Cloudflare Pages via deploy.yml on main (attempt {attempt}/{max_retries})...")
-        client.dispatch("deploy.yml", ref="main")
-        deploy_run = client.poll_workflow("deploy.yml", branch="main", dispatched_after_iso=deploy_start_iso, max_wait_seconds=max_wait_seconds)
-        last_run = deploy_run
-        if deploy_run.get("conclusion") == "success":
-            print(f"Deploy completed successfully on attempt {attempt} (run #{deploy_run.get('id')})")
-            return deploy_run
-        print(f"Deploy attempt {attempt} finished with conclusion: {deploy_run.get('conclusion')}")
-        if attempt < max_retries:
-            print("Retrying deploy after 20s backoff...")
-            time.sleep(20)
-    raise RuntimeError(
-        f"Deployment to Cloudflare Pages failed after {max_retries} attempts "
-        f"(last run #{last_run.get('id') if last_run else 'none'}, conclusion: {last_run.get('conclusion') if last_run else 'unknown'})"
-    )
+    """Retired release helper; canonical deployment requires an owned command."""
+    raise RuntimeError("CLOUD_PUBLISHER_PROTECTED_DEPLOY_REQUIRED")
 
 
 def matches_media_revision(item: dict[str, Any], slug: str, source_sha: str) -> bool:
@@ -428,42 +396,8 @@ def extract_short_state(client: GitHubActionsClient, run_id: int, slug: str, sou
 
 
 def update_article_videos(slug: str, long_id: str | None = None, short_id: str | None = None) -> None:
-    data: dict[str, Any] = {}
-    if ARTICLE_VIDEOS_FILE.is_file():
-        try:
-            data = json.loads(ARTICLE_VIDEOS_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            data = {}
-
-    entry = data.setdefault(slug, {})
-    if long_id:
-        entry["youtubeId"] = long_id
-    if short_id:
-        entry["youtubeShortId"] = short_id
-        entry["shortYoutubeId"] = short_id
-
-    ARTICLE_VIDEOS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated {ARTICLE_VIDEOS_FILE} for slug '{slug}': long={long_id}, short={short_id}")
-
-    # Synchronize posts.json so post.youtubeVideoId and post.youtubeShortId match articleVideos.json
-    if POSTS_FILE.is_file():
-        try:
-            posts = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
-            updated_posts = False
-            for p in posts:
-                if (p.get("slug") or p.get("id")) == slug:
-                    if long_id:
-                        p["youtubeVideoId"] = long_id
-                    if short_id:
-                        p["youtubeShortId"] = short_id
-                    updated_posts = True
-                    break
-            if updated_posts:
-                POSTS_FILE.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-                subprocess.run(["npm", "run", "generate"], check=False, cwd=ROOT, timeout=60)
-                print(f"Updated {POSTS_FILE} with video ids for slug '{slug}'")
-        except Exception as exc:
-            print(f"Warning: unable to synchronize posts.json with video ids: {exc}")
+    """Retired catalog writer; binding requires protected publication authority."""
+    raise RuntimeError("CLOUD_PUBLISHER_PROTECTED_MEDIA_BINDING_REQUIRED")
 
 
 def handle_audit(slot: str, target_slug: str | None = None) -> dict[str, Any]:
@@ -479,22 +413,11 @@ def handle_audit(slot: str, target_slug: str | None = None) -> dict[str, Any]:
 
 
 def handle_repair() -> dict[str, Any]:
-    print("🔧 Running bounded controller code repair...")
-    cmd = [sys.executable, "-m", "scripts.kesher_controller_repair"]
-    res = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
-    print(res.stdout)
-    if res.stderr:
-        print(res.stderr, file=sys.stderr)
-
-    slot = israel_date_now()
-    audit = run_supervisor_audit(slot)
-    return {
-        "action": "repair",
-        "slot": slot,
-        "repair_exit_code": res.returncode,
-        "contract_complete": audit["complete"],
-        "status": "success" if res.returncode == 0 else "failed",
-    }
+    # The legacy repair subprocess is authorized only from its exact controller
+    # invocation, never from this cloud staging entrypoint.
+    return {"action": "repair", "slot": israel_date_now(),
+            "status": "protected_repair_authority_required",
+            "contract_complete": False}
 
 
 def write_result(path: Path, result: dict[str, Any]) -> None:
@@ -599,7 +522,7 @@ def handle_daily(
             if checkpoint:
                 checkpoint(stage_only=True, trend_brief_issue=issue_number)
             return handle_run_now(slot, client, article_json=post, stage_only=True, checkpoint=checkpoint)
-    return handle_run_now(slot, client, dry_run=dry_run, stage_only=stage_only, checkpoint=checkpoint)
+    return handle_run_now(slot, client, dry_run=dry_run, stage_only=True, checkpoint=checkpoint)
 
 
 def handle_run_now(
