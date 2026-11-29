@@ -16,12 +16,16 @@ concurrency:
 
 jobs:
   verify:
-    # A manual dispatch on a PR branch executes that branch's workflow, which
-    # cannot independently certify a trusted article verify check/status.
-    # The pull_request event remains the supported exact-head candidate gate.
-    if: ${{ github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
+      - name: Refuse untrusted manual verification of PR branch
+        # An entire skipped job may appear successful to workflow-run callers.
+        # Explicit failure is required before checking out any candidate code.
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' }}
+        run: |
+          echo '::error::Manual branch CI cannot certify a trusted PR verify check; use pull_request CI.'
+          exit 1
+
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

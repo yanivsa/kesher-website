@@ -62,10 +62,14 @@ class CandidateArticleWordLimitTests(unittest.TestCase):
     def test_manual_dispatch_of_pr_branch_cannot_certify_verify(self):
         data = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
         job = data["jobs"]["verify"]
+        self.assertNotIn("if", job, "Skipping whole job can report workflow success")
+        refusal = job["steps"][0]
+        self.assertEqual(refusal["name"], "Refuse untrusted manual verification of PR branch")
         self.assertEqual(
-            job["if"],
-            "${{ github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' }}",
+            refusal["if"],
+            "${{ github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' }}",
         )
+        self.assertIn("exit 1", refusal["run"])
         status_steps = [step for step in job["steps"]
                         if step.get("name") == "Publish protected verify status for dispatched CI"]
         self.assertEqual(len(status_steps), 1)
