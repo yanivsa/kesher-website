@@ -40,7 +40,7 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         self.client.lookup_cloud_candidate.return_value = self.pr
 
     def recover(self, *, post=None, remote_head=None, fetch_head=None, pr=None,
-                candidate_post=None, source_sha=None):
+                candidate_post=None, source_sha=None, explicit_adoption_only=True):
         if pr is not None:
             self.client.lookup_cloud_candidate.return_value = pr
         remote_sha = remote_head or self.head
@@ -69,7 +69,7 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
             result = publisher.recover_candidate(
                 self.slot, self.client, self.slug,
                 source_sha or self.sha, checkpoint=checkpoint,
-                candidate_post=candidate_post,
+                candidate_post=candidate_post, explicit_adoption_only=explicit_adoption_only,
             )
         return result, checkpoint, finish, git_run
 
@@ -98,6 +98,35 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         result, _, finish, _ = self.recover()
         self.assertFalse(result['contract_complete'])
         finish.assert_not_called()
+
+    def test_matching_suffix_explicit_sha_also_never_merges_or_dispatches(self):
+        self.branch = self.expected_branch
+        self.pr['head']['ref'] = self.expected_branch
+        self.pr['draft'] = False  # No release authority, even when the PR is ready for review.
+        result, _, finish, _ = self.recover()
+        self.assertEqual(result['pr_number'], 1537)
+        self.assertEqual(result['branch'], self.expected_branch)
+        self.assertFalse(result['contract_complete'])
+        self.assertEqual(result['status'], 'candidate_pr_pending_ci_and_authority')
+        finish.assert_not_called()
+        self.client.create_cloud_candidate_pr.assert_not_called()
+        self.client.merge_pr.assert_not_called()
+        self.client.dispatch.assert_not_called()
+
+    def test_explicit_sha_requires_existing_pr_even_when_remote_branch_exists(self):
+        self.client.lookup_cloud_candidate.return_value = None
+        with self.assertRaisesRegex(RuntimeError, 'CANDIDATE_AUDIT_EXISTING_PR_REQUIRED'):
+            self.recover()
+        self.client.create_cloud_candidate_pr.assert_not_called()
+        self.client.merge_pr.assert_not_called()
+        self.client.dispatch.assert_not_called()
+
+    def test_original_trusted_matching_suffix_resume_path_is_unchanged(self):
+        self.branch = self.expected_branch
+        self.pr['head']['ref'] = self.expected_branch
+        self.pr['draft'] = False
+        _, _, finish, _ = self.recover(explicit_adoption_only=False)
+        finish.assert_called_once()
 
     def test_stale_branch_requires_exact_body_and_provenance(self):
         cases = [
@@ -155,40 +184,44 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'CLOUD_ARTICLE_PR_SEARCH_INCOMPLETE'):
                 client.lookup_cloud_candidate(self.slug, self.expected_branch, allow_stale_branch=True)
 
-    def test_explicit_sha_workflow_input_reaches_existing_resume_cli(self):
+    def test_explicit_sha_workflow_input_is_read_only_action(self):
         import yaml
         workflow = Path(__file__).resolve().parents[1] / '.github/workflows/kesher-publish-request.yml'
         data = yaml.safe_load(workflow.read_text(encoding='utf-8'))
         inputs = data.get('on', data.get(True))['workflow_dispatch']['inputs']
         self.assertIn('expected_source_sha', inputs)
+        self.assertIn('audit_candidate', inputs['action']['options'])
         source = workflow.read_text(encoding='utf-8')
+        self.assertIn('if expected_source_sha and action != "audit_candidate":', source)
+        self.assertIn('if action == "audit_candidate"', source)
         self.assertIn('INPUT_EXPECTED_SOURCE_SHA: ${{ inputs.expected_source_sha }}', source)
         self.assertIn('expected_source_sha = os.environ.get("INPUT_EXPECTED_SOURCE_SHA")', source)
         self.assertIn('expected_source_sha=expected_source_sha', source)
         self.assertIn('EXPECTED_SOURCE_SHA: ${{ steps.params.outputs.expected_source_sha }}', source)
         self.assertIn('if [ -n "$EXPECTED_SOURCE_SHA" ]; then extra_args+=(--expected-source-sha "$EXPECTED_SOURCE_SHA"); fi', source)
 
-    def test_explicit_resume_cli_reaches_stale_pr_without_media(self):
+    def test_explicit_audit_cli_reaches_existing_pr_without_media(self):
         import sys
         with tempfile.TemporaryDirectory() as tmp:
             posts = Path(tmp) / 'posts.json'
             output = Path(tmp) / 'result.json'
             posts.write_text('[]', encoding='utf-8')
             def pending(*args, **kwargs):
-                return {'action': 'resume', 'slot': self.slot, 'slug': self.slug,
+                return {'action': 'audit_candidate', 'slot': self.slot, 'slug': self.slug,
                         'source_sha256': self.sha, 'status': 'candidate_pr_pending_ci_and_authority',
                         'contract_complete': False, 'pr_number': 1537}
             with (patch.object(publisher, 'POSTS_FILE', posts),
                   patch.object(publisher, 'GitHubActionsClient', return_value=self.client),
                   patch.object(publisher, 'recover_candidate', side_effect=pending) as recover,
                   patch.dict('os.environ', {'GITHUB_TOKEN': 'test', 'GITHUB_RUN_ID': '1234'}),
-                  patch.object(sys, 'argv', ['publisher', 'resume', '--slot', self.slot,
+                  patch.object(sys, 'argv', ['publisher', 'audit_candidate', '--slot', self.slot,
                                             '--target-slug', self.slug,
                                             '--expected-source-sha', self.sha,
                                             '--output-json', str(output)])):
-                self.assertEqual(publisher.main(), 1)
+                self.assertEqual(publisher.main(), 0)
             recover.assert_called_once()
             self.assertEqual(recover.call_args.args[1:4], (self.client, self.slug, self.sha))
+            self.assertTrue(recover.call_args.kwargs['explicit_adoption_only'])
             receipt = json.loads(output.read_text(encoding='utf-8'))
             self.assertFalse(receipt['contract_complete'])
             self.assertEqual(receipt['pr_number'], 1537)

@@ -902,14 +902,19 @@ def stale_candidate_body_matches(pr, *, slot, slug, source_sha):
     return (slot_lines == [slot] and slug_lines == [slug] and sha_lines == [source_sha])
 
 
-def recover_candidate(slot, client, slug, source_sha, *, checkpoint=None, candidate_post=None):
+def recover_candidate(slot, client, slug, source_sha, *, checkpoint=None, candidate_post=None,
+                      explicit_adoption_only=False):
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or not re.fullmatch(r"[0-9a-f]{64}", source_sha):
         raise RuntimeError("RECOVERY_IDENTITY_INVALID")
     expected_branch = f"content/kesher-{slug}-{source_sha[:12]}"
     pr = client.lookup_cloud_candidate(slug, expected_branch, allow_stale_branch=True)
+    if explicit_adoption_only and pr is None:
+        # A user-supplied source hash is an observation request, not an
+        # authorization to create a PR or recover an interrupted publication.
+        raise RuntimeError("CANDIDATE_AUDIT_EXISTING_PR_REQUIRED")
     branch = str((pr.get("head") or {}).get("ref") or "") if pr else expected_branch
     stale_branch = bool(pr and branch != expected_branch)
-    if stale_branch:
+    if stale_branch or explicit_adoption_only:
         if (not re.fullmatch(rf"content/kesher-{re.escape(slug)}-[0-9a-f]{{12}}", branch)
                 or pr.get("state") != "open" or (pr.get("base") or {}).get("ref") != "main"
                 or ((pr.get("head") or {}).get("repo") or {}).get("full_name") != client.repo
@@ -960,11 +965,12 @@ def recover_candidate(slot, client, slug, source_sha, *, checkpoint=None, candid
         raise RuntimeError("RECOVERY_PR_HEAD_CHANGED")
     if checkpoint:
         checkpoint(slug=slug, source_sha256=source_sha, phase="candidate_pr", branch=branch, pr_number=pr["number"])
-    if stale_branch:
+    if stale_branch or explicit_adoption_only:
         # The existing PR is reviewable, but its historic branch name must not
-        # turn this publisher into an unapproved merge/media authority. The
+        # turn this publisher into an unapproved merge/media authority. Even
+        # a SAME-suffix PR is read-only in explicit candidate audit mode. The
         # canonical protected pipeline owns CI, review, merge and release.
-        return {"action": "resume", "slot": slot, "slug": slug,
+        return {"action": "audit_candidate" if explicit_adoption_only else "resume", "slot": slot, "slug": slug,
                 "source_sha256": source_sha, "status": "candidate_pr_pending_ci_and_authority",
                 "contract_complete": False, "pr_number": pr["number"],
                 "pr_url": pr.get("html_url"), "branch": branch, "pr_head_sha": head}
@@ -1165,7 +1171,7 @@ def handle_resume(
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["daily", "run_now", "resume", "audit", "repair"], help="Action to execute")
+    parser.add_argument("action", choices=["daily", "run_now", "resume", "audit_candidate", "audit", "repair"], help="Action to execute")
     parser.add_argument("--slot", default="", help="Publication date YYYY-MM-DD (defaults to today in Israel)")
     parser.add_argument("--target-slug", default="", help="Optional exact target article slug to audit or resume")
     parser.add_argument("--expected-source-sha", default="", help="Exact recovery source revision")
@@ -1177,6 +1183,13 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Validate without mutating or dispatching")
     parser.add_argument("--output-json", default=str(RESULT_FILE), help="Structured result JSON destination")
     args = parser.parse_args()
+
+    if args.action == "audit_candidate":
+        if (not args.slot or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", args.slot)
+                or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.target_slug)
+                or not re.fullmatch(r"[0-9a-f]{64}", args.expected_source_sha)
+                or args.article_json or args.topic_brief or args.idea_id or args.primary_keyword):
+            parser.error("CANDIDATE_AUDIT_REQUIRES_EXACT_SLOT_SLUG_SHA_ONLY")
 
     slot = args.slot.strip() or israel_date_now()
     target_slug = args.target_slug.strip() or None
@@ -1225,7 +1238,12 @@ def main():
     checkpoint()
     result: dict[str, Any]
     try:
-        if args.action == "audit":
+        if args.action == "audit_candidate":
+            if not client:
+                raise RuntimeError("CANDIDATE_AUDIT_GITHUB_CLIENT_REQUIRED")
+            result = recover_candidate(slot, client, target_slug, args.expected_source_sha,
+                                       checkpoint=checkpoint, explicit_adoption_only=True)
+        elif args.action == "audit":
             result = handle_audit(slot, target_slug=target_slug)
         elif args.action == "repair":
             result = handle_repair()
@@ -1249,6 +1267,9 @@ def main():
             raise ValueError(f"Unknown action: {args.action}")
 
         result = {**progress, **result, **identity}
+        if args.action == "audit_candidate":
+            # A manually supplied SHA can never produce a publication receipt.
+            result["contract_complete"] = False
         live_publish = args.action in {"daily", "run_now", "resume"} and not (args.dry_run or identity["stage_only"])
         if live_publish:
             from scripts.kesher_publish_recovery import complete_receipt
