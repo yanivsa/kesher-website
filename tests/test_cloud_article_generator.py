@@ -7,17 +7,85 @@ from pathlib import Path
 from PIL import Image
 
 import scripts.kesher_cloud_article_generator as generator
+from tests.test_kesher_editorial_quality import EditorialQualityTests
+
+
+def reviewed_fixture():
+    # Isolated test fixture, not a production article. Keep the original
+    # full-length curated HTML to exercise the actual validation path.
+    import copy
+    topic = copy.deepcopy(generator.TOPIC_RESERVOIR[0])
+    keyword = topic["primaryKeyword"]
+    topic["title"] = keyword + ": איך משפרים את שגרת הערב?"
+    heading, body = topic["content_sections"][0]
+    body = body.replace("<p>", "<p>" + keyword + " היא שאלה שמעסיקה הורים רבים. ", 1)
+    topic["content_sections"][0] = (heading, body)
+    return topic
 
 
 class CloudArticleGeneratorTests(unittest.TestCase):
     def test_topic_selection_anti_cannibalization(self):
-        posts = generator.load_all_posts()
-        slugs, titles, _ = generator.existing_slugs_and_titles(posts)
+        posts = [dict(generator.TOPIC_RESERVOIR[0])]
+        slugs, titles, keywords = generator.existing_slugs_and_titles(posts)
         topic = generator.select_original_topic(posts)
         self.assertNotIn(topic["slug"].lower(), slugs)
         self.assertNotIn(topic["title"].lower(), titles)
+        self.assertNotIn(topic["primaryKeyword"].lower(), keywords)
         self.assertTrue(len(topic["title"]) > 10)
         self.assertTrue(topic["slug"])
+
+    def test_exhausted_reservoir_never_creates_numbered_daily_template(self):
+        from unittest.mock import patch
+
+        posts = [dict(topic) for topic in generator.TOPIC_RESERVOIR]
+        posts.append({
+            "slug": "guidance-75a5ccf5-190",
+            "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 5)",
+            "primaryKeyword": "שיתוף פעולה ותקשורת",
+        })
+        with patch.object(generator, "synthesize_article_from_brief") as synth:
+            with self.assertRaisesRegex(ValueError, "DAILY_EDITORIAL_INPUT_REQUIRED"):
+                generator.select_original_topic(posts)
+            synth.assert_not_called()
+
+    def test_current_catalog_daily_selection_never_falls_back_to_generic(self):
+        from unittest.mock import patch
+
+        posts = generator.load_all_posts()
+        slugs, titles, keywords = generator.existing_slugs_and_titles(posts)
+        fresh = [topic for topic in generator.TOPIC_RESERVOIR
+                 if topic["slug"].lower() not in slugs
+                 and topic["title"].lower() not in titles
+                 and topic["primaryKeyword"].lower() not in keywords]
+        with patch.object(generator, "synthesize_article_from_brief") as synth:
+            if fresh:
+                self.assertIn(generator.select_original_topic(posts)["slug"], {t["slug"] for t in fresh})
+            else:
+                with self.assertRaisesRegex(ValueError, "DAILY_EDITORIAL_INPUT_REQUIRED"):
+                    generator.select_original_topic(posts)
+            synth.assert_not_called()
+
+    def test_daily_selection_prefers_underrepresented_domain(self):
+        from unittest.mock import patch
+
+        def topic(slug, category):
+            return {"slug": slug, "title": slug, "primaryKeyword": slug, "category": category}
+        parenting = topic("fresh-parenting-topic", "הדרכת הורים")
+        couples = topic("fresh-couples-topic", "ייעוץ זוגי")
+        recent = [dict(topic(f"prior-parenting-{i}", "הדרכת הורים"), date=f"2026-11-{20+i}")
+                  for i in range(5)]
+        with patch.object(generator, "TOPIC_RESERVOIR", [parenting, couples]):
+            self.assertEqual(generator.select_original_topic(recent), couples)
+
+    def test_near_duplicate_prose_rejected_even_with_new_slug(self):
+        words = ["משפחה", "ילדים", "הקשבה", "הורים", "שיחה", "קשר", "אמון"]
+        content = "<p>" + " ".join(words * 60) + "</p>"
+        old = {"slug": "prior-article", "content": content}
+        with self.assertRaisesRegex(ValueError, "ARTICLE_NEAR_DUPLICATE_CONTENT"):
+            generator.reject_near_duplicate_content(
+                {"slug": "new-numbered-article", "content": content.replace("משפחה", "זוגיות", 1)}, [old])
+        generator.reject_near_duplicate_content(
+            {"slug": "different-article", "content": "<p>" + "התפתחות רגשית ויסות תרגול " * 100 + "</p>"}, [old])
 
     def test_hero_image_generation_dimensions_and_size(self):
         with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
@@ -58,6 +126,7 @@ class CloudArticleGeneratorTests(unittest.TestCase):
                 patch.object(generator, "ROOT", root),
                 patch.object(generator, "load_all_posts", return_value=[]),
                 patch.object(generator, "generate_hero_image", side_effect=save_hero),
+                patch.object(generator, "select_original_topic", return_value=reviewed_fixture()),
             ):
                 article = generator.generate_article("2026-11-22", dry_run=False)
 
@@ -68,16 +137,24 @@ class CloudArticleGeneratorTests(unittest.TestCase):
 
     def test_dry_run_does_not_mutate_files(self):
         recent_text_before = generator.RECENT_POSTS_FILE.read_text(encoding="utf-8")
-        result = generator.generate_article("2026-11-21", dry_run=True)
+        from unittest.mock import patch
+        with patch.object(generator, "load_all_posts", return_value=[]), patch.object(generator, "select_original_topic", return_value=reviewed_fixture()):
+            result = generator.generate_article("2026-11-21", dry_run=True)
         self.assertEqual(result["status"], "dry_run_success")
         self.assertTrue(result["slug"])
         self.assertTrue(result["source_sha256"])
         recent_text_after = generator.RECENT_POSTS_FILE.read_text(encoding="utf-8")
         self.assertEqual(recent_text_before, recent_text_after)
 
+    def test_custom_brief_cannot_synthesize_generic_production_article(self):
+        from unittest.mock import patch
+        with patch.object(generator, "load_all_posts", return_value=[]), patch.object(generator, "generate_hero_image") as hero:
+            with self.assertRaisesRegex(ValueError, "EDITORIAL_ARTICLE_JSON_REQUIRED"):
+                generator.generate_article("2026-11-29", topic_brief="נושא מותאם", dry_run=True)
+            hero.assert_not_called()
+
     def test_article_structure_and_no_latin_characters_in_prose(self):
-        posts = generator.load_all_posts()
-        topic = generator.select_original_topic(posts)
+        topic = generator.select_original_topic([])
         html = generator.build_article_html(topic["content_sections"])
 
         # Strip html tags to inspect visible text
@@ -113,8 +190,7 @@ class CloudArticleGeneratorTests(unittest.TestCase):
             self.assertTrue(ev["url"].startswith("https://pubmed.ncbi.nlm.nih.gov/"))
 
     def test_publishable_word_and_section_count(self):
-        posts = generator.load_all_posts()
-        topic = generator.select_original_topic(posts)
+        topic = generator.select_original_topic([])
         html = generator.build_article_html(topic["content_sections"])
         import re
         words = len(re.sub(r"<[^>]+>", " ", html).split())
@@ -126,7 +202,7 @@ class CloudArticleGeneratorTests(unittest.TestCase):
         """Regression: no JSON-record hash can be substituted for media identity."""
         from scripts.kesher_daily_pipeline import source_metadata
 
-        topic = generator.select_original_topic(generator.load_all_posts())
+        topic = generator.select_original_topic([])
         post = {
             "id": topic["slug"],
             "slug": topic["slug"],
@@ -168,6 +244,79 @@ class CloudArticleGeneratorTests(unittest.TestCase):
                 article_json={"id": existing_slug, "slug": existing_slug, "title": "Test"},
                 dry_run=True,
             )
+
+
+
+class DailyTrendInputTests(unittest.TestCase):
+    def fixture(self):
+        from datetime import datetime, timezone
+        from scripts.kesher_daily_trend import SCHEMA
+        slot = "2026-11-27"
+        posts = [{"slug": s, "category": "הדרכת הורים", "serviceUrl": "/services/parenting"}
+                 for s in ("first-link", "second-link", "third-link")]
+        urls = ["https://example.org/news", "https://example.net/report"]
+        content = "<p>הורות קשובה " + " ".join(["דוגמה"] * 1000) + "</p>"
+        content += "<h3>כותרת</h3>" * 5
+        content += "".join(f'<a href="/blog/{p["slug"]}">קריאה</a>' for p in posts)
+        content += '<a href="/services/parenting">הדרכה</a>'
+        content += "".join(f'<a href="{u}">מקור</a>' for u in urls)
+        article = dict(slug="daily-parenting-trend", title="הורות קשובה בבית", category="הדרכת הורים",
+                       subcategory="קשר", tags=["הורות"], serviceUrl="/services/parenting",
+                       serviceLabel="הדרכת הורים", excerpt="תקציר", directAnswer="תשובה",
+                       evidence=[{"url":"https://pubmed.ncbi.nlm.nih.gov/12345/"}],
+                       content=content, primaryKeyword="הורות קשובה", imageAlt="צילום משפחתי")
+        packet = dict(schema=SCHEMA, slot=slot, article=article,
+                      research=dict(relevance="קשר להורות", trend_signal=dict(url=urls[0], description="סיקור"),
+                                    news=[dict(url=u, title="דיווח", published_date="2026-11-26") for u in urls]))
+        issue = dict(number=1, title=f"[TrendBrief] {slot}", state="open", author_association="OWNER",
+                     user=dict(login="yanivsa"), created_at="2026-11-26T21:00:00Z")
+        return slot, posts, packet, issue
+
+    def test_valid_owner_packet_and_safe_image_identity(self):
+        from unittest.mock import patch
+        from scripts.kesher_daily_trend import select_from_issues
+        slot, posts, packet, issue = self.fixture()
+        issue["body"] = json.dumps(packet, ensure_ascii=False)
+        with patch.object(generator, "validate_article_candidate"):
+            number, post = select_from_issues([issue], slot, posts)
+        self.assertEqual(number, 1)
+        self.assertEqual(post["image"], "/images/generated/blog/daily-parenting-trend.jpg")
+        self.assertEqual(post["date"], slot)
+        self.assertEqual(post["content"], packet["article"]["content"])
+
+    def test_missing_packet_is_regular_fallback(self):
+        from scripts.kesher_daily_trend import select_from_issues
+        slot, posts, _, _ = self.fixture()
+        self.assertIsNone(select_from_issues([], slot, posts))
+
+    def test_duplicate_packet_rejected(self):
+        from scripts.kesher_daily_trend import select_from_issues
+        slot, posts, packet, issue = self.fixture()
+        issue["body"] = json.dumps(packet)
+        with self.assertRaisesRegex(ValueError, "AMBIGUOUS"):
+            select_from_issues([issue, dict(issue, number=2)], slot, posts)
+
+    def test_unsafe_html_and_stale_news_are_rejected(self):
+        from scripts.kesher_daily_trend import parse_issue
+        slot, posts, packet, issue = self.fixture()
+        packet["article"]["content"] += "<script>bad()</script>"
+        issue["body"] = json.dumps(packet)
+        with self.assertRaisesRegex(ValueError, "HTML_TAG"):
+            parse_issue(issue, slot, posts)
+        packet["research"]["news"][0]["published_date"] = "2026-10-01"
+        issue["body"] = json.dumps(packet)
+        with self.assertRaisesRegex(ValueError, "NEWS_STALE"):
+            parse_issue(issue, slot, posts)
+
+    def test_other_owner_or_reused_keyword_rejected(self):
+        from scripts.kesher_daily_trend import parse_issue
+        slot, posts, packet, issue = self.fixture()
+        issue["body"] = json.dumps(packet)
+        with self.assertRaisesRegex(ValueError, "ISSUE_OWNER"):
+            parse_issue(dict(issue, user={"login":"other"}), slot, posts)
+        posts[0]["primaryKeyword"] = packet["article"]["primaryKeyword"]
+        with self.assertRaisesRegex(ValueError, "DUPLICATE"):
+            parse_issue(issue, slot, posts)
 
 
 if __name__ == "__main__":
