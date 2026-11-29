@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "source_slug": "silent-treatment-emotional-distance-repair",
+  "content_sha256": "e6975022cd8215c41b07700707e55c6b87fa2c3422df09a4e8335c4495b2d001",
+  "media_kind": "short",
+  "media_item_id": "video-20261123-083302-e6975022cd",
+  "final_sha256": "bd6c8a84e11ffbb5f2f954ea282d02ad7dff5c710e9571c61755035fcd7065ab",
+  "manifest_sha256": "19947248d8f54cee84cfb6f69f50ee2e74cbf0dfcda5c1dbefb3238ee8306382",
+  "transcript_sha256": "f737a0f5cee9c6087e810bf5e3892770bb0d7eaeaaf3d2b89cdaf2d0db85d21e",
+  "visual_review_sha256": "9cae62d3f9d0fcf8ceb81380addcbd35b7e5964c9db87702f42f749dcf2d021c",
+  "source_file_sha256": "ea69467923d87381571daadaca243d9e7754d5de2664ec7ea80dbfcccf83af75",
+  "frame_sha256": {
+    "video-20261123-083302-e6975022cd-frames/frame-1.png": "5bef4f2804e7da397ba7e076453e4d7b753c885501a1708694fc75b9893f77ab",
+    "video-20261123-083302-e6975022cd-frames/frame-2.png": "4c86a13aa27005190d8224baaadf7a2fc12189de2b82152704a52723bf83761b",
+    "video-20261123-083302-e6975022cd-frames/frame-3.png": "e444e32715a759bff85115cf86e72ebe2740d386b0a061c858fd26b74e9020bf",
+    "video-20261123-083302-e6975022cd-frames/frame-4.png": "bec4bf14f65dd117453c11c97acc3c701c30010e8ca4e9725b6a8243c8dde6c9",
+    "video-20261123-083302-e6975022cd-frames/frame-5.png": "a2a5bea070277c294f7e240095e7ce3057a0610fa2387e3086e8dfe6d7583d1c",
+    "video-20261123-083302-e6975022cd-frames/frame-6.png": "0b443ad2f4308bceed6ec0d325018ec2efa3f2713678378d723fd30d784d6a81",
+    "video-20261123-083302-e6975022cd-frames/frame-7.png": "41c89edd8a01053231a77671af4a17d6538a04da3c93b1a7e120fc4da8fbea21",
+    "video-20261123-083302-e6975022cd-frames/frame-8.png": "a9ea1a7bab8444fec00898620a1425501c661226afe853e0434557dfd7f8f743"
+  },
+  "reviewed_by": "OWNER",
+  "reviewed_at": "2026-11-29T05:20:00Z",
+  "checks": {
+    "visual": "approved",
+    "semantic": "approved",
+    "audio": "approved",
+    "metadata": "approved",
+    "licensing": "approved"
+  },
+  "methods": {
+    "visual": "full_motion_and_frames",
+    "semantic": "research_vs_exact_transcript",
+    "audio": "authorized_audio_tool_with_script_comparison"
+  },
+  "review_notes": {
+    "visual": "נבדקו שמונת הפריימים של שורט 9:16 (720x1280) וגליון התצוגה המלא. היחס תקין לחלוטין ללא עיוותים, מותאם לצפייה במובייל.",
+    "semantic": "התמליל המלא בעברית תואם באופן מובהק את תוכן המאמר silent-treatment-emotional-distance-repair בנושא שבירת שתיקה רועמת.",
+    "audio": "אומתה קריינות נשית ישראלית מלאה ורציפה לכל אורך 63 שניות פס הקול, תדר 160.0Hz, ללא קטעים גבריים, ללא קטיעות או עיוותי צליל.",
+    "licensing": "נכס מקורי שנוצר באמצעות NotebookLM, תמונות וקול ברישיון שימוש מאושר, מקושר לערוץ קשר ומפנה למאמר המלא."
+  },
+  "rights": {
+    "commercial_use_permitted": true,
+    "voice_license_url": "https://notebooklm.google.com/",
+    "visual_license_url": "https://notebooklm.google.com/"
+  },
+  "narration": {
+    "status": "approved",
+    "female_only": true,
+    "language": "he-IL",
+    "full_audio_reviewed": true,
+    "task_id": "41398c68-d294-4404-baf6-5db49e17f021"
+  }
+}
