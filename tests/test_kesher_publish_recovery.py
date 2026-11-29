@@ -28,6 +28,20 @@ def complete(**kw):
                      short_video_url='https://www.youtube.com/shorts/lmnopqrstuv'), **kw))
 
 class RecoveryTest(unittest.TestCase):
+    def test_publisher_retains_pending_requests_without_parallel_execution(self):
+        workflow = Path(__file__).resolve().parents[1] / r.WORKFLOW_PATH
+        lines = workflow.read_text(encoding='utf-8').splitlines()
+        start = lines.index('concurrency:')
+        end = next(i for i in range(start + 1, len(lines))
+                   if lines[i] and not lines[i].startswith(' '))
+        settings = dict(line.strip().split(': ', 1)
+                        for line in lines[start + 1:end] if line.strip())
+        self.assertEqual(settings, {
+            'group': 'kesher-publish-request',
+            'cancel-in-progress': 'false',
+            'queue': 'max',
+        })
+
     def test_contract_requires_three_distinct_exact_links_and_identity(self):
         self.assertTrue(r.complete_receipt(complete(), issue='42'))
         for bad in ({'contract_complete':False}, {'short_video_url':None}, {'long_video_url':None},
