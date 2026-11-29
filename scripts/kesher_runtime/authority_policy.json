@@ -747,7 +747,7 @@
         "read",
         "status_write"
       ],
-      "definition_sha256": "4216f295286c141cfd8dfdef36c560d3cc5e0b48ed569b47297bdd6988a0dd1c",
+      "definition_sha256": "5ff5c89f764416bb41d9804132411333481f09d5797fad6311f0d7d6457fcc07",
       "resources": [
         "github.statuses"
       ],
@@ -901,7 +901,11 @@
           "scripts/kesher_owner_separate_room_preview.py": "94d56e07cd415aa665c83191896fc24ce2063d488390dbbea4cb9490b0215e3f",
           "scripts/kesher_owner_separate_room_pronunciation_repair.py": "41453f8d89bd256dd91356df4b7892c2487fe18367a954ba0fbc67506e72b38b",
           "tests/test_kesher_owner_separate_room_preview.py": "32bbdc1964c95d721d41ac32d95800a40c5f615f536ba1bc21a981705e36dbcc",
-          "scripts/kesher_runtime/native_media.py": "86320d11c239259aee5ef8249c1a5abb2d3322cd5d923992bc9a6c5898eac119"
+          "scripts/kesher_runtime/native_media.py": "86320d11c239259aee5ef8249c1a5abb2d3322cd5d923992bc9a6c5898eac119",
+          "scripts/ci_candidate_article_word_limit.py": "7777bc512e2d22754aae8139185b758f4c21fec15f789b5bd2e494fc20e75dc3",
+          "tests/test_ci_candidate_article_word_limit.py": "8c0129c325733f3a5f31c0eb7b15328a42893541b6eb30df90fb45fc6d9d37b1",
+          ".github/scripts/validate-article-pr.py": "1e47cc7a62c81fc217c4d185137c475178475517726e02b3d1382a0ca9d011a9",
+          "scripts/kesher_primary_keyword_contract.py": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d"
         },
         "credential_services": {
           "GITHUB_TOKEN": "github"
