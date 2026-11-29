@@ -2,9 +2,9 @@
 """Fail CI on newly staged article prose outside the protected word contract.
 
 The production catalogue contains historical articles shorter than the current
-700–1100-word contract. Inspect all new articles and content edits to existing
-controller-managed articles in the PR's exact head relative to its exact base,
-rather than rejecting unchanged historical content on main.
+700–1100-word contract. Inspect all new or content-edited articles in the PR's
+exact head relative to its exact base, rather than rejecting unchanged
+historical content on main. PR-controlled metadata cannot exempt new prose.
 """
 
 from __future__ import annotations
@@ -59,15 +59,8 @@ def validate_candidates(base: list[dict], head: list[dict]) -> tuple[int, list[s
     errors: list[str] = []
     for slug, candidate in current.items():
         existing = previous.get(slug)
-        # A previously controller-managed article remains in scope even if a
-        # PR strips its marker. Never trust an editable publication date as a
-        # way to exempt new/rewritten controller content from the gate.
-        # Any new published post is subject to the article contract; a PR
-        # cannot opt out by omitting the controllerManaged marker altogether.
-        if existing is not None and candidate.get("controllerManaged") is not True and (
-            existing.get("controllerManaged") is not True
-        ):
-            continue
+        # A new/edited article must not opt out using editable marker/date
+        # metadata or a two-PR sequence that removes its marker first.
         if existing is not None and existing.get("content") == candidate.get("content"):
             continue
         checked += 1

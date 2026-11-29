@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import unittest
 from pathlib import Path
+import yaml
 
 from scripts import ci_candidate_article_word_limit as gate
 
@@ -41,6 +42,37 @@ class CandidateArticleWordLimitTests(unittest.TestCase):
         checked, errors = gate.validate_candidates([], [candidate("new-unmanaged", 1101, managed=False)])
         self.assertEqual(checked, 1)
         self.assertIn("1101 words", errors[0])
+
+    def test_existing_unmanaged_article_cannot_opt_out_via_two_pr_sequence(self):
+        original = candidate("previously-managed", 950)
+        metadata_only = dict(original, controllerManaged=False)
+        self.assertEqual(gate.validate_candidates([original], [metadata_only]), (0, []))
+        edited_later = dict(metadata_only, content=candidate("previously-managed", 1101)["content"])
+        checked, errors = gate.validate_candidates([metadata_only], [edited_later])
+        self.assertEqual(checked, 1)
+        self.assertIn("1101 words", errors[0])
+
+    def test_existing_unmanaged_article_rewrite_is_checked(self):
+        existing = candidate("old-unmanaged", 567, managed=False, date="2025-01-01")
+        rewritten = candidate("old-unmanaged", 1101, managed=False, date="2025-01-01")
+        checked, errors = gate.validate_candidates([existing], [rewritten])
+        self.assertEqual(checked, 1)
+        self.assertIn("1101 words", errors[0])
+
+    def test_manual_dispatch_of_pr_branch_cannot_certify_verify(self):
+        data = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+        job = data["jobs"]["verify"]
+        self.assertEqual(
+            job["if"],
+            "${{ github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' }}",
+        )
+        status_steps = [step for step in job["steps"]
+                        if step.get("name") == "Publish protected verify status for dispatched CI"]
+        self.assertEqual(len(status_steps), 1)
+        self.assertEqual(
+            status_steps[0]["if"],
+            "${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}",
+        )
 
     def test_modified_old_managed_post_is_checked_but_untouched_legacy_is_not(self):
         old = candidate("older-managed", 567, date="2026-09-05")
