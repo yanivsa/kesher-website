@@ -165,7 +165,9 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         commands = [call.args[0] for call in run.call_args_list]
         self.assertIn(["git", "push", "origin", f"HEAD:refs/heads/{expected}"], commands)
         self.assertFalse(any(cmd[:2] == ["git", "push"] and "main" in cmd for cmd in commands))
-        client.dispatch.assert_called_once_with("ci.yml", ref=expected)
+        client.dispatch.assert_not_called()
+        client.merge_pr.assert_not_called()
+        client.poll_workflow.assert_not_called()
 
     def test_live_publish_adopts_existing_same_source_candidate(self):
         from unittest.mock import Mock, patch
@@ -189,58 +191,69 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         self.assertFalse(out["contract_complete"])
         run.assert_not_called()
         client.create_cloud_candidate_pr.assert_not_called()
+        client.dispatch.assert_not_called()
+        client.merge_pr.assert_not_called()
 
-    def test_live_publish_full_pipeline_mocked(self):
+    def test_non_stage_only_candidate_cannot_publish_even_with_green_ci(self):
         from unittest.mock import Mock, patch
 
         sha = "c" * 64
-        post = {
-            "id": "cloud-publishing-full-test",
-            "slug": "cloud-publishing-full-test",
-            "title": "מאמר מלא",
-            "content": "תוכן מלא",
-            "source_sha256": sha,
-            "date": "2026-11-22",
-        }
-        article = {
-            "slug": "cloud-publishing-full-test",
-            "title": "מאמר מלא",
-            "source_sha256": sha,
-            "canonical_url": "https://kesher.saharoni.com/blog/cloud-publishing-full-test",
-            "hero_image": "/images/generated/blog/cloud-publishing-full-test.jpg",
-            "post": post,
-        }
+        slug = "cloud-publishing-full-test"
+        post = {"id": slug, "slug": slug, "title": "מאמר מלא", "content": "תוכן מלא",
+                "source_sha256": sha, "date": "2026-11-22"}
+        article = {"slug": slug, "title": post["title"], "source_sha256": sha,
+                   "canonical_url": f"https://kesher.saharoni.com/blog/{slug}",
+                   "hero_image": f"/images/generated/blog/{slug}.jpg", "post": post}
+        branch = f"content/kesher-{slug}-{sha[:12]}"
+        pr = {"number": 9999, "html_url": "https://github.com/yanivsa/kesher-website/pull/9999",
+              "head": {"ref": branch, "sha": "d" * 40}, "draft": False}
+        for existing in (None, pr):
+            with self.subTest(existing=bool(existing)):
+                client = Mock()
+                client.lookup_cloud_candidate.return_value = existing
+                client.create_cloud_candidate_pr.return_value = pr
+                client.get_latest_run.return_value = {"status": "completed", "conclusion": "success", "id": 101,
+                                                      "head_sha": "d" * 40}
+                client.poll_workflow.return_value = client.get_latest_run.return_value
+                client.merge_pr.return_value = {"merged": True}
+                mock_posts = Mock()
+                mock_posts.read_text.return_value = "[]"
+                checkpoint = Mock()
+                with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
+                     patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)) as run, \
+                     patch.object(publisher, "POSTS_FILE", mock_posts), \
+                     patch.object(publisher, "deploy_to_cloudflare") as deploy, \
+                     patch.object(publisher, "update_article_videos") as update:
+                    out = publisher.handle_run_now("2026-11-22", client, stage_only=False, checkpoint=checkpoint)
+                self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
+                self.assertFalse(out["contract_complete"])
+                self.assertEqual(out["pr_head_sha"], "d" * 40)
+                checkpoint.assert_called_with(stage_only=True, pr_number=9999, phase="candidate_pr")
+                client.get_latest_run.assert_not_called()
+                client.poll_workflow.assert_not_called()
+                client.dispatch.assert_not_called()
+                client.merge_pr.assert_not_called()
+                deploy.assert_not_called()
+                update.assert_not_called()
+                self.assertFalse(any(c.args[0][:2] == ["git", "push"] and "main" in c.args[0]
+                                     for c in run.call_args_list))
+
+    def test_finish_candidate_direct_call_cannot_turn_ci_into_authority(self):
+        from unittest.mock import Mock, patch
         client = Mock()
-        client.lookup_cloud_candidate.return_value = None
-        client.create_cloud_candidate_pr.return_value = {
-            "number": 9999, "html_url": "https://github.com/yanivsa/kesher-website/pull/9999"
-        }
-        client.poll_workflow.side_effect = [
-            {"conclusion": "success", "id": 101},  # CI
-            {"conclusion": "success", "id": 102},  # Deploy after PR merge
-            {"conclusion": "success", "id": 103},  # Long Video
-            {"conclusion": "success", "id": 104},  # Short
-            {"conclusion": "success", "id": 105},  # Deploy after metadata update
-        ]
-        client.merge_pr.return_value = {"merged": True}
-
-        mock_posts = Mock()
-        mock_posts.read_text.return_value = "[]"
-
-        with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
-             patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)), \
-             patch.object(publisher, "POSTS_FILE", mock_posts), \
-             patch.object(publisher, "verify_live_article", return_value=True), \
-             patch.object(publisher, "extract_video_state", return_value=("item-102", "yt-long-123")), \
-             patch.object(publisher, "extract_short_state", return_value="yt-short-456"), \
-             patch.object(publisher, "update_article_videos"), \
-             patch.object(publisher, "run_supervisor_audit", return_value={"complete": True}):
-            out = publisher.handle_run_now("2026-11-22", client, stage_only=False)
-
-        self.assertEqual(out["status"], "success")
-        self.assertTrue(out["contract_complete"])
-        self.assertEqual(out["youtube_id"], "yt-long-123")
-        self.assertEqual(out["short_youtube_id"], "yt-short-456")
+        client.get_latest_run.return_value = {"status": "completed", "conclusion": "success", "head_sha": "a" * 40}
+        with patch.object(publisher.subprocess, "run") as run, \
+             patch.object(publisher, "deploy_to_cloudflare") as deploy, \
+             patch.object(publisher, "update_article_videos") as update:
+            result = publisher.finish_candidate("2026-11-22", client, "test", "test", "b" * 64,
+                                                "https://kesher.saharoni.com/blog/test", "content/test",
+                                                {"number": 9999, "head": {"sha": "a" * 40}})
+        self.assertFalse(result["contract_complete"])
+        self.assertEqual(result["status"], "candidate_pr_pending_ci_and_authority")
+        self.assertEqual(client.mock_calls, [])
+        run.assert_not_called()
+        deploy.assert_not_called()
+        update.assert_not_called()
 
     def test_live_publish_refuses_missing_github_client_before_content_creation(self):
         from unittest.mock import patch

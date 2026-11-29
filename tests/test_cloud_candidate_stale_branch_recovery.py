@@ -43,7 +43,7 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         self.client.lookup_cloud_candidate.return_value = self.pr
 
     def recover(self, *, post=None, remote_head=None, fetch_head=None, pr=None,
-                candidate_post=None, source_sha=None, explicit_adoption_only=True):
+                candidate_post=None, source_sha=None, explicit_adoption_only=True, execute_finish=False):
         if pr is not None:
             self.client.lookup_cloud_candidate.return_value = pr
         remote_sha = remote_head or self.head
@@ -68,7 +68,7 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         checkpoint = Mock()
         with (patch.object(publisher.subprocess, 'run', side_effect=run) as git_run,
               patch.object(publisher.subprocess, 'check_output', side_effect=check_output),
-              patch.object(publisher, 'finish_candidate') as finish):
+              patch.object(publisher, 'finish_candidate', **({'wraps': publisher.finish_candidate} if execute_finish else {})) as finish):
             result = publisher.recover_candidate(
                 self.slot, self.client, self.slug,
                 source_sha or self.sha, checkpoint=checkpoint,
@@ -124,12 +124,21 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         self.client.merge_pr.assert_not_called()
         self.client.dispatch.assert_not_called()
 
-    def test_original_trusted_matching_suffix_resume_path_is_unchanged(self):
+    def test_matching_suffix_recovery_is_pending_even_with_green_ci(self):
         self.branch = self.expected_branch
         self.pr['head']['ref'] = self.expected_branch
         self.pr['draft'] = False
-        _, _, finish, _ = self.recover(explicit_adoption_only=False)
+        self.client.get_latest_run.return_value = {'status': 'completed', 'conclusion': 'success', 'head_sha': self.head}
+        # Exercise the real continuation after exact remote identity verification.
+        result, checkpoint, finish, _ = self.recover(explicit_adoption_only=False, execute_finish=True)
         finish.assert_called_once()
+        checkpoint.assert_called_with(stage_only=True, pr_number=1537, phase='candidate_pr')
+        self.assertEqual(result['status'], 'candidate_pr_pending_ci_and_authority')
+        self.assertFalse(result['contract_complete'])
+        self.client.merge_pr.assert_not_called()
+        self.client.dispatch.assert_not_called()
+        self.client.get_latest_run.assert_not_called()
+        self.client.poll_workflow.assert_not_called()
 
     def test_stale_branch_requires_exact_body_and_provenance(self):
         cases = [
