@@ -4442,7 +4442,7 @@
         "read",
         "workflow_dispatch"
       ],
-      "definition_sha256": "dfe529239a11bf1572860c784c3978f64b51e9c54d237f480d9acd221f0dcefa",
+      "definition_sha256": "78798648ad68a44c069731aba2418cbe2d6ee3e7a47f992459de03f5dd06316b",
       "resources": [
         "github.dispatch",
         "github.issues",
