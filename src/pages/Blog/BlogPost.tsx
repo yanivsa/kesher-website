@@ -155,8 +155,8 @@ const BlogPost: React.FC = () => {
   const configuredRelatedPostIds = 'relatedPostIds' in post && Array.isArray(post.relatedPostIds)
     ? post.relatedPostIds.filter((relatedId): relatedId is string => typeof relatedId === 'string')
     : [];
-  // Keep SEO presentation and related navigation outside the signed article source.
-  const searchPresentation = (articleSearchPresentation as Record<string, { title?: string; description?: string; related?: string[] }>)[post.id];
+  // Related navigation is presentation-only. Metadata must match the verified article source.
+  const searchPresentation = (articleSearchPresentation as Record<string, { related?: string[] }>)[post.id];
   const relatedPostIds = Array.from(new Set([
     ...(searchPresentation?.related ?? []),
     ...configuredRelatedPostIds,
@@ -177,8 +177,8 @@ const BlogPost: React.FC = () => {
   return (
     <article className={styles.post}>
       <MetaTags
-        title={searchPresentation?.title ?? post.title}
-        description={searchPresentation?.description ?? post.excerpt}
+        title={post.title}
+        description={post.excerpt}
         ogType="article"
         image={post.category === 'תיאום הורי'
           ? '/images/generated/services/parenting-room.jpg'

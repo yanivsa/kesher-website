@@ -1,4 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { createRequire } from 'node:module';
+
+// Playwright runs in Node ESM, not through Vite's JSON import transform.
+const require = createRequire(import.meta.url);
+const { loadPosts } = require('../../scripts/load-posts.cjs') as {
+  loadPosts: () => Array<{ id: string; title: string; excerpt: string }>;
+};
 
 test.describe('Article contact CTA', () => {
   test('is the final article conversion block and uses contextual parenting copy', async ({ page }) => {
@@ -29,8 +36,7 @@ test.describe('Article contact CTA', () => {
 test('search pilot preserves original visible title, canonical and source while adding relevant navigation', async ({ page }) => {
   await page.goto('/blog/nighttime-potty-training');
   await expect(page.locator('h1')).toHaveText('גמילה מחיתולים בלילה: מתי לנסות ואיך להגיב לתאונות?');
-  await expect(page).toHaveTitle(/גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול/);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /גמילת לילה שונה מגמילה ביום/);
+  await expect(page).toHaveTitle('גמילה מחיתולים בלילה: מתי לנסות ואיך להגיב לתאונות? | שירה סהרוני');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kesher.saharoni.com/blog/nighttime-potty-training');
   const links = page.getByRole('region', { name: 'מאמרים נוספים בנושא' });
   for (const slug of ['potty-training-toddlers', 'potty-training-regression', 'potty-training-age-4']) {
@@ -59,5 +65,31 @@ test('pacifier and couple-closeness navigation links are reciprocal and unique',
       await expect(region.locator('a[href="/blog/' + target + '"]')).toHaveCount(1);
     }
     await expect(region.locator('a[href="/blog/' + slug + '"]')).toHaveCount(0);
+  }
+});
+
+test('prerendered SEO metadata matches the authoritative source for all six proposed snippet changes', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL: 'http://127.0.0.1:4173' });
+  try {
+    const page = await context.newPage();
+    const publishedPosts = loadPosts();
+    for (const slug of ['nighttime-potty-training', 'potty-training-age-3-problems', 'potty-training-regression', 'first-grade-readiness', 'stop-keeping-score-relationship', 'pacifier-weaning']) {
+      const source = publishedPosts.find((post) => post.id === slug);
+      if (!source) throw new Error('Missing authoritative post: ' + slug);
+      const response = await page.goto('/blog/' + slug);
+      expect(response?.ok()).toBeTruthy();
+      const title = source.title.includes('שירה סהרוני') ? source.title : source.title + ' | שירה סהרוני';
+      await expect(page).toHaveTitle(title);
+      await expect(page.locator('h1')).toHaveText(source.title);
+      for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+        await expect(page.locator(selector)).toHaveAttribute('content', source.excerpt);
+      }
+      for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+        await expect(page.locator(selector)).toHaveAttribute('content', title);
+      }
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kesher.saharoni.com/blog/' + slug);
+    }
+  } finally {
+    await context.close();
   }
 });
