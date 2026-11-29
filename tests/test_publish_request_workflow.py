@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 
 import scripts.kesher_cloud_publisher as publisher
+from tests.test_cloud_candidate_stale_branch_recovery import StaleCandidateRecoveryTests  # Included in the registered publisher CI suite.
 
 
 class PublishRequestWorkflowTests(unittest.TestCase):

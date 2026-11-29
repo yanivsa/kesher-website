@@ -91,12 +91,15 @@ class GitHubActionsClient:
             print(f"ERROR: dispatch to {workflow_name} failed ({exc.code}): {err_msg}", file=sys.stderr)
             raise
 
-    def lookup_cloud_candidate(self, slug: str, expected_branch: str) -> dict[str, Any] | None:
+    def lookup_cloud_candidate(self, slug: str, expected_branch: str, *, allow_stale_branch: bool = False) -> dict[str, Any] | None:
         """Read back exact open candidates before creating another PR."""
         url = f"{self.base_url}/pulls?state=open&per_page=100"
         request = urllib.request.Request(url, headers=self._headers(), method="GET")
         with urllib.request.urlopen(request, timeout=30) as resp:
             rows = json.loads(resp.read().decode("utf-8"))
+        # A truncated search cannot prove that a candidate is unique.
+        if not isinstance(rows, list) or len(rows) >= 100:
+            raise RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INCOMPLETE")
         matches = []
         for row in rows:
             head = str((row.get("head") or {}).get("ref") or "")
@@ -104,7 +107,7 @@ class GitHubActionsClient:
                 matches.append(row)
         if len(matches) > 1:
             raise RuntimeError(f"AMBIGUOUS_CLOUD_ARTICLE_PR: {slug}")
-        if matches and str((matches[0].get("head") or {}).get("ref")) != expected_branch:
+        if matches and str((matches[0].get("head") or {}).get("ref")) != expected_branch and not allow_stale_branch:
             raise RuntimeError(f"CLOUD_ARTICLE_PR_SOURCE_CONFLICT: {slug}")
         return matches[0] if matches else None
 
@@ -888,13 +891,41 @@ def finish_candidate(slot, client, slug, title, source_sha, article_url, branch,
     }
 
 
+def stale_candidate_body_matches(pr, *, slot, slug, source_sha):
+    """A changed branch suffix alone is never authority to adopt an article."""
+    body = str(pr.get("body") or "")
+    def exact_lines(label):
+        return re.findall(rf"(?m)^{label}:\s*`([^`]+)`", body)
+    slot_lines = exact_lines(r"(?:Publication slot|Daily slot)")
+    slug_lines = exact_lines(r"(?:Source slug|Canonical article slug)")
+    sha_lines = exact_lines(r"NotebookLM source SHA256")
+    return (slot_lines == [slot] and slug_lines == [slug] and sha_lines == [source_sha])
+
+
 def recover_candidate(slot, client, slug, source_sha, *, checkpoint=None, candidate_post=None):
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or not re.fullmatch(r"[0-9a-f]{64}", source_sha):
         raise RuntimeError("RECOVERY_IDENTITY_INVALID")
-    branch = f"content/kesher-{slug}-{source_sha[:12]}"
-    pr = client.lookup_cloud_candidate(slug, branch)
+    expected_branch = f"content/kesher-{slug}-{source_sha[:12]}"
+    pr = client.lookup_cloud_candidate(slug, expected_branch, allow_stale_branch=True)
+    branch = str((pr.get("head") or {}).get("ref") or "") if pr else expected_branch
+    stale_branch = bool(pr and branch != expected_branch)
+    if stale_branch:
+        if (not re.fullmatch(rf"content/kesher-{re.escape(slug)}-[0-9a-f]{{12}}", branch)
+                or pr.get("state") != "open" or (pr.get("base") or {}).get("ref") != "main"
+                or ((pr.get("head") or {}).get("repo") or {}).get("full_name") != client.repo
+                or not stale_candidate_body_matches(pr, slot=slot, slug=slug, source_sha=source_sha)):
+            raise RuntimeError("RECOVERY_STALE_CANDIDATE_IDENTITY_MISMATCH")
+        # Never substitute a saved old article for the exact reviewed remote source.
+        if candidate_post is not None:
+            from scripts.kesher_daily_pipeline import source_metadata
+            if (not isinstance(candidate_post, dict)
+                    or (candidate_post.get("slug") or candidate_post.get("id")) != slug
+                    or candidate_post.get("date") != slot
+                    or source_metadata(candidate_post)["content_sha256"] != source_sha):
+                raise RuntimeError("RECOVERY_STALE_CANDIDATE_PAYLOAD_MISMATCH")
     # A failure between push and PR creation is recoverable from the exact remote ref.
-    remote = subprocess.run(["git", "ls-remote", "--exit-code", "--heads", "origin", f"refs/heads/{branch}"],
+    remote_ref = f"refs/heads/{branch}"
+    remote = subprocess.run(["git", "ls-remote", "--exit-code", "--heads", "origin", remote_ref],
                             cwd=ROOT, capture_output=True, text=True, timeout=60)
     if remote.returncode == 2 and pr is None:
         # No remote candidate exists. Re-stage the exact saved article rather
@@ -906,9 +937,15 @@ def recover_candidate(slot, client, slug, source_sha, *, checkpoint=None, candid
         return handle_run_now(slot, client, article_json=candidate_post, checkpoint=checkpoint)
     if remote.returncode != 0:
         raise RuntimeError("RECOVERY_REMOTE_REF_UNVERIFIED")
+    remote_lines = remote.stdout.strip().splitlines()
+    if len(remote_lines) != 1 or not re.fullmatch(rf"[0-9a-f]{{40}}\t{re.escape(remote_ref)}", remote_lines[0]):
+        raise RuntimeError("RECOVERY_REMOTE_REF_UNVERIFIED")
+    remote_sha = remote_lines[0].split("\t", 1)[0]
     subprocess.run(["git", "fetch", "origin", f"refs/heads/{branch}"], cwd=ROOT,
                    capture_output=True, text=True, check=True, timeout=60)
     head = subprocess.check_output(["git", "rev-parse", "FETCH_HEAD"], cwd=ROOT, text=True, timeout=30).strip()
+    if head != remote_sha:
+        raise RuntimeError("RECOVERY_REMOTE_HEAD_CHANGED")
     if pr and ((pr.get("head") or {}).get("sha") != head or (pr.get("base") or {}).get("ref") != "main"):
         raise RuntimeError("RECOVERY_CANDIDATE_HEAD_MISMATCH")
     posts = json.loads(subprocess.check_output(["git", "show", f"{head}:src/data/posts.json"], cwd=ROOT, text=True, timeout=30))
@@ -923,6 +960,14 @@ def recover_candidate(slot, client, slug, source_sha, *, checkpoint=None, candid
         raise RuntimeError("RECOVERY_PR_HEAD_CHANGED")
     if checkpoint:
         checkpoint(slug=slug, source_sha256=source_sha, phase="candidate_pr", branch=branch, pr_number=pr["number"])
+    if stale_branch:
+        # The existing PR is reviewable, but its historic branch name must not
+        # turn this publisher into an unapproved merge/media authority. The
+        # canonical protected pipeline owns CI, review, merge and release.
+        return {"action": "resume", "slot": slot, "slug": slug,
+                "source_sha256": source_sha, "status": "candidate_pr_pending_ci_and_authority",
+                "contract_complete": False, "pr_number": pr["number"],
+                "pr_url": pr.get("html_url"), "branch": branch, "pr_head_sha": head}
     return finish_candidate(slot, client, slug, title, source_sha,
                             f"https://kesher.saharoni.com/blog/{slug}", branch, pr, checkpoint=checkpoint)
 
