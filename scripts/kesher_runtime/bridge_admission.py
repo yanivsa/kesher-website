@@ -91,13 +91,9 @@ def main(argv=None):
         require_invocation(os.environ, dispatcher=args.dispatcher, controller=args.controller)
         github = GitHub(os.environ.get('GH_TOKEN', ''))
         from .github_only_legacy_exclusion import require_legacy_bridge_not_superseded
-        try:
-            require_legacy_bridge_not_superseded(github)
-        except StateInvalid:
-            if not os.environ.get('KESHER_CUTOVER_GATEWAY_URL'):
-                pass
-            else:
-                raise
+        # Gateway configuration is not authority. A live, stale, missing or
+        # invalid owner ledger must stop this legacy path before state access.
+        require_legacy_bridge_not_superseded(github)
         require_bridge(GitHubHandover(github, REPOSITORY, observer=None, fence=None).read_snapshot().state)
         print('PRE_CUTOVER_DAILY_AUTHORITY_OBSERVED' if args.controller else 'MANUAL_BRIDGE_LEGACY_STATE_OBSERVED')
         return 0
