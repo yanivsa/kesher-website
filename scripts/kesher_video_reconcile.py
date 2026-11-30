@@ -7,8 +7,8 @@ upload is permitted after machine technical verification of the exact
 source/video identity. Provider polling resumes persisted IDs instead of
 creating duplicate videos.
 
-V4 adds a durable ``released_without_short`` tombstone. Four fresh generation
-rounds are the maximum (initial + three technical retries). Once that budget is
+V4 adds a durable ``released_without_short`` tombstone. Three fresh generation
+rounds are the maximum (initial + two technical retries). Once that budget is
 exhausted, or the V4 controller explicitly releases the article, the slug is
 persisted as released and is never selected for generation again.
 """
@@ -38,8 +38,8 @@ UNRESOLVED_STATUSES = {
 }
 PROVIDER_PROGRESS_STATUSES = {"source_selected", "source_added", "generating", "downloaded"}
 RELEASED_STATUS = "released_without_short"
-# Initial generation + three replacement generations = four fresh videos max.
-MAX_TECHNICAL_RETRIES = 3
+# Initial generation + two replacement generations = three fresh videos max.
+MAX_TECHNICAL_RETRIES = 2
 
 
 def workflow_output(name: str, value: str) -> None:
@@ -86,9 +86,11 @@ def authoritative_article() -> dict[str, Any]:
 
 
 def current_source_snapshot(slug: str) -> dict[str, Any]:
+    # Include the editorial catalog only for exact identity reconciliation.
+    # The daily auto-selector stays confined to the ordinary article catalogs.
     matches = [
         pipeline.source_metadata(post)
-        for post in posts()
+        for post in [*posts(), *pipeline.load_targeted_media_posts()]
         if str(post.get("slug") or post.get("id") or "").strip() == slug
     ]
     if len(matches) != 1:
@@ -99,9 +101,11 @@ def current_source_snapshot(slug: str) -> dict[str, Any]:
 
 
 def published_slugs() -> set[str]:
+    # A selected topic item remains known to the reconciliation and recovery
+    # guards without becoming a candidate for automatic daily generation.
     return {
         str(post.get("slug") or post.get("id") or "").strip()
-        for post in posts()
+        for post in [*posts(), *pipeline.load_targeted_media_posts()]
     }
 
 
@@ -203,19 +207,21 @@ def retry_technical_rejection(state: dict[str, Any], old: dict[str, Any]) -> dic
     if type(recorded) is not int or recorded < 1:
         raise pipeline.PipelineError('FRESH_GENERATION_ATTEMPT_INVALID')
     retries = max(int(old.get("technical_retry_count") or 0), recorded - 1)
+    technical_note = str((old.get('review_notes') or {}).get('technical', ''))
+    if 'Voice pitch analysis inconclusive' in technical_note:
+        old['upload_eligible'] = False
+        old['quality_status'] = 'QUALITY_HOLD'
+        old['narration_qa_status'] = 'QA_PENDING'
+        old['updated_at'] = pipeline.utc_now()
+        return None  # preserve legacy uncertain item; do not consume another attempt
     voice_rejection = (old.get('failure_signature') == 'wrong_narrator_gender'
-                       or 'Detected male voice' in str((old.get('review_notes') or {}).get('technical', '')))
+                       or any(marker in technical_note for marker in ('Detected male voice', 'Suspected male voice')))
     if voice_rejection:
         policy = json.loads(pipeline.PRODUCTION_CONTRACT_FILE.read_text())['video']['voice_policy']
         if recorded >= int(policy['female_attempts_before_fallback']):
-            if (policy['accept_male_on_final_female_attempt'] is True
-                    and policy['fallback_voice_after_failed_female_attempts'] == 'male'
-                    and old.get('raw_mp4') and old.get('task_id')):
-                old['status'] = 'downloaded'
-                old['voice_fallback_revalidation'] = True
-                old['updated_at'] = pipeline.utc_now()
-                return old  # same receipt, no fourth provider generation
-            _mark_released(old, 'final_voice_attempt_has_no_recoverable_artifact')
+            old['upload_eligible'] = False
+            old['quality_status'] = 'QUALITY_HOLD'
+            _mark_released(old, 'female_narration_attempts_exhausted_no_upload')
             return None
     if retries >= MAX_TECHNICAL_RETRIES:
         _mark_released(old, "fresh_generation_budget_exhausted")
@@ -231,6 +237,9 @@ def retry_technical_rejection(state: dict[str, Any], old: dict[str, Any]) -> dic
         replacement["type"] = old["type"]
     if old.get("source_mode"):
         replacement["source_mode"] = old["source_mode"]
+    if old.get("replacement_lineage"):
+        replacement["replacement_lineage"] = old["replacement_lineage"]
+        replacement["replacement_of"] = old.get("replacement_of") or old.get("id")
     replacement["technical_retry_count"] = retries + 1
     replacement["fresh_generation_attempt"] = retries + 2
     replacement["id"] += f"-a{retries + 2}"
@@ -303,6 +312,8 @@ def is_uploaded_unverified_short(item: dict[str, Any], source: dict[str, Any]) -
 def is_verified_public_overview(item: dict[str, Any], source: dict[str, Any]) -> bool:
     if not isinstance(item, dict) or item.get("type") != "video_overview":
         return False
+    if item.get("status") == "superseded" or item.get("upload_eligible") is False:
+        return False
     if source_slug(item) != str(source.get("slug") or "").strip():
         return False
     if str((item.get("source") or {}).get("content_sha256") or "") != str(source.get("content_sha256") or ""):
@@ -314,6 +325,8 @@ def is_verified_public_overview(item: dict[str, Any], source: dict[str, Any]) ->
 
 def is_uploaded_unverified_overview(item: dict[str, Any], source: dict[str, Any]) -> bool:
     if not isinstance(item, dict) or item.get("type") != "video_overview":
+        return False
+    if item.get("status") == "superseded" or item.get("upload_eligible") is False:
         return False
     if source_slug(item) != str(source.get("slug") or "").strip():
         return False
@@ -367,6 +380,78 @@ def _reconcile_item_technical_rejection(state: dict[str, Any], item: dict[str, A
             pipeline.save_state(state)
 
 
+def authorize_defective_replacement(
+    state: dict[str, Any],
+    item_id: str,
+    *,
+    reason: str = "defective_male_narration_replacement_authorized"
+) -> dict[str, Any] | None:
+    matches = [
+        item for item in state.get("items") or []
+        if isinstance(item, dict) and str(item.get("id") or "").strip() == item_id
+    ]
+    if len(matches) != 1:
+        raise pipeline.PipelineError(f"DEFECTIVE_REPLACEMENT_ITEM_NOT_FOUND: {item_id}")
+    old = matches[0]
+    slug = source_slug(old)
+    if not slug:
+        raise pipeline.PipelineError("Defective item has no source slug")
+    source = current_source_snapshot(slug)
+    if str((old.get("source") or {}).get("content_sha256") or "") != source["content_sha256"]:
+        raise pipeline.PipelineError(f"Published source changed for {slug}")
+
+    lineage_id = str(old.get("replacement_lineage") or f"replacement-{old['id']}")
+
+    same_source = [
+        row for row in state.get("items") or []
+        if isinstance(row, dict) and source_slug(row) == slug
+        and str((row.get("source") or {}).get("content_sha256") or "") == source["content_sha256"]
+    ]
+    lineage_items = [
+        row for row in same_source
+        if row.get("replacement_lineage") == lineage_id and row.get("id") != old["id"]
+    ]
+    if lineage_items:
+        # Check if attempts in replacement lineage are already exhausted
+        if any(row.get("status") == RELEASED_STATUS or int(row.get("fresh_generation_attempt") or 0) >= 3
+               for row in lineage_items if row.get("status") in {"rejected", "superseded", RELEASED_STATUS}):
+            return None
+        unresolved_lineage = [row for row in lineage_items if row.get("status") in UNRESOLVED_STATUSES]
+        if unresolved_lineage:
+            rep_item = unresolved_lineage[0]
+            _reconcile_item_technical_rejection(state, rep_item)
+            if rep_item.get("status") == "rejected" and rep_item.get("technical_verified") is not True:
+                next_rep = retry_technical_rejection(state, rep_item)
+                pipeline.save_state(state)
+                return next_rep
+            return rep_item
+        uploaded_rep = [row for row in lineage_items if is_verified_public_overview(row, source) or is_uploaded_unverified_overview(row, source)]
+        if uploaded_rep:
+            return uploaded_rep[-1]
+
+    # Supersede defective item without erasing any historical receipt
+    old["status"] = "superseded"
+    old["superseded_reason"] = reason
+    old["superseded_at"] = pipeline.utc_now()
+    old["updated_at"] = pipeline.utc_now()
+    old["upload_eligible"] = False
+    old["quality_status"] = "QUALITY_HOLD"
+    old["replacement_lineage"] = lineage_id
+
+    replacement = pipeline.new_item(source)
+    if old.get("type"):
+        replacement["type"] = old["type"]
+    replacement["replacement_lineage"] = lineage_id
+    replacement["replacement_of"] = old["id"]
+    replacement["replacement_attempt"] = 1
+    replacement["fresh_generation_attempt"] = 1
+    replacement["id"] += "-rep1"
+
+    state.setdefault("items", []).append(replacement)
+    pipeline.save_state(state)
+    return replacement
+
+
 def prepare_generation(target_slug: str = "") -> int:
     state = pipeline.load_state()
     target_slug = (target_slug or os.environ.get("TARGET_SLUG") or os.environ.get("DERIVE_SLUG") or "").strip()
@@ -386,6 +471,25 @@ def prepare_generation(target_slug: str = "") -> int:
             and source_slug(item) == target_slug
             and str((item.get("source") or {}).get("content_sha256") or "") == source["content_sha256"]
         ]
+
+        replace_item_id = (os.environ.get("REPLACE_ITEM_ID") or "").strip()
+        operation = (os.environ.get("OPERATION") or "").strip()
+        if replace_item_id or operation == "replace-defective":
+            target_defective_id = replace_item_id or requested_item_id
+            if target_defective_id:
+                rep_item = authorize_defective_replacement(state, target_defective_id)
+                if rep_item is None:
+                    workflow_output("skip_generation", "true")
+                    print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug} lineage_exhausted=yes")
+                    return 0
+                export_target(rep_item)
+                workflow_output("skip_generation", "false")
+                print(
+                    f"VIDEO_RECONCILED_GENERATION slug={target_slug} "
+                    f"replacement_lineage_init=yes item={rep_item.get('id')} attempt={rep_item.get('fresh_generation_attempt', 1)}"
+                )
+                return 0
+
         verified_public = [row for row in same_source if is_verified_public_overview(row, source)]
         uploaded_unverified = [row for row in same_source if is_uploaded_unverified_overview(row, source)]
         if verified_public or uploaded_unverified:
@@ -420,16 +524,33 @@ def prepare_generation(target_slug: str = "") -> int:
             item = exact[0]
             _reconcile_item_technical_rejection(state, item)
 
-            is_voice_retry = (
-                not is_recovery_mode()
-                and item.get("status") == "rejected"
+            technical_note = str((item.get("review_notes") or {}).get("technical", ""))
+            voice_rejected = (
+                item.get("status") == "rejected"
                 and item.get("technical_verified") is not True
                 and (
                     item.get("failure_signature") == "wrong_narrator_gender"
-                    or "Detected male voice" in str((item.get("review_notes") or {}).get("technical", ""))
+                    or any(marker in technical_note for marker in ("Detected male voice", "Suspected male voice", "Voice pitch analysis inconclusive"))
                 )
-                and int(item.get("fresh_generation_attempt") or 1) < 3
             )
+            if voice_rejected:
+                attempt = item.get("fresh_generation_attempt", 1)
+                if type(attempt) is not int or attempt < 1:
+                    raise pipeline.PipelineError("FRESH_GENERATION_ATTEMPT_INVALID")
+                uncertain = "Voice pitch analysis inconclusive" in technical_note
+                if uncertain or attempt >= 3:
+                    item["upload_eligible"] = False
+                    item["quality_status"] = "QUALITY_HOLD"
+                    if uncertain:
+                        item["narration_qa_status"] = "QA_PENDING"
+                        item["updated_at"] = pipeline.utc_now()
+                    else:
+                        _mark_released(item, "female_narration_attempts_exhausted_no_upload")
+                    pipeline.save_state(state)
+                    export_target(item)
+                    workflow_output("skip_generation", "true")
+                    return 0
+            is_voice_retry = voice_rejected and not is_recovery_mode()
             if is_voice_retry:
                 replacement = retry_technical_rejection(state, item)
                 pipeline.save_state(state)
@@ -451,12 +572,13 @@ def prepare_generation(target_slug: str = "") -> int:
 
             export_target(item)
             # Recovery mode semantics for exact existing item:
+            # source_selected / source_added -> continue provider generation for the SAME item (skip_generation=false)
             # generating -> poll existing provider task only (skip_generation=false)
             # downloaded -> continue local post-processing/render/validation for SAME item (skip_generation=false)
             # approved / pending_review / verified -> proceed toward exact upload (skip_generation=true)
             # uploaded -> reconciliation only; never upload again (skip_generation=true)
             # rejected -> obey explicit final fallback/recovery policy; never silently fresh-generate (skip_generation=true)
-            if item.get("status") in {"generating", "downloaded"}:
+            if item.get("status") in PROVIDER_PROGRESS_STATUSES:
                 workflow_output("skip_generation", "false")
                 print(
                     "VIDEO_RECONCILED_GENERATION "
@@ -506,6 +628,29 @@ def prepare_generation(target_slug: str = "") -> int:
                 f"slug={target_slug} backlog_resume=yes status={item.get('status')}"
             )
             return 0
+        # Match the Short's consumed-budget guard: repeated slug-only recovery
+        # must not reset an exhausted exact Overview lineage.
+        active_replacement_items = [
+            row for row in same_source
+            if row.get("replacement_lineage") and (
+                row.get("status") != "superseded"
+                or row.get("superseded_reason") == "technical_retry_same_source"
+            )
+        ]
+        if active_replacement_items:
+            if any(row.get("status") == RELEASED_STATUS or
+                   int(row.get("fresh_generation_attempt") or 0) >= 3
+                   for row in active_replacement_items):
+                workflow_output("skip_generation", "true")
+                print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug} lineage_exhausted=yes")
+                return 0
+        else:
+            if any(row.get("status") == RELEASED_STATUS or
+                   int(row.get("fresh_generation_attempt") or 0) >= 3
+                   for row in same_source):
+                workflow_output("skip_generation", "true")
+                print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug}")
+                return 0
         workflow_output("skip_generation", "false")
         print(
             "VIDEO_RECONCILED_GENERATION "
@@ -514,9 +659,13 @@ def prepare_generation(target_slug: str = "") -> int:
         return 0
     if target_slug:
         source = current_source_snapshot(target_slug)
+        requested_sha = (os.environ.get("TARGET_CONTENT_SHA256") or "").strip()
+        if requested_sha and requested_sha != source["content_sha256"]:
+            raise pipeline.PipelineError("EXACT_SHORT_SOURCE_CHANGED")
         same_source = [
             item for item in state.get("items") or []
             if isinstance(item, dict) and source_slug(item) == target_slug
+            and item.get("type") in {"article_short", "short_release", None}
         ]
         verified_public = [
             item for item in same_source
@@ -595,7 +744,7 @@ def prepare_generation(target_slug: str = "") -> int:
                     workflow_output("skip_generation", "true")
                     print(
                         "VIDEO_RECONCILED_GENERATION "
-                        f"slug={target_slug} released_without_short=yes fresh_attempts=4"
+                        f"slug={target_slug} released_without_short=yes attempt_budget_exhausted=true"
                     )
                     return 0
                 export_target(replacement)
@@ -610,6 +759,19 @@ def prepare_generation(target_slug: str = "") -> int:
             )
             return 0
 
+        exact_history = [
+            row for row in same_source
+            if (row.get("source") or {}).get("content_sha256") == source["content_sha256"]
+        ]
+        # A repeated targeted invocation must never reset a consumed budget.
+        if any(row.get("status") == RELEASED_STATUS or
+               int(row.get("fresh_generation_attempt") or 0) >= 3
+               for row in exact_history):
+            workflow_output("skip_generation", "true")
+            print(f"SHORT_GENERATION_BUDGET_CONSUMED slug={target_slug}")
+            return 0
+        if exact_history:
+            raise pipeline.PipelineError("EXACT_SHORT_HISTORY_REQUIRES_RECONCILIATION")
         item = pipeline.new_item(source)
         item["type"] = "article_short"
         item["source_mode"] = "direct-short"
@@ -632,7 +794,7 @@ def prepare_generation(target_slug: str = "") -> int:
                 workflow_output("skip_generation", "true")
                 print(
                     "VIDEO_RECONCILED_GENERATION "
-                    f"slug={source_slug(item)} released_without_short=yes fresh_attempts=4"
+                    f"slug={source_slug(item)} released_without_short=yes attempt_budget_exhausted=true"
                 )
                 return 0
             export_target(replacement)
@@ -689,7 +851,12 @@ def recover_persisted_youtube_id(state: dict[str, Any], item: dict[str, Any]) ->
     except pipeline.PipelineError as exc:
         if not str(exc).startswith("PUBLIC_METADATA_INVALID: remote "):
             raise
-        pipeline.repair_persisted_youtube_metadata(item, token)
+        try:
+            pipeline.repair_persisted_youtube_metadata(item, token)
+        except pipeline.PipelineError as repair_exc:
+            if "HTTP 403" not in str(repair_exc):
+                raise
+            print("WARNING: YouTube metadata repair returned HTTP 403 (upload token scope insufficient for video.update); continuing to verification...")
         verification = pipeline.verify_public_upload(item, token)
     item["youtube_verification"] = verification
     item["youtube_url"] = f"https://www.youtube.com/watch?v={item['youtube_id']}"
@@ -1198,6 +1365,10 @@ def bind_short_overview_identity(
     short_item = candidates[0]
     if short_item.get("uploaded") is True:
         raise pipeline.PipelineError("Refusing to mutate already-uploaded Short provenance")
+    if short_item.get("status") in {"generating", "source_selected", "source_added"} or not short_item.get("raw_sha256"):
+        raise pipeline.PipelineError(
+            f"Cannot bind Overview identity: Short item {short_item.get('id')} is still {short_item.get('status')}"
+        )
 
     existing = short_item.get("overview_provider_identity")
     if existing is not None and existing != overview_identity:
@@ -1216,6 +1387,95 @@ def bind_short_overview_identity(
     )
     return 0
 
+def adopt_verified_public_overview_id(
+    slug: str, content_sha256: str, item_id: str, youtube_id: str,
+) -> int:
+    """Adopt a known existing upload without inserting media or weakening public gates.
+
+    Strict source/item/channel/title/description evidence is required before even
+    persisting the recovered ID. An incomplete tag/metadata gate persists the ID
+    as UNVERIFIED, preventing a second insert, but cannot mark publication done.
+    """
+    import re
+
+    slug, content_sha256, item_id, youtube_id = (
+        str(value or "").strip() for value in (slug, content_sha256, item_id, youtube_id)
+    )
+    if not all((slug, content_sha256, item_id)) or not re.fullmatch(r"[0-9A-Za-z_-]{11}", youtube_id):
+        raise pipeline.PipelineError("PUBLIC_ADOPTION_EXACT_IDENTITY_REQUIRED")
+    source = current_source_snapshot(slug)
+    if source.get("content_sha256") != content_sha256:
+        raise pipeline.PipelineError("PUBLIC_ADOPTION_SOURCE_CHANGED")
+
+    state = pipeline.load_state()
+    matches = [
+        row for row in state.get("items", [])
+        if isinstance(row, dict) and str(row.get("id") or "").strip() == item_id
+    ]
+    if len(matches) != 1:
+        raise pipeline.PipelineError("PUBLIC_ADOPTION_ITEM_NOT_UNIQUE")
+    item = matches[0]
+    if (
+        item.get("type") != "video_overview"
+        or source_slug(item) != slug
+        or str((item.get("source") or {}).get("content_sha256") or "") != content_sha256
+        or item.get("technical_verified") is not True
+        or item.get("status") not in {"approved", "uploading", "uploaded"}
+        or (item.get("uploaded") is True and item.get("youtube_id") != youtube_id)
+        or (item.get("youtube_id") and item.get("youtube_id") != youtube_id)
+        or item.get("upload_eligible") is False
+    ):
+        raise pipeline.PipelineError("PUBLIC_ADOPTION_ITEM_NOT_ELIGIBLE")
+    if any(
+        row is not item and isinstance(row, dict) and row.get("youtube_id") == youtube_id
+        for row in state.get("items", [])
+    ):
+        raise pipeline.PipelineError("PUBLIC_ADOPTION_YOUTUBE_ID_ALREADY_OWNED")
+
+    token = pipeline.youtube_access_token()
+    pipeline.verify_authenticated_channel(token)
+    remote = pipeline.youtube_get(
+        "videos", token, {"part": "snippet,status,processingDetails", "id": youtube_id}
+    )
+    rows = remote.get("items") or []
+    if len(rows) != 1 or rows[0].get("id") != youtube_id:
+        raise pipeline.PipelineError("PUBLIC_ADOPTION_REMOTE_ID_NOT_UNIQUE")
+    row = rows[0]
+    snippet = row.get("snippet") or {}
+    meta = item.get("youtube_metadata") or {}
+    if (
+        snippet.get("channelId") != pipeline.YOUTUBE_CHANNEL_ID
+        or snippet.get("title") != meta.get("title")
+        or snippet.get("description") != meta.get("description")
+        or (row.get("status") or {}).get("privacyStatus") != "public"
+        or (row.get("processingDetails") or {}).get("processingStatus") != "succeeded"
+    ):
+        raise pipeline.PipelineError("PUBLIC_ADOPTION_REMOTE_PROOF_MISMATCH")
+
+    # Save the proven external ID BEFORE the strict tags/publication gate. If
+    # remote tags still drift, a subsequent owner run can safely repair ONLY
+    # this existing video and retry, never uploading another copy.
+    item["youtube_id"] = youtube_id
+    item["youtube_url"] = f"https://youtu.be/{youtube_id}"
+    if isinstance(source, dict):
+        for field in ("subcategory", "youtube_metadata", "short_youtube_metadata"):
+            if field in source:
+                item.setdefault("source", {})[field] = source[field]
+    if item.get("uploaded") is not True:
+        item["status"] = "uploading"
+    pipeline.save_state(state)
+    verification = pipeline.verify_public_upload(item, token, timeout_seconds=1)
+    item["youtube_verification"] = verification
+    item["uploaded"] = True
+    item["status"] = "uploaded"
+    item["uploaded_at"] = pipeline.utc_now()
+    item["updated_at"] = pipeline.utc_now()
+    item.pop("upload_session_uri", None)
+    pipeline.save_state(state)
+    print(f"VIDEO_EXISTING_PUBLIC_ID_ADOPTED slug={slug} item={item_id} url={item['youtube_url']}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -1224,21 +1484,40 @@ def main() -> int:
     mode.add_argument("--release-without-short", metavar="SLUG")
     mode.add_argument("--adopt-long-form-state", metavar="STATE_PATH")
     mode.add_argument("--bind-short-overview-identity", metavar="STATE_PATH")
+    mode.add_argument("--adopt-verified-public-overview-id", metavar="YOUTUBE_ID")
+    mode.add_argument("--authorize-replacement", metavar="ITEM_ID")
+    mode.add_argument("--set-youtube-privacy", metavar="YOUTUBE_ID")
     parser.add_argument("--slug", default="")
     parser.add_argument("--content-sha256", default="")
     parser.add_argument("--item-id", default="")
     parser.add_argument("--long-item-id", default="")
+    parser.add_argument("--privacy", default="unlisted", choices=["public", "unlisted", "private"])
     args = parser.parse_args()
     if args.prepare_generation:
         return prepare_generation(args.slug)
     if args.prepare_upload:
         return prepare_upload(args.slug, args.content_sha256, args.item_id)
+    if args.adopt_verified_public_overview_id:
+        return adopt_verified_public_overview_id(
+            args.slug, args.content_sha256, args.item_id, args.adopt_verified_public_overview_id
+        )
     if args.adopt_long_form_state:
         return adopt_long_form_provider(args.adopt_long_form_state, args.slug, args.content_sha256, args.long_item_id)
     if args.bind_short_overview_identity:
         return bind_short_overview_identity(
             args.bind_short_overview_identity, args.slug, args.content_sha256, args.long_item_id, args.item_id
         )
+    if args.authorize_replacement:
+        state = pipeline.load_state()
+        rep = authorize_defective_replacement(state, args.authorize_replacement)
+        if rep is None:
+            print("REPLACEMENT_BUDGET_EXHAUSTED")
+            return 1
+        print(f"AUTHORIZED_REPLACEMENT_READY item={rep.get('id')}")
+        return 0
+    if args.set_youtube_privacy:
+        pipeline.update_youtube_privacy(args.set_youtube_privacy, args.privacy)
+        return 0
     return release_without_short(str(args.release_without_short))
 
 

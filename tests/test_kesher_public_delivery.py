@@ -147,6 +147,21 @@ class PublicMetadataTests(unittest.TestCase):
                 self.assertEqual(item['youtube_id'], 'exact-video')
                 self.assertTrue(item['uploaded'])
                 self.assertEqual(resume.call_count, 1)
+                self.assertEqual(item['narration_qa_status'], 'QA_PENDING')
+
+    def test_incomplete_resumable_session_requires_narration_approval_before_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(pipeline, 'STATE_DIR', root), patch.object(pipeline, 'STATE_FILE', root / 'state.json'), \
+                    patch.object(pipeline, 'youtube_access_token', return_value='test-only-token'), \
+                    patch.object(pipeline, 'verify_authenticated_channel'), \
+                    patch.object(pipeline, 'resume_upload_status', return_value={'offset': 0, 'video_id': None}), \
+                    patch.object(pipeline, 'start_resumable_upload', side_effect=AssertionError('duplicate insert')), \
+                    patch.object(pipeline, 'upload_bytes', side_effect=AssertionError('unapproved bytes')):
+                self.upload_fixture(root, session='https://upload.invalid/session')
+                with self.assertRaisesRegex(pipeline.PipelineError, 'FEMALE_NARRATION_QA_PENDING'):
+                    pipeline.upload_only(slug='exact', item_id='exact-item')
+                self.assertFalse(pipeline.load_state()['items'][0]['uploaded'])
 
 
 if __name__ == '__main__':

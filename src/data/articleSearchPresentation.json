@@ -1,0 +1,97 @@
+{
+  "nighttime-potty-training": {
+    "related": [
+      "potty-training-toddlers",
+      "potty-training-regression",
+      "potty-training-age-4"
+    ]
+  },
+  "potty-training-toddlers": {
+    "related": [
+      "potty-training-age-3-problems",
+      "nighttime-potty-training",
+      "potty-training-regression",
+      "potty-training-age-4"
+    ]
+  },
+  "potty-training-age-3-problems": {
+    "related": [
+      "potty-training-toddlers",
+      "potty-training-regression",
+      "potty-training-age-4"
+    ]
+  },
+  "potty-training-regression": {
+    "related": [
+      "potty-training-age-3-problems",
+      "nighttime-potty-training",
+      "potty-training-age-4"
+    ]
+  },
+  "potty-training-age-4": {
+    "related": [
+      "potty-training-regression",
+      "potty-training-age-3-problems",
+      "nighttime-potty-training"
+    ]
+  },
+  "first-grade-readiness": {
+    "related": [
+      "first-grade-maturity",
+      "school-entry-readiness-emotional-regulation-skills",
+      "prepare-for-first-grade",
+      "first-grade-adjustment-difficulties"
+    ]
+  },
+  "first-grade-maturity": {
+    "related": [
+      "first-grade-readiness",
+      "school-entry-readiness-emotional-regulation-skills"
+    ]
+  },
+  "school-entry-readiness-emotional-regulation-skills": {
+    "related": [
+      "first-grade-readiness",
+      "first-grade-maturity",
+      "prepare-for-first-grade"
+    ]
+  },
+  "stop-keeping-score-relationship": {
+    "related": [
+      "cognitive-household-labor-mental-load-couples",
+      "how-to-repair-after-couple-fight"
+    ]
+  },
+  "pacifier-weaning": {
+    "related": [
+      "toddler-bed-transition",
+      "bedtime-battles-emotional-regulation"
+    ]
+  },
+  "toddler-bed-transition": {
+    "related": [
+      "pacifier-weaning"
+    ]
+  },
+  "bedtime-battles-emotional-regulation": {
+    "related": [
+      "pacifier-weaning"
+    ]
+  },
+  "20-second-hug-relationship-stress": {
+    "related": [
+      "couples-communication-distance",
+      "exhausted-couple-communication"
+    ]
+  },
+  "couples-communication-distance": {
+    "related": [
+      "20-second-hug-relationship-stress"
+    ]
+  },
+  "exhausted-couple-communication": {
+    "related": [
+      "20-second-hug-relationship-stress"
+    ]
+  }
+}

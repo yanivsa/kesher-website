@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "source_slug": "exam-anxiety-children-coping-tools",
+  "content_sha256": "72bee29e555a7796826f4ead2c4f15e25092c5e37755c0da9a7b68b5d10285cf",
+  "media_kind": "overview",
+  "media_item_id": "video-20261123-193938-72bee29e55-a3",
+  "final_sha256": "1f8aacb74d5ce407e9de98bd2df8d47fe480e2bd7f2388c42672102fb8e3d909",
+  "manifest_sha256": "ed3b33acae310a018363d06e09dcb31761c62dfdccf72a1585e60b23b38822de",
+  "transcript_sha256": "d9df9d25198975543dc7280550012945edfc2fc4d7667aa3e2ff854dc8668dcc",
+  "visual_review_sha256": "28a822460a4f93d82e30eee5545c65ff0f2b238a8f208c414bdcaa979871863c",
+  "source_file_sha256": "7dfb4632bfb3975a1e1ddbee10186d2144ee559bd4d66691098ee0db75db448f",
+  "frame_sha256": {
+    "video-20261123-193938-72bee29e55-a3-frames/frame-1.png": "faed0e79c6b5c5fe8d98d137616fc71052db7fea1e1ad4c9b05ead88c85be927",
+    "video-20261123-193938-72bee29e55-a3-frames/frame-2.png": "6f8b6826941b12929ac64d5bb962f9134b7552708115b8aab88761ee8cb864e7",
+    "video-20261123-193938-72bee29e55-a3-frames/frame-3.png": "ef0cc3d8d573e8708da934f6669c3e0ef66cbc64f6be5e64b0358a55b7a768cb",
+    "video-20261123-193938-72bee29e55-a3-frames/frame-4.png": "615a413664f50c6a59a60dc8cacd3163355903d54be6e5445ed1c7e93ea756bd",
+    "video-20261123-193938-72bee29e55-a3-frames/frame-5.png": "3c9c76459e609badef1ae9059e1a2f3cf886387665e9ec10863b0b7e93c0658f",
+    "video-20261123-193938-72bee29e55-a3-frames/frame-6.png": "2ec259c9852441433eddc1be21ecb99177c5355020b94ef127a6e78198de4e52",
+    "video-20261123-193938-72bee29e55-a3-frames/frame-7.png": "4ce6b653a3403e2c1c320c037df6f61a979d4b8babf5239085a7a06cdd1a7be3",
+    "video-20261123-193938-72bee29e55-a3-frames/frame-8.png": "741e59574c9f83ad10647e9505d2326382c277288b90793fbec8070f68976de2"
+  },
+  "reviewed_by": "OWNER",
+  "reviewed_at": "2026-11-29T05:20:00Z",
+  "checks": {
+    "visual": "approved",
+    "semantic": "approved",
+    "audio": "approved",
+    "metadata": "approved",
+    "licensing": "approved"
+  },
+  "methods": {
+    "visual": "full_motion_and_frames",
+    "semantic": "research_vs_exact_transcript",
+    "audio": "authorized_audio_tool_with_script_comparison"
+  },
+  "review_notes": {
+    "visual": "נבדקו שמונת הפריימים של הווידאו 16:9 (1280x720) וגליון התצוגה המלא. היחס תקין לחלוטין ללא עיוותים או חפיפת טקסט.",
+    "semantic": "התמליל המלא בעברית אומת מול תוכן המאמר exam-anxiety-children-coping-tools בנושא זיהוי חרדת מבחנים ומתן כלים מעשיים להרגעה.",
+    "audio": "אומתה קריינות נשית ישראלית מלאה ורציפה לכל אורך 95 שניות פס הקול, תדר 192.1Hz, ללא קטעים גבריים, ללא קטיעות או עיוותי צליל.",
+    "licensing": "נכס מקורי שנוצר באמצעות NotebookLM, תמונות וקול ברישיון שימוש מאושר, מקושר לערוץ קשר ומפנה למאמר המלא."
+  },
+  "rights": {
+    "commercial_use_permitted": true,
+    "voice_license_url": "https://notebooklm.google.com/",
+    "visual_license_url": "https://notebooklm.google.com/"
+  },
+  "narration": {
+    "status": "approved",
+    "female_only": true,
+    "language": "he-IL",
+    "full_audio_reviewed": true,
+    "task_id": "633572e4-d36b-4eb1-9e48-152677875977"
+  }
+}

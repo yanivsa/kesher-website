@@ -40,6 +40,13 @@ export const canonicalRedirectTarget = (requestUrl: string) => {
   const url = new URL(requestUrl);
   if (url.hostname !== 'kesher.saharoni.com') return null;
 
+  // The specialty inquiry must be safe before client hydration, including legacy links.
+  if ((url.pathname === '/contact' || url.pathname === '/contact/')
+      && url.searchParams.get('service') === 'parenting_coordination') {
+    url.searchParams.delete('service');
+    return `${PRIMARY_ORIGIN}/contact/parenting-coordination${url.search}`;
+  }
+
   const destinationPath = CANONICAL_PATH_TARGETS[url.pathname];
   if (destinationPath === undefined) return null;
 

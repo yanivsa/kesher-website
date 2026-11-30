@@ -15,7 +15,32 @@ SEMANTIC_KEYWORD_DICTIONARY: dict[str, set[str]] = {
     "גמילה מחיתולים": {"potty", "toilet", "diaper"},
     "גמילה מחיתול": {"potty", "toilet", "diaper"},
     "גמילת לילה": {"night", "potty", "bedwetting", "diaper"},
+    # Pacifier weaning / Toddler transitions
+    "גמילה ממוצץ": {"pacifier", "weaning", "soother", "dummy"},
+    "גמילה ממוצצים": {"pacifier", "weaning", "soother", "dummy"},
+    "מוצץ": {"pacifier", "soother", "dummy"},
+    "מוצצים": {"pacifier", "soother", "dummy"},
+    "גמילה מבקבוק": {"bottle", "weaning"},
+    "גמילה מהנקה": {"breastfeeding", "nursing", "weaning"},
+    # Separation anxiety
+    "חרדת נטישה": {"separation", "anxiety"},
+    "חרדת פרידה": {"separation", "anxiety"},
+    # Daycare, Nursery & Early Childhood Transitions
+    "מעבר ממטפלת למעון": {"caregiver", "daycare", "nursery", "transition"},
+    "מעבר למעון": {"daycare", "nursery", "transition"},
+    "מעבר לפעוטון": {"toddler", "daycare", "nursery", "transition"},
+    "הסתגלות למעון": {"daycare", "nursery", "adaptation", "transition"},
+    "הסתגלות לפעוטון": {"toddler", "daycare", "nursery", "adaptation", "transition"},
+    "הכנה למעון": {"daycare", "nursery", "preparation", "prepare", "transition"},
+    "מעבר לגן": {"kindergarten", "preschool", "daycare", "transition"},
+    "מעבר גן באמצע שנה": {"kindergarten", "preschool"},
+    "הסתגלות לגן": {"kindergarten", "preschool", "adaptation", "transition"},
+    "ילד לא רוצה ללכת לגן": {"child", "kindergarten", "preschool", "refusal", "morning"},
+    "ילד לא משחק בגן": {"child", "kindergarten", "preschool", "play", "playing", "social"},
+    "מעבר למיטת מעבר": {"toddler", "bed", "crib", "transition"},
+    "מעבר לחדר נפרד": {"separate", "room", "baby", "transition"},
     # Gifted children / Education
+    "כיתה א": {"first-grade"},
     "ילד מחונן": {"gifted", "child", "giftedness"},
     "ילדים מחוננים": {"gifted", "children", "giftedness"},
     "מחוננות": {"gifted", "giftedness"},
@@ -28,6 +53,7 @@ SEMANTIC_KEYWORD_DICTIONARY: dict[str, set[str]] = {
     "משבר זוגי": {"crisis", "couples", "relationship", "marriage"},
     "ריבים בזוגיות": {"fights", "arguments", "conflict", "couples"},
     "תקשורת זוגית": {"communication", "couples", "conversation"},
+    "תגובה לבשורות טובות בזוגיות": {"couples", "relationship", "good", "news", "response", "acr"},
     "בגידה": {"infidelity", "affair", "cheating", "betrayal"},
     "שיקום אמון": {"trust", "repair", "infidelity"},
     "שחיקה בזוגיות": {"burnout", "wear", "couples", "relationship"},
@@ -57,6 +83,8 @@ SEMANTIC_KEYWORD_DICTIONARY: dict[str, set[str]] = {
     "שגרת שינה": {"sleep", "bedtime", "routine"},
     "בעיות שינה": {"sleep", "problems", "insomnia"},
     "מריבות בין אחים": {"siblings", "rivalry", "fights"},
+    # Toddler soiling accidents (poop in pants)
+    "ילד עושה קקי במכנסיים": {"poop", "pooping", "soiling", "accident"},
     # Aliyah & Relocation
     "רילוקיישן": {"relocation", "moving", "transition"},
     "עלייה": {"aliyah", "immigration"},
@@ -170,6 +198,29 @@ def parse_owner_required_keyword(topic_brief: str) -> str | None:
     return None
 
 
+def parse_owner_semantic_stems(topic_brief: str) -> set[str] | None:
+    """Extract optional trusted semantic stems from owner topic brief if specified."""
+    if not topic_brief:
+        return None
+    for line in topic_brief.splitlines():
+        match = re.match(
+            r"^\s*(?:[-*]\s*)?(?:Trusted\s+|Semantic\s+)?(?:Stems|Concepts)\s*:\s*(.*?)\s*$",
+            line,
+            re.I,
+        )
+        if match and match.group(1).strip():
+            stems = {s.strip().lower() for s in re.split(r"[,;|\s]+", match.group(1).strip()) if s.strip()}
+            if stems:
+                return stems
+    return None
+
+
+def _has_slug_concept(slug: str, tokens: set[str], stem: str) -> bool:
+    if "-" in stem:
+        return re.search(rf"(?:^|-){re.escape(stem)}(?:-|$)", slug) is not None
+    return any(stem in token for token in tokens)
+
+
 def slug_represents_keyword(slug: str, keyword: str, *, trusted_stems: set[str] | None = None) -> tuple[bool, str]:
     """Verify that slug is valid kebab-case and semantically maps to the Primary Keyword."""
     clean_slug = str(slug or "").strip().lower()
@@ -183,7 +234,7 @@ def slug_represents_keyword(slug: str, keyword: str, *, trusted_stems: set[str] 
 
     # 1. Explicit trusted stems if supplied
     if trusted_stems:
-        if any(stem in slug_tokens or any(stem in token for token in slug_tokens) for stem in trusted_stems):
+        if any(_has_slug_concept(clean_slug, slug_tokens, stem) for stem in trusted_stems):
             return True, ""
         return False, (
             f"Slug '{clean_slug}' does not contain trusted semantic concepts "
@@ -193,7 +244,7 @@ def slug_represents_keyword(slug: str, keyword: str, *, trusted_stems: set[str] 
     # 2. Direct dictionary match
     expected_stems = SEMANTIC_KEYWORD_DICTIONARY.get(norm_kw)
     if expected_stems:
-        if any(stem in slug_tokens or any(stem in token for token in slug_tokens) for stem in expected_stems):
+        if any(_has_slug_concept(clean_slug, slug_tokens, stem) for stem in expected_stems):
             return True, ""
         return False, (
             f"Slug '{clean_slug}' does not contain expected semantic concepts "
@@ -203,7 +254,7 @@ def slug_represents_keyword(slug: str, keyword: str, *, trusted_stems: set[str] 
     # 3. Check partial dictionary matches (sub-phrase matching)
     for dict_kw, stems in SEMANTIC_KEYWORD_DICTIONARY.items():
         if dict_kw in norm_kw or norm_kw in dict_kw:
-            if any(stem in slug_tokens or any(stem in token for token in slug_tokens) for stem in stems):
+            if any(_has_slug_concept(clean_slug, slug_tokens, stem) for stem in stems):
                 return True, ""
 
     # Unknown Primary Keyword without trusted semantic mapping: fail closed
@@ -269,6 +320,9 @@ def validate_primary_keyword_contract(
             except OSError:
                 pass
         required_kw = parse_owner_required_keyword(trusted_env_brief)
+    trusted_stems = parse_owner_semantic_stems(owner_topic_brief)
+    if not trusted_stems and 'trusted_env_brief' in locals():
+        trusted_stems = parse_owner_semantic_stems(trusted_env_brief)
 
     if required_kw:
         norm_req = normalize_hebrew_text(required_kw).lower()
@@ -302,7 +356,7 @@ def validate_primary_keyword_contract(
     else:
         # Article/PR-controlled semantic-token fields are not trusted. Unknown keywords
         # fail closed until a repository-controlled mapping is added.
-        valid_slug, slug_msg = slug_represents_keyword(slug, keyword)
+        valid_slug, slug_msg = slug_represents_keyword(slug, keyword, trusted_stems=trusted_stems)
         if not valid_slug:
             errors.append(slug_msg)
 

@@ -51,8 +51,8 @@ const MediationPage: React.FC = () => {
     <div className={styles.page}>
       <MetaTags
         canonical={`${SITE_CONFIG.url}/services/mediation`}
-        title="גישור גירושין ומשפחתי באשדוד | מגשרת מוסמכת"
-        description="גישור גירושין וגישור משפחתי באשדוד ובאונליין: שיחה מסודרת עם מגשרת ניטרלית לבניית הסכמות מעשיות סביב הורות, כסף, אחריות והמשך הדרך."
+        title="גישור זוגי, משפחתי וגירושין באשדוד | שירה סהרוני"
+        description="גישור זוגי ומשפחתי באשדוד ובאונליין: בירור מחלוקות והגעה להסכמות בנושאי הורות ואחריות. באתר גם הסבר על ההבדל בין גישור לייעוץ זוגי."
         image="/images/generated/services/mediation-room.jpg"
       />
       <SchemaOrg data={schemaData} />
@@ -61,9 +61,9 @@ const MediationPage: React.FC = () => {
         <div className={`container ${styles.heroGrid}`}>
           <div>
             <span className={styles.eyebrow}><FiMessageCircle aria-hidden="true" /> גישור בגובה העיניים</span>
-            <h1>גישור משפחתי וגירושין באשדוד ובאונליין</h1>
+            <h1>גישור זוגי, משפחתי וגירושין באשדוד ובאונליין</h1>
             <p className={styles.lead}>
-              גישור משפחתי וגישור גירושין הם תהליכים שבהם צדדים שמתקשים להגיע להסכמה מנהלים שיחה מסודרת בנוכחות מגשרת ניטרלית. המגשרת מסייעת למפות את הנושאים, לשמוע את הצרכים של כל צד ולבנות הסכמות מעשיות — בלי להכריע במקומם.
+              גישור משפחתי וגישור גירושין הם תהליכים שבהם צדדים שמתקשים להגיע להסכמה מנהלים שיחה מסודרת בנוכחות מגשרת ניטרלית. המגשרת מסייעת למפות את הנושאים, לשמוע את הצרכים של כל צד ולבנות הסכמות מעשיות — בלי להכריע במקומם. אם אתם מתלבטים בין מסגרות, קראו גם <Link to="/faq/couples-mediation-vs-couples-counseling">מה ההבדל בין גישור זוגי לייעוץ זוגי?</Link>
             </p>
             <div className={styles.heroActions}>
               <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>קביעת פגישת ייעוץ</Link>
@@ -99,13 +99,13 @@ const MediationPage: React.FC = () => {
             <article className={styles.card}>
               <span className={styles.cardIcon}><FiMessageCircle aria-hidden="true" /></span>
               <h3>מה תפקיד המגשרת?</h3>
-              <p>המגשרת מנהלת את השיחה באופן ניטרלי, עוזרת להפריד בין עמדות לצרכים ושומרת על תהליך מסודר. ההחלטות עצמן נשארות בידי בני הזוג, וההשתתפות וההסכמות מתקבלות מרצון.</p>
+              <p>אני מנחה את השיחה באופן ניטרלי, מסייעת להפריד בין עמדות לצרכים ושומרת על תהליך מסודר. ההחלטות נשארות בידי המשתתפים, וההשתתפות וההסכמות מתקבלות מרצון.</p>
             </article>
             <article className={styles.card}>
               <span className={styles.cardIcon}><FiHome aria-hidden="true" /></span>
               <h3>מה קורה כשמגיעים להסכם?</h3>
               <p>
-                אם ההסכמות מתגבשות להסכם גירושין, יש להביא אותו לאישור ערכאה שיפוטית מוסמכת כדי שיקבל תוקף של פסק דין. המידע כאן כללי ואינו מחליף ייעוץ משפטי. למידע רשמי ראו{' '}
+                אני מסייעת בגישור לגבש הסכמות, אך איני מנסחת הסכמי גירושין משפטיים ואיני מספקת ייעוץ או ייצוג משפטי. לצורך ניסוח הסכם פורמלי אפשר לפנות לעורך דין לפי בחירתכם. כדי שהסכם גירושין יקבל תוקף של פסק דין יש להביאו לאישור ערכאה שיפוטית מוסמכת. למידע רשמי ראו{' '}
                 <a href="https://www.gov.il/he/service/couple-family-agreement" target="_blank" rel="noopener noreferrer">
                   אישור הסכם גירושין באתר gov.il
                 </a>.
@@ -119,14 +119,14 @@ const MediationPage: React.FC = () => {
         <div className="container">
           <div className={styles.sectionHeader}>
             <h2>אפשרויות גישור</h2>
-            <p>התהליך מותאם לסוג הקשר, לנושאים שעל הפרק ולקצב שבו ניתן להתקדם.</p>
+            <p>התהליך מותאם לסוג הקשר, לנושאים שעל הפרק ולקצב שבו ניתן להתקדם. לצד גישור זוגי ומשפחתי אני מציעה גם גישור בין שכנים, במקום העבודה ובין שותפים עסקיים.</p>
           </div>
           <div className={styles.cardGrid}>
             <article className={styles.card}>
               <span className={styles.cardIcon}><FiMessageCircle aria-hidden="true" /></span>
               <h3>גישור בין בני זוג</h3>
               <p>שיח סביב החלטות משותפות, תקשורת, חלוקת אחריות, כסף, משפחות מוצא ונושאים שחוזרים שוב ושוב ללא פתרון.</p>
-              <p><Link to="/couples-mediation-ashdod">למידע ממוקד על גישור זוגי, שלום בית ופרידה בהסכמה באשדוד</Link></p>
+              <p>למידע נוסף אפשר לקרוא בעמוד <Link to="/couples-mediation-ashdod">גישור זוגי, שלום בית ופרידה בהסכמה באשדוד</Link>.</p>
             </article>
             <article className={styles.card}>
               <span className={styles.cardIcon}><FiUsers aria-hidden="true" /></span>
@@ -137,6 +137,7 @@ const MediationPage: React.FC = () => {
               <span className={styles.cardIcon}><FiHome aria-hidden="true" /></span>
               <h3>גישור בין הורים</h3>
               <p>בניית שיתוף פעולה סביב גבולות, שגרה, מסגרות חינוכיות וקבלת החלטות הנוגעות לילדים.</p>
+              <p>כאשר ההורים כבר נפרדו וקיימים הסדרים אך יש קונפליקט חוזר סביב היישום, אפשר לקרוא גם על <Link to="/services/parenting-coordination">תיאום הורי</Link> ועל <Link to="/blog/parenting-coordination-vs-mediation">ההבדל בינו לבין גישור</Link>.</p>
             </article>
             <article className={styles.card}>
               <span className={styles.cardIcon}><FiHome aria-hidden="true" /></span>
@@ -178,7 +179,7 @@ const MediationPage: React.FC = () => {
             </article>
           </div>
           <p className={styles.note}>
-            ההשתתפות בגישור וההסכמות מתקבלות מרצון. שירה מנהלת את השיחה באופן ניטרלי; ההחלטות נשארות בידי המשתתפים.
+            ההשתתפות בגישור וההסכמות מתקבלות מרצון. אני מנחה את השיחה באופן ניטרלי; ההחלטות נשארות בידי המשתתפים.
           </p>
         </div>
       </section>
@@ -187,9 +188,10 @@ const MediationPage: React.FC = () => {
 
       <section className={styles.cta}>
         <div className="container">
-          <h2>אפשר להתחיל משיחה קצרה</h2>
-          <p>נבדוק יחד אם גישור הוא המסגרת המתאימה לנושא שמעסיק אתכם.</p>
-          <a href={SITE_CONFIG.links.whatsapp} className={styles.primaryButton}>שליחת הודעה לשירה</a>
+          <h2>איך מתחילים?</h2>
+          <p>אפשר לשלוח לי הודעה קצרה ולברר אם גישור מתאים לכם. אם אתם כבר יודעים שתרצו לקבוע פגישה, אפשר לבחור מועד ביומן האתר. בגישור זוגי באשדוד מוצעת פגישה בת 50 דקות בעלות 500 ₪ כולל מע״מ, כפי שמפורט בדף הגישור הזוגי. אותם משך ומחיר חלים גם על גישור בין שכנים, במקום העבודה ובין שותפים עסקיים. את מבנה המפגשים וחלוקת התשלום בין המשתתפים מבררים מראש.</p>
+          <a href={SITE_CONFIG.links.whatsapp} className={styles.primaryButton}>שליחת הודעה לבירור התאמה</a>
+          <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>בחירת מועד לפגישה</Link>
         </div>
       </section>
     </div>

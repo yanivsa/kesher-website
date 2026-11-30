@@ -20,6 +20,30 @@ from scripts.kesher_primary_keyword_contract import (
 
 
 class TestPrimaryKeywordContract(unittest.TestCase):
+    def test_queued_first_grade_topics_accept_relevant_slugs_and_reject_unrelated_slugs(self):
+        for slug, keyword in [
+            ("first-grade-maturity", "בשלות לכיתה א"),
+            ("emotional-preparation-first-grade", "הכנה רגשית לכיתה א"),
+            ("first-grade-adjustment", "הסתגלות לכיתה א"),
+        ]:
+            with self.subTest(keyword=keyword):
+                self.assertEqual(slug_represents_keyword(slug, keyword), (True, ""))
+                self.assertFalse(slug_represents_keyword("stock-market-investments", keyword)[0])
+                self.assertFalse(slug_represents_keyword("investment-grade-bonds", keyword)[0])
+
+    def test_midyear_kindergarten_topic_accepts_relevant_slug_only(self):
+        self.assertEqual(slug_represents_keyword("changing-kindergarten-midyear", "מעבר גן באמצע שנה"), (True, ""))
+        self.assertFalse(slug_represents_keyword("stock-market-investments", "מעבר גן באמצע שנה")[0])
+
+    def test_kindergarten_refusal_topic_accepts_relevant_slug_only(self):
+        self.assertEqual(slug_represents_keyword("child-does-not-want-kindergarten", "ילד לא רוצה ללכת לגן"), (True, ""))
+        self.assertFalse(slug_represents_keyword("stock-market-investments", "ילד לא רוצה ללכת לגן")[0])
+
+    def test_daycare_prep_and_play_topics_accept_relevant_slugs(self):
+        self.assertEqual(slug_represents_keyword("prepare-toddler-daycare", "הכנה למעון"), (True, ""))
+        self.assertEqual(slug_represents_keyword("child-not-playing-kindergarten", "ילד לא משחק בגן"), (True, ""))
+        self.assertEqual(slug_represents_keyword("good-news-response-relationship", "תגובה לבשורות טובות בזוגיות"), (True, ""))
+
     def setUp(self):
         self.posts_file = Path(__file__).resolve().parent.parent / "src" / "data" / "posts.json"
 
@@ -147,7 +171,7 @@ class TestPrimaryKeywordContract(unittest.TestCase):
 
     def test_09_dedicated_fixture_for_potty_training_not_in_posts(self):
         """Contract test fixture for 'גמילה מטיטול' passes contract and is NOT published to posts.json."""
-        fixture_slug = "potty-training-toddlers"
+        fixture_slug = "potty-training-toddlers-test-fixture"
         fixture_post = {
             "id": fixture_slug,
             "slug": fixture_slug,
@@ -418,6 +442,51 @@ class TestPrimaryKeywordContract(unittest.TestCase):
             payload = json.loads(result.read_text(encoding="utf-8"))
             self.assertEqual(payload["owner_required_primary_keyword"], "גמילה מטיטול")
             self.assertTrue(payload["owner_topic_brief_sha256"])
+
+    def test_x_pacifier_weaning_contract_passes(self):
+        """Pacifier weaning keyword and slug pass semantic validation."""
+        post = {
+            "id": "pacifier-weaning",
+            "slug": "pacifier-weaning",
+            "title": "גמילה ממוצץ בגיל שנתיים או שלוש: איך נפרדים בלי מאבקים מיותרים",
+            "content": "<p>גמילה ממוצץ היא אחד המעברים הרגישים ביותר עבור פעוטות והורים כאחד.</p>",
+            "canonicalUrl": "https://kesher.saharoni.com/blog/pacifier-weaning",
+            "primaryKeyword": "גמילה ממוצץ",
+        }
+        pr_body = "- Primary Keyword: גמילה ממוצץ\n"
+        errors = validate_primary_keyword_contract(post, pr_body)
+        self.assertEqual(errors, [])
+
+    def test_y_owner_trusted_semantic_stems_allow_unmapped_keyword(self):
+        """Owner topic brief can supply trusted semantic stems for novel concepts."""
+        post = {
+            "id": "kindergarten-readiness-adaptation",
+            "slug": "kindergarten-readiness-adaptation",
+            "title": "הסתגלות לגן חדש: איך מסייעים לילד להתאקלם ברוגע",
+            "content": "<p>הסתגלות לגן חדש דורשת סבלנות והכלה רגשית מצד ההורים והצוות.</p>",
+            "canonicalUrl": "https://kesher.saharoni.com/blog/kindergarten-readiness-adaptation",
+            "primaryKeyword": "הסתגלות לגן חדש",
+        }
+        pr_body = "- Primary Keyword: הסתגלות לגן חדש\n"
+        brief = "Required Primary Keyword: הסתגלות לגן חדש\nSemantic Stems: kindergarten, readiness, adaptation"
+        errors = validate_primary_keyword_contract(post, pr_body, owner_topic_brief=brief)
+        self.assertEqual(errors, [])
+
+    def test_z_strip_auth_redirect_handler_strips_authorization(self):
+        """StripAuthRedirectHandler removes Authorization header upon redirect."""
+        import urllib.request
+        validator = self._load_validator()
+        handler = validator.StripAuthRedirectHandler()
+        req = urllib.request.Request(
+            "https://api.github.com/artifacts/123",
+            headers={"Authorization": "Bearer token123", "User-Agent": "test"},
+        )
+        new_req = handler.redirect_request(
+            req, None, 302, "Found", {}, "https://pipelines.actions.githubusercontent.com/blob"
+        )
+        self.assertIsNotNone(new_req)
+        self.assertNotIn("Authorization", new_req.headers)
+        self.assertNotIn("authorization", new_req.headers)
 
 
 if __name__ == "__main__":
