@@ -77,3 +77,5 @@ report until enough genuine measurements exist. This collector does not itself
 schedule or authorize production execution.
 
 On a successful partial refresh, prior observations from a missing source remain historical and receive an unavailable timestamp. They are excluded from rankings until a newer successful observation. A wholly failed or empty collection leaves the ledger untouched; reports label observations as historical, with no claim of full current coverage.
+
+The .lock suffix is reserved for internal locking and cannot be used for a ledger or report. Newer successful measurements advance the observation timestamp even if their values are unchanged. Delayed observations cannot overwrite newer data; unavailable wins an equal-timestamp tie, and conflicting measured payloads at the same timestamp fail closed. The path checks protect routine owner-controlled storage, not a hostile local process able to rename trusted directories. Imported legacy provenance remains private; redaction applies to the direct collector and reports.

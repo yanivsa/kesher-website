@@ -109,6 +109,7 @@ class ContentIngestionTests(unittest.TestCase):
         """Upserting the same (content_id, window, source) must replace the row without duplication."""
         rec1 = sample_record(clicks=10)
         rec2 = sample_record(clicks=25)
+        rec2["observed_at"] = "2026-09-07T09:00:00+00:00"
 
         ledger.upsert(self.ledger_path, rec1)
         ledger.upsert(self.ledger_path, rec2)

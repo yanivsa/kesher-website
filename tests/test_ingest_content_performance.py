@@ -157,3 +157,35 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(next(r for r in read_ledger(path) if r["source"] == "ga4")["last_unavailable_at"], newer)
         upsert_many(path, [dict(records[0], observed_at="2026-12-02T00:00:00+00:00")])
         self.assertNotIn("last_unavailable_at",next(r for r in read_ledger(path) if r["source"] == "ga4"))
+
+    def test_lock_filename_reserved_for_all_writes(self):
+        records, _ = self.collect([self.prop,self.ga,self.click_missing,self.gsc,self.queries])
+        path = self.root / "ledger.jsonl"
+        upsert_many(path, records)
+        lock = path.with_name(path.name + ".lock")
+        before = lock.stat().st_ino
+        with self.assertRaises(ValueError):
+            generate_weekly_report(path, lock)
+        with self.assertRaises(ValueError):
+            upsert_many(lock, records)
+        self.assertEqual(before, lock.stat().st_ino)
+
+    def test_newer_identical_measurement_beats_delayed_unavailability(self):
+        records, _ = self.collect([self.prop,self.ga,self.click_missing,self.gsc,self.queries])
+        path = self.root / "ledger.jsonl"
+        upsert_many(path, records)
+        latest = "2026-12-03T00:00:00+00:00"
+        upsert_many(path, [dict(records[0], observed_at=latest)])
+        upsert_many(path, [], unavailable_keys=[("article:test","7d","ga4")],
+                    checked_at="2026-12-02T00:00:00+00:00")
+        ga = next(r for r in read_ledger(path) if r["source"] == "ga4")
+        self.assertEqual(ga["observed_at"], latest)
+        self.assertNotIn("last_unavailable_at", ga)
+        before = path.read_bytes()
+        with self.assertRaises(ValueError):
+            upsert_many(path, [dict(records[0], observed_at=latest, metrics={"pageviews":99})])
+        self.assertEqual(before, path.read_bytes())
+        upsert_many(path, [], unavailable_keys=[("article:test","7d","ga4")], checked_at=latest)
+        upsert_many(path, [dict(records[0], observed_at=latest)])
+        ga = next(r for r in read_ledger(path) if r["source"] == "ga4")
+        self.assertEqual(ga["last_unavailable_at"], latest)
