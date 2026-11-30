@@ -1906,7 +1906,7 @@
         "youtube_metadata",
         "youtube_upload"
       ],
-      "definition_sha256": "fdf7ed195ad0530752162568a539edd7e76fd3536f4d11ed6cfac25946cadf1e",
+      "definition_sha256": "f531460dcd9bc01678d97dd0b872b4cbeed7afa537f0eac6e31eb4058ccd3f94",
       "resources": [
         "cloudflare.account",
         "github.dispatch",
@@ -2000,11 +2000,11 @@
           "scripts/kesher_runtime/native_media.py": "86320d11c239259aee5ef8249c1a5abb2d3322cd5d923992bc9a6c5898eac119",
           "scripts/kesher_runtime/master_intent.py": "29512e574a0eaf7351a13eb5bc1d671bcedf8dd832b5b5ac0052707fbf4a038c",
           "scripts/kesher_runtime/master_intent_entry.py": "273677856a48df9ea22155176528f586ed6458e0a47d6c3f3a555bddee3ec577",
-          "scripts/kesher_publish_recovery.py": "1c732741e3890b7809799281cd4ad28035bf053493bc69118e0422dcc29535ea",
-          "scripts/kesher_cloud_publisher.py": "b2325a004a34fe3da16c511c03a2f418ca98dd0543a3953ae92eb0313c816324",
+          "scripts/kesher_publish_recovery.py": "dfc6cb218860a3ab5bc992785c53edad87eec893ee8ecfd776200d0a0319f256",
+          "scripts/kesher_cloud_publisher.py": "44e234b2814407eaf43c202a53c07c7e96a8369a621f3edebbf4ebd2f5e49fab",
           "scripts/content-policy.cjs": "c9802ef5eb368006e27aa7664b5761aab91c5f100f54a02bb52c91f9f4f9064b",
           "scripts/kesher_cloud_article_generator.py": "00d8839767584452a376b4feba608584884d6d855048563de4f605ee4d09815c",
-          "scripts/kesher_daily_trend.py": "2bf6f680962c4b99ed2358404b8e48ba06c352822b1172b2b5193526b12f6682",
+          "scripts/kesher_daily_trend.py": "853dbec805dacc648cff1bc2b28fef636e42b950c1f1969b9a5ee8cfad921db7",
           "scripts/kesher_editorial_quality.py": "e876f048e4138f0930dae43ced72618d4df5cf1b6c0c639441d34178ecd2dce5",
           "scripts/kesher_primary_keyword_contract.py": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d",
           "scripts/load-posts.cjs": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b"
@@ -4466,7 +4466,7 @@
         "read",
         "workflow_dispatch"
       ],
-      "definition_sha256": "fa6fcd88e8c2d7ac1de5ae206bc3cedc907e14b34ff70c939e464bd160f31b3a",
+      "definition_sha256": "f6340cb0c79e8541a68e18bd68716cadd0ccdd7376846771601c2c60a0c4fdb3",
       "resources": [
         "github.dispatch",
         "github.issues",
@@ -4477,13 +4477,13 @@
       "registration_id": 426278061,
       "review": {
         "call_chain": {
-          "scripts/kesher_cloud_publisher.py": "b2325a004a34fe3da16c511c03a2f418ca98dd0543a3953ae92eb0313c816324",
+          "scripts/kesher_cloud_publisher.py": "44e234b2814407eaf43c202a53c07c7e96a8369a621f3edebbf4ebd2f5e49fab",
           "scripts/kesher_cloud_article_generator.py": "00d8839767584452a376b4feba608584884d6d855048563de4f605ee4d09815c",
           "scripts/kesher_cloud_supervisor.py": "21734fa87067edd4c780c89bacee38e3bd6779146b25c046d69438f9e4b1ddff",
           "scripts/kesher_controller_repair.py": "cca61d88287112c3274053784a57816340a264a0b2c793afd5491319bad712df",
-          "scripts/kesher_publish_recovery.py": "1c732741e3890b7809799281cd4ad28035bf053493bc69118e0422dcc29535ea",
+          "scripts/kesher_publish_recovery.py": "dfc6cb218860a3ab5bc992785c53edad87eec893ee8ecfd776200d0a0319f256",
           "scripts/content-policy.cjs": "c9802ef5eb368006e27aa7664b5761aab91c5f100f54a02bb52c91f9f4f9064b",
-          "scripts/kesher_daily_trend.py": "2bf6f680962c4b99ed2358404b8e48ba06c352822b1172b2b5193526b12f6682",
+          "scripts/kesher_daily_trend.py": "853dbec805dacc648cff1bc2b28fef636e42b950c1f1969b9a5ee8cfad921db7",
           "scripts/kesher_editorial_quality.py": "e876f048e4138f0930dae43ced72618d4df5cf1b6c0c639441d34178ecd2dce5",
           "scripts/kesher_primary_keyword_contract.py": "9b76d8ec3014022d2d70b38a8c2b62d7dc926f5bad173968b05738b87306ab2d",
           "scripts/load-posts.cjs": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b"

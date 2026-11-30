@@ -40,5 +40,28 @@
     "FIREFLY_PROVIDER_NOT_IN_CANONICAL_CONTRACT",
     "EXACT_TRUST_POLICY_AND_ATTACH_IMAGE_RECEIPT_REQUIRED",
     "APPROVED_16_9_DERIVATION_REQUIRED"
-  ]
+  ],
+  "derivation_review_only": {
+    "original_path": "firefly-1545-preserved/original.jpg",
+    "original_sha256": "87e3c55c80825890a2276b8803f20bf4575af9ab09ff5c35d474b7830d3ad0bf",
+    "validation_report_path": "firefly-1545-preserved/c2pa-interim.json",
+    "validation_report_sha256": "fdf949c489b57ad142e9b2d1cf4b5ac216a41fc9dfe3f4faf788055b43e13f29",
+    "derivative_path": "firefly-1545-preserved/review-16x9.jpg",
+    "derivative_sha256": "37924756dc350bf18310775d8e2564a7aecf9b10a1d54b323245da49f72f1505",
+    "dimensions": [
+      2688,
+      1512
+    ],
+    "exact_16_9": true,
+    "crop_box": [
+      0,
+      12,
+      2688,
+      1524
+    ],
+    "encoder": "Pillow 12.3.0; RGB JPEG quality=95 subsampling=0 optimize=False progressive=False",
+    "independently_signed": false,
+    "production_approved": false,
+    "note": "Deterministic center crop of retained signed original; derivative itself has no independently verified C2PA signature. No provider or publication receipt."
+  }
 }

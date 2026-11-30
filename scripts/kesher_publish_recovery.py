@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import hashlib
 import json
 import os
 import re
@@ -314,6 +315,196 @@ def daily_candidate_blockers(candidates, runs, receipt_for, *, slot, now):
     return [pr for pr in candidates if pr['number'] not in custom - conflicting]
 
 
+def scheduled_staging_decision(*, local, reviewed_main, actual_main, workflow_state,
+                               runs, pulls, posts, trend):
+    """Plan *candidate-only* work independently of the legacy mutating tick.
+
+    No recovery, provider, release or legacy-state effect. Hold on uncertainty
+    or any unresolved article candidate, even if from another slot.
+    """
+    def hold(reason):
+        return {'allow': 'false', 'reason': reason}
+    if (not re.fullmatch(r'[a-f0-9]{40}', str(reviewed_main))
+            or actual_main != reviewed_main or workflow_state != 'active'):
+        return hold('staging_scheduler_identity_changed')
+    if local.hour < 1:
+        return hold('before_daily_window')
+    if (not isinstance(runs, list) or len(runs) >= 100
+            or any(not isinstance(x, dict) or x.get('status') not in
+                   ACTIVE | {'completed'} for x in runs)):
+        return hold('publisher_inventory_incomplete')
+    if any(x['status'] in ACTIVE for x in runs):
+        return hold('publisher_active')
+    if (not isinstance(pulls, list) or len(pulls) >= 100
+            or any(not isinstance(x, dict) or not isinstance(x.get('head'), dict)
+                   or not isinstance(x['head'].get('ref'), str)
+                   or not isinstance(x.get('title'), str) for x in pulls)):
+        return hold('candidate_inventory_incomplete')
+    if any(x['head']['ref'].startswith(('content/', 'owner/'))
+           or x['title'].startswith(('Publish Kesher article:', 'KESHER parenting article:')) for x in pulls):
+        return hold('existing_candidate_backlog')
+    if (not isinstance(posts, list) or any(not isinstance(p, dict)
+            or not isinstance(p.get('date'), str) for p in posts)):
+        return hold('catalog_inventory_incomplete')
+    slot = local.date().isoformat()
+    if any(p['date'] == slot for p in posts):
+        return hold('slot_already_occupied')
+    attempts = [x for x in runs
+                if x.get('display_title') == f'Kesher Scheduled Editorial Stage - {slot}'
+                and (x.get('actor') or {}).get('login') == 'github-actions[bot]']
+    if len(attempts) >= 3:
+        return hold('daily_staging_attempt_budget_exhausted')
+    if not isinstance(trend, tuple) or len(trend) != 2 or not isinstance(trend[1], dict):
+        return hold('validated_editorial_input_required')
+    return {'allow': 'true', 'slot': slot, 'stage_only': 'true'}
+
+
+def trend_identity(trend):
+    number, post = trend
+    if type(number) is not int or number < 1 or not isinstance(post, dict):
+        raise ValueError('INVALID_STAGING_TREND_IDENTITY')
+    return f"{number}:" + hashlib.sha256(json.dumps(post, sort_keys=True, ensure_ascii=False,
+                                                  separators=(',', ':')).encode()).hexdigest()
+
+
+def select_staging(repo, local, client, *, downstream=False):
+
+    from scripts.kesher_cloud_article_generator import load_all_posts
+    from scripts.kesher_daily_trend import load_daily_trend
+    sha = os.environ.get('GITHUB_SHA', '')
+    expected_path = WORKFLOW_PATH if downstream else '.github/workflows/kesher-content-controller.yml'
+    expected_event = 'workflow_dispatch' if downstream else 'schedule'
+    self_id = None
+    upstream_id = os.environ.get('GITHUB_RUN_ID', '')
+    upstream_attempt = os.environ.get('GITHUB_RUN_ATTEMPT', '')
+    if downstream:
+        raw_id = os.environ.get('GITHUB_RUN_ID', '')
+        if (not ID.fullmatch(raw_id) or os.environ.get('GITHUB_ACTOR') != 'github-actions[bot]'
+                or os.environ.get('GITHUB_RUN_ATTEMPT') != '1'):
+            return {'allow':'false','reason':'staging_scheduler_wrong_invocation'}
+        self_id = int(raw_id)
+        identity_parts = os.environ.get('SCHEDULER_IDENTITY', '').split(':')
+        if len(identity_parts) != 5 or identity_parts[0] != sha:
+            return {'allow':'false','reason':'staging_input_changed'}
+        upstream_id, upstream_attempt = identity_parts[1:3]
+    if not ID.fullmatch(upstream_id) or upstream_attempt != '1':
+        return {'allow':'false','reason':'staging_scheduler_wrong_invocation'}
+    if (repo != 'yanivsa/kesher-website'
+            or os.environ.get('GITHUB_REF') != 'refs/heads/main'
+            or os.environ.get('GITHUB_WORKFLOW_REF') != repo + '/' + expected_path + '@refs/heads/main'
+            or os.environ.get('GITHUB_EVENT_NAME') != expected_event):
+        return {'allow':'false','reason':'staging_scheduler_wrong_invocation'}
+    if downstream:
+        upstream = api(repo, f'actions/runs/{upstream_id}')
+        try:
+            created = datetime.fromisoformat(upstream['created_at'].replace('Z','+00:00'))
+            same_slot = created.tzinfo is not None and created.astimezone(local.tzinfo).date() == local.date()
+        except (KeyError, TypeError, AttributeError, ValueError):
+            same_slot = False
+        if (upstream.get('id') != int(upstream_id) or upstream.get('workflow_id') != 337960554
+                or upstream.get('event') != 'schedule' or not same_slot
+                or upstream.get('path', '').split('@')[0] != '.github/workflows/kesher-content-controller.yml'
+                or upstream.get('head_sha') != sha or upstream.get('head_branch') != 'main'
+                or upstream.get('run_attempt') != int(upstream_attempt)):
+            return {'allow':'false','reason':'staging_upstream_run_unverified'}
+        jobs = api(repo, f'actions/runs/{upstream_id}/attempts/{upstream_attempt}/jobs?per_page=100')
+        rows = jobs.get('jobs')
+        if not isinstance(rows,list) or jobs.get('total_count') != len(rows):
+            return {'allow':'false','reason':'staging_upstream_job_unverified'}
+        scheduler = [job for job in rows if job.get('name') == 'nightly_daily']
+        steps = scheduler[0].get('steps',[]) if len(scheduler) == 1 else []
+        dispatch = [step for step in steps if step.get('name') == 'Dispatch candidate-only KESHER daily request']
+        if len(dispatch) != 1 or not (dispatch[0].get('status') == 'in_progress'
+                                     or dispatch[0].get('conclusion') == 'success'):
+            return {'allow':'false','reason':'staging_upstream_job_unverified'}
+    main = api(repo, 'branches/main')['commit']['sha']
+    state = api(repo, 'actions/workflows/337960554').get('state')
+    day_start = local.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+    day_query = day_start.strftime('%Y-%m-%dT%H:%M:%SZ')
+    history = api(repo, f'actions/workflows/{WORKFLOW}/runs?created=%3E%3D{day_query}&per_page=100')
+    runs = history.get('workflow_runs')
+    if not isinstance(runs,list) or history.get('total_count') != len(runs):
+        return {'allow':'false','reason':'publisher_inventory_incomplete'}
+    if downstream:
+        exact = [x for x in runs if x.get('id') == self_id]
+        if len(exact) != 1 or exact[0].get('head_sha') != sha or exact[0].get('head_branch') != 'main':
+            return {'allow':'false','reason':'staging_current_run_unverified'}
+        runs = [x for x in runs if x.get('id') != self_id]
+    for status in sorted(ACTIVE):
+        page = api(repo, f'actions/workflows/{WORKFLOW}/runs?status={status}&per_page=100')
+        rows = page.get('workflow_runs')
+        if (not isinstance(rows, list) or page.get('total_count') != len(rows)
+                or any(x.get('id') != self_id or self_id is None for x in rows)):
+            return {'allow':'false','reason':'publisher_active_or_inventory_unknown'}
+    # Fetch the complete bounded open-PR inventory, not a slot-only subset.
+    pulls = api(repo, 'pulls?state=open&per_page=100')
+    posts = load_all_posts()
+    args = dict(local=local, reviewed_main=sha, actual_main=main,
+                workflow_state=state, runs=runs, pulls=pulls, posts=posts)
+    early = scheduled_staging_decision(**args, trend=None)
+    if early['reason'] != 'validated_editorial_input_required':
+        return early
+    # All active release/provider jobs are holds, even when the legacy job failed.
+    for worker in ('kesher-daily-video.yml','kesher-short-v4.yml','deploy.yml',
+                   'kesher-media-worker.yml','kesher-article-worker.yml',
+                   'kesher-article-merge.yml'):
+        for status in sorted(ACTIVE):
+            data = api(repo, f'actions/workflows/{worker}/runs?status={status}&per_page=100')
+            if data.get('total_count') != 0 or data.get('workflow_runs') != []:
+                return {'allow':'false','reason':'child_active_or_inventory_unknown'}
+    try:
+        trend = load_daily_trend(client, local.date().isoformat(), posts)
+    except (OSError, ValueError, TypeError, KeyError):
+        return {'allow':'false','reason':'validated_editorial_input_required'}
+    # Recheck exact current revision and registered scheduler before dispatch.
+    args['actual_main'] = api(repo, 'branches/main')['commit']['sha']
+    args['workflow_state'] = api(repo, 'actions/workflows/337960554').get('state')
+    decision = scheduled_staging_decision(**args, trend=trend)
+    if decision['allow'] == 'true':
+        identity = ':'.join((sha, upstream_id, upstream_attempt, trend_identity(trend)))
+        for previous in runs:
+            if (previous.get('display_title') != f"Kesher Scheduled Editorial Stage - {decision['slot']}"
+                    or (previous.get('actor') or {}).get('login') != 'github-actions[bot]'
+                    or previous.get('conclusion') != 'success'
+                    or previous.get('head_sha') != sha or previous.get('run_attempt') != 1
+                    or not valid_run(previous)):
+                continue
+            prior = read_receipt(client, previous)
+            if (isinstance(prior, dict)
+                    and prior.get('status') == 'editorial_candidate_ready_image_authority_required'
+                    and prior.get('contract_complete') is False
+                    and prior.get('publication_authorized') is False
+                    and prior.get('stage_only') is True
+                    and prior.get('snapshot_only') is True
+                    and prior.get('requires_revalidation_before_consumption') is True
+                    and prior.get('slot') == decision['slot']
+                    and prior.get('candidate_post') == trend[1]
+                    and re.fullmatch(sha + r':[1-9][0-9]*:1:' + re.escape(trend_identity(trend)),
+                                     str(prior.get('scheduler_identity', '')))):
+                return {'allow':'false','reason':'exact_editorial_artifact_already_staged'}
+        if downstream:
+            if (os.environ.get('SCHEDULER_IDENTITY') != identity or
+                    os.environ.get('SCHEDULER_SLOT') != decision['slot']):
+                return {'allow':'false','reason':'staging_input_changed'}
+            # This route prepares an editorial artifact, not a PR with an
+            # unapproved fallback photo. No provider or repository mutations.
+            decision['candidate_post'] = trend[1]
+        decision['scheduler_identity'] = identity
+    return decision
+
+
+def scheduled_stage_receipt(repo, local, client):
+    decision = select_staging(repo, local, client, downstream=True)
+    post = decision.pop('candidate_post', None)
+    return {'action': 'daily', 'slot': local.date().isoformat(),
+            'status': ('editorial_candidate_ready_image_authority_required'
+                       if decision['allow'] == 'true' else decision['reason']),
+            'stage_only': True, 'contract_complete': False,
+            'publication_authorized': False, 'candidate_post': post,
+            'snapshot_only': True, 'requires_revalidation_before_consumption': True,
+            'scheduler_identity': decision.get('scheduler_identity', '')}
+
+
 def output(fields):
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
         for key, value in fields.items():
@@ -323,7 +514,7 @@ def output(fields):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', choices=['select', 'resolve', 'report'])
+    parser.add_argument('mode', choices=['select', 'select-staging', 'scheduled-stage', 'resolve', 'report'])
     parser.add_argument('--run-id', type=int)
     parser.add_argument('--receipt')
     parser.add_argument('--issue', default='')
@@ -366,6 +557,13 @@ def main():
 
     now = datetime.now(timezone.utc)
     local = now.astimezone(ZoneInfo('Asia/Jerusalem'))
+    if args.mode == 'select-staging':
+        output(select_staging(repo, local, client))
+        return 0
+    if args.mode == 'scheduled-stage':
+        receipt = scheduled_stage_receipt(repo, local, client)
+        Path(args.receipt).write_text(json.dumps(receipt, ensure_ascii=False), encoding='utf-8')
+        return 0
     runs = api(repo, f'actions/workflows/{WORKFLOW}/runs?per_page=100')['workflow_runs']
     if args.mode == 'resolve':
         run = lookup_run(args.run_id)

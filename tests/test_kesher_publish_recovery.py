@@ -28,6 +28,104 @@ def complete(**kw):
                      short_video_url='https://www.youtube.com/shorts/lmnopqrstuv'), **kw))
 
 class RecoveryTest(unittest.TestCase):
+    def test_staging_schedule_fail_closed_on_backlog_and_uncertain_inputs(self):
+        args = dict(local=NOW, reviewed_main='a'*40, actual_main='a'*40,
+                    workflow_state='active', runs=[], pulls=[], posts=[],
+                    trend=(42, {'slug':'future-candidate'}))
+        self.assertEqual(r.scheduled_staging_decision(**args),
+                         {'allow':'true','slot':SLOT,'stage_only':'true'})
+        holds = [
+            ({'actual_main':'b'*40}, 'staging_scheduler_identity_changed'),
+            ({'workflow_state':'disabled_manually'}, 'staging_scheduler_identity_changed'),
+            ({'local':NOW.replace(hour=0)}, 'before_daily_window'),
+            ({'runs':[{'status':'queued'}]}, 'publisher_active'),
+            ({'runs':[{}]}, 'publisher_inventory_incomplete'),
+            ({'runs':[{'status':'completed','display_title':'Kesher Scheduled Editorial Stage - '+SLOT,'actor':{'login':'github-actions[bot]'}}]*3}, 'daily_staging_attempt_budget_exhausted'),
+            ({'pulls':[{'head':{'ref':'content/kesher-older-article'},'title':'older'}]}, 'existing_candidate_backlog'),
+            ({'pulls':[{'head':{'ref':'owner/old'},'title':'Publish Kesher article: old'}]}, 'existing_candidate_backlog'),
+            ({'pulls':[{}]}, 'candidate_inventory_incomplete'),
+            ({'posts':[{'date':SLOT}]}, 'slot_already_occupied'),
+            ({'trend':None}, 'validated_editorial_input_required'),
+        ]
+        for changes,reason in holds:
+            with self.subTest(reason=reason):
+                self.assertEqual(r.scheduled_staging_decision(**dict(args,**changes)),
+                                 {'allow':'false','reason':reason})
+
+    def test_staging_scheduler_is_not_a_recovery_dispatcher(self):
+        import yaml
+        root=Path(__file__).resolve().parents[1]
+        data=yaml.safe_load((root/'.github/workflows/kesher-content-controller.yml').read_text())
+        job=data['jobs']['nightly_daily']
+        self.assertIn("github.event_name == 'schedule'",job['if'])
+        self.assertNotIn("needs.control.result",job['if'])
+        self.assertNotIn("needs.canonical_tick.result",job['if'])
+        self.assertEqual(job['permissions']['contents'],'read')
+        self.assertIn('select-staging',job['steps'][2]['run'])
+        cmd=job['steps'][3]['run']
+        self.assertIn('-f stage_only=true',cmd)
+        self.assertNotIn('action=resume',cmd)
+        self.assertNotIn('recovery_run_id',cmd)
+        publisher=(root/r.WORKFLOW_PATH).read_text()
+        self.assertNotIn('CLOUDFLARE_API_TOKEN:',publisher)
+        self.assertIn('-f scheduler_identity=', cmd)
+        jobs=yaml.safe_load(publisher)['jobs']
+        stage=jobs['scheduled_stage']
+        self.assertEqual(set(stage['permissions'].values()), {'read'})
+        self.assertIn("inputs.scheduler_identity == ''",jobs['publish']['if'])
+        self.assertIn('scheduled-stage', stage['steps'][2]['run'])
+        self.assertNotIn('kesher_cloud_publisher.py',str(stage))
+
+    def test_downstream_stage_is_exact_artifact_only(self):
+        from scripts import kesher_cloud_article_generator as gen, kesher_daily_trend as trend
+        sha='a'*40
+        post={'slug':'future-candidate'}
+        identity=sha+':122:1:'+r.trend_identity((42,post))
+        env=dict(GITHUB_SHA=sha,GITHUB_REF='refs/heads/main',
+                 GITHUB_WORKFLOW_REF='yanivsa/kesher-website/'+r.WORKFLOW_PATH+'@refs/heads/main',
+                 GITHUB_EVENT_NAME='workflow_dispatch',GITHUB_RUN_ID='123',GITHUB_RUN_ATTEMPT='1',
+                 GITHUB_ACTOR='github-actions[bot]',SCHEDULER_IDENTITY=identity,SCHEDULER_SLOT=SLOT)
+        own={'id':123,'head_sha':sha,'head_branch':'main','status':'in_progress','path':r.WORKFLOW_PATH,'event':'workflow_dispatch','run_attempt':1}
+        def read(repo,endpoint):
+            if endpoint=='actions/runs/122': return {'id':122,'workflow_id':337960554,'event':'schedule','head_sha':sha,'head_branch':'main','run_attempt':1,'path':'.github/workflows/kesher-content-controller.yml','created_at':'2026-11-25T19:50:00Z'}
+            if endpoint=='actions/runs/122/attempts/1/jobs?per_page=100':
+                return {'total_count':1,'jobs':[{'name':'nightly_daily','steps':[{'name':'Dispatch candidate-only KESHER daily request','status':'completed','conclusion':'success'}]}]}
+            if endpoint=='branches/main': return {'commit':{'sha':sha}}
+            if endpoint=='actions/workflows/337960554': return {'state':'active'}
+            if endpoint.startswith('pulls?'): return []
+            if 'created=' in endpoint: return {'total_count':1,'workflow_runs':[own]}
+            return {'total_count':0,'workflow_runs':[]}
+        with patch.dict(os.environ,env,clear=True),patch.object(r,'api',side_effect=read),patch.object(gen,'load_all_posts',return_value=[]),patch.object(trend,'load_daily_trend',return_value=(42,post)),patch.object(p,'handle_run_now') as mutate:
+            result=r.scheduled_stage_receipt('yanivsa/kesher-website',NOW,Mock())
+            self.assertEqual(result['candidate_post'],post)
+            self.assertFalse(result['contract_complete'])
+            self.assertFalse(result['publication_authorized'])
+            self.assertTrue(result['stage_only'])
+            with patch.dict(os.environ,{'SCHEDULER_IDENTITY':'changed'}):
+                result=r.scheduled_stage_receipt('yanivsa/kesher-website',NOW,Mock())
+                self.assertEqual(result['status'],'staging_input_changed')
+                self.assertIsNone(result['candidate_post'])
+            with patch.dict(os.environ,{'GITHUB_ACTOR':'owner'}):
+                self.assertEqual(r.scheduled_stage_receipt('yanivsa/kesher-website',NOW,Mock())['status'],'staging_scheduler_wrong_invocation')
+            mutate.assert_not_called()
+            previous=dict(own,id=124,status='completed',conclusion='success',
+                          display_title='Kesher Scheduled Editorial Stage - '+SLOT,
+                          actor={'login':'github-actions[bot]'})
+            def history_with_prior(repo,endpoint):
+                if 'created=' in endpoint:
+                    return {'total_count':2,'workflow_runs':[own,previous]}
+                return read(repo,endpoint)
+            with patch.object(r,'api',side_effect=history_with_prior),patch.object(r,'read_receipt',return_value=None):
+                self.assertEqual(r.scheduled_stage_receipt('yanivsa/kesher-website',NOW,Mock())['candidate_post'],post)
+            with patch.object(r,'api',side_effect=history_with_prior),patch.object(r,'read_receipt',return_value={
+                'status':'editorial_candidate_ready_image_authority_required','contract_complete':False,
+                'publication_authorized':False,'stage_only':True,'snapshot_only':True,'requires_revalidation_before_consumption':True,'slot':SLOT,'candidate_post':post,
+                'scheduler_identity':identity}):
+                self.assertEqual(r.scheduled_stage_receipt('yanivsa/kesher-website',NOW,Mock())['status'],
+                                 'exact_editorial_artifact_already_staged')
+
+
+
     def test_publisher_retains_pending_requests_without_parallel_execution(self):
         workflow = Path(__file__).resolve().parents[1] / r.WORKFLOW_PATH
         lines = workflow.read_text(encoding='utf-8').splitlines()

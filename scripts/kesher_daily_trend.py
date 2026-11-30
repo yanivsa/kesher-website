@@ -230,6 +230,6 @@ def load_daily_trend(client, slot, posts):
     if len(raw) > 8 * 1024 * 1024:
         raise ValueError("TREND_ISSUE_LIST_TOO_LARGE")
     issues = json.loads(raw)
-    if not isinstance(issues, list):
-        raise ValueError("TREND_ISSUE_LIST")
+    if not isinstance(issues, list) or len(issues) >= 100:
+        raise ValueError("TREND_ISSUE_LIST_INCOMPLETE")
     return select_from_issues(issues, slot, posts)
