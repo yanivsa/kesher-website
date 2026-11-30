@@ -65,4 +65,35 @@ class ControllerEntryTests(unittest.TestCase):
         dispatch.assert_not_called()
 
 
+class ReadinessTests(unittest.TestCase):
+    def test_cli_gate_never_constructs_provider_observer(self):
+        from unittest.mock import patch
+        from scripts.kesher_runtime import controller_entry as entry
+        sha = 'a' * 40
+        env = dict(GITHUB_SHA=sha, GITHUB_REPOSITORY=entry.REPOSITORY,
+                   GITHUB_REF='refs/heads/main', GITHUB_EVENT_NAME='schedule',
+                   GITHUB_WORKFLOW_REF=entry.REPOSITORY + '/.github/workflows/kesher-content-controller.yml@refs/heads/main')
+        with patch.dict(entry.os.environ, env, clear=True), \
+             patch.object(entry, 'GitHub') as github, \
+             patch.object(entry, 'GitHubStateStore') as store, \
+             patch.object(entry.subprocess, 'run') as checkout, \
+             patch.object(entry, 'RepositoryObserver') as provider, \
+             patch.object(entry, 'execute_tick') as tick, \
+             patch('scripts.kesher_runtime.authority.require_live') as authority:
+            github.return_value.request.return_value = {'object': {'sha': sha}}
+            checkout.return_value.stdout = sha
+            authority.side_effect = StateInvalid('not ready')
+            self.assertEqual(entry.main(['--mode', 'readiness']), 1)
+            authority.side_effect = None
+            self.assertEqual(entry.main(['--mode', 'readiness']), 0)
+            self.assertEqual(authority.call_count, 2)
+            authority.reset_mock()
+            github.return_value.request.return_value = {'object': {'sha': 'b'*40}}
+            self.assertEqual(entry.main(['--mode', 'readiness']), 1)
+            authority.assert_not_called()
+            provider.assert_not_called()
+            tick.assert_not_called()
+            store.return_value.save.assert_not_called()
+
+
 if __name__ == '__main__': unittest.main()
