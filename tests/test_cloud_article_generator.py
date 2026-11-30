@@ -305,33 +305,90 @@ class DailyTrendInputTests(unittest.TestCase):
         def page(rows, link=""):
             response = Mock(); response.__enter__ = Mock(return_value=response)
             response.__exit__ = Mock(return_value=False)
-            response.headers = {"Link":link}; response.read.return_value = json.dumps(rows).encode()
+            from email.message import Message
+            response.status = 200; response.headers = Message()
+            if link:
+                response.headers["Link"] = link
+            response.read.return_value = json.dumps(rows).encode()
             return response
         client = Mock(base_url="https://api.github.com/repos/yanivsa/kesher-website")
         client._headers.return_value = {}
-        with patch.object(trend.urllib.request,"urlopen",side_effect=[page(noise),page([issue]),page(noise),page([issue])]) as read, patch.object(generator,"validate_article_candidate"):
+        with patch.object(trend,"_open_issue_page",side_effect=[page(noise),page([issue]),page(noise),page([issue])]) as read, patch.object(generator,"validate_article_candidate"):
             number, post = trend.load_daily_trend(client,slot,posts)
         self.assertEqual(number,1); self.assertEqual(post["slug"],packet["article"]["slug"])
         self.assertEqual([c.args[0].full_url.split("&page=")[-1] for c in read.call_args_list],["1","2","1","2"])
         duplicate = dict(issue,number=102)
-        with patch.object(trend.urllib.request,"urlopen",side_effect=[page(noise),page([issue,duplicate]),page(noise),page([issue,duplicate])]):
+        with patch.object(trend,"_open_issue_page",side_effect=[page(noise),page([issue,duplicate]),page(noise),page([issue,duplicate])]):
             with self.assertRaisesRegex(ValueError,"AMBIGUOUS"):
                 trend.load_daily_trend(client,slot,posts)
-        with patch.object(trend.urllib.request,"urlopen",side_effect=[page(noise),page([issue]),page(noise),page([duplicate])]):
+        with patch.object(trend,"_open_issue_page",side_effect=[page(noise),page([issue]),page(noise),page([duplicate])]):
             with self.assertRaisesRegex(ValueError,"INVENTORY_CHANGED"):
                 trend.load_daily_trend(client,slot,posts)
-        with patch.object(trend.urllib.request,"urlopen",side_effect=[page(noise),page([noise[0]])]):
+        with patch.object(trend,"_open_issue_page",side_effect=[page(noise),page([noise[0]])]):
             with self.assertRaisesRegex(ValueError,"INVENTORY_CHANGED"):
                 trend.load_daily_trend(client,slot,posts)
-        with patch.object(trend.urllib.request,"urlopen",side_effect=[page([issue],'<https://example.invalid>; rel="next"')]):
+        with patch.object(trend,"_open_issue_page",side_effect=[page([issue],'<https://example.invalid>; rel="next"')]):
             with self.assertRaisesRegex(ValueError,"INVENTORY_INCOMPLETE"):
                 trend.load_daily_trend(client,slot,posts)
-        with patch.object(trend,"MAX_ISSUE_PAGES",1), patch.object(trend.urllib.request,"urlopen",return_value=page(noise)):
+        with patch.object(trend,"MAX_ISSUE_PAGES",1), patch.object(trend,"_open_issue_page",return_value=page(noise)):
             with self.assertRaisesRegex(ValueError,"INVENTORY_LIMIT"):
                 trend.load_daily_trend(client,slot,posts)
-        with patch.object(trend.urllib.request,"urlopen",side_effect=[page([issue]),page([dict(issue,body="changed")])]):
+        with patch.object(trend,"_open_issue_page",side_effect=[page([issue]),page([dict(issue,body="changed")])]):
             with self.assertRaisesRegex(ValueError,"PACKET_CHANGED"):
                 trend.load_daily_trend(client,slot,posts)
+
+    def test_issue_intake_rejects_redirects_ambiguous_json_and_link_headers(self):
+        from email.message import Message
+        from unittest.mock import Mock, patch
+        from scripts import kesher_daily_trend as trend
+        slot, posts, packet, issue = self.fixture()
+        issue["body"] = json.dumps(packet)
+        client = Mock(base_url=trend.ISSUE_REPOSITORY_URL)
+        client._headers.return_value = {"Authorization":"test-only"}
+        def response(raw, links=(), status=200):
+            reply = Mock()
+            reply.__enter__ = Mock(return_value=reply)
+            reply.__exit__ = Mock(return_value=False)
+            reply.status = status
+            reply.headers = Message()
+            for link in links:
+                reply.headers["Link"] = link
+            reply.read.return_value = raw
+            return reply
+        good = json.dumps([issue]).encode()
+        for link in ('<https://example.invalid>; rel=next',
+                     '<https://example.invalid>; rel="next last"'):
+            with patch.object(trend, "_open_issue_page", return_value=response(good, (link,))):
+                with self.assertRaisesRegex(ValueError, "INVENTORY_INCOMPLETE"):
+                    trend.load_daily_trend(client, slot, posts)
+        for link in ('<https://example.invalid>; foo="next"',
+                     '<https://example.invalid>; rel="next",',
+                     '<https://example.invalid>; rel="last", broken'):
+            with patch.object(trend, "_open_issue_page", return_value=response(good, (link,))):
+                with self.assertRaisesRegex(ValueError, "LINK_INVALID"):
+                    trend.load_daily_trend(client, slot, posts)
+        with patch.object(trend, "_open_issue_page", return_value=response(good, (
+                '<https://example.invalid>; rel="last"', '<https://example.invalid>; rel=next'))):
+            with self.assertRaisesRegex(ValueError, "INVENTORY_INCOMPLETE"):
+                trend.load_daily_trend(client, slot, posts)
+        with patch.object(trend, "_open_issue_page", return_value=response(b'[{"number":1,"number":2}]')):
+            with self.assertRaisesRegex(ValueError, "DUPLICATE_JSON_KEY"):
+                trend.load_daily_trend(client, slot, posts)
+        with self.assertRaisesRegex(ValueError, "DUPLICATE_JSON_KEY"):
+            trend.parse_issue(dict(issue, body='{"schema":"wrong",' + issue["body"][1:]), slot, posts)
+        with self.assertRaisesRegex(ValueError, "INVALID_JSON_CONSTANT"):
+            trend._strict_json('{"x": NaN}')
+        with patch.object(trend, "_open_issue_page", return_value=response(good, status=206)):
+            with self.assertRaisesRegex(ValueError, "HTTP_STATUS"):
+                trend.load_daily_trend(client, slot, posts)
+        with patch.object(trend, "_open_issue_page") as opened:
+            with self.assertRaisesRegex(ValueError, "REPOSITORY"):
+                trend.load_daily_trend(Mock(base_url="https://example.invalid"), slot, posts)
+            opened.assert_not_called()
+        handler = trend._RejectIssueRedirect()
+        for code in (301, 302, 303, 307, 308):
+            with self.assertRaisesRegex(ValueError, "REDIRECT"):
+                handler.redirect_request(None, None, code, "", {}, "https://example.invalid")
 
     def test_unsafe_html_and_stale_news_are_rejected(self):
         from scripts.kesher_daily_trend import parse_issue

@@ -168,6 +168,15 @@ class RecoveryTest(unittest.TestCase):
             self.assertFalse(data['contract_complete'])
             self.assertEqual(data['request_root'],'10')
 
+    def test_daily_bot_stage_requires_validated_research_even_if_inventory_is_empty(self):
+        with tempfile.TemporaryDirectory() as d:
+            catalog=Path(d)/"posts.json"; catalog.write_text("[]")
+            with patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.dict(os.environ,{"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"github-actions[bot]"}), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch.object(p,"handle_run_now") as create:
+                result=p.handle_daily(SLOT,Mock(),stage_only=True)
+                self.assertEqual(result["status"],"validated_editorial_input_required")
+                self.assertFalse(result["contract_complete"])
+                create.assert_not_called()
+
     def test_daily_invalid_or_unavailable_trend_is_not_replaced_by_fallback(self):
         with tempfile.TemporaryDirectory() as d:
             catalog=Path(d)/"posts.json"; catalog.write_text("[]")

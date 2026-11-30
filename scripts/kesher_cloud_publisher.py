@@ -523,6 +523,9 @@ def handle_daily(
             if checkpoint:
                 checkpoint(stage_only=True, trend_brief_issue=issue_number)
             return handle_run_now(slot, client, article_json=post, stage_only=True, checkpoint=checkpoint)
+    if stage_only and not dry_run and os.environ.get("GITHUB_ACTOR") == "github-actions[bot]":
+        return {"action": "daily", "slot": slot, "status": "validated_editorial_input_required",
+                "contract_complete": False}
     return handle_run_now(slot, client, dry_run=dry_run, stage_only=True, checkpoint=checkpoint)
 
 

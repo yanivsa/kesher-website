@@ -83,6 +83,22 @@ class ArticleHTML(HTMLParser):
         raise ValueError("TREND_HTML_PI")
 
 
+def _strict_json(raw):
+    """Reject ambiguous provider or editorial JSON, including nested duplicate keys."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("TREND_DUPLICATE_JSON_KEY")
+            result[key] = value
+        return result
+
+    def invalid_constant(_):
+        raise ValueError("TREND_INVALID_JSON_CONSTANT")
+
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_constant)
+
+
 def parse_issue(issue, slot, posts):
     target = date.fromisoformat(slot)
     if issue.get("title") != f"[TrendBrief] {slot}" or issue.get("state") != "open":
@@ -95,7 +111,7 @@ def parse_issue(issue, slot, posts):
     body = issue.get("body")
     if not isinstance(body, str) or len(body.encode("utf-8")) > MAX_BODY:
         raise ValueError("TREND_BODY_SIZE")
-    data = json.loads(body)
+    data = _strict_json(body)
     if not isinstance(data, dict) or data.get("schema") != SCHEMA or data.get("slot") != slot:
         raise ValueError("TREND_PACKET_SCHEMA")
     research = data.get("research")
@@ -106,7 +122,7 @@ def parse_issue(issue, slot, posts):
     backlog_entry = None
     if mode == "editorial_backlog":
         backlog_id = research.get("backlog_id")
-        catalog = json.loads((Path(__file__).resolve().parents[1] / "docs" / "kesher-editorial-backlog.json").read_text(encoding="utf-8"))
+        catalog = _strict_json((Path(__file__).resolve().parents[1] / "docs" / "kesher-editorial-backlog.json").read_text(encoding="utf-8"))
         if not isinstance(backlog_id, str):
             raise ValueError("EDITORIAL_BACKLOG_ID")
         backlog_entry = next((row for row in catalog["entries"] if row["id"] == backlog_id), None)
@@ -228,8 +244,49 @@ ISSUE_PAGE_SIZE = 100
 MAX_ISSUE_PAGE_BYTES = 8 * 1024 * 1024
 
 
+ISSUE_REPOSITORY_URL = "https://api.github.com/repos/yanivsa/kesher-website"
+# Deliberately accept the bounded GitHub pagination subset, not arbitrary Link
+# parameters. Unknown/malformed headers cause a hold rather than a false end.
+_LINK = re.compile(r'\s*<[^<>\r\n]+>\s*;\s*rel\s*=\s*(?:"([A-Za-z]+(?:[ \t]+[A-Za-z]+)*)"|([A-Za-z]+))\s*(,|$)', re.IGNORECASE)
+
+
+def _has_next_link(headers):
+    values = headers.get_all("Link", [])
+    if not values:
+        return False
+    raw = ",".join(values)
+    if not raw or len(raw) > 16384 or "\r" in raw or "\n" in raw:
+        raise ValueError("TREND_ISSUE_LINK_INVALID")
+    pos = 0
+    relations = set()
+    while pos < len(raw):
+        match = _LINK.match(raw, pos)
+        if not match:
+            raise ValueError("TREND_ISSUE_LINK_INVALID")
+        for relation in (match.group(1) or match.group(2)).lower().split():
+            if relation not in {"next", "prev", "first", "last"} or relation in relations:
+                raise ValueError("TREND_ISSUE_LINK_INVALID")
+            relations.add(relation)
+        pos = match.end()
+        if match.group(3) and not raw[pos:].strip():
+            raise ValueError("TREND_ISSUE_LINK_INVALID")
+    return "next" in relations
+
+
+class _RejectIssueRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # Never forward the authenticated request, even to a same-host redirect.
+        raise ValueError("TREND_ISSUE_REDIRECT")
+
+
+def _open_issue_page(request, timeout):
+    return urllib.request.build_opener(_RejectIssueRedirect()).open(request, timeout=timeout)
+
+
 def _read_issue_inventory(client):
     """Read all bounded pages from the exact repository, never follow an arbitrary Link URL."""
+    if client.base_url != ISSUE_REPOSITORY_URL:
+        raise ValueError("TREND_ISSUE_REPOSITORY")
     seen = set()
     rows = []
     for page in range(1, MAX_ISSUE_PAGES + 1):
@@ -237,12 +294,14 @@ def _read_issue_inventory(client):
             client.base_url + f"/issues?state=open&sort=created&direction=desc&per_page={ISSUE_PAGE_SIZE}&page={page}",
             headers=client._headers(),
         )
-        with urllib.request.urlopen(request, timeout=15) as response:
+        with _open_issue_page(request, timeout=15) as response:
+            if response.status != 200:
+                raise ValueError("TREND_ISSUE_HTTP_STATUS")
             raw = response.read(MAX_ISSUE_PAGE_BYTES + 1)
-            link = response.headers.get("Link", "")
+            has_next = _has_next_link(response.headers)
         if len(raw) > MAX_ISSUE_PAGE_BYTES:
             raise ValueError("TREND_ISSUE_LIST_TOO_LARGE")
-        batch = json.loads(raw)
+        batch = _strict_json(raw)
         if not isinstance(batch, list) or len(batch) > ISSUE_PAGE_SIZE:
             raise ValueError("TREND_ISSUE_LIST")
         for row in batch:
@@ -254,7 +313,6 @@ def _read_issue_inventory(client):
                 raise ValueError("TREND_ISSUE_INVENTORY_CHANGED")
             seen.add(row["number"])
             rows.append(row)
-        has_next = bool(re.search(r'\brel="next"', link))
         if has_next and len(batch) != ISSUE_PAGE_SIZE:
             raise ValueError("TREND_ISSUE_INVENTORY_INCOMPLETE")
         # Even without Link, a full page could hide another packet; read the
