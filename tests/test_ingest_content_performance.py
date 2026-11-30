@@ -1,5 +1,6 @@
 import json
 import tempfile
+import shutil
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,7 +16,14 @@ class CollectorTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         folder = self.root / 'src/data'
         folder.mkdir(parents=True)
-        (folder / 'posts.json').write_text(json.dumps([dict(id='test', slug='test', date='2026-10-01', category='parenting', title='Test')]))
+        scripts = self.root / 'scripts'
+        scripts.mkdir()
+        for name in ('load-posts.cjs', 'content-policy.cjs'):
+            shutil.copyfile(Path(__file__).resolve().parents[1] / 'scripts' / name, scripts / name)
+        self.post = dict(id='test', slug='test', date='2026-10-01', category='parenting',
+                         title='Test', content='<h3>Section</h3><p>' + 'word ' * 110 + '</p>')
+        self.post['content'] *= 5
+        (folder / 'posts.json').write_text(json.dumps([self.post]))
         (folder / 'postsRecent.json').write_text('[]')
         self.url = 'https://kesher.saharoni.com/blog/test'
         self.prop = dict(name='properties/123', timeZone='Asia/Jerusalem')
@@ -85,3 +93,19 @@ class CollectorTests(unittest.TestCase):
         records,_=self.collect([self.prop,self.ga,clicks,self.gsc_missing])
         self.assertEqual(records[0]['metrics']['lead_clicks'],2)
         self.assertIn('not confirmed leads',records[0]['provenance']['lead_click_definition'])
+
+    def test_authoritative_catalog_and_overrides_are_used(self):
+        folder = self.root / 'src/data'
+        (folder / 'posts.json').write_text(json.dumps([{**self.post, 'content': 'legacy stub'}]))
+        (folder / 'giftedParentPosts.json').write_text(json.dumps([self.post]))
+        (folder / 'giftedParentOverrides.json').write_text(json.dumps({'test': {'date': '2026-10-02'}}))
+        records, _ = self.collect([self.prop, self.ga, self.click_missing, self.gsc_missing], window='24h')
+        self.assertEqual(records[0]['provenance']['dates']['startDate'], '2026-10-02')
+
+    def test_duplicate_publishable_catalog_fails_before_provider_query(self):
+        (self.root / 'src/data/giftedParentPosts.json').write_text(json.dumps([self.post]))
+        session = Mock()
+        with self.assertRaises(IngestionError):
+            collect_article('test', '7d', root=self.root, session=session, property_id='123',
+                            site='sc-domain:saharoni.com', now=datetime(2026,11,30,tzinfo=timezone.utc))
+        session.request.assert_not_called()

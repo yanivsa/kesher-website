@@ -21,6 +21,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import subprocess
 from typing import Any
 
 try:
@@ -207,11 +208,24 @@ def collect_article(slug, window, *, root, session, property_id, site, now):
     """
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug) or window not in ledger.ALLOWED_WINDOWS:
         raise IngestionError('Invalid exact article/window')
-    posts = []
-    for name in ('posts.json', 'postsRecent.json'):
-        posts.extend(json.loads((root / 'src/data' / name).read_text()))
-    matches = [p for p in posts if (p.get("slug") or p.get("id")) == slug]
-    if not matches or any(p != matches[0] for p in matches):
+    # Use the exact effective catalog and eligibility rule used by the site,
+    # including dedicated catalogs and editorial overrides. Never collect a
+    # shadowed legacy stub or silently fall back to an incomplete catalog.
+    root = Path(root).resolve()
+    try:
+        result = subprocess.run(
+            ['node', '-e', "const {loadPosts}=require('./scripts/load-posts.cjs');"
+             "const {isPublishable}=require('./scripts/content-policy.cjs');"
+             "process.stdout.write(JSON.stringify(loadPosts().filter(isPublishable)));"],
+            cwd=root, check=True, capture_output=True, text=True, timeout=30,
+        )
+        posts = json.loads(result.stdout)
+        if not isinstance(posts, list) or any(not isinstance(p, dict) for p in posts):
+            raise ValueError('Invalid effective catalog')
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        raise IngestionError('Effective publication catalog unavailable or invalid') from exc
+    matches = [p for p in posts if p.get('id') == slug]
+    if len(matches) != 1:
         raise IngestionError('Canonical article missing or ambiguous')
     post = matches[0]
     if post.get('id') != slug or post.get('draft') or post.get('noindex'):

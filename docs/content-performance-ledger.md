@@ -45,7 +45,8 @@ python3 scripts/ingest_content_performance.py --slug stress-crossover-after-work
 python3 scripts/ingest_content_performance.py --generate-report --ledger /private/path/content-performance.jsonl --report-output /private/path/content_learning_weekly.md
 ```
 
-The collector requires `GA4_PROPERTY_ID`, `GSC_SITE_URL`, and an existing
+The collector requires Node.js (the existing site publication catalog loader),
+`GA4_PROPERTY_ID`, `GSC_SITE_URL`, and an existing
 `GOOGLE_APPLICATION_CREDENTIALS` file plus the already used Google auth client
 (`google-auth` and `requests`). It does not create credentials or grant access.
 Use an approved private location for observations and reports; do not commit
@@ -55,7 +56,9 @@ The `24h` key is a compatibility label for the publication calendar date, and
 `7d` means that date through the sixth following date, inclusive. Date-only
 article metadata cannot establish elapsed 24 hours since publication. GA4 uses
 its property timezone; Search Console uses Pacific time. The exact hostname
-and canonical article path/URL are always filtered. The normalized ledger ID
+and canonical article path/URL are always filtered. The same effective site
+catalog and publishability policy apply to dedicated catalogs and overrides;
+an invalid or duplicate catalog fails closed. The normalized ledger ID
 `article:<slug>` maps to the raw page content ID `<slug>`.
 
 GA4 and Search Console observations are separate records. A successful response
