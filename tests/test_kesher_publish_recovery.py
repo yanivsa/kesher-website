@@ -140,6 +140,19 @@ class RecoveryTest(unittest.TestCase):
             'queue': 'max',
         })
 
+    def test_nightly_dispatch_has_repo_context_and_recovery_guard(self):
+        import yaml
+        workflow = Path(__file__).resolve().parents[1] / '.github/workflows/kesher-content-controller.yml'
+        steps = yaml.safe_load(workflow.read_text())['jobs']['nightly_daily']['steps']
+        guard = next(step for step in steps if step.get('id') == 'guard')
+        dispatch = next(step for step in steps if step['name'].startswith('Dispatch candidate-only KESHER'))
+        self.assertEqual(guard['run'], 'python3 scripts/kesher_publish_recovery.py select-staging')
+        self.assertEqual(dispatch['env']['GH_REPO'], '${{ github.repository }}')
+        self.assertIn('-f action=daily', dispatch['run'])
+        self.assertIn('-f stage_only=true', dispatch['run'])
+        self.assertIn('-f scheduler_identity=', dispatch['run'])
+        self.assertIn("steps.guard.outputs.allow == 'true'", dispatch['if'])
+
     def test_contract_requires_three_distinct_exact_links_and_identity(self):
         self.assertTrue(r.complete_receipt(complete(), issue='42'))
         for bad in ({'contract_complete':False}, {'short_video_url':None}, {'long_video_url':None},
@@ -206,6 +219,104 @@ class RecoveryTest(unittest.TestCase):
     def test_cancelled_manual_daily_cannot_be_replayed_as_live(self):
         daily = dict(run(), event='workflow_dispatch', display_title='Kesher Publish (daily) - '+SLOT, conclusion='cancelled', actor={'login':'owner'})
         self.assertIsNone(r.unstarted_receipt(daily, {'total_count':0, 'jobs':[]}, lambda _:None))
+
+    def test_slot_inventory_reads_both_catalogs_at_one_main_revision(self):
+        revision = 'a' * 40
+        paths = ('src/data/posts.json', 'src/data/postsRecent.json')
+        for populated in paths:
+            with self.subTest(populated=populated):
+                def fetch(repo, endpoint, *, raw=False):
+                    if endpoint == 'branches/main':
+                        return {'commit': {'sha': revision}}
+                    if endpoint == 'pulls?state=open&per_page=100':
+                        return []
+                    self.assertTrue(raw)
+                    self.assertIn(endpoint, [f'contents/{path}?ref={revision}' for path in paths])
+                    return [{'date': SLOT, 'slug': SLUG}] if endpoint == f'contents/{populated}?ref={revision}' else []
+                with patch.object(r, 'api', side_effect=fetch) as api:
+                    self.assertEqual(r.catalog_and_candidates('owner/repo', SLOT), ({SLUG}, []))
+                    self.assertEqual(api.call_count, 4)
+
+    def test_slot_inventory_rejects_incomplete_pr_listing(self):
+        for bad in ([{}] * 100, {'message': 'partial'}, [None]):
+            with self.subTest(bad=type(bad)):
+                with patch.object(r, 'api', side_effect=[{'commit': {'sha': 'a'*40}}, [], [], bad]):
+                    with self.assertRaisesRegex(ValueError, 'RECOVERY_CANDIDATE_INVENTORY_INCOMPLETE'):
+                        r.catalog_and_candidates('owner/repo', SLOT)
+
+    def test_slot_inventory_fails_closed_on_invalid_or_unavailable_catalog(self):
+        for bad in ({'posts': []}, [{'slug': SLUG}], RuntimeError('unavailable')):
+            with self.subTest(bad=bad):
+                with patch.object(r, 'api', side_effect=[{'commit': {'sha': 'a'*40}}, [], bad]):
+                    with self.assertRaises((ValueError, RuntimeError)):
+                        r.catalog_and_candidates('owner/repo', SLOT)
+
+    def test_recovery_skips_blocked_identityless_daily_but_keeps_exact_resume(self):
+        daily = dict(run(), id=11, event='workflow_dispatch',
+                     display_title='Kesher Publish (daily) - '+SLOT)
+        planning = receipt(action='daily', request_issue='', request_root='11',
+                           slug='', source_sha256='')
+        rows = [daily, run()]
+        receipt_for = lambda row: planning if row['id'] == 11 else receipt()
+        lookup = lambda _: run()
+        def select(allowed):
+            return r.choose_recovery(rows, receipt_for, lookup, lambda _:True,
+                                     today=date.fromisoformat(SLOT), now=NOW,
+                                     planning_allowed=allowed)
+        self.assertEqual(select(lambda _:False)[0], 10)
+        self.assertEqual(select(None)[0], 10)
+        self.assertEqual(select(lambda _:True)[0], 11)
+        self.assertEqual(select(lambda _:False)[1]['action'], 'resume')
+
+    def test_daily_recovery_selection_and_resolve_recheck_occupied_slot(self):
+        daily = dict(run(), event='workflow_dispatch',
+                     display_title='Kesher Publish (daily) - '+SLOT,
+                     actor={'login':'github-actions[bot]'})
+        planning = receipt(action='daily', request_issue='', slug='', source_sha256='')
+        def fetch(repo, endpoint, **kwargs):
+            if endpoint.endswith('/runs?per_page=100'):
+                return {'workflow_runs': [daily]}
+            if endpoint.endswith('/runs?per_page=30'):
+                return {'workflow_runs': []}
+            if endpoint == 'actions/runs/10':
+                return daily
+            raise AssertionError(endpoint)
+        clock = Mock(wraps=datetime)
+        clock.now.return_value = NOW
+        for inventory in (({SLUG}, []), (set(), [{'number': 1}])):
+            with self.subTest(inventory=inventory), patch.dict(os.environ, {'GH_TOKEN':'test-only'}), patch.object(r, 'datetime', clock), patch.object(r, 'api', side_effect=fetch), patch.object(r, 'read_receipt', return_value=planning), patch.object(r, 'catalog_and_candidates', return_value=inventory), patch.object(r, 'output') as output:
+                with patch('sys.argv',['recovery','select']):
+                    self.assertEqual(r.main(), 0)
+                    output.assert_called_once_with({'allow':'false','reason':'no_safe_work'})
+                output.reset_mock()
+                with patch('sys.argv',['recovery','resolve','--run-id','10']):
+                    with self.assertRaisesRegex(ValueError, 'RECOVERY_PLANNING_SLOT_'):
+                        r.main()
+                output.assert_not_called()
+
+    def test_empty_slot_daily_recovery_is_still_admitted(self):
+        daily = dict(run(), event='workflow_dispatch',
+                     display_title='Kesher Publish (daily) - '+SLOT,
+                     actor={'login':'github-actions[bot]'})
+        planning = receipt(action='daily', request_issue='', slug='', source_sha256='')
+        def fetch(repo, endpoint, **kwargs):
+            if endpoint.endswith('/runs?per_page=100'):
+                return {'workflow_runs': [daily]}
+            if endpoint.endswith('/runs?per_page=30'):
+                return {'workflow_runs': []}
+            if endpoint == 'actions/runs/10':
+                return daily
+            raise AssertionError(endpoint)
+        clock = Mock(wraps=datetime)
+        clock.now.return_value = NOW
+        with patch.dict(os.environ, {'GH_TOKEN':'test-only'}), patch.object(r, 'datetime', clock), patch.object(r, 'api', side_effect=fetch), patch.object(r, 'read_receipt', return_value=planning), patch.object(r, 'catalog_and_candidates', return_value=(set(), [])), patch.object(r, 'output') as output:
+            with patch('sys.argv',['recovery','select']):
+                self.assertEqual(r.main(), 0)
+                output.assert_called_once_with({'allow':'true','slot':SLOT,'recovery_run_id':10})
+            output.reset_mock()
+            with patch('sys.argv',['recovery','resolve','--run-id','10']):
+                self.assertEqual(r.main(), 0)
+                self.assertEqual(output.call_args.args[0]['action'], 'daily')
 
     def test_daily_candidate_guard_excludes_only_exact_custom_stage_receipt(self):
         branch = f'content/kesher-{SLUG}-{SHA[:12]}'
