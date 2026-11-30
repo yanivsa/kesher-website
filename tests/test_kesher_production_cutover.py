@@ -415,7 +415,9 @@ class CredentialGatewayTests(unittest.TestCase):
         source = source_metadata(post)
         old, main = 'a'*40, 'b'*40
         path = 'src/data/postsRecent.json'
-        raw = json.dumps([post],ensure_ascii=False).encode()
+        second_post = {**post, 'id':'second-historical-post', 'title':'כותרת נוספת'}
+        second_source = source_metadata(second_post)
+        raw = json.dumps([post, second_post],ensure_ascii=False).encode()
         blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
         record = {'commit_sha':old,'blob_sha':blob,'path':path,'source':source}
         class Git:
@@ -451,6 +453,16 @@ class CredentialGatewayTests(unittest.TestCase):
                 raise AssertionError(route)
         git=Git()
         verify_historical_sources(git,'owner/repo',main,[record])
+        self.assertEqual(len(git.calls),6)
+        # Distinct identities in one immutable blob share the cached catalog,
+        # but each record must still prove its own exact blob binding.
+        second = {**record, 'source': second_source}
+        git = Git()
+        verify_historical_sources(git,'owner/repo',main,[record,second])
+        self.assertEqual(len(git.calls),6)
+        git = Git()
+        with self.assertRaisesRegex(StateInvalid,'BLOB_MISMATCH'):
+            verify_historical_sources(git,'owner/repo',main,[record,{**second,'blob_sha':'f'*40}])
         self.assertEqual(len(git.calls),6)
         for defect, message in (
             ('diverged','NOT_MAIN_ANCESTOR'),('wrong_path','PATH_INVALID'),
