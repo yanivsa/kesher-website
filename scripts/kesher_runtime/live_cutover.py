@@ -58,12 +58,31 @@ def verify_historical_sources(github, repo, main_sha, records):
                     raise StateInvalid('CUTOVER_HISTORICAL_SOURCE_NOT_MAIN_ANCESTOR')
                 ancestors.add(commit)
             if commit not in catalogs:
+                # Contents may dereference a symlink. Bind each exact path to a
+                # regular Git tree blob at the immutable ancestor, before
+                # accepting any Contents response.
+                committed = github.request('GET', api + '/git/commits/' + commit)
+                tree_sha = committed['tree']['sha']
+                require_sha(tree_sha, 40)
+                if committed.get('sha') != commit:
+                    raise StateInvalid('CUTOVER_HISTORICAL_TREE_MISMATCH')
+                tree = github.request('GET', api + '/git/trees/' + tree_sha + '?recursive=1')
+                if (tree.get('sha') != tree_sha or tree.get('truncated') is not False
+                        or not isinstance(tree.get('tree'), list)):
+                    raise StateInvalid('CUTOVER_HISTORICAL_TREE_MISMATCH')
                 observed = {}
                 for catalog_path in ('src/data/posts.json', 'src/data/postsRecent.json'):
+                    entries = [entry for entry in tree['tree'] if entry.get('path') == catalog_path]
+                    if (len(entries) != 1 or entries[0].get('type') != 'blob'
+                            or entries[0].get('mode') != '100644'):
+                        raise StateInvalid('CUTOVER_HISTORICAL_TREE_PATH_INVALID')
+                    tree_blob = entries[0].get('sha')
+                    require_sha(tree_blob, 40)
                     row = github.request('GET', api + '/contents/' + catalog_path + '?ref=' + commit)
                     actual_blob = row.get('sha')
                     require_sha(actual_blob, 40)
-                    if row.get('type') != 'file' or (catalog_path == path and actual_blob != blob):
+                    if (row.get('type') != 'file' or actual_blob != tree_blob
+                            or (catalog_path == path and actual_blob != blob)):
                         raise StateInvalid('CUTOVER_HISTORICAL_SOURCE_BLOB_MISMATCH')
                     if row.get('encoding') == 'none':
                         row = github.request('GET', api + '/git/blobs/' + actual_blob)

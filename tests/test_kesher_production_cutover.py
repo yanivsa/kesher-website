@@ -425,12 +425,22 @@ class CredentialGatewayTests(unittest.TestCase):
                 self.row = {'type':'file','sha':blob,'encoding':'none'}
                 self.blob = {'sha':blob,'encoding':'base64','content':base64.b64encode(raw).decode()}
                 self.other_raw = b'[]'
+                self.tree_mode = '100644'
+                self.tree_blob = blob
+                self.tree_truncated = False
                 self.calls = []
             def request(self, method, route):
                 self.calls.append((method, route))
                 assert method == 'GET'
                 if route == '/repos/owner/repo/compare/'+old+'...'+main+'?per_page=1&page=1':
                     return self.compare
+                if route == '/repos/owner/repo/git/commits/'+old:
+                    return {'sha':old,'tree':{'sha':'c'*40}}
+                if route == '/repos/owner/repo/git/trees/'+'c'*40+'?recursive=1':
+                    other_blob=hashlib.sha1(b'blob '+str(len(self.other_raw)).encode()+b'\0'+self.other_raw).hexdigest()
+                    return {'sha':'c'*40,'truncated':self.tree_truncated,'tree':[
+                        {'path':'src/data/posts.json','type':'blob','mode':'100644','sha':other_blob},
+                        {'path':path,'type':'blob','mode':self.tree_mode,'sha':self.tree_blob}]}
                 if route == '/repos/owner/repo/contents/src/data/posts.json?ref='+old:
                     other_blob=hashlib.sha1(b'blob '+str(len(self.other_raw)).encode()+b'\0'+self.other_raw).hexdigest()
                     return {'type':'file','sha':other_blob,'encoding':'base64','content':base64.b64encode(self.other_raw).decode()}
@@ -441,12 +451,13 @@ class CredentialGatewayTests(unittest.TestCase):
                 raise AssertionError(route)
         git=Git()
         verify_historical_sources(git,'owner/repo',main,[record])
-        self.assertEqual(len(git.calls),4)
+        self.assertEqual(len(git.calls),6)
         for defect, message in (
             ('diverged','NOT_MAIN_ANCESTOR'),('wrong_path','PATH_INVALID'),
             ('wrong_blob','BLOB_MISMATCH'),('wrong_bytes','BLOB_MISMATCH'),
             ('wrong_source','SOURCE_MISMATCH'),('duplicate','DUPLICATE_HISTORICAL_SOURCE'),
-            ('cross_catalog_duplicate','CATALOG_AMBIGUOUS')):
+            ('cross_catalog_duplicate','CATALOG_AMBIGUOUS'),('symlink','TREE_PATH_INVALID'),
+            ('truncated_tree','TREE_MISMATCH'),('wrong_tree_blob','BLOB_MISMATCH')):
             with self.subTest(defect=defect):
                 git=Git();candidate=copy.deepcopy(record);rows=[candidate]
                 if defect=='diverged':git.compare.update(status='diverged',behind_by=1)
@@ -456,6 +467,9 @@ class CredentialGatewayTests(unittest.TestCase):
                 if defect=='wrong_source':candidate['source']['title']='כותרת אחרת'
                 if defect=='duplicate':rows.append(copy.deepcopy(candidate))
                 if defect=='cross_catalog_duplicate':git.other_raw=raw
+                if defect=='symlink':git.tree_mode='120000'
+                if defect=='truncated_tree':git.tree_truncated=True
+                if defect=='wrong_tree_blob':git.tree_blob='f'*40
                 with self.assertRaisesRegex(StateInvalid,message):
                     verify_historical_sources(git,'owner/repo',main,rows)
                 self.assertTrue(all(method=='GET' for method,_ in git.calls))
