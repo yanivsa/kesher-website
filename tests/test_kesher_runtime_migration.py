@@ -205,6 +205,60 @@ class RuntimeMigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(StateInvalid,'MIGRATION_LEGACY_STAGE_ALIAS_AMBIGUOUS'):
             prepare_migration(**params)
 
+    def test_duplicate_records_preserve_maximum_budget_in_both_orders(self):
+        for reverse in (False, True):
+            for empty in (False, True):
+                with self.subTest(reverse=reverse, empty=empty):
+                    args, params = inputs()
+                    primary = params['controller']
+                    primary['short'].update(failure_count_by_type={'timeout': 8, 'other': 1},
+                        watchdog={'identity': 'same', 'recovery_count': 3}, resume_dispatches=5)
+                    secondary = copy.deepcopy(primary)
+                    secondary['short'] = {} if empty else {'attempt_count': 2,
+                        'failure_count_by_type': {'timeout': 2, 'new': 4},
+                        'watchdog': {'identity': 'same', 'recovery_count': 1}}
+                    if reverse:
+                        primary, secondary = secondary, primary
+                    primary['backlog'] = [secondary]
+                    params['controller'] = primary
+                    state = prepare_migration(**params)
+                    budget = state['migration']['legacy_stage_budgets'][args['identity'].key]
+                    self.assertEqual(budget['attempt_count'], 55)
+                    self.assertEqual(budget['resume_dispatches'], 5)
+                    self.assertEqual(budget['watchdog']['recovery_count'], 3)
+                    self.assertEqual(budget['failure_count_by_type'],
+                        {'timeout':8,'other':1} if empty else {'timeout':8,'other':1,'new':4})
+                    self.assertEqual(state['commands'], {})
+
+    def test_targeted_recovery_never_normalizes_malformed_falsey_alias(self):
+        for field in ('long_video', 'short', 'media'):
+            for value in ([], False, 0, ''):
+                with self.subTest(field=field, value=value):
+                    args, params = inputs()
+                    params['controller']['targeted_media_recovery'] = {
+                        'slug': args['source']['slug'], 'content_sha256': args['source']['content_sha256']}
+                    params['controller'][field] = value
+                    with self.assertRaisesRegex(StateInvalid,'MIGRATION_LEGACY_STAGE_ALIAS_INVALID'):
+                        prepare_migration(**params)
+
+    def test_invalid_budget_types_and_conflicting_watchdog_metadata_refuse_import(self):
+        for key, value in [('attempt_count', False), ('attempt_count', -1),
+                           ('failure_count_by_type', {'timeout':'2'}),
+                           ('watchdog', {'recovery_count': -1})]:
+            with self.subTest(key=key,value=value):
+                args, params = inputs()
+                params['controller']['short'][key] = value
+                with self.assertRaisesRegex(StateInvalid,'MIGRATION_LEGACY_BUDGET_INVALID'):
+                    prepare_migration(**params)
+        args, params = inputs()
+        primary = params['controller']
+        primary['short']['watchdog'] = {'identity': 'first', 'recovery_count': 3}
+        secondary = copy.deepcopy(primary)
+        secondary['short']['watchdog'] = {'identity': 'second', 'recovery_count': 1}
+        primary['backlog'] = [secondary]
+        with self.assertRaisesRegex(StateInvalid,'MIGRATION_LEGACY_BUDGET_METADATA_CONFLICT'):
+            prepare_migration(**params)
+
     def test_live_upload_capability_is_sealed_for_exact_identity_and_duplicate_copies_reuse_it(self):
         from scripts.kesher_runtime.sealed import seal, unseal
         args, params = inputs()
