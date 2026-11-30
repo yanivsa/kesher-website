@@ -114,13 +114,15 @@ def generate_weekly_report(ledger_path: Path, output_path: Path | None = None) -
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
 
     # Filter for 7d observations
-    rows_7d = [r for r in rows if r.get("window") == "7d"]
+    rows_7d = [r for r in rows if r.get("window") == "7d" and not r.get("last_unavailable_at")]
 
     lines = [
         "# דוח שבועי: ביצועי תוכן ומעגל למידה — אתר קשר",
         f"*תאריך הפקה:* {now_str} UTC | *כתובת האתר:* [https://kesher.saharoni.com](https://kesher.saharoni.com)",
         "",
         "---",
+        "",
+        "תצפיות היסטוריות אחרונות שהצליחו; אין הבטחה לרעננות או לכיסוי מלא. רענון חלקי שסומן כחסר לא ייכלל בדירוג.",
         "",
         "## 1. שלושת התכנים המובילים (Top 3 Performing Contents)",
         "",
@@ -171,31 +173,34 @@ def generate_weekly_report(ledger_path: Path, output_path: Path | None = None) -
         lines.extend(["", "## 2. שאילתות חיפוש מובילות (Top 3 Search Console Queries)", ""])
         queries = []
         for row in rows_7d:
-            for q in (row.get("provenance") or {}).get("search_queries", []):
-                if isinstance(q, dict) and isinstance(q.get("query"), str) and type(q.get("clicks")) in (int, float):
-                    queries.append((q, row["slug"]))
-        for q, slug in sorted(queries, key=lambda item: (-item[0]["clicks"], -item[0]["impressions"], item[0]["query"], item[1]))[:3]:
-            lines.append(f'- {q["query"]} ({slug}): {q["clicks"]} קליקים, {q["impressions"]} חשיפות')
+            for rank, q in enumerate((row.get("provenance") or {}).get("search_queries", []), 1):
+                if isinstance(q, dict) and all(type(q.get(k)) in (int, float) for k in ("clicks", "impressions")):
+                    queries.append((q, row["slug"], rank))
+        for q, slug, rank in sorted(queries, key=lambda item: (-item[0]["clicks"], -item[0]["impressions"], item[1], item[2]))[:3]:
+            lines.append(f'- שאילתה {rank} ({slug}): {q["clicks"]} קליקים, {q["impressions"]} חשיפות')
+        lines.append("טקסט השאילתות הושמט להגנת הפרטיות; המספור מקומי למאמר.")
         if not queries:
             lines.append("לא נמדדו שאילתות בחלון זה.")
         lines.extend(["", "הדירוג מוגבל לתצפיות שנאספו; אינו דירוג כלל האתר.", "",
                       "## 3. המלצה (Actionable Next Content Recommendation)", "",
                       "להמשיך מדידה; אין להסיק הצלחה או כישלון של נושא או המרות ממדגם חלקי בלבד.", "",
                       "## 4. טבלת מעקב ביצועים מלאה", "",
-                      "| מאמר | מקור | חלון | צפיות | קליקים בחיפוש | חשיפות | זמן מעורבות מצטבר (שניות) | קליקים לפנייה |",
-                      "| --- | --- | --- | --- | --- | --- | --- | --- |"])
+                      "| מאמר | מקור | חלון | תצפית אחרונה / מצב | צפיות | קליקים בחיפוש | חשיפות | זמן מעורבות מצטבר (שניות) | קליקים לפנייה |",
+                      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"])
         def display(metrics, key):
             value = metrics.get(key)
             return "לא נמדד" if value is None else str(value)
         for item in rows:
             metrics = item["metrics"]
-            lines.append("| " + " | ".join([item["slug"], item["source"], item["window"]] +
+            lines.append("| " + " | ".join([item["slug"], item["source"], item["window"], item["observed_at"] + ("; לא זמין ברענון " + item["last_unavailable_at"] if item.get("last_unavailable_at") else "; היסטורי")] +
                 [display(metrics,k) for k in ("pageviews","search_clicks","search_impressions","engagement_seconds","lead_clicks")]) + " |")
 
     report_content = "\n".join(lines) + "\n"
     if output_path:
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(report_content, encoding="utf-8")
+        output_path = ledger.private_path(output_path)
+        if output_path == ledger_path.resolve():
+            raise ValueError("Report must not overwrite ledger")
+        ledger.atomic_private_write(output_path, report_content)
 
     return report_content
 
@@ -355,13 +360,15 @@ def collect_article(slug, window, *, root, session, property_id, site, now):
             raise IngestionError('Ambiguous GSC query rows')
         records.append(ledger.validate_record(dict(common,source='search-console',metrics=metrics,provenance={
             **provenance,'timezone':'America/Los_Angeles','data_state':'final','gsc':gsc_proof,
-            'search_queries':top,'query_proof':query_proof})))
+            'search_queries':[{k:v for k,v in q.items() if k != 'query'} for q in top],
+            'query_text_retained':False,'query_proof':query_proof})))
     if not records:
         raise IngestionError('No exact observations from either source')
     return records
 
 
 def ingest(ledger_path: Path, slug=None, window=None) -> None:
+    ledger_path = ledger.private_path(ledger_path)
     ready, missing = check_credentials()
     if not ready:
         raise IngestionError('Missing credentials: '+', '.join(missing))
@@ -377,7 +384,10 @@ def ingest(ledger_path: Path, slug=None, window=None) -> None:
             records = collect_article(slug,window,root=Path(__file__).resolve().parents[1],
                 session=session,property_id=os.environ[GA4_PROPERTY_ENV].strip(),
                 site=os.environ[GSC_SITE_URL_ENV].strip(),now=datetime.now(timezone.utc))
-        ledger.upsert_many(ledger_path,records)
+        missing_sources = {"ga4", "search-console"} - {r["source"] for r in records}
+        ledger.upsert_many(ledger_path, records,
+            unavailable_keys=[("article:"+slug, window, source) for source in missing_sources],
+            checked_at=records[0]["observed_at"])
     except Exception as exc:
         raise IngestionError('Collection failed closed: '+type(exc).__name__+
                              (': '+str(exc) if isinstance(exc,IngestionError) else '')) from exc
@@ -385,22 +395,24 @@ def ingest(ledger_path: Path, slug=None, window=None) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Fail-closed verified GA4 + Search Console performance ingestion")
-    parser.add_argument("--ledger", type=Path, default=Path("analytics/content-performance.jsonl"))
+    parser.add_argument("--ledger", type=Path, required=True)
     parser.add_argument("--generate-report", action="store_true", help="Generate weekly learning report from ledger")
-    parser.add_argument("--report-output", type=Path, default=Path("reports/content_learning_weekly.md"))
+    parser.add_argument("--report-output", type=Path, default=None)
     parser.add_argument("--slug")
     parser.add_argument("--window", choices=sorted(ledger.ALLOWED_WINDOWS))
     args = parser.parse_args(argv)
 
-    if args.generate_report:
-        report = generate_weekly_report(args.ledger, args.report_output)
-        print(f"CONTENT_LEARNING_REPORT_GENERATED output={args.report_output}")
-        return 0
-
     try:
-        ingest(args.ledger,args.slug,args.window)
+        path = ledger.private_path(args.ledger)
+        if args.generate_report:
+            if args.report_output is None:
+                raise IngestionError("Explicit --report-output required")
+            generate_weekly_report(path, args.report_output)
+            print("CONTENT_LEARNING_REPORT_GENERATED")
+            return 0
+        ingest(path,args.slug,args.window)
         return 0
-    except IngestionError as exc:
+    except (IngestionError, ValueError, OSError) as exc:
         print(f"KESHER_INGESTION_BLOCKED: {exc}",file=sys.stderr)
         return 1
 

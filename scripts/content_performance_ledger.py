@@ -14,6 +14,7 @@ import json
 import math
 import os
 import tempfile
+import stat
 import fcntl
 from pathlib import Path
 from typing import Any
@@ -43,6 +44,47 @@ METRIC_FIELDS = {
     "search_ctr",
     "search_position",
 }
+
+
+def private_path(path: Path) -> Path:
+    """CLI storage must be explicitly outside Git, in an owner-only directory."""
+    path = Path(path)
+    if not path.is_absolute() or path.is_symlink():
+        raise ValueError("Explicit absolute, non-symlink private path required")
+    resolved = path.resolve()
+    for candidate in (path, resolved):
+        for parent in candidate.parents:
+            if parent.name == ".git" or (parent / ".git").exists():
+                raise ValueError("Analytics storage must be outside Git repositories")
+    parent = resolved.parent.stat()
+    if not stat.S_ISDIR(parent.st_mode) or parent.st_uid != os.getuid() or parent.st_mode & 0o077:
+        raise ValueError("Use an existing owner-only private directory (0700)")
+    if resolved.exists():
+        info = resolved.stat()
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077 or info.st_nlink != 1:
+            raise ValueError("Existing analytics file must be private and singly linked")
+    return resolved
+
+
+def atomic_private_write(path: Path, payload: str) -> None:
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
+            tmp = Path(f.name)
+            f.write(payload)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
+def stamp(value: str) -> datetime:
+    result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if result.tzinfo is None:
+        raise ValueError("Timestamp must include timezone")
+    return result
 
 
 def canonical_content_id(content_type: str, slug_or_id: str) -> str:
@@ -106,6 +148,10 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
     if observed_at.tzinfo is None:
         raise ValueError("observed_at must include a timezone offset")
 
+    if "last_unavailable_at" in record:
+        if not isinstance(record["last_unavailable_at"], str) or stamp(record["last_unavailable_at"]) < observed_at:
+            raise ValueError("Invalid unavailability timestamp")
+
     metrics = record["metrics"]
     if not isinstance(metrics, dict) or not metrics:
         raise ValueError("metrics must be a non-empty object of measured values")
@@ -152,41 +198,48 @@ def upsert(path: Path, record: dict[str, Any]) -> None:
     upsert_many(path, [record])
 
 
-def upsert_many(path: Path, records: list[dict[str, Any]]) -> None:
+def upsert_many(path: Path, records: list[dict[str, Any]], *, unavailable_keys=(), checked_at=None) -> None:
     validated = [validate_record(record) for record in records]
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.with_name(path.name + '.lock').open('a') as lock:
+    lock_path = path.with_name(path.name + '.lock')
+    fd = os.open(lock_path, os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'a') as lock:
+        info = os.fstat(lock.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1:
+            raise ValueError("Unsafe ledger lock")
+        os.fchmod(lock.fileno(), 0o600)
         fcntl.flock(lock, fcntl.LOCK_EX)
         rows = {observation_key(row): row for row in read_ledger(path)}
+        for key in unavailable_keys:
+            previous = rows.get(key)
+            if previous is None:
+                continue
+            if checked_at is None:
+                raise ValueError("Missing checked_at")
+            last = previous.get("last_unavailable_at", previous["observed_at"])
+            if stamp(checked_at) >= max(stamp(last), stamp(previous["observed_at"])):
+                rows[key] = dict(previous, last_unavailable_at=checked_at)
         for row in validated:
             key = observation_key(row)
             previous = rows.get(key)
+            if previous and stamp(row["observed_at"]) < max(stamp(previous["observed_at"]), stamp(previous.get("last_unavailable_at", previous["observed_at"]))):
+                continue
             if previous and {k:v for k,v in previous.items() if k != 'observed_at'} == {k:v for k,v in row.items() if k != 'observed_at'}:
                 continue
             rows[key] = row
         payload = "".join(json.dumps(rows[key], ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n" for key in sorted(rows))
         if path.exists() and path.read_text(encoding='utf-8') == payload:
             return
-        tmp = None
-        try:
-            with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as f:
-                tmp = Path(f.name)
-                f.write(payload)
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp, path)
-        finally:
-            if tmp is not None:
-                tmp.unlink(missing_ok=True)
+        atomic_private_write(path, payload)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate/upsert a measured content-performance observation")
     parser.add_argument("record", type=Path, help="JSON file containing one measured observation")
-    parser.add_argument("--ledger", type=Path, default=Path("analytics/content-performance.jsonl"))
+    parser.add_argument("--ledger", type=Path, required=True)
     args = parser.parse_args()
     record = json.loads(args.record.read_text(encoding="utf-8"))
-    upsert(args.ledger, record)
+    upsert(private_path(args.ledger), record)
     print(f"CONTENT_PERFORMANCE_LEDGER_UPDATED key={observation_key(record)}")
     return 0
 
