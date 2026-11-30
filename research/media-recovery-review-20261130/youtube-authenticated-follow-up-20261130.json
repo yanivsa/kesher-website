@@ -1,0 +1,1017 @@
+{
+  "review_only": true,
+  "source": "authenticated YouTube Data API via connected KESHER account",
+  "observed_at_utc": "2026-11-30T17:36:46Z (session start; readback during same session)",
+  "provider_log_id": "log_1fikg5P2OHOo",
+  "channel_mine_live_check": "UCx5fEFvdVf28HLAR2dFW64Q",
+  "requested": 50,
+  "returned": 50,
+  "remaining_from_original_inventory": 0,
+  "prior_observations": 13,
+  "prior_file": "youtube-partial-authenticated-readback.json",
+  "publication_authorized": false,
+  "qa_approved": false,
+  "source_hash_verified": false,
+  "rows": [
+    {
+      "id": "1DCFXnfx2NQ",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "למה הסתגלות לכיתה א׳ קשה לפעמים ומה עושים כשהילד בוכה?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M50S",
+      "description_sha256": "44ddf1930b3816ac0bfa07cd517fd75a86b245f4f9c2204bcf41c2bdbb7a17fa",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/first-grade-adjustment"
+      ],
+      "source_markers": [],
+      "expected_slug": "first-grade-adjustment",
+      "media_kind": "long",
+      "expected_source_sha256": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "2heXTs0K9vI",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M15S",
+      "description_sha256": "23bb78aaf17181f6712d3399bc362b4d2b141a09d984a613fa54d10cad680fda",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/stress-crossover-after-work"
+      ],
+      "source_markers": [],
+      "expected_slug": "stress-crossover-after-work",
+      "media_kind": "short",
+      "expected_source_sha256": "244213e59bf25c3c4b6b240adc3e6bdc88a590a15b02413b394929ad8e78ad7c",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "2moNskgB728",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "למה ילד עושה קקי במכנסיים אחרי שנגמל, ואיך להגיב נכון?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M50S",
+      "description_sha256": "015e9ff1a1b81514dfb6af2f4bf4e24300fce1be69fa331891f11be21462dda8",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/child-poops-in-pants"
+      ],
+      "source_markers": [],
+      "expected_slug": "child-poops-in-pants",
+      "media_kind": "long",
+      "expected_source_sha256": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "2rXJNYGIqRA",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: מעבר למיטת מעבר: למה הוא כל כך מאתגר – ומה עושים כשהילד מסרב להישאר במיטה",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M13S",
+      "description_sha256": "6e340f1f9e40213613f470cf55a3d313dd04ece2dfe713e6abed00f1035c230c",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/toddler-bed-transition"
+      ],
+      "source_markers": [],
+      "expected_slug": "toddler-bed-transition",
+      "media_kind": "short",
+      "expected_source_sha256": "6aebd5cab87293be2b78cc848c4c9a8a4d3aab4ae5248f38e893183215451bab",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "5A2lyFJFJ58",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "הפרעת קשב בבוקר: למה הילד מתחיל את היום בריב — ומה באמת ידוע על \"ציד דופמין\"",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M54S",
+      "description_sha256": "465a690b217014fc343c5b3bfbbb1e9a3bc080a9848d49023141476d0a1539de",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/adhd-morning-conflict-dopamine-myth"
+      ],
+      "source_markers": [],
+      "expected_slug": "adhd-morning-conflict-dopamine-myth",
+      "media_kind": "long",
+      "expected_source_sha256": "c41b6ec41cfd17ad4031e94f6393afac19438b5bf1825be49e144982f37504d7",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "5IpeOucSNgE",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "תינוק בוכה במעון: מתי זו הסתגלות רגילה ומתי זו נורת אזהרה?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT2M7S",
+      "description_sha256": "9849a1ab7a6533a55013872208cba34e04f046409d73b0e37c7319ac0f4628a6",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/baby-cries-at-daycare"
+      ],
+      "source_markers": [],
+      "expected_slug": "baby-cries-at-daycare",
+      "media_kind": "long",
+      "expected_source_sha256": "a5235343e96db545406e691c4d03c3796b2a61deab3a81875119999cf102667b",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "6OD4XrRataA",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: למה תגובה לבשורות טובות בזוגיות חשובה לא פחות מריבים, ואיך להגיב נכון",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M21S",
+      "description_sha256": "93fb63d6972277fa8879a289d94e232bc4ec4f1e35833c0a1d58b1510c79ffc4",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/good-news-response-relationship"
+      ],
+      "source_markers": [],
+      "expected_slug": "good-news-response-relationship",
+      "media_kind": "short",
+      "expected_source_sha256": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "7YU6BL9BZ98",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "עצירות בגמילה מחיתולים: למה הילד מתאפק ומה אפשר לעשות?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M35S",
+      "description_sha256": "f8b89f2f64d9c65ae4c3ebf8010482baa268750d0cb08db0e8a7868fc8343ae0",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/potty-training-constipation"
+      ],
+      "source_markers": [],
+      "expected_slug": "potty-training-constipation",
+      "media_kind": "long",
+      "expected_source_sha256": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "9JQ_jdASSkM",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בשלות לכיתה א: מתי כדאי לחכות ומתי הילד באמת מוכן למעבר?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M50S",
+      "description_sha256": "5af7905f9f8d522abb284516cd77327b3928e0ca417c3dffa7f0906817728661",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/first-grade-maturity"
+      ],
+      "source_markers": [],
+      "expected_slug": "first-grade-maturity",
+      "media_kind": "long",
+      "expected_source_sha256": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "9cDEQcofmfE",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: הכנה למעון: איך להכין פעוט שהיה עד עכשיו עם מטפלת?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M22S",
+      "description_sha256": "757ac37b1f5815c2e2788cc70a6aafbc82adb4aee075eed893c243a8ab4eba0c",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/prepare-toddler-for-daycare"
+      ],
+      "source_markers": [],
+      "expected_slug": "prepare-toddler-for-daycare",
+      "media_kind": "short",
+      "expected_source_sha256": "09220525c37760599e27181a3680903a546b358f3ea1b69e706c70756ea27141",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "9yko_eVEzmI",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "הילד עושה לי דווקא? מלכודת ייחוס הכוונות שמדליקה את הכעס ההורי",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M53S",
+      "description_sha256": "a18fcf79876e9b2c8ed928f81708bdd5531ff8efee912c0ef233cbbf3a59b14c",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/parental-hostile-attributions"
+      ],
+      "source_markers": [],
+      "expected_slug": "parental-hostile-attributions",
+      "media_kind": "long",
+      "expected_source_sha256": "50bd1213faea5ec1e9917e25bbda160188b2c5887b5093e8216e6ae609521663",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "A4-DzyBRJQ4",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: למה ילד עושה קקי במכנסיים אחרי שנגמל, ואיך להגיב נכון?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M7S",
+      "description_sha256": "015e9ff1a1b81514dfb6af2f4bf4e24300fce1be69fa331891f11be21462dda8",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/child-poops-in-pants"
+      ],
+      "source_markers": [],
+      "expected_slug": "child-poops-in-pants",
+      "media_kind": "short",
+      "expected_source_sha256": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "AuPHjN8hZSw",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: גמילה ממוצץ בגיל שנתיים או שלוש: איך נפרדים בלי מאבקים מיותרים",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M16S",
+      "description_sha256": "5c413a78701e4a4ba4261e9b7603f9566eb41e951d51564e9fa5ba9a9549f985",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/pacifier-weaning"
+      ],
+      "source_markers": [],
+      "expected_slug": "pacifier-weaning",
+      "media_kind": "short",
+      "expected_source_sha256": "ecf4f1b219ba5812e3415dc818f951ef91761b9ed926eaaefe56e68418dd2a5a",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "DJlIBnygorA",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "גמילה מטיטול: איך נדע שהגיע הזמן ואיך לצלוח את המעבר",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M53S",
+      "description_sha256": "4c47dcd25caf3f8ce8e17af2f3a84bbf3d7db11856ddc7cfc1a0532a54bfa76f",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/potty-training-toddlers"
+      ],
+      "source_markers": [],
+      "expected_slug": "potty-training-toddlers",
+      "media_kind": "long",
+      "expected_source_sha256": "08f52aa15dd0291d98a1756fb93e8ce1281e541086cd3179441bd2c45d1ff210",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "EzIILKiQj3Q",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: פחד מאסלה אצל ילדים: איך עוזרים בלי לחץ ובלי מאבק?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M14S",
+      "description_sha256": "a1da1d707ce2a0582023349ea7f485f551370094e5fafd127eaaba0eb00af2d6",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/toilet-fear-children"
+      ],
+      "source_markers": [],
+      "expected_slug": "toilet-fear-children",
+      "media_kind": "short",
+      "expected_source_sha256": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "FI9DQb8YMdY",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "למה תגובה לבשורות טובות בזוגיות חשובה לא פחות מריבים, ואיך להגיב נכון",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M43S",
+      "description_sha256": "93fb63d6972277fa8879a289d94e232bc4ec4f1e35833c0a1d58b1510c79ffc4",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/good-news-response-relationship"
+      ],
+      "source_markers": [],
+      "expected_slug": "good-news-response-relationship",
+      "media_kind": "long",
+      "expected_source_sha256": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "FzAzvOP15Mo",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "הסתגלות לגן עירייה: מתי הבכי טבעי ומתי כדאי להתערב?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M55S",
+      "description_sha256": "11f97ed05c5ff68f21040aee76179df30cc7857233a6a0774d1247fb0a24328e",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/municipal-kindergarten-adjustment"
+      ],
+      "source_markers": [],
+      "expected_slug": "municipal-kindergarten-adjustment",
+      "media_kind": "long",
+      "expected_source_sha256": "d4ece4f847e979ca900a5c98f65bc5b4eecbe994f000d277a353753581f2d836",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "Hl6CArrj98I",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: קשה למצוא זוגיות? למה אפליקציות הכרויות גורמות לשחיקה ומה אפשר לעשות",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M16S",
+      "description_sha256": "a826606e5fb0a5429cf9f4baa4958eb87d6512165539c93380c6f2edf18137ae",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/dating-apps-burnout-finding-a-partner"
+      ],
+      "source_markers": [],
+      "expected_slug": "dating-apps-burnout-finding-a-partner",
+      "media_kind": "short",
+      "expected_source_sha256": "8474a80ca2a28172e3e6936feaefe4e00d85dcff3973ba51b6c13675a2e38a8b",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "HtFHfU3RvnE",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: תינוק בוכה במעון: מתי זו הסתגלות רגילה ומתי זו נורת אזהרה?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M21S",
+      "description_sha256": "9849a1ab7a6533a55013872208cba34e04f046409d73b0e37c7319ac0f4628a6",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/baby-cries-at-daycare"
+      ],
+      "source_markers": [],
+      "expected_slug": "baby-cries-at-daycare",
+      "media_kind": "short",
+      "expected_source_sha256": "a5235343e96db545406e691c4d03c3796b2a61deab3a81875119999cf102667b",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "IF3Y05qZWWI",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "צחוק משותף בזוגיות: למה רגע אחד של צחוק יחד יכול לקרב",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT2M1S",
+      "description_sha256": "af670feefe053a9dd048b5417ece71e14b80cf17fde63712a26999e64b1f62f3",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/shared-laughter-couples-intimacy"
+      ],
+      "source_markers": [],
+      "expected_slug": "shared-laughter-couples-intimacy",
+      "media_kind": "long",
+      "expected_source_sha256": "860a1ecbaaed80bad2c8d72bff64affe8fddbb2380af045707505259b4f26947",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "JnqvRx1ss24",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "יש חוג אחר הצהריים והילד לא מתחיל כלום? נסו את זה",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M15S",
+      "description_sha256": "7640f0ace08729168872d11bcbb1b7bcdeb54fa64909f674fc76ec70c5701336",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/adhd-waiting-mode"
+      ],
+      "source_markers": [],
+      "expected_slug": "adhd-waiting-mode",
+      "media_kind": "short",
+      "expected_source_sha256": "4b0df04d8931ff8ab08c172a6b3590686e4c3f598ef0194a27b2c0dde59104b6",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "JzKDQLWHHW8",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "חוזרים לארץ אחרי רילוקיישן? למה החזרה הביתה מטלטלת את הזוגיות – ואיך מתמודדים",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M57S",
+      "description_sha256": "5cc93785b503baa7888e33068ef546d7e6d8c6d05383eab263229c887015c8dc",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/returning-to-israel-relationship-struggles"
+      ],
+      "source_markers": [],
+      "expected_slug": "returning-to-israel-relationship-struggles",
+      "media_kind": "long",
+      "expected_source_sha256": "f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "KJXZj8vl6Ro",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: גמילה מחיתולים בגיל 4: מתי לתת עוד זמן ומתי כדאי לבדוק?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M17S",
+      "description_sha256": "76d1591d8a36816ca23936e8ba59af39bade0e1258e971bd4c98baa90b906cd8",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/potty-training-age-4"
+      ],
+      "source_markers": [],
+      "expected_slug": "potty-training-age-4",
+      "media_kind": "short",
+      "expected_source_sha256": "1771eb3dc2ed9aabf7c65211a233a6ef7e1605113bb664c140c38604f7bf51a6",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "KomnBuCHiLk",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: למה הסתגלות לכיתה א׳ קשה לפעמים ומה עושים כשהילד בוכה?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M18S",
+      "description_sha256": "44ddf1930b3816ac0bfa07cd517fd75a86b245f4f9c2204bcf41c2bdbb7a17fa",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/first-grade-adjustment"
+      ],
+      "source_markers": [],
+      "expected_slug": "first-grade-adjustment",
+      "media_kind": "short",
+      "expected_source_sha256": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "LBLs5606wc8",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: בשלות לכיתה א: מתי כדאי לחכות ומתי הילד באמת מוכן למעבר?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M17S",
+      "description_sha256": "5af7905f9f8d522abb284516cd77327b3928e0ca417c3dffa7f0906817728661",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/first-grade-maturity"
+      ],
+      "source_markers": [],
+      "expected_slug": "first-grade-maturity",
+      "media_kind": "short",
+      "expected_source_sha256": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "MPjgzNBkp4M",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "גמילה ממוצץ בגיל שנתיים או שלוש: איך נפרדים בלי מאבקים מיותרים",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M47S",
+      "description_sha256": "5c413a78701e4a4ba4261e9b7603f9566eb41e951d51564e9fa5ba9a9549f985",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/pacifier-weaning"
+      ],
+      "source_markers": [],
+      "expected_slug": "pacifier-weaning",
+      "media_kind": "long",
+      "expected_source_sha256": "ecf4f1b219ba5812e3415dc818f951ef91761b9ed926eaaefe56e68418dd2a5a",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "Nk8L-eaWFSA",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "ילד לא רוצה ללכת לגן: מה לבדוק לפני שאומרים שזה יעבור?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT2M3S",
+      "description_sha256": "85c052bb95e214708cf559919c2c165f8869a4afd33df037037c90ae59f34d0e",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/child-does-not-want-kindergarten"
+      ],
+      "source_markers": [],
+      "expected_slug": "child-does-not-want-kindergarten",
+      "media_kind": "long",
+      "expected_source_sha256": "45359ff036c561742ec20c4b21967112641989734f92dd1ddb339e4ce14a3b49",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "OL9IQyoeuFQ",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: הפחד להישאר לבד: מה עושים כשהחרדה מהרווקות מנהלת את קבלת ההחלטות?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M24S",
+      "description_sha256": "8708ec5f372f8137cdde1deb462a7c93b14966ba19835fe517f81119c1578068",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/fear-of-ending-up-alone-late-singleness"
+      ],
+      "source_markers": [],
+      "expected_slug": "fear-of-ending-up-alone-late-singleness",
+      "media_kind": "short",
+      "expected_source_sha256": "34994678e6b38002b9b07de186c345dc917405378a23c98c2e274c9831318c25",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "OVWw2wu0LOo",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: חוזרים לארץ אחרי רילוקיישן? למה החזרה הביתה מטלטלת את הזוגיות – ואיך מתמודדים",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M10S",
+      "description_sha256": "5cc93785b503baa7888e33068ef546d7e6d8c6d05383eab263229c887015c8dc",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/returning-to-israel-relationship-struggles"
+      ],
+      "source_markers": [],
+      "expected_slug": "returning-to-israel-relationship-struggles",
+      "media_kind": "short",
+      "expected_source_sha256": "f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "PB3boenpvlY",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "הפחד להישאר לבד: מה עושים כשהחרדה מהרווקות מנהלת את קבלת ההחלטות?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M48S",
+      "description_sha256": "8708ec5f372f8137cdde1deb462a7c93b14966ba19835fe517f81119c1578068",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/fear-of-ending-up-alone-late-singleness"
+      ],
+      "source_markers": [],
+      "expected_slug": "fear-of-ending-up-alone-late-singleness",
+      "media_kind": "long",
+      "expected_source_sha256": "34994678e6b38002b9b07de186c345dc917405378a23c98c2e274c9831318c25",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "PP4nMAXAGvM",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: קקי רק בחיתול: למה הילד מסרב לעשות בשירותים ומה עושים?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M26S",
+      "description_sha256": "e523f14cbff3178155c3af137919b02113cc6470a5fba6f67b560a5da7963994",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/poop-only-in-diaper"
+      ],
+      "source_markers": [],
+      "expected_slug": "poop-only-in-diaper",
+      "media_kind": "short",
+      "expected_source_sha256": "519994afd4c919ecfc61f4624de6144a7a27be09dda638c448fdbae0d91d3b1d",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "QbnceJ0QYw0",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "קשיי הסתגלות למעון: מתי לתת זמן ומתי צריך לבדוק מה לא עובד?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT2M2S",
+      "description_sha256": "85cae77cb454921ff3b3b3a6f38e21b9fbd13eb01fc24f5085cd7fc5aa2c5a7e",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/daycare-adjustment-difficulties"
+      ],
+      "source_markers": [],
+      "expected_slug": "daycare-adjustment-difficulties",
+      "media_kind": "long",
+      "expected_source_sha256": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "VPUSEiBk2es",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "האם באמת תמיד היה רע? כך משבר בהווה משנה את זיכרונות הזוגיות",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M42S",
+      "description_sha256": "af4a7e0dee3cfc4ff29808f484a5dacd82ebe3da0cda6f8c45139b7292f56e7f",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/relationship-memory-reconstruction"
+      ],
+      "source_markers": [],
+      "expected_slug": "relationship-memory-reconstruction",
+      "media_kind": "long",
+      "expected_source_sha256": "eb4a3aaa9d541a8c2e98b370035ffa5bc7d69557b3db349bf6181a340ca8fa27",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "XmdgyE0GnKY",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "קקי רק בחיתול: למה הילד מסרב לעשות בשירותים ומה עושים?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M59S",
+      "description_sha256": "e523f14cbff3178155c3af137919b02113cc6470a5fba6f67b560a5da7963994",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/poop-only-in-diaper"
+      ],
+      "source_markers": [],
+      "expected_slug": "poop-only-in-diaper",
+      "media_kind": "long",
+      "expected_source_sha256": "519994afd4c919ecfc61f4624de6144a7a27be09dda638c448fdbae0d91d3b1d",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "Yy15MJftfEY",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: התאפקות קקי בגמילה: למה הוא מחזיק כל כך הרבה זמן ואיך לשחרר את הלחץ?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M36S",
+      "description_sha256": "e2b5c0b1ec4d6318ccb40fb754611042c59ebcc7dbd7c37fd22115e5e152e6b8",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/stool-withholding-potty-training"
+      ],
+      "source_markers": [],
+      "expected_slug": "stool-withholding-potty-training",
+      "media_kind": "short",
+      "expected_source_sha256": "b66776d3b085aa1994ef636734b8c9935c3ae83c65c9bfb84a2017ccac2b7734",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "_ODqRBH-suk",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "למה חוג בארבע יכול לתקוע לילד עם הפרעת קשב את כל היום?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M39S",
+      "description_sha256": "7640f0ace08729168872d11bcbb1b7bcdeb54fa64909f674fc76ec70c5701336",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/adhd-waiting-mode"
+      ],
+      "source_markers": [],
+      "expected_slug": "adhd-waiting-mode",
+      "media_kind": "long",
+      "expected_source_sha256": "4b0df04d8931ff8ab08c172a6b3590686e4c3f598ef0194a27b2c0dde59104b6",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "_j8COQIxEqU",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "קשיי הסתגלות לגן: למה הבכי מתעכב ואיך להתמודד?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M44S",
+      "description_sha256": "dc1a7272d6d1f46e5125f94f3dd791d8546b1197a6589e02f98a677cb254b16a",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/kindergarten-adjustment-difficulties"
+      ],
+      "source_markers": [],
+      "expected_slug": "kindergarten-adjustment-difficulties",
+      "media_kind": "long",
+      "expected_source_sha256": "7292321e866ac4950243bf75a6c8fac028ea7f3119efbd468cec6f26eea2bb5a",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "acr4P2AvQWQ",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "מעבר למיטת מעבר: למה הוא כל כך מאתגר – ומה עושים כשהילד מסרב להישאר במיטה",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M42S",
+      "description_sha256": "6e340f1f9e40213613f470cf55a3d313dd04ece2dfe713e6abed00f1035c230c",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/toddler-bed-transition"
+      ],
+      "source_markers": [],
+      "expected_slug": "toddler-bed-transition",
+      "media_kind": "long",
+      "expected_source_sha256": "6aebd5cab87293be2b78cc848c4c9a8a4d3aab4ae5248f38e893183215451bab",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "bmofQnopjzw",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "הילד גאון — אז למה הוא מתפרק כמו ילד קטן?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M35S",
+      "description_sha256": "784440873773e48781ad8dc4b4f5aeb396bd20249d5d6e5a4b3926b7b7c99318",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/gifted-children-asynchronous-development"
+      ],
+      "source_markers": [],
+      "expected_slug": "gifted-children-asynchronous-development",
+      "media_kind": "short",
+      "expected_source_sha256": "89f40658331d5f91ec8ed107477e694b3af2b3cc2c9cc9b4ee3be18156344a67",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "brMKbQhv_hQ",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: קשיי הסתגלות למעון: מתי לתת זמן ומתי צריך לבדוק מה לא עובד?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M32S",
+      "description_sha256": "85cae77cb454921ff3b3b3a6f38e21b9fbd13eb01fc24f5085cd7fc5aa2c5a7e",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/daycare-adjustment-difficulties"
+      ],
+      "source_markers": [],
+      "expected_slug": "daycare-adjustment-difficulties",
+      "media_kind": "short",
+      "expected_source_sha256": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "chwf7Hf25nI",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: גמילה מטיטול: איך נדע שהגיע הזמן ואיך לצלוח את המעבר",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M12S",
+      "description_sha256": "4c47dcd25caf3f8ce8e17af2f3a84bbf3d7db11856ddc7cfc1a0532a54bfa76f",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/potty-training-toddlers"
+      ],
+      "source_markers": [],
+      "expected_slug": "potty-training-toddlers",
+      "media_kind": "short",
+      "expected_source_sha256": "08f52aa15dd0291d98a1756fb93e8ce1281e541086cd3179441bd2c45d1ff210",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "dqMgXq1iYMQ",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M38S",
+      "description_sha256": "23bb78aaf17181f6712d3399bc362b4d2b141a09d984a613fa54d10cad680fda",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/stress-crossover-after-work"
+      ],
+      "source_markers": [],
+      "expected_slug": "stress-crossover-after-work",
+      "media_kind": "long",
+      "expected_source_sha256": "244213e59bf25c3c4b6b240adc3e6bdc88a590a15b02413b394929ad8e78ad7c",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "eCGn_z6hnzQ",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "הפרעת קשב בבוקר: למה הילד מתחיל את היום בריב — ומה באמת ידוע על \"ציד דופמין\"",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M22S",
+      "description_sha256": "465a690b217014fc343c5b3bfbbb1e9a3bc080a9848d49023141476d0a1539de",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/adhd-morning-conflict-dopamine-myth"
+      ],
+      "source_markers": [],
+      "expected_slug": "adhd-morning-conflict-dopamine-myth",
+      "media_kind": "short",
+      "expected_source_sha256": "c41b6ec41cfd17ad4031e94f6393afac19438b5bf1825be49e144982f37504d7",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "hZnOr_12YDU",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "ילד מחונן מתפרק? להבין את הפער בין שכל מתקדם לרגש צעיר",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT2M13S",
+      "description_sha256": "784440873773e48781ad8dc4b4f5aeb396bd20249d5d6e5a4b3926b7b7c99318",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/gifted-children-asynchronous-development"
+      ],
+      "source_markers": [],
+      "expected_slug": "gifted-children-asynchronous-development",
+      "media_kind": "long",
+      "expected_source_sha256": "89f40658331d5f91ec8ed107477e694b3af2b3cc2c9cc9b4ee3be18156344a67",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "jdD0h_rGYkA",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: עצירות בגמילה מחיתולים: למה הילד מתאפק ומה אפשר לעשות?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M18S",
+      "description_sha256": "f8b89f2f64d9c65ae4c3ebf8010482baa268750d0cb08db0e8a7868fc8343ae0",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/potty-training-constipation"
+      ],
+      "source_markers": [],
+      "expected_slug": "potty-training-constipation",
+      "media_kind": "short",
+      "expected_source_sha256": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "jv3m3PC4RMw",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "קשיי הסתגלות לכיתה א׳: בכי, כעס, כאבי בטן וסירוב — מה עושים?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M49S",
+      "description_sha256": "a6854afcdf923273bb8016cf6a84fc6c4e8a1a88cc6db7c026600a1db8611323",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/first-grade-adjustment-difficulties"
+      ],
+      "source_markers": [],
+      "expected_slug": "first-grade-adjustment-difficulties",
+      "media_kind": "long",
+      "expected_source_sha256": "9f216727f3edc6fe4e4644dfd0e9b986c85af20c348d58ec894ec882e9a69093",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "kVTVZKButig",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "פחד מאסלה אצל ילדים: איך עוזרים בלי לחץ ובלי מאבק?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M41S",
+      "description_sha256": "a1da1d707ce2a0582023349ea7f485f551370094e5fafd127eaaba0eb00af2d6",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/toilet-fear-children"
+      ],
+      "source_markers": [],
+      "expected_slug": "toilet-fear-children",
+      "media_kind": "long",
+      "expected_source_sha256": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "kemveSWrbDA",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: הילד עושה לי דווקא? מלכודת ייחוס הכוונות שמדליקה את הכעס ההורי",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M26S",
+      "description_sha256": "a18fcf79876e9b2c8ed928f81708bdd5531ff8efee912c0ef233cbbf3a59b14c",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/parental-hostile-attributions"
+      ],
+      "source_markers": [],
+      "expected_slug": "parental-hostile-attributions",
+      "media_kind": "short",
+      "expected_source_sha256": "50bd1213faea5ec1e9917e25bbda160188b2c5887b5093e8216e6ae609521663",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "lCGmwwMGJt8",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "למה כל כך קשה למצוא זוגיות: העייפות, השחיקה ואיך מתחילים לשנות גישה",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M49S",
+      "description_sha256": "11cc52715df33a2c767d469d8f948359944cad18dc000186809b7c8322b562b8",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/why-is-it-so-hard-to-find-a-relationship"
+      ],
+      "source_markers": [],
+      "expected_slug": "why-is-it-so-hard-to-find-a-relationship",
+      "media_kind": "long",
+      "expected_source_sha256": "b7925c4cbed7751978db69267747ce960c0de5fc8ccf4716ae942e18d8cf4008",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "mwefSBhDJN4",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: איך לריב בלי לפגוע? שפת אנחנו בזוגיות יכולה לשנות את התמונה",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M27S",
+      "description_sha256": "15ff29c014d53a3a2cee13c92f25d7eedc0a876be3abf19fbdc30ae6e4d20013",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/we-language-relationships"
+      ],
+      "source_markers": [],
+      "expected_slug": "we-language-relationships",
+      "media_kind": "short",
+      "expected_source_sha256": "349c806f14d7acb42e5ccf64adc14a3872d161278898a9a7190324eacac8fdcf",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    }
+  ]
+}
