@@ -177,6 +177,39 @@ class RecoveryTest(unittest.TestCase):
                 self.assertFalse(result["contract_complete"])
                 create.assert_not_called()
 
+    def test_daily_missing_research_holds_for_every_invocation(self):
+        with tempfile.TemporaryDirectory() as d:
+            catalog=Path(d)/"posts.json"; catalog.write_text("[]")
+            for env, client, dry_run, stage_only in (
+                ({"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"github-actions[bot]"}, Mock(), False, True),
+                ({"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"owner"}, Mock(), False, False),
+                ({"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"owner"}, Mock(), False, True),
+                ({}, Mock(), False, False), ({}, None, False, False), ({}, None, True, False),
+            ):
+                with self.subTest(env=env,dry_run=dry_run,stage_only=stage_only), patch.dict(os.environ,env,clear=True), patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch.object(p,"handle_run_now") as create:
+                    result=p.handle_daily(SLOT,client,dry_run=dry_run,stage_only=stage_only)
+                    self.assertEqual(result["status"],"validated_editorial_input_required")
+                    self.assertFalse(result["contract_complete"])
+                    create.assert_not_called()
+
+    def test_daily_validated_research_only_stages_exact_article(self):
+        with tempfile.TemporaryDirectory() as d:
+            catalog=Path(d)/"posts.json"; catalog.write_text("[]")
+            client=Mock(); post={"slug":"reviewed-topic"}; checkpoint=Mock()
+            with patch.dict(os.environ,{"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"owner"},clear=True), patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=(1546,post)), patch.object(p,"handle_run_now",return_value={"contract_complete":False}) as create:
+                result=p.handle_daily(SLOT,client,checkpoint=checkpoint)
+                self.assertFalse(result["contract_complete"])
+                create.assert_called_once_with(SLOT,client,article_json=post,stage_only=True,checkpoint=checkpoint)
+                checkpoint.assert_called_once_with(stage_only=True,trend_brief_issue=1546)
+
+    def test_daily_audit_error_refuses_even_with_partial_rows(self):
+        audit={"complete":False,"error":"INVALID_SUPERVISOR_JSON","article_count":1,"triad_slugs":[SLUG]}
+        with patch.object(p,"run_supervisor_audit",return_value=audit), patch.object(p,"handle_run_now") as create, patch.object(p,"handle_resume") as resume:
+            with self.assertRaisesRegex(RuntimeError,"DAILY_AUDIT_UNAVAILABLE"):
+                p.handle_daily(SLOT,Mock())
+            create.assert_not_called()
+            resume.assert_not_called()
+
     def test_daily_invalid_or_unavailable_trend_is_not_replaced_by_fallback(self):
         with tempfile.TemporaryDirectory() as d:
             catalog=Path(d)/"posts.json"; catalog.write_text("[]")
