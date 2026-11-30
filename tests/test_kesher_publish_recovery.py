@@ -168,6 +168,14 @@ class RecoveryTest(unittest.TestCase):
             self.assertFalse(data['contract_complete'])
             self.assertEqual(data['request_root'],'10')
 
+    def test_daily_invalid_or_unavailable_trend_is_not_replaced_by_fallback(self):
+        with tempfile.TemporaryDirectory() as d:
+            catalog=Path(d)/"posts.json"; catalog.write_text("[]")
+            with patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.dict(os.environ,{"GITHUB_ACTIONS":"true"}), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",side_effect=ValueError("TREND_PACKET_AMBIGUOUS")), patch.object(p,"handle_run_now") as create:
+                with self.assertRaisesRegex(ValueError,"DAILY_EDITORIAL_INPUT_REQUIRED"):
+                    p.handle_daily(SLOT,Mock())
+                create.assert_not_called()
+
     def test_daily_accepts_verified_triad_without_touching_unrelated_pending_article(self):
         row = {'slug': SLUG, 'date': SLOT, 'complete': True,
                'expected_source_sha256': SHA,

@@ -296,6 +296,43 @@ class DailyTrendInputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "AMBIGUOUS"):
             select_from_issues([issue, dict(issue, number=2)], slot, posts)
 
+    def test_paginated_intake_finds_second_page_and_rejects_ambiguity(self):
+        from unittest.mock import Mock, patch
+        from scripts import kesher_daily_trend as trend
+        slot, posts, packet, issue = self.fixture()
+        issue["body"] = json.dumps(packet)
+        noise = [dict(number=n, title="unrelated", state="open") for n in range(2,102)]
+        def page(rows, link=""):
+            response = Mock(); response.__enter__ = Mock(return_value=response)
+            response.__exit__ = Mock(return_value=False)
+            response.headers = {"Link":link}; response.read.return_value = json.dumps(rows).encode()
+            return response
+        client = Mock(base_url="https://api.github.com/repos/yanivsa/kesher-website")
+        client._headers.return_value = {}
+        with patch.object(trend.urllib.request,"urlopen",side_effect=[page(noise),page([issue]),page(noise),page([issue])]) as read, patch.object(generator,"validate_article_candidate"):
+            number, post = trend.load_daily_trend(client,slot,posts)
+        self.assertEqual(number,1); self.assertEqual(post["slug"],packet["article"]["slug"])
+        self.assertEqual([c.args[0].full_url.split("&page=")[-1] for c in read.call_args_list],["1","2","1","2"])
+        duplicate = dict(issue,number=102)
+        with patch.object(trend.urllib.request,"urlopen",side_effect=[page(noise),page([issue,duplicate]),page(noise),page([issue,duplicate])]):
+            with self.assertRaisesRegex(ValueError,"AMBIGUOUS"):
+                trend.load_daily_trend(client,slot,posts)
+        with patch.object(trend.urllib.request,"urlopen",side_effect=[page(noise),page([issue]),page(noise),page([duplicate])]):
+            with self.assertRaisesRegex(ValueError,"INVENTORY_CHANGED"):
+                trend.load_daily_trend(client,slot,posts)
+        with patch.object(trend.urllib.request,"urlopen",side_effect=[page(noise),page([noise[0]])]):
+            with self.assertRaisesRegex(ValueError,"INVENTORY_CHANGED"):
+                trend.load_daily_trend(client,slot,posts)
+        with patch.object(trend.urllib.request,"urlopen",side_effect=[page([issue],'<https://example.invalid>; rel="next"')]):
+            with self.assertRaisesRegex(ValueError,"INVENTORY_INCOMPLETE"):
+                trend.load_daily_trend(client,slot,posts)
+        with patch.object(trend,"MAX_ISSUE_PAGES",1), patch.object(trend.urllib.request,"urlopen",return_value=page(noise)):
+            with self.assertRaisesRegex(ValueError,"INVENTORY_LIMIT"):
+                trend.load_daily_trend(client,slot,posts)
+        with patch.object(trend.urllib.request,"urlopen",side_effect=[page([issue]),page([dict(issue,body="changed")])]):
+            with self.assertRaisesRegex(ValueError,"PACKET_CHANGED"):
+                trend.load_daily_trend(client,slot,posts)
+
     def test_unsafe_html_and_stale_news_are_rejected(self):
         from scripts.kesher_daily_trend import parse_issue
         slot, posts, packet, issue = self.fixture()

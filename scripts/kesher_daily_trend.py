@@ -219,17 +219,57 @@ def select_from_issues(issues, slot, posts):
     return candidates[0]["number"], parse_issue(candidates[0], slot, posts)
 
 
+MAX_ISSUE_PAGES = 10
+ISSUE_PAGE_SIZE = 100
+MAX_ISSUE_PAGE_BYTES = 8 * 1024 * 1024
+
+
+def _read_issue_inventory(client):
+    """Read all bounded pages from the exact repository, never follow an arbitrary Link URL."""
+    seen = set()
+    rows = []
+    for page in range(1, MAX_ISSUE_PAGES + 1):
+        request = urllib.request.Request(
+            client.base_url + f"/issues?state=open&sort=created&direction=desc&per_page={ISSUE_PAGE_SIZE}&page={page}",
+            headers=client._headers(),
+        )
+        with urllib.request.urlopen(request, timeout=15) as response:
+            raw = response.read(MAX_ISSUE_PAGE_BYTES + 1)
+            link = response.headers.get("Link", "")
+        if len(raw) > MAX_ISSUE_PAGE_BYTES:
+            raise ValueError("TREND_ISSUE_LIST_TOO_LARGE")
+        batch = json.loads(raw)
+        if not isinstance(batch, list) or len(batch) > ISSUE_PAGE_SIZE:
+            raise ValueError("TREND_ISSUE_LIST")
+        for row in batch:
+            if (not isinstance(row, dict) or type(row.get("number")) is not int
+                    or row["number"] <= 0 or row.get("state") != "open"
+                    or not isinstance(row.get("title"), str)):
+                raise ValueError("TREND_ISSUE_LIST")
+            if row["number"] in seen:
+                raise ValueError("TREND_ISSUE_INVENTORY_CHANGED")
+            seen.add(row["number"])
+            rows.append(row)
+        has_next = bool(re.search(r'\brel="next"', link))
+        if has_next and len(batch) != ISSUE_PAGE_SIZE:
+            raise ValueError("TREND_ISSUE_INVENTORY_INCOMPLETE")
+        # Even without Link, a full page could hide another packet; read the
+        # next numbered page. A short final page is the terminal observation.
+        if not has_next and len(batch) < ISSUE_PAGE_SIZE:
+            return rows
+    raise ValueError("TREND_ISSUE_INVENTORY_LIMIT")
+
+
 def load_daily_trend(client, slot, posts):
-    """Bounded read of current research inputs; absence or invalidity is not approval."""
-    request = urllib.request.Request(
-        client.base_url + "/issues?state=open&sort=created&direction=desc&per_page=100",
-        headers=client._headers(),
-    )
-    with urllib.request.urlopen(request, timeout=15) as response:
-        raw = response.read(8 * 1024 * 1024 + 1)
-    if len(raw) > 8 * 1024 * 1024:
-        raise ValueError("TREND_ISSUE_LIST_TOO_LARGE")
-    issues = json.loads(raw)
-    if not isinstance(issues, list):
-        raise ValueError("TREND_ISSUE_LIST")
-    return select_from_issues(issues, slot, posts)
+    """Bounded read of a stable open issue inventory; ambiguous or incomplete is a hold."""
+    first = _read_issue_inventory(client)
+    second = _read_issue_inventory(client)
+    # Include exact body, owner, date and title of matching packets. Any
+    # change to membership or ordering makes offset pagination untrustworthy.
+    if [r["number"] for r in first] != [r["number"] for r in second]:
+        raise ValueError("TREND_ISSUE_INVENTORY_CHANGED")
+    def packets(rows):
+        return [r for r in rows if r["title"] == f"[TrendBrief] {slot}" and "pull_request" not in r]
+    if packets(first) != packets(second):
+        raise ValueError("TREND_PACKET_CHANGED")
+    return select_from_issues(second, slot, posts)

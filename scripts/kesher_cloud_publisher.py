@@ -514,8 +514,9 @@ def handle_daily(
         try:
             trend = load_daily_trend(client, slot, load_all_posts())
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            print(f"Daily trend input unavailable or rejected ({type(exc).__name__}); using regular editorial fallback.")
-            trend = None
+            # An unreadable or invalid research packet is not proof of absence.
+            # Preserve the existing slot rather than silently replacing its topic.
+            raise ValueError("DAILY_EDITORIAL_INPUT_REQUIRED: trend intake unavailable or rejected") from exc
         if trend:
             issue_number, post = trend
             print(f"Staging researched daily article from TrendBrief #{issue_number}")
