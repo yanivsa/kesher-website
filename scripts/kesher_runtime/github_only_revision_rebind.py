@@ -20,7 +20,7 @@ from .github_only_live_activation import _loaded_owner, _reviewed_run, WORKFLOW_
 from .github_only_live_inventory import inspect_live_inventory
 from .github_owner_readiness import inventory
 from .github_only_owner_store import REF, PATH, REPOSITORY, _blob_sha
-from .github_only_qa_hold import verified_qa_hold, COMMAND_ID as HELD_COMMAND_ID
+from .github_only_qa_hold import hold_basis, verified_qa_hold, COMMAND_ID as HELD_COMMAND_ID
 from .handover_github import UPDATE_REFS
 from .identity import canonical_json, digest, require_sha
 from .state import StateConflict, StateInvalid
@@ -38,17 +38,11 @@ def _safe_blocker_code(exc):
     return "GHONLY_REBIND_UNCLASSIFIED_SAFE_BLOCKER"
 
 
-def _eligible(github, *, expected_main: str, epoch: str, report: dict):
+def _github_eligible(github, *, expected_main: str, epoch: str):
+    """Check the exact GitHub owner first. Never spend provider quota on a known hold."""
     require_sha(expected_main, 40)
-    if (not isinstance(epoch, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", epoch)
-            or not isinstance(report, dict)
-            or report.get("notebooklm_authenticated") is not True
-            or report.get("youtube_authenticated") is not True
-            or report.get("no_active_notebooklm_tasks") is not True
-            or report.get("youtube_scan_complete") is not True
-            or report.get("known_historical_task_count") != 8
-            or report.get("provider_mutations") is not False):
-        raise StateInvalid("GHONLY_REBIND_INVENTORY_NOT_AUTHENTICATED")
+    if not isinstance(epoch, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", epoch):
+        raise StateInvalid("GHONLY_REBIND_EPOCH_INVALID")
     check = inventory(
         github, expected_main=expected_main, workflow_ref=WORKFLOW_REF,
         event_name="workflow_dispatch", repo=REPOSITORY,
@@ -74,11 +68,13 @@ def _eligible(github, *, expected_main: str, epoch: str, report: dict):
             or not _HASH.fullmatch(owner["inventory_sha256"])
             or owner.get("legacy_blob_sha")
                     != ledger.get("migration_basis", {}).get("legacy_blob_sha")
-            or owner.get("legacy_blob_sha") != check.get("legacy_blob_sha")
             or not isinstance(old_sha, str)
             or not re.fullmatch(r"[a-f0-9]{40}", old_sha)
             or old_sha == expected_main):
         raise StateInvalid("GHONLY_REBIND_LIVE_OWNER_NOT_ELIGIBLE")
+    if (owner.get("legacy_blob_sha") != check.get("legacy_blob_sha")
+            or ledger["migration_basis"].get("legacy_cycle") != check.get("legacy_cycle")):
+        raise StateInvalid("GHONLY_REBIND_LEGACY_DRIFT_RECONCILIATION_REQUIRED")
     initial = owner.get("approved_review_run")
     if not isinstance(initial, str) or not _RUN.fullmatch(initial):
         raise StateInvalid("GHONLY_REBIND_ORIGINAL_LIVE_REVIEW_MISSING")
@@ -115,7 +111,7 @@ def _eligible(github, *, expected_main: str, epoch: str, report: dict):
     # A completed and independently QA-rejected provider task may be frozen
     # into QA_HOLD at the same genuine protected code review. Never silently
     # clear the command or authorize a second media generation.
-    sealed_hold = verified_qa_hold(github, ledger)
+    hold_basis(ledger)  # local schema/immutable command check only
     compare = github.request(
         "GET", "/repos/" + REPOSITORY + "/compare/" + old_sha + "..." + expected_main,
     )
@@ -126,13 +122,40 @@ def _eligible(github, *, expected_main: str, epoch: str, report: dict):
             or (compare.get("base_commit") or {}).get("sha") != old_sha
             or (compare.get("merge_base_commit") or {}).get("sha") != old_sha):
         raise StateInvalid("GHONLY_REBIND_NOT_DESCENDANT_OF_VERIFIED_MAIN")
-    return old_ref, tree, ledger, digest(report), sealed_hold
+    return old_ref, tree, ledger, check
+
+
+def _eligible(github, *, expected_main: str, epoch: str, report=None):
+    old_ref, tree, ledger, check = _github_eligible(
+        github, expected_main=expected_main, epoch=epoch)
+    read = inspect_live_inventory() if report is None else report
+    if (not isinstance(read, dict)
+            or read.get("notebooklm_authenticated") is not True
+            or read.get("youtube_authenticated") is not True
+            or read.get("no_active_notebooklm_tasks") is not True
+            or read.get("youtube_scan_complete") is not True
+            or read.get("known_historical_task_count") != 8
+            or read.get("provider_mutations") is not False):
+        raise StateInvalid("GHONLY_REBIND_INVENTORY_NOT_AUTHENTICATED")
+    sealed_hold = verified_qa_hold(github, ledger)
+    # The protected review binds the entire immutable owner and legacy snapshot,
+    # not only a provider report that can remain equal after a state mutation.
+    latest_ref, latest_tree, latest = _loaded_owner(github, expected_main)
+    latest_check = inventory(github, expected_main=expected_main, workflow_ref=WORKFLOW_REF,
+                             event_name="workflow_dispatch", repo=REPOSITORY)
+    if (latest_ref, latest_tree, latest, latest_check) != (old_ref, tree, ledger, check):
+        raise StateConflict("GHONLY_REBIND_GITHUB_INVENTORY_CHANGED_DURING_READ")
+    fingerprint = digest({"schema": "ghonly-rebind-basis-v2",
+                          "owner_ref": old_ref, "owner_tree": tree,
+                          "owner": ledger, "main": expected_main,
+                          "github_inventory": check, "provider_inventory": read,
+                          "sealed_hold": sealed_hold})
+    return old_ref, tree, ledger, fingerprint, sealed_hold
 
 
 def preflight(github, *, expected_main, epoch, report=None):
-    read = inspect_live_inventory() if report is None else report
     _, _, old, fingerprint, sealed_hold = _eligible(
-        github, expected_main=expected_main, epoch=epoch, report=read,
+        github, expected_main=expected_main, epoch=epoch, report=report,
     )
     return {"status": "READY_FOR_REVIEWED_REVISION_REBIND",
             "prior_main": old["reviewed_main_sha"], "new_main": expected_main,
@@ -148,12 +171,11 @@ def rebind(github, *, expected_main, epoch, reviewer_run,
             reviewed_inventory_sha256):
         raise StateInvalid("GHONLY_REBIND_MISSING_INVENTORY_FINGERPRINT")
     _reviewed_run(github, reviewer_run, expected_main)
-    read = inspect_live_inventory() if report is None else report
     old_ref, tree, previous, fingerprint, sealed_hold = _eligible(
-        github, expected_main=expected_main, epoch=epoch, report=read,
+        github, expected_main=expected_main, epoch=epoch, report=report,
     )
     if fingerprint != reviewed_inventory_sha256:
-        raise StateConflict("GHONLY_REBIND_PROVIDER_INVENTORY_CHANGED_AFTER_REVIEW")
+        raise StateConflict("GHONLY_REBIND_INVENTORY_CHANGED_AFTER_REVIEW")
     next_ledger = copy.deepcopy(previous)
     if sealed_hold is not None:
         command = next_ledger["commands"][HELD_COMMAND_ID]
@@ -225,24 +247,33 @@ def rebind(github, *, expected_main, epoch, reviewer_run,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("preflight", "rebind"))
+    parser.add_argument("stage", choices=("github-preflight", "preflight", "rebind"))
     parser.add_argument("--reviewed-revision", required=True)
     parser.add_argument("--epoch", required=True)
     parser.add_argument("--inventory-sha256", default="")
     args = parser.parse_args(argv)
-    wanted = ("github_owner_rebind_inventory" if args.stage == "preflight"
-              else "github_owner_rebind")
+    wanted = ({"github_owner_rebind_inventory", "github_owner_rebind"}
+              if args.stage == "github-preflight" else
+              {"github_owner_rebind_inventory"} if args.stage == "preflight" else
+              {"github_owner_rebind"})
     if (os.environ.get("GITHUB_REPOSITORY") != REPOSITORY
             or os.environ.get("GITHUB_REF") != "refs/heads/main"
             or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
             or os.environ.get("GITHUB_WORKFLOW_REF") != WORKFLOW_REF
             or os.environ.get("GITHUB_SHA") != args.reviewed_revision
-            or os.environ.get("GITHUB_JOB") != wanted):
+            or os.environ.get("GITHUB_JOB") not in wanted):
         print("GHONLY_REBIND_WRONG_PROTECTED_JOB", file=sys.stderr)
         return 2
     try:
         gh = GitHub(os.environ.get("GH_TOKEN", ""))
-        if args.stage == "preflight":
+        if args.stage == "github-preflight":
+            ref, _, doc, check = _github_eligible(
+                gh, expected_main=args.reviewed_revision, epoch=args.epoch)
+            result = {"status": "GITHUB_READY_FOR_PROVIDER_READS_ONLY",
+                      "owner_ref": ref, "legacy_blob_sha": check["legacy_blob_sha"],
+                      "prior_main": doc["reviewed_main_sha"],
+                      "publication_authorized": False, "provider_dispatch": False}
+        elif args.stage == "preflight":
             result = preflight(
                 gh, expected_main=args.reviewed_revision, epoch=args.epoch,
             )

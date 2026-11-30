@@ -1626,9 +1626,18 @@ class GithubOnlyLiveRevisionRebindTests(unittest.TestCase):
             if stage == "preflight":
                 return preflight(self.gh, expected_main=self.main,
                                  epoch=self.doc["epoch"], report=self.report)
+            # Real review records the complete preflight basis; no digest of a
+            # provider-only report is valid for a new review.
+            approved = self.gh.approved
+            self.gh.approved = True
+            try:
+                fingerprint = preflight(self.gh, expected_main=self.main,
+                                        epoch=self.doc["epoch"], report=self.report)["inventory_sha256"]
+            finally:
+                self.gh.approved = approved
             return rebind(self.gh, expected_main=self.main,
                           epoch=self.doc["epoch"], reviewer_run=self.reviewer_run,
-                          reviewed_inventory_sha256=digest(self.report),
+                          reviewed_inventory_sha256=fingerprint,
                           report=report if report is not None else self.report)
 
     def test_rebind_preflight_is_read_only_and_revision_bound(self):
@@ -1670,6 +1679,49 @@ class GithubOnlyLiveRevisionRebindTests(unittest.TestCase):
         }]
         self.gh.raw = (canonical_json(self.doc) + "\n").encode()
         self.gh.blob = _blob_sha(self.gh.raw)
+
+    def test_known_competing_owner_or_legacy_drift_never_reads_provider(self):
+        from scripts.kesher_runtime import github_only_revision_rebind as rev
+        from unittest.mock import patch
+        with patch.object(rev, "inventory", return_value=self.audit), \
+             patch.object(rev, "inspect_live_inventory") as provider:
+            self.audit["pending"] = [{"workflow": "controller", "run": 42}]
+            with self.assertRaisesRegex(ValueError, "COMPETING_OWNER_OR_RUN"):
+                rev.preflight(self.gh, expected_main=self.main, epoch=self.doc["epoch"])
+            self.audit["pending"] = []
+            self.audit["legacy_blob_sha"] = "d" * 40
+            with self.assertRaisesRegex(ValueError, "LEGACY_DRIFT_RECONCILIATION_REQUIRED"):
+                rev.preflight(self.gh, expected_main=self.main, epoch=self.doc["epoch"])
+            provider.assert_not_called()
+        self.assertFalse(any(m == "POST" for m, _, _ in self.gh.calls))
+
+    def test_github_only_gate_never_reads_provider_even_when_ready(self):
+        from scripts.kesher_runtime import github_only_revision_rebind as rev
+        from unittest.mock import patch
+        with patch.object(rev, "inventory", return_value=self.audit), \
+             patch.object(rev, "inspect_live_inventory") as provider, \
+             patch.object(rev, "verified_qa_hold") as hold:
+            ref, tree, ledger, check = rev._github_eligible(
+                self.gh, expected_main=self.main, epoch=self.doc["epoch"])
+            self.assertEqual(ref, self.gh.ref)
+            self.assertEqual(ledger, self.doc)
+            provider.assert_not_called()
+            hold.assert_not_called()
+
+    def test_review_fingerprint_binds_owner_ref_and_refuses_old_provider_only_digest(self):
+        from scripts.kesher_runtime import github_only_revision_rebind as rev
+        from scripts.kesher_runtime.identity import digest
+        from unittest.mock import patch
+        with patch.object(rev, "inventory", return_value=self.audit):
+            approved = rev.preflight(self.gh, expected_main=self.main,
+                epoch=self.doc["epoch"], report=self.report)["inventory_sha256"]
+            self.assertNotEqual(approved, digest(self.report))
+            self.gh.ref = "3" * 40
+            with self.assertRaisesRegex(Exception, "INVENTORY_CHANGED_AFTER_REVIEW"):
+                rev.rebind(self.gh, expected_main=self.main, epoch=self.doc["epoch"],
+                           reviewer_run=self.reviewer_run, report=self.report,
+                           reviewed_inventory_sha256=approved)
+        self.assertFalse(any(m == "POST" for m, _, _ in self.gh.calls))
 
     def test_second_rebind_validates_entire_real_review_chain_not_original_against_new_sha(self):
         self._prepare_second_review()
@@ -1938,7 +1990,9 @@ class GithubOnlySealedQualityHoldTests(unittest.TestCase):
             verified = rev.rebind(
                 case.gh, expected_main=case.main, epoch=case.doc["epoch"],
                 reviewer_run=case.reviewer_run, report=case.report,
-                reviewed_inventory_sha256=digest(case.report),
+                reviewed_inventory_sha256=rev.preflight(
+                    case.gh, expected_main=case.main, epoch=case.doc["epoch"],
+                    report=case.report)["inventory_sha256"],
             )
         self.assertTrue(verified["qa_hold_sealed"])
         after = __import__("json").loads(case.gh.raw)
