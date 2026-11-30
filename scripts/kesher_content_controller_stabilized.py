@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import base64
 import copy
+import hashlib
 import importlib.util
 import json
 import os
@@ -2596,6 +2598,148 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
 
         return super()._handle_open_article_pr(state, pr)
 
+    def _observe_existing_deploy(self, state, post, page):
+        """Read back a recorded successful Pages run and exact public bytes.
+
+        A legacy hero exclusion is a real contract failure, not a deploy
+        transport failure. This receipt never grants Schema-6 authority or
+        approves an image. An old run may be observed if its exact post and
+        hero are still identical to current main.
+        """
+        from scripts.kesher_runtime.article_verification import validate_rendered_html
+        from scripts.kesher_runtime.github import _unique_object
+
+        article = state.get("article") or {}
+        run_id = article.get("deploy_run_id")
+        slug = v5.core.canonical_slug(post)
+        path = post.get("image")
+        if (type(run_id) is not int or run_id <= 0 or not slug
+                or not isinstance(path, str) or not path.startswith("/images/")
+                or not re.fullmatch(r"/images/[A-Za-z0-9_./-]+", path)
+                or any(part in {"", ".", ".."} for part in path.split("/")[1:])):
+            return None
+        try:
+            repo = "yanivsa/kesher-website"
+            main = self.github.main_sha()
+            if not re.fullmatch(r"[0-9a-f]{40}", main):
+                return None
+            url = v5.core.SITE_URL + "/.well-known/kesher-publication.json"
+            status, raw_manifest = self.site.get_bytes(url)
+            if status != 200 or not 0 < len(raw_manifest) <= 5_000_000:
+                return None
+            manifest = json.loads(raw_manifest, object_pairs_hook=_unique_object)
+            deploy_sha = manifest.get("deploy_sha", "")
+            if manifest.get("schema_version") != 1 or not re.fullmatch(r"[0-9a-f]{40}", deploy_sha):
+                return None
+            run = self.github.workflow_run_by_id(run_id)
+            # Once a reviewed new image is deployed, a fresh exact run may
+            # supersede the held one. Do not dispatch or rewrite run IDs on
+            # discovery alone; require a unique matching successful run.
+            if (isinstance(run, dict) and run.get("head_sha") != deploy_sha
+                    and article.get("deploy_status") == "hero_contract_hold"):
+                matches = [r for r in self.github.workflow_runs(v5.core.DEPLOY_WORKFLOW)
+                           if r.get("head_sha") == deploy_sha
+                           and r.get("head_branch") == "main"
+                           and r.get("status") == "completed"
+                           and r.get("conclusion") == "success"]
+                if len(matches) != 1 or type(matches[0].get("id")) is not int:
+                    return None
+                run_id = matches[0]["id"]
+                run = self.github.workflow_run_by_id(run_id)
+            if not isinstance(run, dict) or any(run.get(k) != v for k, v in {
+                "id": run_id, "workflow_id": 286470682,
+                "path": ".github/workflows/deploy.yml", "head_branch": "main",
+                "status": "completed", "conclusion": "success",
+            }.items()):
+                return None
+            if (run.get("event") not in {"workflow_dispatch", "push"}
+                    or (run.get("repository") or {}).get("full_name") != repo
+                    or (run.get("head_repository") or {}).get("full_name") != repo
+                    or type(run.get("run_attempt")) is not int or run["run_attempt"] < 1):
+                return None
+            if run.get("head_sha") != deploy_sha:
+                return None
+            source_sha = v5.core._post_source_sha256(post)
+            if (not re.fullmatch(r"[0-9a-f]{64}", source_sha)
+                    or source_sha != article.get("quality_content_sha256")
+                    or slug != article.get("slug")):
+                return None
+
+            def exact_post(ref):
+                matches = [p for p in self.posts_on_main(ref)
+                           if v5.core.canonical_slug(p) == slug]
+                return len(matches) == 1 and matches[0] == post
+
+            def exact_hero(ref):
+                endpoint = f"https://api.github.com/repos/{repo}/contents/public{path}?ref={ref}"
+                payload = self.github.request("GET", endpoint)
+                if payload.get("encoding") != "base64" or payload.get("type") != "file":
+                    raise ValueError("hero blob not available")
+                raw = base64.b64decode("".join(payload["content"].split()), validate=True)
+                if (not 0 < len(raw) <= 10_000_000
+                        or hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != payload.get("sha")):
+                    raise ValueError("hero blob mismatch")
+                return raw
+
+            if not exact_post(main) or not exact_post(deploy_sha):
+                return None
+            current_hero = exact_hero(main)
+            if exact_hero(deploy_sha) != current_hero:
+                return None
+            status, live_hero = self.site.get_bytes(v5.core.SITE_URL + path)
+            if status != 200 or live_hero != current_hero:
+                return None
+            records, exclusions = manifest.get("articles"), manifest.get("exclusions")
+            if not isinstance(records, dict) or not isinstance(exclusions, list):
+                return None
+            excluded = [x for x in exclusions if isinstance(x, dict) and x.get("id") == slug]
+            hero_sha = hashlib.sha256(current_hero).hexdigest()
+            html_bytes = page.encode("utf-8")
+            article_url = v5.core.SITE_URL + "/blog/" + slug
+            if self.site.get_bytes(article_url) != (200, html_bytes):
+                return None
+            html_sha = hashlib.sha256(html_bytes).hexdigest()
+            if slug in records:
+                if excluded or not path.startswith("/images/generated/blog/"):
+                    return None
+                from scripts.kesher_runtime.article_verification import validate_source_hero
+                from scripts.kesher_runtime.identity import digest
+                validate_source_hero(post, current_hero)
+                validate_rendered_html(html_bytes, post, deploy_sha=deploy_sha)
+                record = records[slug]
+                if (record.get("identity") != {"type": "source", "slot": post["date"],
+                        "slug": slug, "content_sha256": source_sha}
+                        or record.get("post_sha256") != digest(post)
+                        or record.get("html_sha256") != html_sha
+                        or record.get("hero") != {"path": path, "sha256": hero_sha}):
+                    return None
+                outcome = "exact_public_manifest_record"
+            else:
+                if (excluded != [{"id": slug, "reason": "unsupported_legacy_hero_path"}]
+                        or path.startswith("/images/generated/blog/")):
+                    return None
+                validate_rendered_html(html_bytes, post)
+                outcome = "unsupported_legacy_hero_path"
+            # A moving deploy or main invalidates this readback, even if the
+            # article itself had remained identical on the two initial refs.
+            if (self.site.get_bytes(article_url) != (200, html_bytes)
+                    or self.site.get_bytes(v5.core.SITE_URL + path) != (200, current_hero)
+                    or self.github.main_sha() != main
+                    or self.site.get_bytes(url) != (200, raw_manifest)
+                    or self.github.workflow_run_by_id(run_id) != run):
+                return None
+            return {
+                "run_id": run_id, "run_attempt": run["run_attempt"],
+                "deploy_sha": deploy_sha, "observed_main_sha": main,
+                "slug": slug, "content_sha256": source_sha,
+                "hero_path": path, "hero_sha256": hero_sha,
+                "html_sha256": html_sha,
+                "manifest_sha256": hashlib.sha256(raw_manifest).hexdigest(),
+                "outcome": outcome, "publication_authorized": False,
+            }
+        except (ValueError, TypeError, KeyError, AttributeError, OSError, v5.core.ControllerError):
+            return None
+
     def _ensure_article_public_and_deployed(self, state: dict) -> tuple[bool, v5.core.Action | None]:
         if isinstance(state, dict) and isinstance(state.get("article"), dict):
             state["article"].pop("_tick_live_verified", None)
@@ -2659,6 +2803,69 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
                 hero_fetcher=self.site,
             )
         )
+        # The exact deploy may already have succeeded. A legacy hero path
+        # excluded by the manifest cannot be repaired by repeating the same
+        # deploy. Preserve the run and the exhausted attempt counter.
+        if status == 200 and (not is_pub or state["article"].get("deploy_status") in {"exhausted", "hero_contract_hold"}):
+            observed = self._observe_existing_deploy(state, article, page)
+            if observed:
+                previous = state["article"].get("existing_deploy_observation")
+                if previous and previous != observed:
+                    history = state["article"].setdefault("existing_deploy_observation_history", [])
+                    if previous not in history:
+                        history.append(previous)
+                state["article"]["existing_deploy_observation"] = observed
+                if observed["outcome"] == "unsupported_legacy_hero_path":
+                    state["article"]["live"] = False
+                    state["article"]["deploy_status"] = "hero_contract_hold"
+                    code = "ARTICLE_HERO_CONTRACT_HOLD"
+                    if not v5.core.has_unresolved_media_blocker(state) and (
+                        (state.get("last_error") or {}).get("code") != code
+                        or state.get("status") != "blocked"
+                    ):
+                        v5.core.block(state, "article", code,
+                            "Exact deployed content and hero bytes verified; canonical manifest excludes legacy hero. Reviewed image adoption required, not redeployment.")
+                    return False, v5.core.Action("blocked", code)
+                if is_pub and observed["outcome"] == "exact_public_manifest_record":
+                    # A public byte match is not proof that a competing dispatch
+                    # has settled. Retain ambiguous intents and the attempt budget.
+                    pending_map = state.get("pending_dispatches") or {}
+                    pending = pending_map.get(v5.core.DEPLOY_WORKFLOW)
+                    settled = pending is None or (
+                        isinstance(pending, dict)
+                        and pending.get("cycle") == state.get("cycle")
+                        and pending.get("status") == "completed_success"
+                        and pending.get("conclusion") == "success"
+                        and pending.get("dispatch_head_sha") == observed["deploy_sha"]
+                        and pending.get("observed_active_run_id") == observed["run_id"]
+                    )
+                    try:
+                        active = self.github.active_workflow_run(v5.core.DEPLOY_WORKFLOW)
+                    except Exception:
+                        active = True
+                    if active or not settled:
+                        state["article"]["live"] = False
+                        return False, v5.core.Action("wait", "exact deployment readback; pending deployment reconciliation")
+                    if pending is not None:
+                        evidence = {"settled_pending_deploy": copy.deepcopy(pending),
+                                    "receipt": copy.deepcopy(observed)}
+                        history = state["article"].setdefault("settled_deploy_intents", [])
+                        if evidence not in history:
+                            history.append(evidence)
+                        pending_map.pop(v5.core.DEPLOY_WORKFLOW)
+                    state["article"]["deploy_status"] = "completed_success"
+                    state["article"]["deploy_run_id"] = observed["run_id"]
+
+        if state["article"].get("deploy_status") == "hero_contract_hold":
+            state["article"]["live"] = False
+            return False, v5.core.Action("blocked", "ARTICLE_HERO_CONTRACT_HOLD")
+        if (is_pub and state["article"].get("deploy_status") == "exhausted"
+                and state["article"].get("deploy_run_id") is not None):
+            # A recorded failed/exhausted deployment requires exact run reconciliation.
+            # Preserve the separate legacy external-deployment case with no recorded run.
+            state["article"]["live"] = False
+            return False, v5.core.Action("block", "DEPLOY_ATTEMPTS_EXHAUSTED")
+
         if is_pub:
             self._in_memory_verified_articles.add(slug)
             state.setdefault("article", {}).update({

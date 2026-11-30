@@ -1,0 +1,250 @@
+{
+  "review_only": true,
+  "source": "authenticated YouTube Data API via connected KESHER account",
+  "observed_at_utc": "2026-11-29T23:35:17Z",
+  "provider_log_id": "log_PLttaspRl3l0",
+  "requested": 63,
+  "returned": 13,
+  "channel_mine_live_check": "quotaExceeded",
+  "remaining": 50,
+  "publication_authorized": false,
+  "qa_approved": false,
+  "rows": [
+    {
+      "id": "pS5COsG_z6s",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: למה כל כך קשה למצוא זוגיות: העייפות, השחיקה ואיך מתחילים לשנות גישה",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M12S",
+      "description_sha256": "11cc52715df33a2c767d469d8f948359944cad18dc000186809b7c8322b562b8",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/why-is-it-so-hard-to-find-a-relationship"
+      ],
+      "source_markers": [],
+      "expected_slug": "why-is-it-so-hard-to-find-a-relationship",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "pgMZAkR6rDY",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "גמילה מחיתולים בגיל 4: מתי לתת עוד זמן ומתי כדאי לבדוק?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M48S",
+      "description_sha256": "76d1591d8a36816ca23936e8ba59af39bade0e1258e971bd4c98baa90b906cd8",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/potty-training-age-4"
+      ],
+      "source_markers": [],
+      "expected_slug": "potty-training-age-4",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "s28sesV4yks",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "איך לריב בלי לפגוע? שפת אנחנו בזוגיות יכולה לשנות את התמונה",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M54S",
+      "description_sha256": "15ff29c014d53a3a2cee13c92f25d7eedc0a876be3abf19fbdc30ae6e4d20013",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/we-language-relationships"
+      ],
+      "source_markers": [],
+      "expected_slug": "we-language-relationships",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "sXboa-21Wyo",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: קשיי הסתגלות לכיתה א׳: בכי, כעס, כאבי בטן וסירוב — מה עושים?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M20S",
+      "description_sha256": "a6854afcdf923273bb8016cf6a84fc6c4e8a1a88cc6db7c026600a1db8611323",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/first-grade-adjustment-difficulties"
+      ],
+      "source_markers": [],
+      "expected_slug": "first-grade-adjustment-difficulties",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "u74a6XImxWw",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "תיאוריית הבסיס החברתי בזוגיות: למה הכול מרגיש כבד יותר כשאנחנו מרגישים לבד?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M36S",
+      "description_sha256": "fe8a275f70b754bd33af0f5231eb93350cdc1d337577f956fbdf9ad4a46e2bd1",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/couples-social-baseline-theory"
+      ],
+      "source_markers": [],
+      "expected_slug": "couples-social-baseline-theory",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "ueFxnU4Yl18",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "קשה למצוא זוגיות? למה אפליקציות הכרויות גורמות לשחיקה ומה אפשר לעשות",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M51S",
+      "description_sha256": "a826606e5fb0a5429cf9f4baa4958eb87d6512165539c93380c6f2edf18137ae",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/dating-apps-burnout-finding-a-partner"
+      ],
+      "source_markers": [],
+      "expected_slug": "dating-apps-burnout-finding-a-partner",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "vnOyiBp3IBk",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: תיאוריית הבסיס החברתי בזוגיות: למה הכול מרגיש כבד יותר כשאנחנו מרגישים לבד?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M40S",
+      "description_sha256": "fe8a275f70b754bd33af0f5231eb93350cdc1d337577f956fbdf9ad4a46e2bd1",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/couples-social-baseline-theory"
+      ],
+      "source_markers": [],
+      "expected_slug": "couples-social-baseline-theory",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "wb2Lw8PZoDE",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: ילד לא רוצה ללכת לגן: מה לבדוק לפני שאומרים שזה יעבור?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M2S",
+      "description_sha256": "85c052bb95e214708cf559919c2c165f8869a4afd33df037037c90ae59f34d0e",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/child-does-not-want-kindergarten"
+      ],
+      "source_markers": [],
+      "expected_slug": "child-does-not-want-kindergarten",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "xZotdUtnJXw",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "התאפקות קקי בגמילה: למה הוא מחזיק כל כך הרבה זמן ואיך לשחרר את הלחץ?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M56S",
+      "description_sha256": "e2b5c0b1ec4d6318ccb40fb754611042c59ebcc7dbd7c37fd22115e5e152e6b8",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/stool-withholding-potty-training"
+      ],
+      "source_markers": [],
+      "expected_slug": "stool-withholding-potty-training",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "xkLKquTygoQ",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: הסתגלות לגן עירייה: מתי הבכי טבעי ומתי כדאי להתערב?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M29S",
+      "description_sha256": "11f97ed05c5ff68f21040aee76179df30cc7857233a6a0774d1247fb0a24328e",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/municipal-kindergarten-adjustment"
+      ],
+      "source_markers": [],
+      "expected_slug": "municipal-kindergarten-adjustment",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "yZ6WfHlKB8Y",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "הסוד הקטן של זוגות קרובים? לצחוק יחד",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M13S",
+      "description_sha256": "af670feefe053a9dd048b5417ece71e14b80cf17fde63712a26999e64b1f62f3",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/shared-laughter-couples-intimacy"
+      ],
+      "source_markers": [],
+      "expected_slug": "shared-laughter-couples-intimacy",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "yytmmH7rKnI",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "הכנה למעון: איך להכין פעוט שהיה עד עכשיו עם מטפלת?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M38S",
+      "description_sha256": "757ac37b1f5815c2e2788cc70a6aafbc82adb4aee075eed893c243a8ab4eba0c",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/prepare-toddler-for-daycare"
+      ],
+      "source_markers": [],
+      "expected_slug": "prepare-toddler-for-daycare",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    },
+    {
+      "id": "z2Z1xqWeGik",
+      "channelId": "UCx5fEFvdVf28HLAR2dFW64Q",
+      "title": "בקצרה: קשיי הסתגלות לגן: למה הבכי מתעכב ואיך להתמודד?",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "processingStatus": "succeeded",
+      "defaultAudioLanguage": "iw",
+      "duration": "PT1M19S",
+      "description_sha256": "dc1a7272d6d1f46e5125f94f3dd791d8546b1197a6589e02f98a677cb254b16a",
+      "article_links": [
+        "https://kesher.saharoni.com/blog/kindergarten-adjustment-difficulties"
+      ],
+      "source_markers": [],
+      "expected_slug": "kindergarten-adjustment-difficulties",
+      "reciprocal_article_link_matches": true,
+      "source_hash_verified": false
+    }
+  ],
+  "reciprocal_article_link_match_count": 13,
+  "exact_source_marker_count": 0
+}

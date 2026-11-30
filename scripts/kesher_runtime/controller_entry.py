@@ -74,21 +74,38 @@ def youtube_inventory(*, now: str) -> dict:
     return YouTubeInventory(lambda resource, params: core.youtube_get(resource, token, params)).read(now=now)
 
 
+def require_trusted_controller(github, checkout, environ):
+    main_sha = github.request('GET', f'/repos/{REPOSITORY}/git/ref/heads/main')['object']['sha']
+    if (checkout != main_sha or environ.get('GITHUB_SHA') != checkout
+            or environ.get('GITHUB_REPOSITORY') != REPOSITORY
+            or environ.get('GITHUB_REF') != 'refs/heads/main'
+            or environ.get('GITHUB_EVENT_NAME') not in ('schedule', 'workflow_dispatch')
+            or environ.get('GITHUB_WORKFLOW_REF') != REPOSITORY + '/.github/workflows/kesher-content-controller.yml@refs/heads/main'):
+        raise StateInvalid('Controller live execution requires trusted main and its sole workflow')
+
+
+def readiness(store):
+    """Read-only admission; never constructs a provider observer or dispatches."""
+    from .authority import require_live
+    require_live(store)
+    return {'status': 'CANONICAL_AUTHORITY_READY', 'publication_authorized': False}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--mode', choices=('shadow', 'live'), default='shadow')
+    parser.add_argument('--mode', choices=('shadow', 'live', 'readiness'), default='shadow')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args(argv)
     try:
         token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN', '')
         github = GitHub(token)
         store = GitHubStateStore(github, REPOSITORY, allow_missing=args.mode == 'shadow')
-        if args.mode == 'live':
+        if args.mode in ('live', 'readiness'):
             checkout = subprocess.run(['git', 'rev-parse', 'HEAD'], check=True, capture_output=True, text=True, timeout=15).stdout.strip()
-            main_sha = github.request('GET', f'/repos/{REPOSITORY}/git/ref/heads/main')['object']['sha']
-            if (checkout != main_sha or os.environ.get('GITHUB_REPOSITORY') != REPOSITORY
-                    or os.environ.get('GITHUB_WORKFLOW_REF') != REPOSITORY + '/.github/workflows/kesher-content-controller.yml@refs/heads/main'):
-                raise StateInvalid('Controller live execution requires trusted main and its sole workflow')
+            require_trusted_controller(github, checkout, os.environ)
+        if args.mode == 'readiness':
+            print(json.dumps(readiness(store)))
+            return 0
         observer = RepositoryObserver(github, REPOSITORY, inventory_reader=youtube_inventory,
             auditor=ArchivedMediaAuditor(github, REPOSITORY,
                 lambda artifact_id, destination: download_actions_artifact(REPOSITORY, token, artifact_id, destination)))

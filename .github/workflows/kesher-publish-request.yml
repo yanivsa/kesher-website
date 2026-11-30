@@ -1,6 +1,6 @@
 name: Kesher Publish Request
 run-name: >-
-  ${{ github.event_name == 'issues' && format('Kesher Publish from Issue #{0}: {1}', github.event.issue.number, github.event.issue.title) || (inputs.recovery_run_id != '' && format('Kesher Publish recovery #{0}', inputs.recovery_run_id)) || format('Kesher Publish ({0}) - {1}', inputs.action, inputs.slot || 'today') }}
+  ${{ github.event_name == 'issues' && format('Kesher Publish from Issue #{0}: {1}', github.event.issue.number, github.event.issue.title) || (inputs.scheduler_identity != '' && format('Kesher Scheduled Editorial Stage - {0}', inputs.slot)) || (inputs.recovery_run_id != '' && format('Kesher Publish recovery #{0}', inputs.recovery_run_id)) || format('Kesher Publish ({0}) - {1}', inputs.action, inputs.slot || 'today') }}
 
 "on":
   workflow_dispatch:
@@ -57,6 +57,11 @@ run-name: >-
         required: false
         default: false
         type: boolean
+      scheduler_identity:
+        description: Exact scheduler main revision and validated TrendBrief identity (artifact only)
+        required: false
+        default: ""
+        type: string
       recovery_run_id:
         description: Exact prior main-branch publisher run to recover (controller only)
         required: false
@@ -82,10 +87,49 @@ concurrency:
   queue: max
 
 jobs:
+  scheduled_stage:
+    if: >-
+      ${{ github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' &&
+          github.event_name == 'workflow_dispatch' && inputs.scheduler_identity != '' &&
+          inputs.action == 'daily' && inputs.stage_only && !inputs.dry_run &&
+          inputs.recovery_run_id == '' && inputs.topic_brief == '' && inputs.idea_id == '' &&
+          inputs.primary_keyword == '' && inputs.article_json == '' && inputs.target_slug == '' &&
+          inputs.expected_source_sha == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      issues: read
+    steps:
+      - name: Checkout exact scheduled revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 22
+      - name: Validate exact editorial staging input
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCHEDULER_IDENTITY: ${{ inputs.scheduler_identity }}
+          SCHEDULER_SLOT: ${{ inputs.slot }}
+        run: python3 scripts/kesher_publish_recovery.py scheduled-stage --receipt "$RUNNER_TEMP/kesher-publish-result.json"
+      - name: Upload editorial staging receipt (NOT published)
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kesher-publish-result-${{ github.run_id }}
+          path: ${{ runner.temp }}/kesher-publish-result.json
+          if-no-files-found: error
+          retention-days: 7
+
   publish:
     if: >-
       ${{ github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' &&
-          (github.event_name == 'workflow_dispatch' ||
+          (github.event_name == 'workflow_dispatch' && inputs.scheduler_identity == '' ||
            (github.event_name == 'issues' &&
             contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
             (contains(github.event.issue.title, '[Publish]') ||
@@ -249,8 +293,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           ACTION: ${{ steps.params.outputs.action }}
           SLOT: ${{ steps.params.outputs.slot }}
           TOPIC_BRIEF: ${{ steps.params.outputs.topic_brief }}

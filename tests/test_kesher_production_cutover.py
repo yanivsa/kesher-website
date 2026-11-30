@@ -405,6 +405,87 @@ class CredentialGatewayTests(unittest.TestCase):
         self.assertEqual(supplier(backend.read_snapshot())['controller_sha'],original.blob_sha)
         self.assertFalse(any('/dispatches' in p or '/deployments' in p for _,p,_ in raw.calls))
 
+    def test_historical_git_material_requires_exact_ancestor_blob_path_and_source(self):
+        import base64
+        import hashlib
+        from scripts.kesher_daily_pipeline import source_metadata
+        from scripts.kesher_runtime.live_cutover import verify_historical_sources
+        post = {'id':'historical-post','date':'2026-10-06','title':'כותרת מקורית',
+                'category':'משפחה','excerpt':'תיאור בעברית','content':'<p>תוכן מלא בעברית</p>'}
+        source = source_metadata(post)
+        old, main = 'a'*40, 'b'*40
+        path = 'src/data/postsRecent.json'
+        second_post = {**post, 'id':'second-historical-post', 'title':'כותרת נוספת'}
+        second_source = source_metadata(second_post)
+        raw = json.dumps([post, second_post],ensure_ascii=False).encode()
+        blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+        record = {'commit_sha':old,'blob_sha':blob,'path':path,'source':source}
+        class Git:
+            def __init__(self):
+                self.compare = {'base_commit':{'sha':old},'merge_base_commit':{'sha':old},
+                                'status':'ahead','ahead_by':2,'behind_by':0}
+                self.row = {'type':'file','sha':blob,'encoding':'none'}
+                self.blob = {'sha':blob,'encoding':'base64','content':base64.b64encode(raw).decode()}
+                self.other_raw = b'[]'
+                self.tree_mode = '100644'
+                self.tree_blob = blob
+                self.tree_truncated = False
+                self.calls = []
+            def request(self, method, route):
+                self.calls.append((method, route))
+                assert method == 'GET'
+                if route == '/repos/owner/repo/compare/'+old+'...'+main+'?per_page=1&page=1':
+                    return self.compare
+                if route == '/repos/owner/repo/git/commits/'+old:
+                    return {'sha':old,'tree':{'sha':'c'*40}}
+                if route == '/repos/owner/repo/git/trees/'+'c'*40+'?recursive=1':
+                    other_blob=hashlib.sha1(b'blob '+str(len(self.other_raw)).encode()+b'\0'+self.other_raw).hexdigest()
+                    return {'sha':'c'*40,'truncated':self.tree_truncated,'tree':[
+                        {'path':'src/data/posts.json','type':'blob','mode':'100644','sha':other_blob},
+                        {'path':path,'type':'blob','mode':self.tree_mode,'sha':self.tree_blob}]}
+                if route == '/repos/owner/repo/contents/src/data/posts.json?ref='+old:
+                    other_blob=hashlib.sha1(b'blob '+str(len(self.other_raw)).encode()+b'\0'+self.other_raw).hexdigest()
+                    return {'type':'file','sha':other_blob,'encoding':'base64','content':base64.b64encode(self.other_raw).decode()}
+                if route == '/repos/owner/repo/contents/'+path+'?ref='+old:
+                    return self.row
+                if route == '/repos/owner/repo/git/blobs/'+blob:
+                    return self.blob
+                raise AssertionError(route)
+        git=Git()
+        verify_historical_sources(git,'owner/repo',main,[record])
+        self.assertEqual(len(git.calls),6)
+        # Distinct identities in one immutable blob share the cached catalog,
+        # but each record must still prove its own exact blob binding.
+        second = {**record, 'source': second_source}
+        git = Git()
+        verify_historical_sources(git,'owner/repo',main,[record,second])
+        self.assertEqual(len(git.calls),6)
+        git = Git()
+        with self.assertRaisesRegex(StateInvalid,'BLOB_MISMATCH'):
+            verify_historical_sources(git,'owner/repo',main,[record,{**second,'blob_sha':'f'*40}])
+        self.assertEqual(len(git.calls),6)
+        for defect, message in (
+            ('diverged','NOT_MAIN_ANCESTOR'),('wrong_path','PATH_INVALID'),
+            ('wrong_blob','BLOB_MISMATCH'),('wrong_bytes','BLOB_MISMATCH'),
+            ('wrong_source','SOURCE_MISMATCH'),('duplicate','DUPLICATE_HISTORICAL_SOURCE'),
+            ('cross_catalog_duplicate','CATALOG_AMBIGUOUS'),('symlink','TREE_PATH_INVALID'),
+            ('truncated_tree','TREE_MISMATCH'),('wrong_tree_blob','BLOB_MISMATCH')):
+            with self.subTest(defect=defect):
+                git=Git();candidate=copy.deepcopy(record);rows=[candidate]
+                if defect=='diverged':git.compare.update(status='diverged',behind_by=1)
+                if defect=='wrong_path':candidate['path']='scripts/private.py'
+                if defect=='wrong_blob':candidate['blob_sha']='f'*40
+                if defect=='wrong_bytes':git.blob['content']=base64.b64encode(b'changed').decode()
+                if defect=='wrong_source':candidate['source']['title']='כותרת אחרת'
+                if defect=='duplicate':rows.append(copy.deepcopy(candidate))
+                if defect=='cross_catalog_duplicate':git.other_raw=raw
+                if defect=='symlink':git.tree_mode='120000'
+                if defect=='truncated_tree':git.tree_truncated=True
+                if defect=='wrong_tree_blob':git.tree_blob='f'*40
+                with self.assertRaisesRegex(StateInvalid,message):
+                    verify_historical_sources(git,'owner/repo',main,rows)
+                self.assertTrue(all(method=='GET' for method,_ in git.calls))
+
     def test_migration_inputs_recover_original_exact_blob_after_schema_import(self):
         from scripts.kesher_runtime.live_cutover import OriginalMigrationInputs
         from scripts.kesher_runtime.handover_github import GitHubHandover
@@ -432,6 +513,9 @@ class CredentialGatewayTests(unittest.TestCase):
         self.assertEqual(recovered['main_sha'],'b'*40)
         with self.assertRaises(StateInvalid):OriginalMigrationInputs(raw,'owner/repo',main_sha='b'*40,
             material=material,approved_digest='f'*64)
+        supplier.material['now']='2026-11-30T00:00:00Z'
+        with self.assertRaisesRegex(StateInvalid,'CUTOVER_REVIEWED_MIGRATION_MATERIAL_REQUIRED'):
+            supplier(original)
 
     def test_actual_gateway_refuses_general_publication_and_arbitrary_git_objects(self):
         from scripts.kesher_runtime.cutover_gateway import GuardedGitHub
@@ -1626,9 +1710,18 @@ class GithubOnlyLiveRevisionRebindTests(unittest.TestCase):
             if stage == "preflight":
                 return preflight(self.gh, expected_main=self.main,
                                  epoch=self.doc["epoch"], report=self.report)
+            # Real review records the complete preflight basis; no digest of a
+            # provider-only report is valid for a new review.
+            approved = self.gh.approved
+            self.gh.approved = True
+            try:
+                fingerprint = preflight(self.gh, expected_main=self.main,
+                                        epoch=self.doc["epoch"], report=self.report)["inventory_sha256"]
+            finally:
+                self.gh.approved = approved
             return rebind(self.gh, expected_main=self.main,
                           epoch=self.doc["epoch"], reviewer_run=self.reviewer_run,
-                          reviewed_inventory_sha256=digest(self.report),
+                          reviewed_inventory_sha256=fingerprint,
                           report=report if report is not None else self.report)
 
     def test_rebind_preflight_is_read_only_and_revision_bound(self):
@@ -1670,6 +1763,49 @@ class GithubOnlyLiveRevisionRebindTests(unittest.TestCase):
         }]
         self.gh.raw = (canonical_json(self.doc) + "\n").encode()
         self.gh.blob = _blob_sha(self.gh.raw)
+
+    def test_known_competing_owner_or_legacy_drift_never_reads_provider(self):
+        from scripts.kesher_runtime import github_only_revision_rebind as rev
+        from unittest.mock import patch
+        with patch.object(rev, "inventory", return_value=self.audit), \
+             patch.object(rev, "inspect_live_inventory") as provider:
+            self.audit["pending"] = [{"workflow": "controller", "run": 42}]
+            with self.assertRaisesRegex(ValueError, "COMPETING_OWNER_OR_RUN"):
+                rev.preflight(self.gh, expected_main=self.main, epoch=self.doc["epoch"])
+            self.audit["pending"] = []
+            self.audit["legacy_blob_sha"] = "d" * 40
+            with self.assertRaisesRegex(ValueError, "LEGACY_DRIFT_RECONCILIATION_REQUIRED"):
+                rev.preflight(self.gh, expected_main=self.main, epoch=self.doc["epoch"])
+            provider.assert_not_called()
+        self.assertFalse(any(m == "POST" for m, _, _ in self.gh.calls))
+
+    def test_github_only_gate_never_reads_provider_even_when_ready(self):
+        from scripts.kesher_runtime import github_only_revision_rebind as rev
+        from unittest.mock import patch
+        with patch.object(rev, "inventory", return_value=self.audit), \
+             patch.object(rev, "inspect_live_inventory") as provider, \
+             patch.object(rev, "verified_qa_hold") as hold:
+            ref, tree, ledger, check = rev._github_eligible(
+                self.gh, expected_main=self.main, epoch=self.doc["epoch"])
+            self.assertEqual(ref, self.gh.ref)
+            self.assertEqual(ledger, self.doc)
+            provider.assert_not_called()
+            hold.assert_not_called()
+
+    def test_review_fingerprint_binds_owner_ref_and_refuses_old_provider_only_digest(self):
+        from scripts.kesher_runtime import github_only_revision_rebind as rev
+        from scripts.kesher_runtime.identity import digest
+        from unittest.mock import patch
+        with patch.object(rev, "inventory", return_value=self.audit):
+            approved = rev.preflight(self.gh, expected_main=self.main,
+                epoch=self.doc["epoch"], report=self.report)["inventory_sha256"]
+            self.assertNotEqual(approved, digest(self.report))
+            self.gh.ref = "3" * 40
+            with self.assertRaisesRegex(Exception, "INVENTORY_CHANGED_AFTER_REVIEW"):
+                rev.rebind(self.gh, expected_main=self.main, epoch=self.doc["epoch"],
+                           reviewer_run=self.reviewer_run, report=self.report,
+                           reviewed_inventory_sha256=approved)
+        self.assertFalse(any(m == "POST" for m, _, _ in self.gh.calls))
 
     def test_second_rebind_validates_entire_real_review_chain_not_original_against_new_sha(self):
         self._prepare_second_review()
@@ -1938,7 +2074,9 @@ class GithubOnlySealedQualityHoldTests(unittest.TestCase):
             verified = rev.rebind(
                 case.gh, expected_main=case.main, epoch=case.doc["epoch"],
                 reviewer_run=case.reviewer_run, report=case.report,
-                reviewed_inventory_sha256=digest(case.report),
+                reviewed_inventory_sha256=rev.preflight(
+                    case.gh, expected_main=case.main, epoch=case.doc["epoch"],
+                    report=case.report)["inventory_sha256"],
             )
         self.assertTrue(verified["qa_hold_sealed"])
         after = __import__("json").loads(case.gh.raw)

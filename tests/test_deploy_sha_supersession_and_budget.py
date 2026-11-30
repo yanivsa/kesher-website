@@ -289,3 +289,170 @@ class DeployShaSupersessionAndBudgetTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ExistingDeployReceiptTests(unittest.TestCase):
+    """Actual byte proof fixture; green run or title alone is insufficient."""
+    def setUp(self):
+        import base64, hashlib, json
+        from tests.test_kesher_article_public import HERO, html_fixture, post_fixture
+        from scripts.kesher_publication_manifest import generate
+        from pathlib import Path
+        import tempfile
+        self.base64, self.hashlib, self.json = base64, hashlib, json
+        self.hero = HERO
+        self.main = "b" * 40
+        self.deploy = "a" * 40
+        self.post = {**post_fixture(), "id": "exact-deploy-test", "slug": "exact-deploy-test",
+                     "image": "/images/blog/exact-legacy.png"}
+        self.source_sha = controller._post_source_sha256(self.post)
+        self.state = {"cycle": self.post["date"], "status": "blocked", "history": [],
+                      "article": {"slug": self.post["slug"], "quality_content_sha256": self.source_sha,
+                                  "deploy_run_id": 123, "deploy_attempts": 5, "deploy_status": "exhausted"},
+                      "last_error": {"stage": "article", "code": "DEPLOY_ATTEMPTS_EXHAUSTED"}}
+        self.gh = MockGitHub(main_sha=self.main)
+        self.gh.posts = [self.post]
+        self.run = {"id": 123, "workflow_id": 286470682, "path": ".github/workflows/deploy.yml",
+                    "head_branch": "main", "status": "completed", "conclusion": "success",
+                    "event": "workflow_dispatch", "run_attempt": 1, "head_sha": self.deploy,
+                    "repository": {"full_name": "yanivsa/kesher-website"},
+                    "head_repository": {"full_name": "yanivsa/kesher-website"}}
+        self.gh.workflow_run_by_id = lambda rid: copy.deepcopy(self.run) if rid == 123 else None
+        self.gh.request = lambda method, url: {
+            "encoding": "base64", "type": "file",
+            "content": base64.b64encode(self.hero).decode(),
+            "sha": hashlib.sha1(b"blob " + str(len(self.hero)).encode() + b"\0" + self.hero).hexdigest(),
+        }
+        self.page = html_fixture(self.post, markers=False).decode()
+        self.manifest = {"schema_version": 1, "deploy_sha": self.deploy, "articles": {},
+                         "exclusions": [{"id": self.post["slug"], "reason": "unsupported_legacy_hero_path"}]}
+        self.site = MockSite({SITE_URL + "/blog/" + self.post["slug"]: (200, self.page)})
+        self.site.get_bytes = self.get_bytes
+        self.ctrl = stabilized.StabilizedRuntimeV5Controller(
+            self.gh, self.site, now=datetime(2026, 9, 17, 10, 0, tzinfo=TZ))
+
+    def get_bytes(self, url):
+        if url == SITE_URL + "/.well-known/kesher-publication.json":
+            return 200, self.json.dumps(self.manifest).encode()
+        if url == SITE_URL + self.post["image"]:
+            return 200, self.hero
+        if url == SITE_URL + "/blog/" + self.post["slug"]:
+            return 200, self.page.encode("utf-8")
+        return 404, b""
+
+    def test_exact_legacy_exclusion_is_durable_hold_not_success_or_retry(self):
+        observed = self.ctrl._observe_existing_deploy(self.state, self.post, self.page)
+        self.assertIsNotNone(observed)
+        self.assertEqual(observed["outcome"], "unsupported_legacy_hero_path")
+        self.assertFalse(observed["publication_authorized"])
+        # Reconciliation is deliberately limited to this fixture's exact article.
+        self.ctrl._reconcile_existing_current_day_article = lambda state, posts: [self.post]
+        self.assertFalse(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertEqual(self.state["article"]["deploy_attempts"], 5)
+        self.assertEqual(self.state["article"]["deploy_status"], "hero_contract_hold")
+        self.assertEqual(self.state["last_error"]["code"], "ARTICLE_HERO_CONTRACT_HOLD")
+        self.assertFalse(self.state["article"]["live"])
+        history = copy.deepcopy(self.state["history"])
+        self.assertFalse(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertEqual(history, self.state["history"])
+        self.assertEqual(self.gh.dispatches, [])
+
+    def test_green_run_wrong_source_or_manifest_does_not_create_receipt(self):
+        self.run["head_sha"] = "c" * 40
+        self.assertIsNone(self.ctrl._observe_existing_deploy(self.state, self.post, self.page))
+        self.run["head_sha"] = self.deploy
+        self.manifest["exclusions"].append(self.manifest["exclusions"][0])
+        self.assertIsNone(self.ctrl._observe_existing_deploy(self.state, self.post, self.page))
+        self.manifest["exclusions"].pop()
+        self.assertIsNone(self.ctrl._observe_existing_deploy(self.state, self.post,
+            self.page.replace("תוכן", "תוכן שונה")))
+        self.state["article"]["quality_content_sha256"] = "d" * 64
+        self.assertIsNone(self.ctrl._observe_existing_deploy(self.state, self.post, self.page))
+
+    def test_exact_manifest_record_is_observed_without_schema6_authority(self):
+        from tests.test_kesher_article_public import html_fixture
+        from scripts.kesher_publication_manifest import generate
+        from pathlib import Path
+        import tempfile
+        self.post["image"] = "/images/generated/blog/exact.png"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            route = root / "blog" / self.post["slug"] / "index.html"
+            route.parent.mkdir(parents=True)
+            route.write_bytes(html_fixture(self.post, markers=False))
+            path = root / self.post["image"].lstrip("/")
+            path.parent.mkdir(parents=True)
+            path.write_bytes(self.hero)
+            self.manifest = generate(root, [self.post], self.deploy)
+            self.page = route.read_text()
+        self.site.responses[SITE_URL + "/blog/" + self.post["slug"]] = (200, self.page)
+        observed = self.ctrl._observe_existing_deploy(self.state, self.post, self.page)
+        self.assertIsNotNone(observed)
+        self.assertEqual(observed["outcome"], "exact_public_manifest_record")
+        self.assertFalse(observed["publication_authorized"])
+        self.ctrl._reconcile_existing_current_day_article = lambda state, posts: [self.post]
+        self.assertTrue(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertEqual(self.state["article"]["deploy_attempts"], 5)
+        self.assertEqual(self.state["article"]["deploy_status"], "completed_success")
+        self.assertEqual(self.gh.dispatches, [])
+
+    def test_inconsistent_second_read_never_settles(self):
+        from unittest.mock import Mock
+        original = self.get_bytes
+        target = SITE_URL + "/blog/" + self.post["slug"]
+        reads = []
+        def moving(url):
+            if url == target:
+                reads.append(url)
+                if len(reads) > 1:
+                    return 200, b"different public bytes"
+            return original(url)
+        self.site.get_bytes = moving
+        self.assertIsNone(self.ctrl._observe_existing_deploy(self.state, self.post, self.page))
+        self.assertEqual(len(reads), 2)
+        reads.clear()
+        def moving_hero(url):
+            if url == SITE_URL + self.post["image"]:
+                reads.append(url)
+                if len(reads) > 1:
+                    return 200, b"different hero bytes"
+            return original(url)
+        self.site.get_bytes = moving_hero
+        self.assertIsNone(self.ctrl._observe_existing_deploy(self.state, self.post, self.page))
+        self.assertEqual(len(reads), 2)
+
+    def test_exact_recovery_holds_unsettled_intents_and_archives_exact_terminal_intent(self):
+        from tests.test_kesher_article_public import html_fixture
+        from scripts.kesher_publication_manifest import generate
+        from pathlib import Path
+        import tempfile
+        self.post["image"] = "/images/generated/blog/exact.png"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            route = root / "blog" / self.post["slug"] / "index.html"
+            route.parent.mkdir(parents=True)
+            route.write_bytes(html_fixture(self.post, markers=False))
+            path = root / self.post["image"].lstrip("/")
+            path.parent.mkdir(parents=True)
+            path.write_bytes(self.hero)
+            self.manifest = generate(root, [self.post], self.deploy)
+            self.page = route.read_text()
+        self.site.responses[SITE_URL + "/blog/" + self.post["slug"]] = (200, self.page)
+        self.ctrl._reconcile_existing_current_day_article = lambda state, posts: [self.post]
+        workflow = controller.DEPLOY_WORKFLOW
+        pending = {"cycle": self.state["cycle"], "status": "uncertain", "dispatch_head_sha": self.deploy}
+        self.state["pending_dispatches"] = {workflow: pending}
+        self.assertFalse(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertEqual(self.state["pending_dispatches"][workflow], pending)
+        self.assertEqual(self.state["article"]["deploy_attempts"], 5)
+        pending.update(status="completed_success", conclusion="success", observed_active_run_id=123)
+        self.gh.runs = [{"workflow": workflow, "status": "in_progress"}]
+        self.assertFalse(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertEqual(self.state["pending_dispatches"][workflow], pending)
+        self.gh.runs = []
+        self.assertTrue(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertNotIn(workflow, self.state["pending_dispatches"])
+        self.assertEqual(self.state["article"]["settled_deploy_intents"][0]["settled_pending_deploy"], pending)
+        self.assertEqual(self.state["article"]["deploy_attempts"], 5)
+        self.assertTrue(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertEqual(len(self.state["article"]["settled_deploy_intents"]), 1)
+        self.assertEqual(self.gh.dispatches, [])

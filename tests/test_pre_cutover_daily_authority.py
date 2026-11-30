@@ -40,6 +40,25 @@ def public_article_html(post: dict) -> str:
     )
 
 
+def public_site_fixture(*posts: dict) -> mock.Mock:
+    """Serve only declared article heroes, using their exact checked-in bytes.
+
+    The stabilized controller now actually hashes local hero assets. A generic
+    Mock used to conceal the missing binary response (and a missing import).
+    Do not weaken production checks or historical source identities.
+    """
+    assets = {}
+    for post in posts:
+        path = post.get("image") or post.get("hero_image") or ""
+        if path.startswith("/images/") and ".." not in Path(path).parts:
+            local = ROOT / "public" / path.lstrip("/")
+            if local.is_file():
+                assets[core.SITE_URL + path] = local.read_bytes()
+    site = mock.NonCallableMock(spec=core.PublicSiteClient)
+    site.get_bytes.side_effect = lambda url: (200, assets[url]) if url in assets else (404, b"")
+    return site
+
+
 class PreCutoverDailyAuthorityTests(unittest.TestCase):
     WORKER_WORKFLOWS = (
         "kesher-article-generation.yml",
@@ -59,6 +78,21 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
             "GITHUB_WORKFLOW_REF": "yanivsa/kesher-website/.github/workflows/kesher-content-controller.yml@refs/heads/main",
             "KESHER_PRE_CUTOVER_DAILY_AUTHORITY": "true",
         }
+
+    def test_public_fixture_checks_exact_hero_bytes(self) -> None:
+        posts = json.loads((ROOT / "src/data/posts.json").read_text())
+        post = next(p for p in posts if core.canonical_slug(p) == "relocation-loneliness-accompanying-partner")
+        source = v5.article_source_identity(post)
+        path = post["image"]
+        site = public_site_fixture(post)
+        expected = hashlib.sha256((ROOT / "public" / path.lstrip("/")).read_bytes()).hexdigest()
+        kwargs = dict(expected_slug=source["slug"], expected_content_sha256=source["content_sha256"],
+                      expected_hero_path=path, expected_hero_sha256=expected, hero_fetcher=site)
+        self.assertTrue(core.article_is_public(public_article_html(post), post["title"], **kwargs))
+        self.assertEqual(site.get_bytes(core.SITE_URL + "/images/unknown.png"), (404, b""))
+        site.get_bytes.return_value = (200, b"wrong hero bytes")
+        site.get_bytes.side_effect = None
+        self.assertFalse(core.article_is_public(public_article_html(post), post["title"], **kwargs))
 
     # 9.A. Pre-cutover controller authority
     def test_controller_admitted_across_all_supported_events_on_schema5_state(self) -> None:
@@ -424,7 +458,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
                 self.dispatches.append((workflow, inputs or {}))
 
         gh = BacklogGitHub()
-        site = mock.Mock()
+        site = public_site_fixture(today_post, oct6_post)
         site.get.side_effect = lambda url: (
             (200, public_article_html(today_post))
             if url.endswith(today_source["slug"])
@@ -1141,7 +1175,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
         ]
         oct6_post = next(p for p in posts_recent if p.get("date") == "2026-10-06")
         oct6_source = v5.article_source_identity(oct6_post)
-        site = mock.Mock()
+        site = public_site_fixture(real_oct12_post, oct6_post)
         site.get.side_effect = lambda url: (
             (200, public_article_html(real_oct12_post))
             if url.endswith(real_oct12_source["slug"])
@@ -1646,7 +1680,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
             def dispatch(self, workflow: str, inputs: dict | None = None):
                 pending_dispatches.append((workflow, inputs or {}))
 
-        live_site = mock.Mock()
+        live_site = public_site_fixture(oct12_post)
         live_site.get.return_value = (200, public_article_html(oct12_post))
         p_gh = PendingProviderGitHub()
         for offset_min in (5, 10, 15):
@@ -1883,7 +1917,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
             def dispatch(self, workflow: str, inputs: dict | None = None):
                 self.dispatches.append((workflow, copy.deepcopy(inputs or {})))
 
-        site = mock.Mock()
+        site = public_site_fixture(oct12_post, sep14_post)
         site.get.side_effect = lambda url: (
             (200, public_article_html(oct12_post))
             if url.endswith(oct12_source["slug"])
@@ -2212,7 +2246,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
 
         sim_gh = WakeupSimGitHub()
         article_live = {"ready": False}
-        sim_site = mock.Mock()
+        sim_site = public_site_fixture(oct13_post)
         sim_site.get.side_effect = lambda url: (
             (200, public_article_html(oct13_post))
             if article_live["ready"] and url.endswith(oct13_source["slug"])
@@ -2528,7 +2562,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
                 self.dispatches.append((workflow, copy.deepcopy(inputs or {})))
 
         adv_gh = AdversarialIncidentGitHub()
-        adv_site = mock.Mock()
+        adv_site = public_site_fixture(exact_article)
         article_live_flag = {"live": True}
         adv_site.get.side_effect = lambda url: (
             (200, public_article_html(exact_article))

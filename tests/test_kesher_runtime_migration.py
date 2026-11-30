@@ -107,6 +107,158 @@ class RuntimeMigrationTests(unittest.TestCase):
         self.assertEqual(old[0]['legacy_import']['source_git_origin'],
                          {'commit_sha': 'd'*40, 'blob_sha': 'e'*40, 'path': 'src/data/posts.json'})
 
+    def test_historical_recent_catalog_path_is_preserved_and_arbitrary_path_rejected(self):
+        from scripts.kesher_runtime.provider import text_hash
+        args, params = inputs()
+        current = copy.deepcopy(args['source']); current['body'] += '\nתוכן חדש'
+        current['content_sha256'] = text_hash(current['body'])
+        params['sources'] = [current]
+        historical = {'source':args['source'],'commit_sha':'d'*40,'blob_sha':'e'*40,
+                      'path':'src/data/postsRecent.json'}
+        state = prepare_migration(**params,historical_sources=[historical])
+        self.assertEqual(snapshots(state,args['identity'])[0]['legacy_import']['source_git_origin'],
+            {'commit_sha':'d'*40,'blob_sha':'e'*40,'path':'src/data/postsRecent.json'})
+        self.assertFalse(any(row.get('complete') for row in state['slots'].values()))
+        with self.assertRaisesRegex(StateInvalid,'MIGRATION_HISTORICAL_SOURCE_PATH_INVALID'):
+            prepare_migration(**params,historical_sources=[{**historical,'path':'unrelated.json'}])
+
+    def test_missing_legacy_quality_hash_never_assigns_media_to_revised_source(self):
+        from unittest.mock import Mock
+        from scripts.kesher_runtime.identity import SourceIdentity
+        from scripts.kesher_runtime.media_observer import observe_media
+        from scripts.kesher_runtime.provider import text_hash
+        args, params = inputs()
+        current = copy.deepcopy(args['source']); current['body'] += '\nתוכן חדש'
+        current['content_sha256'] = text_hash(current['body'])
+        params['sources'] = [current]
+        historical = {'source':args['source'],'commit_sha':'d'*40,'blob_sha':'e'*40,
+                      'path':'src/data/postsRecent.json'}
+        params['controller']['article'].pop('quality_content_sha256')
+        # Older controllers also retained stage claims inside media.
+        short = params['controller'].pop('short')
+        params['controller']['media']={'short':short}
+        state=prepare_migration(**params,historical_sources=[historical])
+        active=SourceIdentity(current['date'],current['slug'],current['content_sha256'])
+        old=args['identity'].source
+        self.assertEqual(state['slots'][active.slot]['source_key'],active.key)
+        held=[q for q in state['quarantine'] if q.get('reason')=='LEGACY_SOURCE_VERSION_AMBIGUOUS']
+        self.assertEqual(len(held),1)
+        self.assertEqual(held[0]['candidate_source_keys'],sorted([active.key,old.key]))
+        self.assertEqual(held[0]['stages']['short']['attempt_count'],55)
+        self.assertEqual(held[0]['stages']['short']['youtube_id'],short['youtube_id'])
+        self.assertEqual(held[0]['stages']['short']['item_id'],short['item_id'])
+        self.assertNotIn(MediaIdentity(active,'short').key,state['migration']['legacy_stage_budgets'])
+        self.assertNotIn(MediaIdentity(active,'short').key,state['migration']['legacy_stage_claims'])
+        self.assertEqual(snapshots(state,MediaIdentity(active,'short')),[])
+        self.assertEqual(snapshots(state,args['identity'])[0]['item']['youtube_id'],short['youtube_id'])
+        self.assertTrue(any(c.get('origin')=='controller' and 'target' not in c for c in
+                            state['migration']['observed_youtube_ids'][short['youtube_id']]))
+        for identity,source in [(active,current),(old,args['source'])]:
+            result=observe_media(state,MediaIdentity(identity,'short'),source,
+                                 inventory=args['inventory'],now=NOW,audit=Mock())
+            self.assertEqual(result['failure_class'],'LEGACY_EVIDENCE_UNRESOLVED')
+        self.assertFalse(any(row.get('complete') for row in state['slots'].values()))
+
+    def test_unresolved_multiple_stage_aliases_preserve_all_claims_and_budgets(self):
+        from unittest.mock import Mock
+        from scripts.kesher_runtime.identity import SourceIdentity
+        from scripts.kesher_runtime.media_observer import observe_media
+        from scripts.kesher_runtime.provider import text_hash
+        args, params = inputs()
+        current = copy.deepcopy(args['source']); current['body'] += ' revised'
+        current['content_sha256'] = text_hash(current['body'])
+        params['sources'] = [current]
+        params['controller']['article'].pop('quality_content_sha256')
+        params['controller']['media'] = {
+            'short': {'youtube_id':'other-short', 'attempt_count':91, 'task_id':'other-task'},
+            'long_video': {'youtube_id':'old-long', 'attempt_count':7},
+            'overview': {'youtube_id':'other-long', 'attempt_count':12}}
+        historical = {'source':args['source'], 'commit_sha':'d'*40, 'blob_sha':'e'*40}
+        state = prepare_migration(**params, historical_sources=[historical])
+        hold, = [q for q in state['quarantine'] if q.get('reason') == 'LEGACY_SOURCE_VERSION_AMBIGUOUS']
+        self.assertEqual([r['claim']['attempt_count'] for r in hold['stage_alias_claims']['short']], [55,91])
+        self.assertEqual([r['claim']['attempt_count'] for r in hold['stage_alias_claims']['long_video']], [7,12])
+        for video_id in (args['item']['youtube_id'], 'other-short','old-long','other-long'):
+            self.assertTrue(any('stage_alias' in c and 'target' not in c
+                for c in state['migration']['observed_youtube_ids'][video_id]))
+        active = SourceIdentity(current['date'],current['slug'],current['content_sha256'])
+        for identity, source in [(active,current),(args['identity'].source,args['source'])]:
+            for kind in ('short','overview'):
+                target=MediaIdentity(identity,kind)
+                self.assertNotIn(target.key,state['migration']['legacy_stage_budgets'])
+                result=observe_media(state,target,source,inventory=args['inventory'],now=NOW,audit=Mock())
+                self.assertEqual(result['failure_class'],'LEGACY_EVIDENCE_UNRESOLVED')
+        self.assertEqual(state['commands'],{})
+        self.assertFalse(any(r.get('complete') for r in state['slots'].values()))
+
+    def test_malformed_falsey_media_aliases_are_not_treated_as_empty(self):
+        for value in ([], False, 0, ""):
+            with self.subTest(value=value):
+                args, params = inputs()
+                params['controller']['media'] = value
+                with self.assertRaisesRegex(StateInvalid, 'MIGRATION_LEGACY_STAGE_ALIAS_INVALID'):
+                    prepare_migration(**params)
+
+    def test_conflicting_stage_aliases_on_exact_source_refuse_import(self):
+        args, params = inputs()
+        params['controller']['media'] = {'short': {'youtube_id':'other-short','attempt_count':91}}
+        with self.assertRaisesRegex(StateInvalid,'MIGRATION_LEGACY_STAGE_ALIAS_AMBIGUOUS'):
+            prepare_migration(**params)
+
+    def test_duplicate_records_preserve_maximum_budget_in_both_orders(self):
+        for reverse in (False, True):
+            for empty in (False, True):
+                with self.subTest(reverse=reverse, empty=empty):
+                    args, params = inputs()
+                    primary = params['controller']
+                    primary['short'].update(failure_count_by_type={'timeout': 8, 'other': 1},
+                        watchdog={'identity': 'same', 'recovery_count': 3}, resume_dispatches=5)
+                    secondary = copy.deepcopy(primary)
+                    secondary['short'] = {} if empty else {'attempt_count': 2,
+                        'failure_count_by_type': {'timeout': 2, 'new': 4},
+                        'watchdog': {'identity': 'same', 'recovery_count': 1}}
+                    if reverse:
+                        primary, secondary = secondary, primary
+                    primary['backlog'] = [secondary]
+                    params['controller'] = primary
+                    state = prepare_migration(**params)
+                    budget = state['migration']['legacy_stage_budgets'][args['identity'].key]
+                    self.assertEqual(budget['attempt_count'], 55)
+                    self.assertEqual(budget['resume_dispatches'], 5)
+                    self.assertEqual(budget['watchdog']['recovery_count'], 3)
+                    self.assertEqual(budget['failure_count_by_type'],
+                        {'timeout':8,'other':1} if empty else {'timeout':8,'other':1,'new':4})
+                    self.assertEqual(state['commands'], {})
+
+    def test_targeted_recovery_never_normalizes_malformed_falsey_alias(self):
+        for field in ('long_video', 'short', 'media'):
+            for value in ([], False, 0, ''):
+                with self.subTest(field=field, value=value):
+                    args, params = inputs()
+                    params['controller']['targeted_media_recovery'] = {
+                        'slug': args['source']['slug'], 'content_sha256': args['source']['content_sha256']}
+                    params['controller'][field] = value
+                    with self.assertRaisesRegex(StateInvalid,'MIGRATION_LEGACY_STAGE_ALIAS_INVALID'):
+                        prepare_migration(**params)
+
+    def test_invalid_budget_types_and_conflicting_watchdog_metadata_refuse_import(self):
+        for key, value in [('attempt_count', False), ('attempt_count', -1),
+                           ('failure_count_by_type', {'timeout':'2'}),
+                           ('watchdog', {'recovery_count': -1})]:
+            with self.subTest(key=key,value=value):
+                args, params = inputs()
+                params['controller']['short'][key] = value
+                with self.assertRaisesRegex(StateInvalid,'MIGRATION_LEGACY_BUDGET_INVALID'):
+                    prepare_migration(**params)
+        args, params = inputs()
+        primary = params['controller']
+        primary['short']['watchdog'] = {'identity': 'first', 'recovery_count': 3}
+        secondary = copy.deepcopy(primary)
+        secondary['short']['watchdog'] = {'identity': 'second', 'recovery_count': 1}
+        primary['backlog'] = [secondary]
+        with self.assertRaisesRegex(StateInvalid,'MIGRATION_LEGACY_BUDGET_METADATA_CONFLICT'):
+            prepare_migration(**params)
+
     def test_live_upload_capability_is_sealed_for_exact_identity_and_duplicate_copies_reuse_it(self):
         from scripts.kesher_runtime.sealed import seal, unseal
         args, params = inputs()
