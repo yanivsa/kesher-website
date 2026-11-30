@@ -1,0 +1,272 @@
+[
+  {
+    "item_id": "video-20261001-140746-4b0df04d89",
+    "slug": "adhd-waiting-mode",
+    "source_sha256": "4b0df04d8931ff8ab08c172a6b3590686e4c3f598ef0194a27b2c0dde59104b6",
+    "youtube_id": "JnqvRx1ss24",
+    "final_sha256": "198e82e56ec67844f97b3580b9d6c60f6869d306af17967f736e9bfa31758427",
+    "archive_id": 15238236484,
+    "exact_media_recovered": false,
+    "matches": {
+      "manifest_path": {
+        "expected": "1795df8f50b620c8f310acee7e47ddbdce0833e4f8c3f34bd83f7c492e112697",
+        "actual": "1795df8f50b620c8f310acee7e47ddbdce0833e4f8c3f34bd83f7c492e112697",
+        "match": true
+      },
+      "source_path": {
+        "expected": "a988b951531b6f197d7bda09256c0ebb83cf86a883e065dbf7624d1bd80ef154",
+        "actual": "a988b951531b6f197d7bda09256c0ebb83cf86a883e065dbf7624d1bd80ef154",
+        "match": true
+      },
+      "transcript_path": {
+        "expected": "559071d22510ab46dd9811a064cfd6cf037d7e7ee7a3ac574f20ad0fe17cfa6e",
+        "actual": "559071d22510ab46dd9811a064cfd6cf037d7e7ee7a3ac574f20ad0fe17cfa6e",
+        "match": true
+      },
+      "visual_review_path": {
+        "expected": "9a7d62dd6f47a1e4d0ded0d767b8bf2a2b4fb9cf1e2322147493f48dddb29780",
+        "actual": "9a7d62dd6f47a1e4d0ded0d767b8bf2a2b4fb9cf1e2322147493f48dddb29780",
+        "match": true
+      },
+      "video-20261001-140746-4b0df04d89-frames/frame-1.png": {
+        "expected": "3763bb94f8288f70d0024181a54704bb9b5ba81728c7fedaad0e843ec21e8be3",
+        "actual": "3763bb94f8288f70d0024181a54704bb9b5ba81728c7fedaad0e843ec21e8be3",
+        "match": true
+      },
+      "video-20261001-140746-4b0df04d89-frames/frame-2.png": {
+        "expected": "832d947521537d7422a6169999e6ac91657a50b7473d216017b2a09b71e9a541",
+        "actual": "832d947521537d7422a6169999e6ac91657a50b7473d216017b2a09b71e9a541",
+        "match": true
+      },
+      "video-20261001-140746-4b0df04d89-frames/frame-3.png": {
+        "expected": "7813a03af3290c2ee44c1fd84d6b22348ee5429353c3aa4b85d29ceed9183d37",
+        "actual": "7813a03af3290c2ee44c1fd84d6b22348ee5429353c3aa4b85d29ceed9183d37",
+        "match": true
+      },
+      "video-20261001-140746-4b0df04d89-frames/frame-4.png": {
+        "expected": "e835b64026a395e6db54ad05d86afcce21481188a5d165799f4ca3ef1d781605",
+        "actual": "e835b64026a395e6db54ad05d86afcce21481188a5d165799f4ca3ef1d781605",
+        "match": true
+      },
+      "video-20261001-140746-4b0df04d89-frames/frame-5.png": {
+        "expected": "44a5598f8f6b352bea1ecc918c9fbf3eac6a3af9ee9a24fd2afcd511f792b61c",
+        "actual": "44a5598f8f6b352bea1ecc918c9fbf3eac6a3af9ee9a24fd2afcd511f792b61c",
+        "match": true
+      },
+      "video-20261001-140746-4b0df04d89-frames/frame-6.png": {
+        "expected": "03ae3a68202bc1ec0b449932c6401f1dab56ef7688b115fa48f18c2a72bf3fd2",
+        "actual": "03ae3a68202bc1ec0b449932c6401f1dab56ef7688b115fa48f18c2a72bf3fd2",
+        "match": true
+      },
+      "video-20261001-140746-4b0df04d89-frames/frame-7.png": {
+        "expected": "8a10e668b8ac4a2a2c332cc31a6a581184915b205f76aa36c0ce5e3e16aed115",
+        "actual": "8a10e668b8ac4a2a2c332cc31a6a581184915b205f76aa36c0ce5e3e16aed115",
+        "match": true
+      },
+      "video-20261001-140746-4b0df04d89-frames/frame-8.png": {
+        "expected": "65b49923ae9ada9e609142d35f503f2bc742d02fba95820eb750ac5717ca0d00",
+        "actual": "65b49923ae9ada9e609142d35f503f2bc742d02fba95820eb750ac5717ca0d00",
+        "match": true
+      }
+    },
+    "native_short_recorded": true,
+    "review_only": true,
+    "publication_authorized": false,
+    "owner_approved": false,
+    "full_audio_reviewed": false,
+    "full_motion_reviewed": false,
+    "advisory_review": {
+      "visual": "בדיקת שמונה פריימים מקוריים: הסצנות הראשונות רלוונטיות. בכמה פריימים הכותרת הקבועה חופפת לכיתוב המקורי בראש התרשים והכתוביות בתחתית קרובות לשולי הפריים ואף נראות חתוכות. נדרש תיקון או הכרעה בבדיקה רציפה לפני אימות.",
+      "semantic": "התמליל מתייחס לעוגן זמן, טיימר ומשימה קטנה בהתאם למאמר. הניסוחים על זיכרון עבודה ותגובה מובטחת לטיימר נחרצים יותר מההסתייגויות במקור; תמליל ASR כולל שיבושים ואין להסיק מהם על ההגייה.",
+      "visual_sample_hold": true
+    },
+    "reviewed_sample_frames": 8,
+    "reviewed_transcript_vs_source": true,
+    "review_scope": "exact archived eight-frame sample and ASR transcript/source; no full-motion/audio/rights approval",
+    "status": "HOLD",
+    "full_media_available_in_archive": false,
+    "archive_preupload_id": 15237612411,
+    "archive_preupload_part5_members": "prompt only",
+    "recommended_next": "Obtain exact final original from authorized existing copy or owner playback; resolve observed visual and semantic issues, then exact owner review. No regeneration until authorized and needed."
+  },
+  {
+    "item_id": "video-20261101-131454-0b2187efb1",
+    "slug": "good-news-response-relationship",
+    "source_sha256": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+    "youtube_id": "6OD4XrRataA",
+    "final_sha256": "10f3dfdf1d92cf0a8577f1b721396749bd35a3c974d217099121c4287f9ec85b",
+    "archive_id": 15238236484,
+    "exact_media_recovered": false,
+    "matches": {
+      "manifest_path": {
+        "expected": "8165add393c16f4538f030f04d32bf61df17c2540ae266b978e743c6b3c305c7",
+        "actual": "8165add393c16f4538f030f04d32bf61df17c2540ae266b978e743c6b3c305c7",
+        "match": true
+      },
+      "source_path": {
+        "expected": "eb176f31572224a37a5de262b97dc22b1b9e422d55d99f6c668c50f6d3130345",
+        "actual": "eb176f31572224a37a5de262b97dc22b1b9e422d55d99f6c668c50f6d3130345",
+        "match": true
+      },
+      "transcript_path": {
+        "expected": "a6f439dacfbc3fde48573099600ae2060d0c8bae952dca9b86b559feff363182",
+        "actual": "a6f439dacfbc3fde48573099600ae2060d0c8bae952dca9b86b559feff363182",
+        "match": true
+      },
+      "visual_review_path": {
+        "expected": "425526903b5553c9b9d93cb92e5011e959a18999bcb65317e120910b2a6dbd84",
+        "actual": "425526903b5553c9b9d93cb92e5011e959a18999bcb65317e120910b2a6dbd84",
+        "match": true
+      },
+      "video-20261101-131454-0b2187efb1-frames/frame-1.png": {
+        "expected": "e5748c2d205882157d916d706c568b95f8c3fa3e6dd43db267719f2a6fd9a047",
+        "actual": "e5748c2d205882157d916d706c568b95f8c3fa3e6dd43db267719f2a6fd9a047",
+        "match": true
+      },
+      "video-20261101-131454-0b2187efb1-frames/frame-2.png": {
+        "expected": "376f74264f436dfbcdea228f529e1c49d8c2472f5a9fcba37f0899f1e2bff8dc",
+        "actual": "376f74264f436dfbcdea228f529e1c49d8c2472f5a9fcba37f0899f1e2bff8dc",
+        "match": true
+      },
+      "video-20261101-131454-0b2187efb1-frames/frame-3.png": {
+        "expected": "ac4af5c5bc4957fc87c4e990f64e74207424093e5861adcd993c492349befee6",
+        "actual": "ac4af5c5bc4957fc87c4e990f64e74207424093e5861adcd993c492349befee6",
+        "match": true
+      },
+      "video-20261101-131454-0b2187efb1-frames/frame-4.png": {
+        "expected": "47d2d99b20cf5ba5677489e4d8d53be1a3fbc8d6b3964a6222f77256ce31cddf",
+        "actual": "47d2d99b20cf5ba5677489e4d8d53be1a3fbc8d6b3964a6222f77256ce31cddf",
+        "match": true
+      },
+      "video-20261101-131454-0b2187efb1-frames/frame-5.png": {
+        "expected": "d963ba26e8d91be1d963b0773d8a3e572d4d349a767fb0598a19a05cbaf5e6a3",
+        "actual": "d963ba26e8d91be1d963b0773d8a3e572d4d349a767fb0598a19a05cbaf5e6a3",
+        "match": true
+      },
+      "video-20261101-131454-0b2187efb1-frames/frame-6.png": {
+        "expected": "147785b92ae7f33a7fde8de412bb28c788e17368e9a88e1f1c6c091ad09ff95d",
+        "actual": "147785b92ae7f33a7fde8de412bb28c788e17368e9a88e1f1c6c091ad09ff95d",
+        "match": true
+      },
+      "video-20261101-131454-0b2187efb1-frames/frame-7.png": {
+        "expected": "983e90b9f3925cb61e979afda0f68c52ac7b5dbc05d0b78009fdf0eba75ac877",
+        "actual": "983e90b9f3925cb61e979afda0f68c52ac7b5dbc05d0b78009fdf0eba75ac877",
+        "match": true
+      },
+      "video-20261101-131454-0b2187efb1-frames/frame-8.png": {
+        "expected": "cf6013258e3a5ae799f37b4ff10d1076c1191a3a0122647ceefb61dfa9703c01",
+        "actual": "cf6013258e3a5ae799f37b4ff10d1076c1191a3a0122647ceefb61dfa9703c01",
+        "match": true
+      }
+    },
+    "native_short_recorded": true,
+    "review_only": true,
+    "publication_authorized": false,
+    "owner_approved": false,
+    "full_audio_reviewed": false,
+    "full_motion_reviewed": false,
+    "advisory_review": {
+      "visual": "בדיקת שמונה פריימים מקוריים: הפתיחה מאוירת ורלוונטית. בחלק מן הפריימים הכותרת הלבנה חופפת לכותרת האדומה של התרשים; התרשים קטן ביחס למסך והמשך הסרטון נדגם ברובו ככרטיסי טקסט.",
+      "semantic": "התמליל משקף את דוגמת הקידום, תגובה אקטיבית בונה, שתי שאלות הרחבה ומעבר לחששות מעשיים. ניסוח סיבתי מחייב בדיקה מול הסתייגויות המחקר במאמר; תמליל ASR אינו בדיקת אודיו.",
+      "visual_sample_hold": true
+    },
+    "reviewed_sample_frames": 8,
+    "reviewed_transcript_vs_source": true,
+    "review_scope": "exact archived eight-frame sample and ASR transcript/source; no full-motion/audio/rights approval",
+    "status": "HOLD",
+    "full_media_available_in_archive": false,
+    "archive_preupload_id": 15237612411,
+    "archive_preupload_part5_members": "prompt only",
+    "recommended_next": "Obtain exact final original from authorized existing copy or owner playback; resolve observed visual and semantic issues, then exact owner review. No regeneration until authorized and needed."
+  },
+  {
+    "item_id": "video-20261128-012534-5e83408062",
+    "slug": "guidance-75a5ccf5-190",
+    "source_sha256": "5e834080629d24c41905cb12c776b920edd38c5884f0ce752f33a850d58365f8",
+    "youtube_id": "cnCdiTEx8oQ",
+    "final_sha256": "12e61ff625c6c5b2df878a7e4a5a516871b1fea4cef8172cf82ae05e052426f0",
+    "archive_id": 15238236484,
+    "exact_media_recovered": false,
+    "matches": {
+      "manifest_path": {
+        "expected": "60f646245972c7b1001ded94403a867225868088c18d8c0fe964fb02ba7e1db6",
+        "actual": "60f646245972c7b1001ded94403a867225868088c18d8c0fe964fb02ba7e1db6",
+        "match": true
+      },
+      "source_path": {
+        "expected": "8bc9600b5497420d06c2b7844195b47e76ae9df4f3685dc5fa2c95f838f86148",
+        "actual": "8bc9600b5497420d06c2b7844195b47e76ae9df4f3685dc5fa2c95f838f86148",
+        "match": true
+      },
+      "transcript_path": {
+        "expected": "9e104e42554f26c2b4fbf90fef1bd9e14771eb3b46ab01bfccf4a326d572d86f",
+        "actual": "9e104e42554f26c2b4fbf90fef1bd9e14771eb3b46ab01bfccf4a326d572d86f",
+        "match": true
+      },
+      "visual_review_path": {
+        "expected": "fc2a9040e1d988a573d1469f42f9aa959f43e9482dd4cc63c7896bc4ace5d5ee",
+        "actual": "fc2a9040e1d988a573d1469f42f9aa959f43e9482dd4cc63c7896bc4ace5d5ee",
+        "match": true
+      },
+      "video-20261128-012534-5e83408062-frames/frame-1.png": {
+        "expected": "0325be741bb2bd5b74c22905ec8e80402a06a54900ca05fd2028095900b762e0",
+        "actual": "0325be741bb2bd5b74c22905ec8e80402a06a54900ca05fd2028095900b762e0",
+        "match": true
+      },
+      "video-20261128-012534-5e83408062-frames/frame-2.png": {
+        "expected": "d2e0ca65b62516c9aa8ac7712c6e2d4943a27e1e49676e3810e74ab797b96572",
+        "actual": "d2e0ca65b62516c9aa8ac7712c6e2d4943a27e1e49676e3810e74ab797b96572",
+        "match": true
+      },
+      "video-20261128-012534-5e83408062-frames/frame-3.png": {
+        "expected": "31dc11c54481b7179550fbbfb1f74ba6af464e990bff73ef9f38e8de155e23c1",
+        "actual": "31dc11c54481b7179550fbbfb1f74ba6af464e990bff73ef9f38e8de155e23c1",
+        "match": true
+      },
+      "video-20261128-012534-5e83408062-frames/frame-4.png": {
+        "expected": "7c558693d9e1d9492d5ffbb1d39a3c87049d3032bc243d8a3f33c4c4523f4b1e",
+        "actual": "7c558693d9e1d9492d5ffbb1d39a3c87049d3032bc243d8a3f33c4c4523f4b1e",
+        "match": true
+      },
+      "video-20261128-012534-5e83408062-frames/frame-5.png": {
+        "expected": "860a423937eb40ce617cecd55706d7a2d9440f311fef403a2a188cc60618399e",
+        "actual": "860a423937eb40ce617cecd55706d7a2d9440f311fef403a2a188cc60618399e",
+        "match": true
+      },
+      "video-20261128-012534-5e83408062-frames/frame-6.png": {
+        "expected": "db9271b3dd032c16da1b1effb3a4968efef34b6a7f87c789f0f44171b8d8a2be",
+        "actual": "db9271b3dd032c16da1b1effb3a4968efef34b6a7f87c789f0f44171b8d8a2be",
+        "match": true
+      },
+      "video-20261128-012534-5e83408062-frames/frame-7.png": {
+        "expected": "9482deb28dcbdaba1b26f18db08765a63cbc84368909300955348fac93386327",
+        "actual": "9482deb28dcbdaba1b26f18db08765a63cbc84368909300955348fac93386327",
+        "match": true
+      },
+      "video-20261128-012534-5e83408062-frames/frame-8.png": {
+        "expected": "f6da20c89f089a4a44bb54552926c670f20008d5702551808dd02ec214dd2556",
+        "actual": "f6da20c89f089a4a44bb54552926c670f20008d5702551808dd02ec214dd2556",
+        "match": true
+      }
+    },
+    "native_short_recorded": true,
+    "review_only": true,
+    "publication_authorized": false,
+    "owner_approved": false,
+    "full_audio_reviewed": false,
+    "full_motion_reviewed": false,
+    "advisory_review": {
+      "visual": "בדיקת שמונה פריימים מקוריים: שני איורים ראשונים רלוונטיים, שישה פריימים נוספים מדגימים בעיקר כרטיסי תרשים חוזרים. הסגנון הנדגם אינו עומד בביטחון בשער החזותי המחמיר נגד מצגות גנריות.",
+      "semantic": "התמליל עוסק בהצפה, תחושת מוגנות והאטה של 5–10 שניות, בהתאם לאחד מארבעת העוגנים במאמר. הטענה שהמוח נועל פיזית אזורי היגיון ושיתוף פעולה והדרך היחידה לעקוף חסימה הן הרחבה נחרצת שאינה מבוססת במקור. יש לבדוק את השמע המדויק ולתקן את הניסוח אם אושר שהוא נאמר.",
+      "visual_sample_hold": true
+    },
+    "reviewed_sample_frames": 8,
+    "reviewed_transcript_vs_source": true,
+    "review_scope": "exact archived eight-frame sample and ASR transcript/source; no full-motion/audio/rights approval",
+    "status": "HOLD",
+    "full_media_available_in_archive": false,
+    "archive_preupload_id": 15237612411,
+    "archive_preupload_part5_members": "prompt only",
+    "recommended_next": "Obtain exact final original from authorized existing copy or owner playback; resolve observed visual and semantic issues, then exact owner review. No regeneration until authorized and needed."
+  }
+]
