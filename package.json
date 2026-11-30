@@ -38,8 +38,8 @@
   },
   "homepage": "https://kesher.saharoni.com",
   "dependencies": {
-    "@remotion/media": "4.0.506",
-    "@remotion/transitions": "4.0.506",
+    "@remotion/media": "4.0.546",
+    "@remotion/transitions": "4.0.546",
     "@vitejs/plugin-react-swc": "^4.3.1",
     "dompurify": "^3.4.17",
     "framer-motion": "^12.40.0",
@@ -58,7 +58,7 @@
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@ffprobe-installer/ffprobe": "^2.1.2",
     "@playwright/test": "^1.61.0",
-    "@remotion/cli": "^4.0.506",
+    "@remotion/cli": "4.0.546",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.2",
     "@types/react": "^19.2.17",
@@ -69,7 +69,7 @@
     "globals": "^17.6.0",
     "jsdom": "^30.1.1",
     "playwright": "^1.60.0",
-    "remotion": "^4.0.506",
+    "remotion": "4.0.546",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.61.1",
     "vitest": "^4.1.11"
