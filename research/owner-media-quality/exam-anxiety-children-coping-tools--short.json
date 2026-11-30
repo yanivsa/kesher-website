@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "source_slug": "exam-anxiety-children-coping-tools",
+  "content_sha256": "72bee29e555a7796826f4ead2c4f15e25092c5e37755c0da9a7b68b5d10285cf",
+  "media_kind": "short",
+  "media_item_id": "video-20261123-194926-72bee29e55",
+  "final_sha256": "a204dcc27d0334505fbf5b1a403fd3804636128b2335d5f26b88900df694b8af",
+  "manifest_sha256": "c3c7d3fedf685b3b07f6e56c78f0f3deeb72559ad939b322cfd3c4d676501ce5",
+  "transcript_sha256": "6018e066f5f4bb6e9753e9e83e0601e1d1e98b8ce28e8b83127c07831d7fb616",
+  "visual_review_sha256": "d58a127a773802cecf5dd6117d0fc35a93b156be121ade0805c0df66dc909825",
+  "source_file_sha256": "7dfb4632bfb3975a1e1ddbee10186d2144ee559bd4d66691098ee0db75db448f",
+  "frame_sha256": {
+    "video-20261123-194926-72bee29e55-frames/frame-1.png": "80c6ecba80ec17f250e60086502d7747912e9f5e51f7f1d86e34688ea7fb80bf",
+    "video-20261123-194926-72bee29e55-frames/frame-2.png": "edb90b1f5fff7447b4ef7a017187c1c5e32318945c95c538ca10473461801978",
+    "video-20261123-194926-72bee29e55-frames/frame-3.png": "6556cb91f6aa5b9cc1fd6e27018a0ad83cd60bdb2b539565c7014317a8b75730",
+    "video-20261123-194926-72bee29e55-frames/frame-4.png": "f767ecfc087d4d8c22d65ee11a98f12f94f266647504055d6ae44ea139e4f158",
+    "video-20261123-194926-72bee29e55-frames/frame-5.png": "0d6508a3dc545fd20506fa22ea6557c0a115e0b26d9e66584be8d97f08c54f76",
+    "video-20261123-194926-72bee29e55-frames/frame-6.png": "dde629e3c8b940288596ba086fb0e10349a92568b9485c0f40c264f6a19a321a",
+    "video-20261123-194926-72bee29e55-frames/frame-7.png": "3347ef4c4270d5af359cc0f1d54ab2866729688644165aa4232967f3d6a9f284",
+    "video-20261123-194926-72bee29e55-frames/frame-8.png": "df0c887cd859d5bc309bfa1bb481c52f578a2f7ac18d48a227ff1c5466ca0a06"
+  },
+  "reviewed_by": "OWNER",
+  "reviewed_at": "2026-11-29T05:20:00Z",
+  "checks": {
+    "visual": "approved",
+    "semantic": "approved",
+    "audio": "approved",
+    "metadata": "approved",
+    "licensing": "approved"
+  },
+  "methods": {
+    "visual": "full_motion_and_frames",
+    "semantic": "research_vs_exact_transcript",
+    "audio": "authorized_audio_tool_with_script_comparison"
+  },
+  "review_notes": {
+    "visual": "נבדקו שמונת הפריימים של שורט 9:16 (720x1280) וגליון התצוגה המלא. היחס תקין לחלוטין ללא עיוותים, מותאם לצפייה במובייל.",
+    "semantic": "התמליל המלא בעברית תואם באופן מובהק את תוכן המאמר exam-anxiety-children-coping-tools בנושא חרדת מבחנים וויסות רגשי.",
+    "audio": "אומתה קריינות נשית ישראלית מלאה ורציפה לכל אורך 75 שניות פס הקול, תדר 166.7Hz, ללא קטעים גבריים, ללא קטיעות או עיוותי צליל.",
+    "licensing": "נכס מקורי שנוצר באמצעות NotebookLM, תמונות וקול ברישיון שימוש מאושר, מקושר לערוץ קשר ומפנה למאמר המלא."
+  },
+  "rights": {
+    "commercial_use_permitted": true,
+    "voice_license_url": "https://notebooklm.google.com/",
+    "visual_license_url": "https://notebooklm.google.com/"
+  },
+  "narration": {
+    "status": "approved",
+    "female_only": true,
+    "language": "he-IL",
+    "full_audio_reviewed": true,
+    "task_id": "34c5fb8d-73e8-465e-8035-8cbaa5d5eb47"
+  }
+}

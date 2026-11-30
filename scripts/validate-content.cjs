@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { ROOT, STATIC_ROUTES, isPublishable, blogRoute, wordCount, headingCount, stripHtml } = require('./content-policy.cjs');
 const { loadPosts } = require('./load-posts.cjs');
+const { validateArticleLinks } = require('./validate-article-links.cjs');
 
 const posts = loadPosts();
 const published = posts.filter(isPublishable);
@@ -10,7 +11,7 @@ const published = posts.filter(isPublishable);
 // A valid deploy must never silently exclude a newly merged entry from routes.
 const recentCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/postsRecent.json'), 'utf8'));
 const postSummaries = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/postSummaries.json'), 'utf8'));
-const errors = [];
+const errors = validateArticleLinks(published, fs.readFileSync(path.join(ROOT, 'public/_redirects'), 'utf8'));
 for (const post of recentCatalog) {
   if (!isPublishable(post)) {
     errors.push(`Unpublishable recent article excluded from prerender and sitemap: ${post.id}. Require >=500 words and >=5 h3 headings.`);
@@ -121,6 +122,23 @@ function validatePostDates(post, todayIso = getTodayIso()) {
   return dateErrors;
 }
 
+function hasUnsupportedLatinVisibleProse(post) {
+  const title = String(post.title ?? '');
+  const excerpt = String(post.excerpt ?? '');
+  const content = stripHtml(String(post.content ?? ''));
+  // Owner-authorized SEO proper noun: only this exact article may begin with
+  // literal "GTA 6 ". All remaining title text must be Hebrew (no other
+  // Latin), and the excerpt and visible article body stay fully Hebrew.
+  const allowedPrefix = post.id === 'gta-6-parental-boundaries'
+    && post.slug === post.id
+    && title.startsWith('GTA 6 ')
+    && /[\u0590-\u05ff]/.test(title.slice('GTA 6 '.length));
+  const checkedTitle = allowedPrefix ? title.slice('GTA 6 '.length) : title;
+  return /[A-Za-z]/.test(checkedTitle)
+    || /[A-Za-z]/.test(excerpt)
+    || /[A-Za-z]/.test(content);
+}
+
 for (let i = 0; i < published.length; i++) {
   const post = published[i];
   if (post.date > '2026-07-15' && /<h3[^>]*>\s*(סיכום|לסיכום|סיכום וצעדים הבאים|צעדים הבאים)\s*<\/h3>/.test(post.content)) errors.push('Generic final H3 found in post: ' + post.id);
@@ -157,7 +175,7 @@ for (let i = 0; i < published.length; i++) {
   }
 
   if (post.date > '2026-07-15') {
-    if (/[a-zA-Z]/.test(post.title) || /[a-zA-Z]/.test(post.excerpt) || /[a-zA-Z]/.test(stripHtml(post.content))) {
+    if (hasUnsupportedLatinVisibleProse(post)) {
       errors.push(`Latin characters found in visible prose: ${post.id}`);
     }
 
@@ -346,6 +364,7 @@ for (const check of compactReverseHierarchyChecks) {
 }
 
 if (require.main === module) {
+  require('../tests/article-links.test.cjs');
   if (errors.length) {
     console.error(errors.join('\n'));
     process.exit(1);
@@ -359,4 +378,5 @@ module.exports = {
   UNSUPPORTED_ABSOLUTE_POST_CLAIMS,
   validatePostAbsoluteClaims,
   validatePostDates,
+  hasUnsupportedLatinVisibleProse,
 };

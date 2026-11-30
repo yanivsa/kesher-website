@@ -220,16 +220,8 @@ TOPIC_RESERVOIR: list[dict[str, Any]] = [
 
 
 def load_all_posts() -> list[dict[str, Any]]:
-    posts: list[dict[str, Any]] = []
-    for path in (POSTS_FILE, RECENT_POSTS_FILE):
-        if path.is_file():
-            try:
-                data = json.loads(path.read_text(encoding="utf-8"))
-                if isinstance(data, list):
-                    posts.extend(data)
-            except Exception as exc:
-                print(f"Warning loading {path}: {exc}", file=sys.stderr)
-    return posts
+    from scripts.kesher_editorial_quality import load_catalog
+    return load_catalog(ROOT)
 
 
 def existing_slugs_and_titles(posts: list[dict[str, Any]]) -> tuple[set[str], set[str], set[str]]:
@@ -423,39 +415,32 @@ def select_original_topic(
             posts=posts,
         )
 
-    # 2. Check reservoir for fresh unused topics
-    for candidate in TOPIC_RESERVOIR:
-        c_slug = candidate["slug"].lower()
-        c_title = candidate["title"].lower()
-        c_kw = candidate["primaryKeyword"].lower()
-        if c_slug not in slugs and c_title not in titles and c_kw not in keywords:
-            return candidate
+    # 2. Prefer the least represented domain in the last seven distinct posts.
+    # Never sacrifice topic uniqueness to fill a category quota.
+    recent = {}
+    for post in sorted(posts, key=lambda row: str(row.get("date") or ""), reverse=True):
+        identity = str(post.get("slug") or post.get("id") or "")
+        if identity and identity not in recent:
+            recent[identity] = post
+        if len(recent) == 7:
+            break
+    def category_count(candidate):
+        return sum(row.get("category") == candidate["category"] for row in recent.values())
 
-    # 3. Dynamic synthesis if reservoir exhausted
-    fallback_topics = [
-        ("חיזוק שיתוף פעולה ותקשורת רגועה בבית מול אתגרי היומיום", "שיתוף פעולה ותקשורת"),
-        ("הצבת גבולות רגועים ועקביים לילדים בלי צעקות", "גבולות ללא צעקות"),
-        ("איך להתמודד עם ריחוק רגשי ושחיקה בזוגיות", "התקרבות ושחיקה בזוגיות"),
-        ("התמודדות עם התפרצויות זעם ותסכול אצל ילדים", "ויסות תסכול והתפרצויות"),
-        ("ניהול שגרת בוקר רגועה בלי לחץ ועצבים", "שגרת בוקר רגועה"),
-        ("תקשורת מקרבת עם מתבגרים ובניית אמון הדדי", "תקשורת עם מתבגרים"),
+    eligible = [
+        candidate for candidate in TOPIC_RESERVOIR
+        if candidate["slug"].lower() not in slugs
+        and candidate["title"].lower() not in titles
+        and candidate["primaryKeyword"].lower() not in keywords
     ]
-    for brief, kw in fallback_topics:
-        cand = synthesize_article_from_brief(
-            brief,
-            primary_keyword=kw,
-            idea_id=requested_id,
-            posts=posts,
-        )
-        if cand["slug"].lower() not in slugs and cand["title"].lower() not in titles:
-            return cand
+    if eligible:
+        return min(eligible, key=category_count)
 
-    return synthesize_article_from_brief(
-        fallback_topics[0][0],
-        primary_keyword=fallback_topics[0][1],
-        idea_id=requested_id,
-        posts=posts,
-    )
+    # Never make a new daily article by renumbering an exhausted generic
+    # template. The existing daily trend bridge accepts a complete researched
+    # article; otherwise a genuinely unused curated topic is required.
+    raise ValueError("DAILY_EDITORIAL_INPUT_REQUIRED: no unused curated topic; supply a complete researched article")
+
 
 
 def build_article_html(sections: list[tuple[str, str]]) -> str:
@@ -465,6 +450,14 @@ def build_article_html(sections: list[tuple[str, str]]) -> str:
         parts.append(f"<h3>{heading}</h3>")
         parts.append(body)
     return "\n\n".join(parts)
+
+
+def reject_near_duplicate_content(post: dict[str, Any], posts: list[dict[str, Any]]) -> None:
+    from scripts.kesher_editorial_quality import pair_reason
+    for previous in posts:
+        reason = pair_reason(post, previous)
+        if reason:
+            raise ValueError(f"ARTICLE_NEAR_DUPLICATE_CONTENT: {reason[0]}:{previous.get('slug') or previous.get('id')}")
 
 
 def compute_article_sha256(post: Mapping[str, Any]) -> str:
@@ -525,6 +518,8 @@ def generate_article(
     posts = load_all_posts()
     slugs, titles, _ = existing_slugs_and_titles(posts)
 
+    if topic_brief and not article_json:
+        raise ValueError("EDITORIAL_ARTICLE_JSON_REQUIRED: prepare original full article using the pinned writing skills")
     if article_json:
         # Ingestion mode
         post = copy.deepcopy(article_json)
@@ -571,8 +566,12 @@ def generate_article(
             "primaryKeyword": topic.get("primaryKeyword", ""),
         }
 
-    # Strict contract validation
+    # Strict contract validation and semantic duplication guard before side effects
     validate_article_candidate(post)
+    from scripts.kesher_editorial_quality import candidate_errors
+    editorial_errors = candidate_errors(post, posts)
+    if editorial_errors:
+        raise ValueError(f"EDITORIAL_QUALITY_HOLD: {editorial_errors}")
 
     # Hero image creation
     # Public URL paths live under ROOT/public; never render outside the

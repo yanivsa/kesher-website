@@ -128,7 +128,7 @@ def start_generation(state: dict[str, Any], item: dict[str, Any]) -> None:
     def create_generation():
         payload = core.run_notebooklm(
             [
-                "generate", "video", "--prompt-file", str(prompt_path), "--notebook", core.NOTEBOOK_ID,
+                "generate", "video", "--prompt-file", str(prompt_path), "--notebook", item.get("notebook_id") or core.NOTEBOOK_ID,
                 "--source", item["source_id"], "--format", provider_format, "--language", "he", "--no-wait",
             ],
             timeout=180,
@@ -138,7 +138,7 @@ def start_generation(state: dict[str, Any], item: dict[str, Any]) -> None:
             raise core.PipelineError("NotebookLM native Short generation returned no task ID")
         return {"task_id": task_id, "artifact_id": task_id}
 
-    request = {"notebook_id": core.NOTEBOOK_ID, "source_id": item["source_id"], "format": provider_format,
+    request = {"notebook_id": item.get("notebook_id") or core.NOTEBOOK_ID, "source_id": item["source_id"], "format": provider_format,
                "language": "he", "prompt_sha256": core.sha256_text(prompt), "prompt": prompt}
     receipt = state.external('provider_generation', request, create_generation) if isinstance(state, CanonicalMediaState) else create_generation()
     task_id = receipt["task_id"]
@@ -201,8 +201,16 @@ def short_technical_failures(
         )
     if video_path and video_path.exists():
         female_ok, pitch_hz, pitch_msg = core.validate_female_voice(video_path, item)
-        if not female_ok:
+        if item is not None:
+            item["narration_screening"] = {"passed": female_ok, "pitch_hz": pitch_hz, "message": pitch_msg}
+            item["narration_qa_status"] = "QA_PENDING"
+        if not female_ok and pitch_hz is not None:
+            if item is not None:
+                item['failure_signature'] = 'wrong_narrator_gender'
+                item['failure_fingerprint'] = core.voice_failure_fingerprint(item)
             failures.append(pitch_msg)
+        # An inconclusive pitch estimate is held at the exact audio review gate,
+        # not converted into a new provider task.
 
     if item is not None:
         if item.get("source_mode") == "overview-segment":

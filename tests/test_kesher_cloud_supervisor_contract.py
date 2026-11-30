@@ -51,7 +51,7 @@ class StrictTriadContractTests(unittest.TestCase):
             },
         }]}
 
-    def evaluate(self, video=None, short=None):
+    def evaluate(self, video=None, short=None, verified_female_narration=True):
         post = self.post()
         catalogue = {
             self.SLUG: {"youtubeId": self.LONG, "shortYoutubeId": self.SHORT}
@@ -72,6 +72,7 @@ class StrictTriadContractTests(unittest.TestCase):
                 patch.object(supervisor, "check_site_url", return_value=(True, 200, live_html)),
                 patch.object(supervisor, "verify_canonical_url", return_value=True),
                 patch.object(supervisor, "verify_youtube_public", return_value=(True, author)),
+                patch.object(supervisor, "verified_female_narration_receipt", return_value=verified_female_narration),
                 patch.object(supervisor, "load_cached_artifact_state", side_effect=[
                     video if video is not None else self.video_state(),
                     short if short is not None else self.short_state(),
@@ -90,6 +91,11 @@ class StrictTriadContractTests(unittest.TestCase):
         self.assertTrue(triad["quality_verified"])
         self.assertTrue(triad["complete"])
         self.assertEqual(triad["status"], "COMPLETE")
+
+    def test_unverified_female_narration_fails_quality_verified(self):
+        triad = self.evaluate(verified_female_narration=False)
+        self.assertFalse(triad["quality_verified"])
+        self.assertFalse(triad["complete"])
 
     def test_wrong_long_source_hash_is_quality_hold_even_with_public_links(self):
         triad = self.evaluate(video=self.video_state("b" * 64))

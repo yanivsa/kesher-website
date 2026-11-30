@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 
 import scripts.kesher_cloud_publisher as publisher
+from tests.test_cloud_candidate_stale_branch_recovery import StaleCandidateRecoveryTests  # Included in the registered publisher CI suite.
 
 
 class PublishRequestWorkflowTests(unittest.TestCase):
@@ -70,7 +71,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
             "delivery": {
                 "complete": True,
                 "article_count": 1,
-                "triads": [{"slug": "another-article", "complete": True}],
+                "triads": [{"slug": "another-article", "date": "2026-11-21", "complete": True}],
             },
             "controller_health": {"direct_takeover_required": False},
         }
@@ -153,6 +154,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         mock_posts.read_text.return_value = "[]"
         with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article) as gen:
             with patch.object(publisher.subprocess, "run") as run:
+                run.return_value.returncode = 0
                 with patch.object(publisher, "POSTS_FILE", mock_posts):
                     out = publisher.handle_run_now("2026-11-22", client, stage_only=True)
         self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
@@ -226,7 +228,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         mock_posts.read_text.return_value = "[]"
 
         with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
-             patch.object(publisher.subprocess, "run"), \
+             patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)), \
              patch.object(publisher, "POSTS_FILE", mock_posts), \
              patch.object(publisher, "verify_live_article", return_value=True), \
              patch.object(publisher, "extract_video_state", return_value=("item-102", "yt-long-123")), \
@@ -249,11 +251,35 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         gen.assert_not_called()
 
     def test_handle_run_now_dry_run(self):
-        res = publisher.handle_run_now("2026-11-21", client=None, dry_run=True)
+        from unittest.mock import patch
+        from scripts import kesher_cloud_article_generator as generator
+        from tests.test_cloud_article_generator import reviewed_fixture
+
+        # Exercise the actual generator and publisher without depending on
+        # today's live catalog or reviving an exhausted template.
+        with patch.object(generator, "load_all_posts", return_value=[]), \
+             patch.object(generator, "select_original_topic", return_value=reviewed_fixture()), \
+             patch.object(generator, "generate_hero_image") as hero:
+            res = publisher.handle_run_now("2026-11-21", client=None, dry_run=True)
+        hero.assert_not_called()
         self.assertEqual(res["action"], "run_now")
         self.assertEqual(res["status"], "dry_run_success")
+        self.assertFalse(res["contract_complete"])
         self.assertTrue(res["slug"])
         self.assertTrue(res["article_url"].startswith("https://kesher.saharoni.com/blog/"))
+
+    def test_handle_run_now_dry_run_exhausted_catalog_fails_closed(self):
+        from unittest.mock import patch
+        from scripts import kesher_cloud_article_generator as generator
+
+        occupied = [dict(topic) for topic in generator.TOPIC_RESERVOIR]
+        with patch.object(generator, "load_all_posts", return_value=occupied), \
+             patch.object(generator, "generate_hero_image") as hero, \
+             patch.object(generator, "synthesize_article_from_brief") as synth:
+            with self.assertRaisesRegex(ValueError, "DAILY_EDITORIAL_INPUT_REQUIRED"):
+                publisher.handle_run_now("2026-11-21", client=None, dry_run=True)
+        hero.assert_not_called()
+        synth.assert_not_called()
 
     def test_extract_video_state_rejection_allows_retry(self):
         import io
@@ -268,7 +294,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                     "status": "rejected",
                     "technical_reasons": ["Detected male voice pitch"],
                     "failure_signature": "wrong_narrator_gender",
-                    "source": {"slug": "test-slug"},
+                    "source": {"slug": "test-slug", "content_sha256": "current"},
                 }
             ],
         }
@@ -279,7 +305,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         mock_client = MagicMock()
         mock_client.get_run_artifact_zip.return_value = buf.getvalue()
 
-        item_id, yt_id = publisher.extract_video_state(mock_client, 12345, "test-slug")
+        item_id, yt_id = publisher.extract_video_state(mock_client, 12345, "test-slug", "current")
         self.assertEqual(item_id, "video-attempt-1")
         self.assertEqual(yt_id, "")
 
@@ -294,13 +320,19 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                 {
                     "id": "video-attempt-1",
                     "status": "rejected",
-                    "source": {"slug": "test-slug"},
+                    "source": {"slug": "test-slug", "content_sha256": "current"},
                 },
                 {
                     "id": "video-attempt-2",
                     "status": "uploaded",
                     "youtube_id": "yt-real-id-999",
-                    "source": {"slug": "test-slug"},
+                    "source": {"slug": "test-slug", "content_sha256": "current"},
+                },
+                {
+                    "id": "video-previous-revision",
+                    "status": "uploaded",
+                    "youtube_id": "yt-stale",
+                    "source": {"slug": "test-slug", "content_sha256": "previous"},
                 },
             ],
         }
@@ -311,7 +343,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         mock_client = MagicMock()
         mock_client.get_run_artifact_zip.return_value = buf.getvalue()
 
-        item_id, yt_id = publisher.extract_video_state(mock_client, 12345, "test-slug")
+        item_id, yt_id = publisher.extract_video_state(mock_client, 12345, "test-slug", "current")
         self.assertEqual(item_id, "video-attempt-2")
         self.assertEqual(yt_id, "yt-real-id-999")
 
@@ -327,7 +359,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                     "id": "short-attempt-1",
                     "status": "rejected",
                     "technical_reasons": ["Voice retry"],
-                    "source": {"slug": "test-slug"},
+                    "source": {"slug": "test-slug", "content_sha256": "current"},
                 }
             ],
         }
@@ -338,7 +370,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         mock_client = MagicMock()
         mock_client.get_run_artifact_zip.return_value = buf.getvalue()
 
-        yt_id = publisher.extract_short_state(mock_client, 12345, "test-slug")
+        yt_id = publisher.extract_short_state(mock_client, 12345, "test-slug", "current")
         self.assertEqual(yt_id, "")
 
     def test_workflow_supports_issue_opened_trigger(self):
