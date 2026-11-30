@@ -25,6 +25,13 @@ MANDATORY_PRODUCTION_SAFETY_MODULES = [
 ]
 
 
+MANDATORY_CLOUD_PUBLISHING_MODULES = (
+    "tests.test_cloud_article_generator",
+    "tests.test_publish_request_workflow",
+    "tests.test_kesher_cloud_supervisor_contract",
+)
+
+
 def _queued_idea(index: int) -> dict:
     return {
         "idea_id": f"queued-{index}",
@@ -40,8 +47,8 @@ def _queued_idea(index: int) -> dict:
 def _run_now_env() -> dict[str, str]:
     return {
         "KESHER_IDEA_ID": "separate-room-transition-20261019-v1",
-        "KESHER_IDEA_TOPIC_BRIEF": "כתוב מאמר עברי מקצועי ומעשי להורים בנושא מעבר לחדר נפרד.",
-        "KESHER_IDEA_REQUIRED_PRIMARY_KEYWORD": "מעבר לחדר נפרד",
+        "KESHER_IDEA_TOPIC_BRIEF": "××ª×× ××××¨ ×¢××¨× ××§×¦××¢× ×××¢×©× ××××¨×× ×× ××©× ××¢××¨ ××××¨ × ×¤×¨×.",
+        "KESHER_IDEA_REQUIRED_PRIMARY_KEYWORD": "××¢××¨ ××××¨ × ×¤×¨×",
         "KESHER_IDEA_RUN_NOW": "true",
     }
 
@@ -62,6 +69,20 @@ class CiRegressionSuiteCoverageTests(unittest.TestCase):
                 mod,
                 content,
                 f"Mandatory production-safety test {mod} is omitted from .github/workflows/ci.yml",
+            )
+
+    def test_cloud_publishing_suites_never_omitted_from_ci(self) -> None:
+        ci_path = ROOT / ".github/workflows/ci.yml"
+        ci_content = ci_path.read_text(encoding="utf-8")
+        for module in MANDATORY_CLOUD_PUBLISHING_MODULES:
+            self.assertTrue(
+                (ROOT / (module.replace(".", "/") + ".py")).is_file(),
+                f"Missing cloud publication test module: {module}",
+            )
+            self.assertIn(
+                module,
+                ci_content,
+                f"CI omits mandatory cloud publishing QA module: {module}",
             )
 
     def test_mandatory_suites_included_in_stability_pr_workflow(self) -> None:
@@ -86,6 +107,25 @@ class CiRegressionSuiteCoverageTests(unittest.TestCase):
                 test_controller_cmd,
                 f"Mandatory production-safety test {mod} is omitted from package.json 'test:controller'",
             )
+
+    def test_retired_openclaw_contract_tests_are_not_left_behind(self) -> None:
+        retired_modules = [
+            "tests.test_openclaw_agent_diagnostic_contract",
+            "tests.test_openclaw_clean_rebuild_contract",
+            "tests.test_openclaw_cloudflare_primary",
+            "tests.test_openclaw_console_diagnostic_contract",
+            "tests.test_openclaw_gateway_journal_diagnostics",
+            "tests.test_openclaw_oci_agent_self_heal",
+            "tests.test_openclaw_offline_proof_contract",
+            "tests.test_openclaw_ready_url_extraction",
+        ]
+        ci_content = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        for mod in retired_modules:
+            self.assertFalse(
+                (ROOT / (mod.replace(".", "/") + ".py")).exists(),
+                f"Retired OpenClaw contract test still exists: {mod}",
+            )
+            self.assertNotIn(mod, ci_content, f"CI still invokes retired OpenClaw test: {mod}")
 
 
 class IdeaQueueRequestSafetyTests(unittest.TestCase):

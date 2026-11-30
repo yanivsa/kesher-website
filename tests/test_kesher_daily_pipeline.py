@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -191,7 +192,7 @@ class PipelineTestCase(unittest.TestCase):
             f"wrong_narrator_gender:prompt-sha:{source['content_sha256']}",
         )
 
-    def test_voice_runtime_rejects_early_male_audio_then_accepts_configured_fallback(self) -> None:
+    def test_voice_runtime_rejects_male_audio_on_all_attempts(self) -> None:
         with mock.patch.object(pipeline, "estimate_voice_pitch", return_value=129.0):
             early = pipeline.validate_female_voice(
                 Path("unused.mp4"),
@@ -203,14 +204,56 @@ class PipelineTestCase(unittest.TestCase):
             )
 
         self.assertFalse(early[0])
-        self.assertTrue(fallback[0])
-        self.assertIn("fallback accepted", fallback[2])
+        self.assertFalse(fallback[0])
+        self.assertIn("Israeli female voice required", fallback[2])
 
     def test_latin_visible_metadata_is_rejected(self) -> None:
         post = hebrew_post()
         post["title"] = "טיפ Parenting"
         with self.assertRaisesRegex(pipeline.PipelineError, "Latin"):
             pipeline.source_metadata(post)
+
+    def test_gta6_owner_keyword_only_in_exact_article_title(self) -> None:
+        post = hebrew_post("gta-6-parental-boundaries")
+        post["title"] = "GTA 6 לילדים: למה דווקא לי אסור?"
+        post["videoTitle"] = "איך מדברים עם ילדים על משחקים וגבולות?"
+        post["shortTitle"] = "גבולות משחקים בקצרה"
+        source = pipeline.source_metadata(post)
+        self.assertEqual(source["title"], post["title"])
+        self.assertTrue(source["body"].startswith(post["title"]))
+        self.assertEqual(source["video_title"], post["videoTitle"])
+        self.assertEqual(source["short_title"], post["shortTitle"])
+        self.assertEqual(source["youtube_metadata"]["title"], post["videoTitle"])
+        self.assertEqual(source["short_youtube_metadata"]["title"], post["shortTitle"])
+        self.assertNotIn("GTA", source["youtube_metadata"]["title"])
+        self.assertIn(post["videoTitle"], pipeline.generation_prompt(source))
+
+    def test_gta6_title_exception_never_weakens_other_language_guards(self) -> None:
+        original = hebrew_post("gta-6-parental-boundaries")
+        original.update({
+            "title": "GTA 6 לילדים: למה דווקא לי אסור?",
+            "videoTitle": "שיחה עם ילדים על משחקים",
+            "shortTitle": "גבולות במשחקים",
+        })
+        cases = [
+            ("different article", {"id": "different-article", "slug": "different-article"}),
+            ("divergent slug", {"slug": "unrelated-article"}),
+            ("lowercase", {"title": "gta 6 לילדים?"}),
+            ("not at start", {"title": "האם GTA 6 מתאים לילדים?"}),
+            ("changed number", {"title": "GTA 7 לילדים?"}),
+            ("missing separator", {"title": "GTA 6לילדים?"}),
+            ("no Hebrew after acronym", {"title": "GTA 6 !"}),
+            ("extra title Latin", {"title": "GTA 6 לילדים – online"}),
+            ("excerpt Latin", {"excerpt": "הדרכה על screen time"}),
+            ("visible body Latin", {"content": "<p>דיון על GTA 6 בבית</p>"}),
+            ("media title Latin", {"videoTitle": "GTA 6 סרטון"}),
+            ("short media title Latin", {"shortTitle": "GTA 6 בקצרה"}),
+            ("tags Latin", {"videoTags": ["GTA 6"]}),
+        ]
+        for label, changed in cases:
+            with self.subTest(label=label):
+                with self.assertRaisesRegex(pipeline.PipelineError, "Latin|no Hebrew"):
+                    pipeline.source_metadata({**original, **changed})
 
     def test_auth_json_must_be_nonempty_storage_state(self) -> None:
         with mock.patch.dict(os.environ, {"NOTEBOOKLM_HOME": str(self.root / "missing")}, clear=True):
@@ -233,22 +276,25 @@ class PipelineTestCase(unittest.TestCase):
         self.assertEqual(env["NOTEBOOKLM_HOME"], str(self.root / "notebooklm"))
 
     def test_preflight_requires_exact_pinned_version_and_live_token(self) -> None:
-        with mock.patch.object(pipeline.importlib.metadata, "version", return_value="0.8.0"), mock.patch.object(
+        with mock.patch.object(pipeline.importlib.metadata, "version", return_value=pipeline.NOTEBOOKLM_REQUIRED_VERSION), mock.patch.object(
             pipeline, "run_notebooklm", return_value={"status": "ok", "checks": {"token_fetch": True}}
         ):
             self.assertEqual(pipeline.auth_preflight()["auth_status"], "ok")
         with mock.patch.object(pipeline.importlib.metadata, "version", return_value="0.8.1"):
-            with self.assertRaisesRegex(pipeline.PipelineError, "must be 0.8.0"):
+            with self.assertRaisesRegex(pipeline.PipelineError, rf"must be {re.escape(pipeline.NOTEBOOKLM_REQUIRED_VERSION)}"):
                 pipeline.auth_preflight()
 
     def test_generation_persists_exact_task_and_source_ids(self) -> None:
         source = pipeline.source_metadata(hebrew_post())
         self.write_posts([hebrew_post()])
-        state = self.claimed_media_state(pipeline.new_item(source))
+        with mock.patch.object(pipeline, "NEW_SOURCE_NOTEBOOK_ID", "production-notebook"):
+            state = self.claimed_media_state(pipeline.new_item(source))
         item = state.item
         pipeline.save_state(state)
-        with mock.patch.object(pipeline, "run_notebooklm", return_value={"source": {"id": "source-exact"}}):
+        with mock.patch.object(pipeline, "run_notebooklm", return_value={"source": {"id": "source-exact"}}) as source_run:
             pipeline.add_source(state, item)
+        source_args = source_run.call_args.args[0]
+        self.assertEqual(source_args[source_args.index("--notebook") + 1], "production-notebook")
         self.assertEqual(item["source_id"], "source-exact")
         with mock.patch.object(pipeline, "run_notebooklm", return_value={"task_id": "task-exact"}) as run:
             pipeline.start_generation(state, item)
@@ -258,6 +304,7 @@ class PipelineTestCase(unittest.TestCase):
         self.assertIn("כל הקריינות, מתחילת הסרטון ועד סופו, בקול נשי בלבד", item["generation_prompt"])
         self.assertEqual(item["generation_prompt_sha256"], pipeline.sha256_text(item["generation_prompt"]))
         arguments = run.call_args.args[0]
+        self.assertEqual(arguments[arguments.index("--notebook") + 1], "production-notebook")
         self.assertEqual(arguments[arguments.index("--style") + 1], "auto")
         self.assertNotIn("--style-prompt", arguments)
         restored = CanonicalMediaState(state.context, item)
@@ -291,6 +338,83 @@ class PipelineTestCase(unittest.TestCase):
         saved = pipeline.load_state()["items"]
         self.assertEqual(len(saved), 2)
         self.assertNotEqual(saved[0]["source"]["content_sha256"], saved[1]["source"]["content_sha256"])
+
+    def test_exact_recovery_advances_source_selected_item_without_duplicate(self) -> None:
+        post = hebrew_post("shared-laughter-couples-intimacy", "2026-10-30")
+        self.write_posts([post])
+        source = pipeline.source_metadata(post)
+        item = pipeline.new_item(source)
+        item["status"] = "source_selected"
+        item["source_id"] = None
+        item["task_id"] = None
+        item["artifact_id"] = None
+        original_id = item["id"]
+        pipeline.save_state({"version": 1, "items": [item], "updated_at": pipeline.utc_now()})
+
+        def fake_add_source(state, current, *, allow_exact_recovery=False):
+            self.assertTrue(allow_exact_recovery)
+            self.assertEqual(current["id"], original_id)
+            current["source_id"] = "source-exact"
+            current["status"] = "source_added"
+
+        def fake_start_generation(state, current, *, allow_exact_recovery=False):
+            self.assertTrue(allow_exact_recovery)
+            self.assertEqual(current["id"], original_id)
+            current["task_id"] = "task-exact"
+            current["artifact_id"] = "task-exact"
+            current["status"] = "generating"
+
+        with mock.patch.dict(os.environ, {
+            "TARGET_ITEM_ID": original_id,
+            "TARGET_SLUG": source["slug"],
+            "TARGET_CONTENT_SHA256": source["content_sha256"],
+            "OPERATION": "recovery",
+            "KESHER_RECOVERY_MODE": "true",
+        }, clear=False), mock.patch.object(pipeline, "auth_preflight"), mock.patch.object(
+            pipeline, "add_source", side_effect=fake_add_source
+        ) as add_source, mock.patch.object(
+            pipeline, "start_generation", side_effect=fake_start_generation
+        ) as start_generation, mock.patch.object(
+            pipeline, "wait_for_generation", return_value=False
+        ):
+            self.assertEqual(pipeline.run_generation(0, None, slug=source["slug"], item_id=original_id), 0)
+
+        add_source.assert_called_once()
+        start_generation.assert_called_once()
+        saved = pipeline.load_state()["items"]
+        self.assertEqual(len(saved), 1)
+        self.assertEqual(saved[0]["id"], original_id)
+        self.assertEqual(saved[0]["source"]["content_sha256"], source["content_sha256"])
+
+    def test_exact_recovery_refuses_source_selected_with_existing_provider_identifier(self) -> None:
+        row = hebrew_post("shared-laughter-couples-intimacy", "2026-10-30")
+        self.write_posts([row])
+        source = pipeline.source_metadata(row)
+        item = pipeline.new_item(source)
+        item.update({
+            "status": "source_selected",
+            "source_id": None,
+            "task_id": "already-started",
+            "artifact_id": "already-started",
+        })
+        pipeline.save_state({"version": 1, "items": [item], "updated_at": pipeline.utc_now()})
+
+        with mock.patch.dict(os.environ, {
+            "TARGET_ITEM_ID": item["id"],
+            "TARGET_SLUG": source["slug"],
+            "TARGET_CONTENT_SHA256": source["content_sha256"],
+            "OPERATION": "recovery",
+            "KESHER_RECOVERY_MODE": "true",
+        }, clear=False), mock.patch.object(pipeline, "auth_preflight"), mock.patch.object(
+            pipeline, "run_notebooklm"
+        ) as provider_call:
+            with self.assertRaisesRegex(pipeline.PipelineError, "provider identifiers already exist"):
+                pipeline.run_generation(0, None, slug=source["slug"], item_id=item["id"])
+
+        provider_call.assert_not_called()
+        saved = pipeline.load_state()["items"]
+        self.assertEqual(len(saved), 1)
+        self.assertEqual(saved[0]["id"], item["id"])
 
     def test_active_item_concurrency_prevention(self) -> None:
         source = pipeline.source_metadata(hebrew_post())
@@ -328,6 +452,22 @@ class PipelineTestCase(unittest.TestCase):
             with self.assertRaisesRegex(pipeline.PipelineError, "More than one active video exists"):
                 pipeline.run_generation(0, None)
 
+    def test_exact_revision_ignores_known_stale_item_without_rebinding_it(self) -> None:
+        source = pipeline.source_metadata(hebrew_post())
+        previous = pipeline.new_item(source)
+        previous["source"] = dict(previous["source"], content_sha256="a" * 64)
+        previous["status"] = "generating"
+        state = {"version": 1, "items": [previous]}
+
+        with mock.patch.dict(os.environ, {
+            "TARGET_CONTENT_SHA256": source["content_sha256"],
+            "TARGET_ITEM_ID": "",
+        }):
+            self.assertIsNone(pipeline.active_item(state, slug=source["slug"]))
+            with self.assertRaisesRegex(pipeline.PipelineError, "EXACT_MEDIA_IDENTITY_MISMATCH"):
+                pipeline.active_item(state, slug=source["slug"], item_id=previous["id"])
+            self.assertEqual(previous["source"]["content_sha256"], "a" * 64)
+
     def test_pending_poll_never_starts_a_second_generation(self) -> None:
         item = {"id": "one", "task_id": "task-one", "status": "generating"}
         state = {"version": 1, "items": [item], "updated_at": pipeline.utc_now()}
@@ -349,6 +489,7 @@ class PipelineTestCase(unittest.TestCase):
         self.assertEqual(run.call_count, 2)
         self.assertEqual(item["last_provider_status"], "completed")
 
+    @mock.patch.dict(os.environ, {"KESHER_MEDIA_RENDERER": "remotion"})
     def test_technical_validation_rejects_wrong_duration_or_aspect(self) -> None:
         source = pipeline.source_metadata(hebrew_post())
         item = pipeline.new_item(source)
@@ -379,6 +520,7 @@ class PipelineTestCase(unittest.TestCase):
         self.assertIn("90–180", saved["review_notes"]["technical"])
         self.assertTrue((self.state_dir / saved["manifest_path"]).is_file())
 
+    @mock.patch.dict(os.environ, {"KESHER_MEDIA_RENDERER": "remotion"})
     def test_technical_validation_accepts_signature_overlay_inside_source_duration(self) -> None:
         source = pipeline.source_metadata(hebrew_post())
         item = pipeline.new_item(source)
@@ -1203,7 +1345,7 @@ class PipelineTestCase(unittest.TestCase):
         self.assertEqual(blocked["status"], "rejected")
         self.assertNotIn("youtube_url", blocked)
 
-    def test_jules_valid_approved_review_preserves_review_and_upload_eligible(self) -> None:
+    def test_advisory_review_alone_cannot_authorize_upload(self) -> None:
         _, item = self.make_pending_item()
         args = SimpleNamespace(
             review_item=item["id"],
@@ -1227,10 +1369,13 @@ class PipelineTestCase(unittest.TestCase):
         ), mock.patch.object(
             pipeline, "verify_public_upload", return_value={"privacy_status": "public", "processing_status": "succeeded"}
         ):
-            self.assertEqual(pipeline.upload_only(item_id=item["id"]), 0)
+            with self.assertRaisesRegex(pipeline.PipelineError, "FEMALE_NARRATION_QA_PENDING"):
+                pipeline.upload_only(item_id=item["id"])
+            pipeline.start_resumable_upload.assert_not_called()
+            pipeline.upload_bytes.assert_not_called()
 
         uploaded = pipeline.load_state()["items"][0]
-        self.assertTrue(uploaded["uploaded"])
+        self.assertFalse(uploaded["uploaded"])
 
     def test_technical_verification_failure_fatal_and_blocks_upload(self) -> None:
         state, item = self.make_pending_item()
@@ -1589,9 +1734,11 @@ class YoutubeMetadataRecoveryTest(unittest.TestCase):
                  pipeline.PipelineError("PUBLIC_METADATA_INVALID: remote tags differ from source-derived tags"),
                  {"channel_id": pipeline.YOUTUBE_CHANNEL_ID, "privacy_status": "public", "processing_status": "succeeded"},
              ]), \
-             mock.patch.object(pipeline, "repair_persisted_youtube_metadata", mock_repair):
+             mock.patch.object(pipeline, "repair_persisted_youtube_metadata", mock_repair), \
+             mock.patch.object(pipeline, "require_verified_female_narration") as narration_gate:
             res = pipeline.upload_only(item_id=item["id"], state=state)
 
+        narration_gate.assert_called_once_with(item, video_file)
         self.assertEqual(res, 0)
         self.assertEqual(item["youtube_id"], "new-yt-id")
         self.assertTrue(item["uploaded"])
@@ -1701,6 +1848,29 @@ class YoutubeMetadataRecoveryTest(unittest.TestCase):
         self.assertEqual(res, 0)
         self.assertTrue(item["uploaded"])
         self.assertEqual(item["status"], "uploaded")
+
+    def test_prune_notebooklm_sources_deletes_excess_sources(self) -> None:
+        sources = [{"id": f"src-{i}", "title": f"Title {i}"} for i in range(50)]
+        deleted = []
+        def fake_run(args, timeout=120):
+            if args[0] == "source" and args[1] == "list":
+                return {"sources": sources, "count": 50}
+            if args[0] == "source" and args[1] == "delete":
+                deleted.append(args[2])
+                return {"status": "ok"}
+            return {}
+
+        with mock.patch.object(pipeline, "run_notebooklm", side_effect=fake_run):
+            pipeline.prune_notebooklm_sources("test-nb", keep_count=35)
+
+        self.assertEqual(len(deleted), 15)
+        self.assertEqual(deleted, [f"src-{i}" for i in range(15)])
+
+    def test_prune_notebooklm_sources_no_action_when_within_limit(self) -> None:
+        sources = [{"id": f"src-{i}", "title": f"Title {i}"} for i in range(10)]
+        with mock.patch.object(pipeline, "run_notebooklm", return_value={"sources": sources, "count": 10}) as run_mock:
+            pipeline.prune_notebooklm_sources("test-nb", keep_count=35)
+        self.assertEqual(run_mock.call_count, 1)
 
 
 if __name__ == "__main__":

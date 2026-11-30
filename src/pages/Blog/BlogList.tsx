@@ -4,7 +4,9 @@ import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import { SITE_CONFIG } from '../../constants/siteConfig';
 import posts from '../../data/postSummaries.json';
+import { getFinancialArchiveSlot, getEditorialArchiveSortDate } from '../../data/financialGuidanceArchive';
 import { getImageDimensions } from '../../data/imageDimensions';
+import { spreadParentingCoordinationBatch } from '../../utils/spreadParentingCoordinationBatch';
 import styles from './BlogList.module.css';
 
 const normalizeCategory = (category: string) => category === 'הנחיית הורים' ? 'הדרכת הורים' : category;
@@ -92,16 +94,26 @@ const BlogList: React.FC = () => {
   const filteredPosts = useMemo(() => {
     const trimmedQuery = searchQuery.trim().toLowerCase();
 
-    if (trimmedQuery === '') {
-      return categoryFilteredPosts;
-    }
+    const matchingPosts = trimmedQuery === ''
+      ? categoryFilteredPosts
+      : categoryFilteredPosts.filter(post =>
+          post.title.toLowerCase().includes(trimmedQuery) ||
+          post.excerpt.toLowerCase().includes(trimmedQuery) ||
+          (('subcategory' in post && post.subcategory) ? post.subcategory.toLowerCase().includes(trimmedQuery) : false)
+        );
 
-    return categoryFilteredPosts.filter(post =>
-      post.title.toLowerCase().includes(trimmedQuery) ||
-      post.excerpt.toLowerCase().includes(trimmedQuery) ||
-      (('subcategory' in post && post.subcategory) ? post.subcategory.toLowerCase().includes(trimmedQuery) : false)
+    // Editorial archive order only; original publication dates remain untouched.
+    return [...matchingPosts].sort((a, b) =>
+      getEditorialArchiveSortDate(b.id, b.date).localeCompare(getEditorialArchiveSortDate(a.id, a.date))
+      || b.date.localeCompare(a.date)
     );
   }, [categoryFilteredPosts, searchQuery]);
+
+  const isUnfilteredOverview = selectedCategory === 'הכל' && searchQuery.trim() === '';
+  const displayedPosts = useMemo(
+    () => isUnfilteredOverview ? spreadParentingCoordinationBatch(filteredPosts) : filteredPosts,
+    [filteredPosts, isUnfilteredOverview],
+  );
 
   return (
     <div className={styles.page}>
@@ -149,6 +161,8 @@ const BlogList: React.FC = () => {
         </div>
 
         {/* Filter Categories */}
+        <p><Link to="/blog/category/parenting-coordination">מדריכים בנושא תיאום הורי והורות לאחר פרידה</Link></p>
+        <p><Link to="/blog/category/family-finances">מדריכים על כסף וזוגיות, ניהול תקציב וחינוך פיננסי במשפחה</Link></p>
         <div className={styles.filterSection}>
           <div className={styles.categoriesContainer} role="tablist" aria-label="סינון לפי נושא">
             {CATEGORIES.map((category) => (
@@ -190,6 +204,9 @@ const BlogList: React.FC = () => {
               ? `מציג את כל ${posts.length} המאמרים`
               : `נמצאו ${filteredPosts.length} מאמרים`}
           </span>
+          {isUnfilteredOverview && (
+            <span className={styles.topicMixNote}>תצוגה מגוונת לפי נושאים. תאריכי הפרסום המקוריים נשמרים.</span>
+          )}
           {(selectedCategory !== 'הכל' || searchQuery) && (
             <button
               type="button"
@@ -204,9 +221,16 @@ const BlogList: React.FC = () => {
           )}
         </div>
 
-        {filteredPosts.length > 0 ? (
+        {filteredPosts.some(post => getFinancialArchiveSlot(post.id)) && (
+          <p className={styles.archiveExplanation}>
+            במאמרי כלכלת המשפחה, ״מיקום בארכיון״ מציין סדר עריכתי בלבד — לא את מועד הפרסום.
+            תאריך ״פורסם״ הוא מועד הפרסום האמיתי.
+          </p>
+        )}
+
+        {displayedPosts.length > 0 ? (
           <div className={styles.grid}>
-            {filteredPosts.map((post) => (
+            {displayedPosts.map((post) => (
               <article key={post.id} className={styles.card}>
                 {post.image && (
                   <Link to={`/blog/${post.id}`} className={styles.imageLink} aria-label={post.title}>
@@ -229,12 +253,24 @@ const BlogList: React.FC = () => {
                 <div className={styles.content}>
                   <div className={styles.meta}>
                     <time dateTime={post.date}>
+                      {getFinancialArchiveSlot(post.id) ? 'פורסם: ' : ''}
                       {new Date(post.date).toLocaleDateString('he-IL', {
+                        timeZone: 'UTC',
                         year: 'numeric',
                         month: 'long',
                         day: 'numeric',
                       })}
                     </time>
+                    {getFinancialArchiveSlot(post.id) && (
+                      <span className={styles.archiveSlot} data-editorial-archive-slot={getFinancialArchiveSlot(post.id)}>
+                        מיקום בארכיון: {new Date(getFinancialArchiveSlot(post.id)!).toLocaleDateString('he-IL', {
+                          timeZone: 'UTC',
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        })}
+                      </span>
+                    )}
                   </div>
 
                   <h2 className={styles.cardTitle}>

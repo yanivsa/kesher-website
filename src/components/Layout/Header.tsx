@@ -1,11 +1,14 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { FiMenu, FiSearch, FiX } from 'react-icons/fi';
 import { SITE_CONFIG } from '../../constants/siteConfig';
+import { isParentingCoordinationPath, PARENTING_COORDINATION_CONTACT_URL } from '../../lib/parentingCoordination';
 import GlobalSearch from '../GlobalSearch/GlobalSearch';
 import styles from './Header.module.css';
 
 const Header: React.FC = () => {
+  const { pathname, search } = useLocation();
+  const coordinationInquiry = isParentingCoordinationPath(pathname, search);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -142,10 +145,12 @@ const Header: React.FC = () => {
               <button type="button" className={styles.navLink}>שירותים</button>
               <div className={styles.dropdownContent}>
                 <Link to="/services/couples" onClick={closeMenu}>ייעוץ זוגי</Link>
+                <Link to="/services/family-financial-guidance" onClick={closeMenu}>ליווי כלכלי לזוגות ומשפחות</Link>
                 <Link to="/couples-counseling-ashdod" onClick={closeMenu}>ייעוץ זוגי באשדוד</Link>
                 <Link to="/services/parenting" onClick={closeMenu}>הדרכת הורים</Link>
                 <Link to="/parenting-guidance-ashdod" onClick={closeMenu}>הדרכת הורים באשדוד</Link>
                 <Link to="/services/mediation" onClick={closeMenu}>גישור</Link>
+                <Link to="/services/parenting-coordination" onClick={closeMenu}>תיאום הורי</Link>
                 <Link to="/couples-mediation-ashdod" onClick={closeMenu}>גישור זוגי באשדוד</Link>
                 <Link to="/services/premarital-first-year" onClick={closeMenu}>הכנה לנישואים והשנה הראשונה</Link>
                 <Link to="/services/couples-aliyah-relocation" onClick={closeMenu}>זוגיות בעלייה וברילוקיישן</Link>
@@ -165,7 +170,7 @@ const Header: React.FC = () => {
             <Link to="/lectures" onClick={closeMenu}>הרצאות וסדנאות</Link>
             <Link to="/blog" onClick={closeMenu}>בלוג</Link>
             <Link to="/faq" onClick={closeMenu}>שאלות נפוצות</Link>
-            <Link to={SITE_CONFIG.links.appointment} className={styles.cta} onClick={closeMenu}>לתיאום פגישה</Link>
+            <Link to={coordinationInquiry ? PARENTING_COORDINATION_CONTACT_URL : SITE_CONFIG.links.appointment} className={styles.cta} onClick={closeMenu}>{coordinationInquiry ? "לבירור התאמה" : "לתיאום פגישה"}</Link>
           </nav>
         </div>
       </header>

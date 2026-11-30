@@ -520,6 +520,53 @@ class ArticleQualityStabilizationTests(unittest.TestCase):
         self.assertIn("Do not\n   submit the article PR until at least one current observed query signal", text)
 
 
+    def test_pr_content_preflight_enforces_full_canary_quality_contract_before_image_ci(self):
+        base_article = {
+            "id": "existing-article",
+            "slug": "existing-article",
+            "title": "מאמר קיים",
+            "date": "2026-10-24",
+            "content": "<p>תוכן קיים.</p>",
+        }
+        candidate = {
+            "id": "transition-to-municipal-kindergarten",
+            "slug": "transition-to-municipal-kindergarten",
+            "title": "מעבר לגן עירייה",
+            "date": "2026-10-25",
+            "category": "הדרכת הורים",
+            "excerpt": "הכנה מעשית למעבר לגן עירייה.",
+            "content": (
+                "<h3>הכנה</h3><p>" + ("מילה " * 145) + "</p>"
+                "<h3>שגרה</h3><p>" + ("מילה " * 145) + "</p>"
+                "<h3>פרידה</h3><p>" + ("מילה " * 145) + "</p>"
+                "<h3>צוות</h3><p>" + ("מילה " * 145) + "</p>"
+                "<h3>התחלה</h3><p>" + ("מילה " * 145) + "</p>"
+                '<p><a href="/services/parenting">הדרכת הורים</a></p>'
+            ),
+            "serviceUrl": "/services/parenting",
+            "controllerManaged": True,
+            "evidence": [],
+        }
+
+        class FakeGitHub:
+            def contents_json(self, path, ref="main"):
+                self.assertEqual(path, "src/data/posts.json")
+                return [base_article, candidate] if ref == "head-sha" else [base_article]
+
+            def assertEqual(self, left, right):
+                if left != right:
+                    raise AssertionError(f"{left!r} != {right!r}")
+
+        controller = object.__new__(stabilized.StabilizedRuntimeV5Controller)
+        controller.github = FakeGitHub()
+        pr = {"head": {"sha": "head-sha"}, "base": {"sha": "base-sha"}}
+
+        errors = controller._pr_content_structure_errors(pr)
+
+        self.assertTrue(any("evidence_missing" in error for error in errors), errors)
+        self.assertTrue(any("internal_blog_links" in error for error in errors), errors)
+
+
 class ParentingCanaryQualityContractTests(unittest.TestCase):
     def _managed_article(self, **overrides):
         article = {
@@ -546,6 +593,16 @@ class ParentingCanaryQualityContractTests(unittest.TestCase):
     def test_canary_requires_evidence(self):
         errors = article_claim_quality.validate_posts([self._managed_article(evidence=[])])
         self.assertTrue(any("evidence_missing" in error for error in errors), errors)
+
+    def test_canary_rejects_unverifiable_evidence_reference(self):
+        for url in (None, "", "APA review", "/guidance", "javascript:alert(1)", "https://"):
+            with self.subTest(url=url):
+                article = self._managed_article(evidence=[{"title": "Guidance", "source": "APA", "url": url}])
+                errors = article_claim_quality.validate_posts([article])
+                self.assertTrue(any("evidence_url_invalid" in error for error in errors), errors)
+
+    def test_canary_accepts_linked_evidence(self):
+        self.assertEqual(article_claim_quality.validate_posts([self._managed_article()]), [])
 
     def test_canary_requires_three_internal_blog_links(self):
         article = self._managed_article(content='<p><a href="/blog/potty-training-regression">רגרסיה</a></p><p><a href="/services/parenting">הדרכת הורים</a></p>')

@@ -128,7 +128,7 @@ def start_generation(state: dict[str, Any], item: dict[str, Any]) -> None:
     def create_generation():
         payload = core.run_notebooklm(
             [
-                "generate", "video", "--prompt-file", str(prompt_path), "--notebook", core.NOTEBOOK_ID,
+                "generate", "video", "--prompt-file", str(prompt_path), "--notebook", item.get("notebook_id") or core.NOTEBOOK_ID,
                 "--source", item["source_id"], "--format", provider_format, "--language", "he", "--no-wait",
             ],
             timeout=180,
@@ -138,7 +138,7 @@ def start_generation(state: dict[str, Any], item: dict[str, Any]) -> None:
             raise core.PipelineError("NotebookLM native Short generation returned no task ID")
         return {"task_id": task_id, "artifact_id": task_id}
 
-    request = {"notebook_id": core.NOTEBOOK_ID, "source_id": item["source_id"], "format": provider_format,
+    request = {"notebook_id": item.get("notebook_id") or core.NOTEBOOK_ID, "source_id": item["source_id"], "format": provider_format,
                "language": "he", "prompt_sha256": core.sha256_text(prompt), "prompt": prompt}
     receipt = state.external('provider_generation', request, create_generation) if isinstance(state, CanonicalMediaState) else create_generation()
     task_id = receipt["task_id"]
@@ -191,14 +191,26 @@ def short_technical_failures(
     width = int(media.get("width") or 0)
     height = int(media.get("height") or 0)
     ratio = (width / height) if height else 0
-    if width != SHORT_WIDTH or height != SHORT_HEIGHT or not 0.55 <= ratio <= 0.58:
+    from scripts.kesher_runtime.native_media import native_short_dimensions_valid
+    is_native = item is not None and item.get("visual_pipeline") == delivery_guard.CANONICAL_NATIVE_SHORT_PIPELINE
+    dimension_ok = ((width == SHORT_WIDTH and height == SHORT_HEIGHT)
+                    or (is_native and native_short_dimensions_valid(width, height)))
+    if not dimension_ok or not 0.55 <= ratio <= 0.58:
         failures.append(
-            f"יחס התמונה {width}x{height} אינו Short אנכי 1080x1920"
+            f"יחס התמונה {width}x{height} אינו Short אנכי 9:16 (720x1280 או 1080x1920)"
         )
     if video_path and video_path.exists():
         female_ok, pitch_hz, pitch_msg = core.validate_female_voice(video_path, item)
-        if not female_ok:
+        if item is not None:
+            item["narration_screening"] = {"passed": female_ok, "pitch_hz": pitch_hz, "message": pitch_msg}
+            item["narration_qa_status"] = "QA_PENDING"
+        if not female_ok and pitch_hz is not None:
+            if item is not None:
+                item['failure_signature'] = 'wrong_narrator_gender'
+                item['failure_fingerprint'] = core.voice_failure_fingerprint(item)
             failures.append(pitch_msg)
+        # An inconclusive pitch estimate is held at the exact audio review gate,
+        # not converted into a new provider task.
 
     if item is not None:
         if item.get("source_mode") == "overview-segment":
@@ -409,7 +421,15 @@ def validate_and_manifest(
     item: dict[str, Any],
     raw_path: Path,
 ) -> None:
-    final_path = render_remotion_video(raw_path, item)
+    from scripts.kesher_runtime.native_media import native_render_requested, render_native_provider
+    if native_render_requested():
+        signature_name = prepare_signature_asset()
+        final_path = render_native_provider(
+            core, raw_path, item, kind="short",
+            signature_path=core.STATE_DIR / signature_name,
+        )
+    else:
+        final_path = render_remotion_video(raw_path, item)
     media = core.ffprobe(final_path)
     sheet = core.create_contact_sheet(final_path, item, media["duration"])
     item["final_mp4"] = final_path.name
@@ -440,14 +460,12 @@ def validate_and_manifest(
         core.require_hebrew(metadata["description"], "YouTube description", allow_url=True)
         for tag in metadata["tags"]:
             core.require_hebrew(tag, "YouTube tag")
-        description_lines = [line.strip() for line in metadata["description"].splitlines() if line.strip()]
         canonical_url = str((item.get("source") or {}).get("canonical_url") or "").strip()
-        if not canonical_url or canonical_url not in description_lines:
-            raise core.PipelineError("YouTube description is missing the exact article URL")
-        if core.SITE_URL not in description_lines:
-            raise core.PipelineError("YouTube description is missing the standalone Kesher site URL")
-        if core.APPOINTMENT_URL not in description_lines:
-            raise core.PipelineError("YouTube description is missing the appointment URL")
+        core.validate_youtube_description_links(
+            metadata["description"],
+            canonical_url,
+            str((item.get("source") or {}).get("category") or ""),
+        )
     except (KeyError, core.PipelineError) as exc:
         metadata_failure = f"המטא־דאטה אינו עומד בשער העברית והמקור: {exc}"
         technical_failures.append(metadata_failure)
@@ -501,15 +519,24 @@ def validate_and_manifest(
         "visual_review_path": item["visual_review_path"],
         "visual_review_sha256": item["visual_review_sha256"],
     }
-    manifest["enhancement"] = build_enhancement_manifest(
-        source_path=raw_path,
-        final_path=final_path,
-        edit_plan_path=core.STATE_DIR / item["motion_plan_path"],
-        enhancement_status=item["enhancement_status"],
-        assets_used=item.get("enhancement_assets_used") or [],
-        assets_dropped=item.get("enhancement_assets_dropped") or [],
-        fallback_reason=item.get("enhancement_fallback_reason"),
-    )
+    if item.get("visual_pipeline") == VISUAL_PIPELINE:
+        manifest["enhancement"] = build_enhancement_manifest(
+            source_path=raw_path,
+            final_path=final_path,
+            edit_plan_path=core.STATE_DIR / item["motion_plan_path"],
+            enhancement_status=item["enhancement_status"],
+            assets_used=item.get("enhancement_assets_used") or [],
+            assets_dropped=item.get("enhancement_assets_dropped") or [],
+            fallback_reason=item.get("enhancement_fallback_reason"),
+        )
+    else:
+        manifest["enhancement"] = {
+            "mode": "native_source_signature_only",
+            "provider_raw_sha256": item["raw_sha256"],
+            "final_sha256": item["final_sha256"],
+            "assets_used": [],
+            "assets_dropped": [],
+        }
 
     if technical_failures:
         item["technical_verified"] = False

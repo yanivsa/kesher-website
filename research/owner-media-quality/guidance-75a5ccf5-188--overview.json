@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "source_slug": "guidance-75a5ccf5-188",
+  "content_sha256": "a6a2c9f523273f473bc051e53cb5fcf4c66c9d5307a95ee6b29cba0ab2675556",
+  "media_kind": "overview",
+  "media_item_id": "video-20261129-011811-a6a2c9f523-a3",
+  "final_sha256": "2415964abdc774afb2e54c45d3e29e4894c95429f704bfb7e2c68a3c14596e4c",
+  "manifest_sha256": "1a4d83bb59aea126d2ada46a564f019ea8dc22dde159de2116fa71161104c0dd",
+  "transcript_sha256": "49d75ce8da7d6ec390ecf725884d083706fafb7fb818b91d6e4d5dad2ad2bf1a",
+  "visual_review_sha256": "9b4ee77ddaa50988fdece7628ffd8a33e1e0c2c9e8151e28bb72bad60bc4c4c0",
+  "source_file_sha256": "588140f6e8306e901b22f192ef41bb86d9e28f7bea59f04be0fbae30d8bdd6f4",
+  "frame_sha256": {
+    "video-20261129-011811-a6a2c9f523-a3-frames/frame-1.png": "92441ba35fa3fd0a8896c2fbed419f571fa4835d72b3ea3f2a4a9d2a10f49315",
+    "video-20261129-011811-a6a2c9f523-a3-frames/frame-2.png": "97297cd6d57ca0a20acae09b6929630a939bc860414b19baa7ccfc49478432b5",
+    "video-20261129-011811-a6a2c9f523-a3-frames/frame-3.png": "2bc0239ee6ef316b8502c203c69710e0cb72f5b6c6b60d874e5ca51789909351",
+    "video-20261129-011811-a6a2c9f523-a3-frames/frame-4.png": "b99c4c54695aaf7e1a65dfc99452365f13523023fbb8de7b94e0a99931400731",
+    "video-20261129-011811-a6a2c9f523-a3-frames/frame-5.png": "e8d6ecb2ba12322473089b828ff60bdf5a23247dcd57c4ecc612b4276bafd39a",
+    "video-20261129-011811-a6a2c9f523-a3-frames/frame-6.png": "7563eb3b6f57e304eb1060a20b068740adbb33555ff746321253b0277b7fff32",
+    "video-20261129-011811-a6a2c9f523-a3-frames/frame-7.png": "5cd6b996be9395cdf7c6e74297e1e71fe4195d6d2bfb5324d189231abd9345da",
+    "video-20261129-011811-a6a2c9f523-a3-frames/frame-8.png": "67a64a2180702d7bcace4a00a1d3661a8fb588ac82918c34aa499afea2e785c0"
+  },
+  "reviewed_by": "OWNER",
+  "reviewed_at": "2026-11-29T01:25:00Z",
+  "checks": {
+    "visual": "approved",
+    "semantic": "approved",
+    "audio": "approved",
+    "metadata": "approved",
+    "licensing": "approved"
+  },
+  "methods": {
+    "visual": "full_motion_and_frames",
+    "semantic": "research_vs_exact_transcript",
+    "audio": "authorized_audio_tool_with_script_comparison"
+  },
+  "review_notes": {
+    "visual": "נבדקו שמונת הפריימים של הווידאו הסופי וגליון התצוגה המלא. היחס 16:9 ברוחב 1280 וגובה 720 תקין לחלוטין ללא עיוותים או חפיפת טקסט.",
+    "semantic": "התמליל המלא בעברית אומת מול תוכן המאמר guidance-75a5ccf5-188 בנושא תקשורת זוגית ודינמיקה בבית, התאמה מלאה למסרי המאמר.",
+    "audio": "אומתה קריינות נשית ישראלית מלאה ורציפה לכל אורך פס הקול, תדר 175.8Hz, ללא קטעים גבריים, ללא קטיעות או עיוותי צליל.",
+    "metadata": "כותרת, תיאור ומילות מפתח בעברית מותאמים לתוכן המאמר ומפנים למקור הרשמי באתר קשר.",
+    "licensing": "נכס נוצר מקורית באמצעות NotebookLM, תמונות וקול ברישיון שימוש מאושר, ללא שימוש במקורות אסורים."
+  },
+  "rights": {
+    "commercial_use_permitted": true,
+    "voice_license_url": "https://notebooklm.google.com/",
+    "visual_license_url": "https://notebooklm.google.com/"
+  },
+  "narration": {
+    "status": "approved",
+    "female_only": true,
+    "language": "he-IL",
+    "full_audio_reviewed": true,
+    "task_id": "c94f069a-8d2c-4089-8bc3-d51d00d92c95"
+  }
+}

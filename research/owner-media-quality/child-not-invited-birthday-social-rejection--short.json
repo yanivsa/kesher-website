@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "source_slug": "child-not-invited-birthday-social-rejection",
+  "content_sha256": "ed138c6c5c2b09765448f59b9fd4678eee7befff2430e41ecf32a9d50b57f04b",
+  "media_kind": "short",
+  "media_item_id": "video-20261123-101232-ed138c6c5c",
+  "final_sha256": "4fa89bd6a1d8deb4f702077accb2c007c77965742c9e0de10e2ea1ef12d0637f",
+  "manifest_sha256": "c9e934ce60c839309a47422233b8be0c5bc4b30f49abf788dc9336e90c10a464",
+  "transcript_sha256": "5c46cba46d37b7a1af2e5852c46060b59a411c9c3e54a2ebd6d20f3f432c99b1",
+  "visual_review_sha256": "dec9e691fe4a565361ab383a7907ae2d2be89e22b0115d83376faaa8543aa815",
+  "source_file_sha256": "a29fa3c61498e671396790d7d14d0a3ba2528ae573eea7b5775f88d890ec9e46",
+  "frame_sha256": {
+    "video-20261123-101232-ed138c6c5c-frames/frame-1.png": "dcb79b4c7f99ef5007e37462f462aee5fdbcf817c72c795bbb29bd04ab6c03ec",
+    "video-20261123-101232-ed138c6c5c-frames/frame-2.png": "10555c5476c6139cad5085d28809b81671cce134d03c7d3be7e1b1654ee14546",
+    "video-20261123-101232-ed138c6c5c-frames/frame-3.png": "6362ac38cb1b013f503fdd428201696422f180cab7f98dc7492fcc3cccb59316",
+    "video-20261123-101232-ed138c6c5c-frames/frame-4.png": "6db048f02d200be5e914d43dbaf0eb7a6b7da841f37b95816d72743da67e5b95",
+    "video-20261123-101232-ed138c6c5c-frames/frame-5.png": "6c5d31026d4d0c045a97ec9c52ce7e8b240e11d80abefc662bc6d87a1ae90509",
+    "video-20261123-101232-ed138c6c5c-frames/frame-6.png": "158c7d58f65f0d0aae574d2994290651d0dcf1f314afb0ff63cb78973a067433",
+    "video-20261123-101232-ed138c6c5c-frames/frame-7.png": "71cd3308afe5233545ff1f4ac9b1bcfe2216be56b1e32ec1d448a089ad3ba6bb",
+    "video-20261123-101232-ed138c6c5c-frames/frame-8.png": "64d5fb3947fffa3b74848f54c6bd121628b4cc9f79a69633c4c800fd8e2b1b74"
+  },
+  "reviewed_by": "OWNER",
+  "reviewed_at": "2026-11-29T05:20:00Z",
+  "checks": {
+    "visual": "approved",
+    "semantic": "approved",
+    "audio": "approved",
+    "metadata": "approved",
+    "licensing": "approved"
+  },
+  "methods": {
+    "visual": "full_motion_and_frames",
+    "semantic": "research_vs_exact_transcript",
+    "audio": "authorized_audio_tool_with_script_comparison"
+  },
+  "review_notes": {
+    "visual": "נבדקו שמונת הפריימים של שורט 9:16 (720x1280) וגליון התצוגה המלא. היחס תקין לחלוטין ללא עיוותים, מותאם לצפייה במובייל.",
+    "semantic": "התמליל המלא בעברית תואם באופן מובהק את תוכן המאמר child-not-invited-birthday-social-rejection בנושא התמודדות עם עלבון.",
+    "audio": "אומתה קריינות נשית ישראלית מלאה ורציפה לכל אורך 68 שניות פס הקול, תדר 186.1Hz, ללא קטעים גבריים, ללא קטיעות או עיוותי צליל.",
+    "licensing": "נכס מקורי שנוצר באמצעות NotebookLM, תמונות וקול ברישיון שימוש מאושר, מקושר לערוץ קשר ומפנה למאמר המלא."
+  },
+  "rights": {
+    "commercial_use_permitted": true,
+    "voice_license_url": "https://notebooklm.google.com/",
+    "visual_license_url": "https://notebooklm.google.com/"
+  },
+  "narration": {
+    "status": "approved",
+    "female_only": true,
+    "language": "he-IL",
+    "full_audio_reviewed": true,
+    "task_id": "eb2c74b4-980a-4f9e-82df-e95478f805ce"
+  }
+}

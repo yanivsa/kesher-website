@@ -6,8 +6,10 @@ import hashlib
 import importlib.util
 import io
 import json
+import sys
 from pathlib import Path
 import unittest
+import urllib.error
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,15 +33,16 @@ class ArticlePrVerifyCheckOrderingTests(unittest.TestCase):
 
         content = "<p>תקשורת זוגית היא הבסיס החשוב ביותר לכל זוג בישראל. " + ("מילה " * 750) + "</p>" + ("<h3>כותרת משנה</h3>" * 5)
         self.post = {
-            "id": "couples-communication",
+            "id": "couples-communication-tools",
             "title": "תקשורת זוגית בישראל",
             "date": "2026-10-14",
             "category": "זוגיות",
             "excerpt": "תקציר ברור ומפורט העומד בכללי השער",
             "content": content,
-            "image": "/images/generated/blog/couples-communication.png",
+            "image": "/images/generated/blog/couples-communication-tools.png",
             "imageAlt": "זוג בשיחה פנים אל פנים המדגישה הקשבה ותקשורת באופן ברור",
             "primaryKeyword": "תקשורת זוגית",
+            "directAnswer": "אפשר להתחיל בהקשבה לשאלה אחת ובתגובה עניינית.",
         }
         post_sha = hashlib.sha256(
             json.dumps(self.post, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
@@ -54,21 +57,21 @@ Image Source URL: local://public/images/generated/blog/listening-in-relationship
 Image SHA-256: {self.image_sha}
 Image Dimensions: 1200x675
 Image Visual Match: זוג בשיחה פנים אל פנים המדגישה הקשבה ותקשורת באופן ברור
-Image Article ID: couples-communication
+Image Article ID: couples-communication-tools
 Image Article SHA-256: {post_sha}
 Image Evidence Head: {self.head_sha}"""
 
         self.pr = {
             "state": "open",
             "draft": False,
-            "title": "Publish Kesher article: couples-communication",
+            "title": "Publish Kesher article: couples-communication-tools",
             "body": self.body,
             "base": {"ref": "main", "sha": self.base_sha, "repo": {"full_name": "yanivsa/kesher-website"}},
             "head": {"sha": self.head_sha, "repo": {"full_name": "yanivsa/kesher-website"}},
         }
         self.files = [
             {"filename": "src/data/posts.json"},
-            {"filename": "public/images/generated/blog/couples-communication.png"},
+            {"filename": "public/images/generated/blog/couples-communication-tools.png"},
         ]
         self.base_posts: list[dict] = []
         self.head_posts: list[dict] = [self.post]
@@ -382,6 +385,94 @@ Image Evidence Head: {self.head_sha}"""
              patch.object(validator, "fetch_posts", side_effect=mock_fetch):
             with self.assertRaisesRegex(ValueError, "postsRecent.json fetch failure"):
                 validator.main()
+
+    def test_article_controller_image_loader_retries_transient_503(self) -> None:
+        controller_path = ROOT / ".github" / "scripts" / "article-pr-controller.py"
+        spec = importlib.util.spec_from_file_location("article_pr_controller_retry_test", controller_path)
+        assert spec and spec.loader
+        controller = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = controller
+        spec.loader.exec_module(controller)
+
+        transient = urllib.error.HTTPError(
+            "https://raw.githubusercontent.com/example/image.jpg",
+            503,
+            "between bytes timeout",
+            hdrs=None,
+            fp=io.BytesIO(b""),
+        )
+
+        class Response:
+            def __enter__(self):
+                return self
+            def __exit__(self, exc_type, exc, tb):
+                return False
+            def read(self):
+                return b"image-bytes"
+
+        with unittest.mock.patch.object(
+            controller.urllib.request,
+            "urlopen",
+            side_effect=[transient, Response()],
+        ) as urlopen, unittest.mock.patch.object(controller.time, "sleep"):
+            payload = controller.image_loader(
+                {"raw_url": "https://raw.githubusercontent.com/example/image.jpg"},
+                "token",
+            )
+
+        self.assertEqual(payload, b"image-bytes")
+        self.assertEqual(urlopen.call_count, 2)
+
+
+    def test_content_error_requests_repair_even_while_verify_is_in_progress(self) -> None:
+        controller_path = ROOT / ".github" / "scripts" / "article-pr-controller.py"
+        spec = importlib.util.spec_from_file_location("article_pr_controller_pending_verify_repair_test", controller_path)
+        assert spec and spec.loader
+        controller = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = controller
+        spec.loader.exec_module(controller)
+
+        pr = {
+            "number": 1244,
+            "state": "open",
+            "draft": False,
+            "head": {"sha": self.head_sha, "ref": "jules-article"},
+            "base": {"sha": self.base_sha},
+            "body": "https://jules.google.com/task/14848436556523580886",
+        }
+        files = [{"filename": "src/data/posts.json"}]
+        checks = {"check_runs": [{
+            "name": "verify",
+            "head_sha": self.head_sha,
+            "status": "in_progress",
+            "conclusion": None,
+            "id": 200,
+            "started_at": "2026-10-28T13:26:00Z",
+            "completed_at": None,
+        }]}
+        fake_validator = unittest.mock.MagicMock()
+        fake_validator.fetch_posts.side_effect = [[], []]
+        fake_validator.fetch_repo_json.return_value = []
+        fake_validator.evaluate.return_value = [
+            "internal_blog_link_missing: /blog/quiet-resignation",
+            "Fresh successful verify check is required on the current head",
+        ]
+
+        with unittest.mock.patch.object(controller, "request_json", side_effect=[pr, files]), \
+             unittest.mock.patch.object(controller, "is_article_scope", return_value=True), \
+             unittest.mock.patch.object(controller, "normalize_pr_body"), \
+             unittest.mock.patch.object(controller, "forbidden_paths", return_value=[]), \
+             unittest.mock.patch.object(controller, "clean_forbidden_files", return_value=False), \
+             unittest.mock.patch.object(controller, "fetch_checks", return_value=checks), \
+             unittest.mock.patch.object(controller, "load_validator", return_value=fake_validator), \
+             unittest.mock.patch.object(controller, "send_jules_repair", return_value=True) as repair, \
+             unittest.mock.patch.object(controller, "merge_and_deploy") as merge:
+            result = controller.process("yanivsa/kesher-website", 1244, "token", "jules-key")
+
+        self.assertEqual(result, 0)
+        repair.assert_called_once()
+        merge.assert_not_called()
+
 
 
 if __name__ == "__main__":

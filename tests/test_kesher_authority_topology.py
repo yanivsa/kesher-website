@@ -9,6 +9,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class AuthorityTopologyTests(unittest.TestCase):
+    def test_schema6_schedule_uses_the_existing_controller_and_authority_gate(self):
+        import yaml
+        path = ROOT / '.github/workflows/kesher-content-controller.yml'
+        workflow = yaml.safe_load(path.read_text())
+        tick = workflow['jobs']['canonical_tick']
+        gate = tick['if']
+        self.assertIn("github.event_name == 'schedule'", gate)
+        self.assertIn("vars.KESHER_SCHEMA6_SCHEDULE_ENABLED == 'true'", gate)
+        self.assertIn("vars.KESHER_CUTOVER_GATEWAY_URL != ''", gate)
+        self.assertIn("vars.KESHER_CUTOVER_GATEWAY_URL == ''", workflow['jobs']['control']['if'])
+        self.assertEqual(workflow['concurrency']['group'], 'kesher-content-controller')
+        self.assertEqual(tick['permissions']['id-token'], 'write')
+        self.assertIn('python -m scripts.kesher_runtime.controller_entry --mode live',
+                      [step.get('run') for step in tick['steps']])
+
     def test_oidc_permission_is_not_granted_to_arbitrary_reviewed_roles(self):
         from scripts.kesher_runtime.authority_topology import check_definitions
         for role in ('worker','controller','handover','diagnostic','separate_infrastructure'):
@@ -147,14 +162,14 @@ class AuthorityObservationTests(unittest.TestCase):
         path, known = next(iter(rules['registrations'].items()))
         return rules, {'id': known['id'], 'path': path, 'state': 'disabled_manually'}
 
-    def test_all_43_missing_yaml_identities_require_fresh_complete_drain(self):
+    def test_all_57_missing_yaml_identities_require_fresh_complete_drain(self):
         from scripts.kesher_runtime.authority_topology import classify_registered, policy
         rules = policy(ROOT)
         rows = [{'id': entry['id'], 'path': path, 'state': 'disabled_manually'}
                 for path, entry in rules['registrations'].items()]
-        self.assertEqual(len(rows), 43)
+        self.assertEqual(len(rows), 57)
         result = classify_registered(rows, rules, active_runs=[], runs_complete=True)
-        self.assertEqual(len(result), 43)
+        self.assertEqual(len(result), 57)
         self.assertTrue(all(row['classification'] == 'retired_missing_yaml' for row in result))
         self.assertTrue(all(row['role'] == 'retired' and not row['definition_present'] for row in result))
 
