@@ -1,0 +1,700 @@
+{
+  "review_only": true,
+  "main": "79696ce0f4c4ec43c703ae2cdfc748536005697f",
+  "long_state_artifact": 15297301177,
+  "short_state_artifact": 15238306760,
+  "fresh_authenticated_api_readback_supplied": false,
+  "publication_authorized": false,
+  "contract_complete": false,
+  "rows": [
+    {
+      "slug": "stress-crossover-after-work",
+      "content_sha256": "244213e59bf25c3c4b6b240adc3e6bdc88a590a15b02413b394929ad8e78ad7c",
+      "long_id": "dqMgXq1iYMQ",
+      "short_id": "2heXTs0K9vI",
+      "long_item_id": "video-20261108-231809-244213e59b",
+      "short_item_id": "video-20261109-073158-244213e59b",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "guidance-75a5ccf5-186",
+      "content_sha256": "4bdf4f2e9722979bcd7d63de2b728d4355c151d8c46ad77939af14a408a2a9a9",
+      "long_id": null,
+      "short_id": null,
+      "long_item_id": null,
+      "short_item_id": null,
+      "long_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "short_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "cognitive-household-labor-mental-load-couples",
+      "content_sha256": "f020913c2f2ff0a45283c7b07b7a25ef75c78634bc31b823a8740ff62923aa5c",
+      "long_id": null,
+      "short_id": null,
+      "long_item_id": "video-20261129-071400-f020913c2f",
+      "short_item_id": null,
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED",
+        "NOT_UPLOADED",
+        "NO_PUBLIC_ID",
+        "RECORDED_YOUTUBE_IDENTITY_HOLD"
+      ],
+      "short_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "sibling-rivalry-jealousy-newborn-cooperation",
+      "content_sha256": "43ada5b4347bd0201be7185f67dbd69cc90abfc2c7926d20f472d53b73c8d3eb",
+      "long_id": null,
+      "short_id": null,
+      "long_item_id": "video-20261123-220658-43ada5b434-a3",
+      "short_item_id": null,
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED",
+        "NOT_UPLOADED",
+        "NO_PUBLIC_ID",
+        "RECORDED_YOUTUBE_IDENTITY_HOLD"
+      ],
+      "short_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "relationship-memory-reconstruction",
+      "content_sha256": "eb4a3aaa9d541a8c2e98b370035ffa5bc7d69557b3db349bf6181a340ca8fa27",
+      "long_id": "VPUSEiBk2es",
+      "short_id": null,
+      "long_item_id": "video-20261106-122551-eb4a3aaa9d",
+      "short_item_id": "video-20261106-124315-eb4a3aaa9d",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED",
+        "NOT_UPLOADED",
+        "NO_PUBLIC_ID",
+        "RECORDED_YOUTUBE_IDENTITY_HOLD"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "parental-hostile-attributions",
+      "content_sha256": "50bd1213faea5ec1e9917e25bbda160188b2c5887b5093e8216e6ae609521663",
+      "long_id": "9yko_eVEzmI",
+      "short_id": "kemveSWrbDA",
+      "long_item_id": "video-20261105-145932-50bd1213fa",
+      "short_item_id": "video-20261105-151243-50bd1213fa",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "prepare-toddler-for-daycare",
+      "content_sha256": "09220525c37760599e27181a3680903a546b358f3ea1b69e706c70756ea27141",
+      "long_id": "yytmmH7rKnI",
+      "short_id": "9cDEQcofmfE",
+      "long_item_id": "video-20261105-130219-09220525c3-a2",
+      "short_item_id": "video-20261105-131653-09220525c3",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "child-does-not-want-kindergarten",
+      "content_sha256": "45359ff036c561742ec20c4b21967112641989734f92dd1ddb339e4ce14a3b49",
+      "long_id": "Nk8L-eaWFSA",
+      "short_id": "wb2Lw8PZoDE",
+      "long_item_id": "video-20261104-141901-45359ff036",
+      "short_item_id": "video-20261104-145534-45359ff036",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "baby-cries-at-daycare",
+      "content_sha256": "a5235343e96db545406e691c4d03c3796b2a61deab3a81875119999cf102667b",
+      "long_id": "5IpeOucSNgE",
+      "short_id": "HtFHfU3RvnE",
+      "long_item_id": "video-20261103-080543-a5235343e9",
+      "short_item_id": "video-20261103-084618-a5235343e9",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "we-language-relationships",
+      "content_sha256": "349c806f14d7acb42e5ccf64adc14a3872d161278898a9a7190324eacac8fdcf",
+      "long_id": "s28sesV4yks",
+      "short_id": "mwefSBhDJN4",
+      "long_item_id": "video-20261103-143235-349c806f14-a2",
+      "short_item_id": "video-20261103-150826-349c806f14",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "stool-withholding-potty-training",
+      "content_sha256": "b66776d3b085aa1994ef636734b8c9935c3ae83c65c9bfb84a2017ccac2b7734",
+      "long_id": "xZotdUtnJXw",
+      "short_id": "Yy15MJftfEY",
+      "long_item_id": "video-20261102-120920-b66776d3b0",
+      "short_item_id": "video-20261102-122309-b66776d3b0",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "couples-social-baseline-theory",
+      "content_sha256": "35b906afcdcee04a2d6a71a52647dd47e7edde654cecb4ee1bd298f9b3d08ab5",
+      "long_id": "u74a6XImxWw",
+      "short_id": "vnOyiBp3IBk",
+      "long_item_id": "video-20261103-002015-35b906afcd-a3",
+      "short_item_id": "video-20261103-003318-35b906afcd",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "good-news-response-relationship",
+      "content_sha256": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+      "long_id": "FI9DQb8YMdY",
+      "short_id": "6OD4XrRataA",
+      "long_item_id": "video-20261101-123658-0b2187efb1",
+      "short_item_id": "video-20261101-131454-0b2187efb1",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "gifted-children-asynchronous-development",
+      "content_sha256": "89f40658331d5f91ec8ed107477e694b3af2b3cc2c9cc9b4ee3be18156344a67",
+      "long_id": "hZnOr_12YDU",
+      "short_id": "bmofQnopjzw",
+      "long_item_id": "video-20261101-211603-89f4065833-a2",
+      "short_item_id": "video-20261101-215647-89f4065833",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "poop-only-in-diaper",
+      "content_sha256": "519994afd4c919ecfc61f4624de6144a7a27be09dda638c448fdbae0d91d3b1d",
+      "long_id": "XmdgyE0GnKY",
+      "short_id": "PP4nMAXAGvM",
+      "long_item_id": "video-20261101-081723-519994afd4-a2",
+      "short_item_id": "video-20261101-085517-519994afd4",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "first-grade-adjustment-difficulties",
+      "content_sha256": "9f216727f3edc6fe4e4644dfd0e9b986c85af20c348d58ec894ec882e9a69093",
+      "long_id": "jv3m3PC4RMw",
+      "short_id": "sXboa-21Wyo",
+      "long_item_id": "video-20261030-100202-9f216727f3",
+      "short_item_id": "video-20261030-104910-9f216727f3-a2",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "shared-laughter-couples-intimacy",
+      "content_sha256": "860a1ecbaaed80bad2c8d72bff64affe8fddbb2380af045707505259b4f26947",
+      "long_id": "IF3Y05qZWWI",
+      "short_id": "yZ6WfHlKB8Y",
+      "long_item_id": "video-20261030-130605-860a1ecbaa",
+      "short_item_id": "video-20261031-141202-860a1ecbaa",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "first-grade-adjustment",
+      "content_sha256": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e",
+      "long_id": "1DCFXnfx2NQ",
+      "short_id": "KomnBuCHiLk",
+      "long_item_id": "video-20261029-110045-e78209a3fe",
+      "short_item_id": "video-20261029-114041-e78209a3fe",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "toilet-fear-children",
+      "content_sha256": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb",
+      "long_id": "kVTVZKButig",
+      "short_id": "EzIILKiQj3Q",
+      "long_item_id": "video-20261029-210835-7326680648",
+      "short_item_id": "video-20261029-214500-7326680648",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "first-grade-maturity",
+      "content_sha256": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7",
+      "long_id": "9JQ_jdASSkM",
+      "short_id": "LBLs5606wc8",
+      "long_item_id": "video-20261029-082416-de086b0499-a3",
+      "short_item_id": "video-20261029-090048-de086b0499",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "kindergarten-adjustment-difficulties",
+      "content_sha256": "7292321e866ac4950243bf75a6c8fac028ea7f3119efbd468cec6f26eea2bb5a",
+      "long_id": "_j8COQIxEqU",
+      "short_id": "z2Z1xqWeGik",
+      "long_item_id": "video-20261027-150726-7292321e86-a2",
+      "short_item_id": "video-20261027-154855-7292321e86",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "municipal-kindergarten-adjustment",
+      "content_sha256": "d4ece4f847e979ca900a5c98f65bc5b4eecbe994f000d277a353753581f2d836",
+      "long_id": "FzAzvOP15Mo",
+      "short_id": "xkLKquTygoQ",
+      "long_item_id": "video-20261026-131504-d4ece4f847-a2",
+      "short_item_id": "video-20261026-133251-d4ece4f847",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "daycare-adjustment-difficulties",
+      "content_sha256": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8",
+      "long_id": "QbnceJ0QYw0",
+      "short_id": "brMKbQhv_hQ",
+      "long_item_id": "video-20261025-090029-4e09877ab3-a3",
+      "short_item_id": "video-20261025-093034-4e09877ab3",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "transition-to-municipal-kindergarten",
+      "content_sha256": "d171a906611f14d768eff5040334146bc3c220e109c3ee9a5f7b16b2f9214f9b",
+      "long_id": null,
+      "short_id": null,
+      "long_item_id": null,
+      "short_item_id": null,
+      "long_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "short_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "changing-kindergarten-midyear",
+      "content_sha256": "5b0d6c5e8ba2c7fb001d1b7944a4abca1dbe4d5b0248889466dca4225e393a1a",
+      "long_id": null,
+      "short_id": null,
+      "long_item_id": null,
+      "short_item_id": null,
+      "long_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "short_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "child-poops-in-pants",
+      "content_sha256": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce",
+      "long_id": "2moNskgB728",
+      "short_id": "A4-DzyBRJQ4",
+      "long_item_id": "video-20261024-225012-c8700c124e",
+      "short_item_id": "video-20261024-231842-c8700c124e",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "potty-training-constipation",
+      "content_sha256": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a",
+      "long_id": "7YU6BL9BZ98",
+      "short_id": "jdD0h_rGYkA",
+      "long_item_id": "video-20261023-031915-7ef7e10560",
+      "short_item_id": "video-20261023-034639-7ef7e10560",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "potty-training-age-4",
+      "content_sha256": "1771eb3dc2ed9aabf7c65211a233a6ef7e1605113bb664c140c38604f7bf51a6",
+      "long_id": "pgMZAkR6rDY",
+      "short_id": "KJXZj8vl6Ro",
+      "long_item_id": "video-20261021-161554-1771eb3dc2-a2",
+      "short_item_id": "video-20261021-171339-1771eb3dc2",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "pacifier-weaning",
+      "content_sha256": "ecf4f1b219ba5812e3415dc818f951ef91761b9ed926eaaefe56e68418dd2a5a",
+      "long_id": "MPjgzNBkp4M",
+      "short_id": "AuPHjN8hZSw",
+      "long_item_id": "video-20261019-014058-ecf4f1b219-a3",
+      "short_item_id": "video-20261019-042837-ecf4f1b219",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "potty-training-toddlers",
+      "content_sha256": "08f52aa15dd0291d98a1756fb93e8ce1281e541086cd3179441bd2c45d1ff210",
+      "long_id": "DJlIBnygorA",
+      "short_id": "chwf7Hf25nI",
+      "long_item_id": "video-20261019-070254-08f52aa15d-a2",
+      "short_item_id": "video-20261019-082033-08f52aa15d",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "toddler-bed-transition",
+      "content_sha256": "6aebd5cab87293be2b78cc848c4c9a8a4d3aab4ae5248f38e893183215451bab",
+      "long_id": "acr4P2AvQWQ",
+      "short_id": "2rXJNYGIqRA",
+      "long_item_id": "video-20261019-145912-6aebd5cab8-a3",
+      "short_item_id": "video-20261019-152740-6aebd5cab8",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "why-is-it-so-hard-to-find-a-relationship",
+      "content_sha256": "b7925c4cbed7751978db69267747ce960c0de5fc8ccf4716ae942e18d8cf4008",
+      "long_id": "lCGmwwMGJt8",
+      "short_id": "pS5COsG_z6s",
+      "long_item_id": "video-20261018-082526-b7925c4cbe-a2",
+      "short_item_id": "video-20261018-094315-b7925c4cbe",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "fear-of-ending-up-alone-late-singleness",
+      "content_sha256": "34994678e6b38002b9b07de186c345dc917405378a23c98c2e274c9831318c25",
+      "long_id": "PB3boenpvlY",
+      "short_id": "OL9IQyoeuFQ",
+      "long_item_id": "video-20261017-202441-34994678e6",
+      "short_item_id": "video-20261017-212624-34994678e6",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "why-cant-i-find-a-relationship",
+      "content_sha256": "655420ce9473b645cce707da146416b8ff149a2d4f419db59920e34e6ebee604",
+      "long_id": null,
+      "short_id": null,
+      "long_item_id": null,
+      "short_item_id": null,
+      "long_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "short_holds": [
+        "NO_EXACT_ITEM"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "returning-to-israel-relationship-struggles",
+      "content_sha256": "f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223",
+      "long_id": "JzKDQLWHHW8",
+      "short_id": "OVWw2wu0LOo",
+      "long_item_id": "video-20261015-141328-f1d702122f",
+      "short_item_id": "video-20261015-182530-f1d702122f",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "dating-apps-burnout-finding-a-partner",
+      "content_sha256": "8474a80ca2a28172e3e6936feaefe4e00d85dcff3973ba51b6c13675a2e38a8b",
+      "long_id": "ueFxnU4Yl18",
+      "short_id": "Hl6CArrj98I",
+      "long_item_id": "video-20261016-004908-8474a80ca2",
+      "short_item_id": "video-20261016-025930-8474a80ca2",
+      "long_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "adhd-morning-conflict-dopamine-myth",
+      "content_sha256": "c41b6ec41cfd17ad4031e94f6393afac19438b5bf1825be49e144982f37504d7",
+      "long_id": "5A2lyFJFJ58",
+      "short_id": "eCGn_z6hnzQ",
+      "long_item_id": "video-20260924-234129-c41b6ec41c",
+      "short_item_id": "video-20260924-234218-c41b6ec41c",
+      "long_holds": [
+        "EDITORIAL_QA_MEDIA_KIND_MISMATCH",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED",
+        "RECORDED_YOUTUBE_IDENTITY_HOLD",
+        "TECHNICAL_OR_SIGNATURE_HOLD"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED",
+        "RECORDED_YOUTUBE_IDENTITY_HOLD"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    },
+    {
+      "slug": "adhd-waiting-mode",
+      "content_sha256": "4b0df04d8931ff8ab08c172a6b3590686e4c3f598ef0194a27b2c0dde59104b6",
+      "long_id": "_ODqRBH-suk",
+      "short_id": "JnqvRx1ss24",
+      "long_item_id": "video-20261003-012501-4b0df04d89",
+      "short_item_id": "video-20261001-140746-4b0df04d89",
+      "long_holds": [
+        "EDITORIAL_QA_MEDIA_KIND_MISMATCH",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED",
+        "RECORDED_YOUTUBE_IDENTITY_HOLD",
+        "TECHNICAL_OR_SIGNATURE_HOLD"
+      ],
+      "short_holds": [
+        "EDITORIAL_QA_PENDING",
+        "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED",
+        "RECORDED_YOUTUBE_IDENTITY_HOLD"
+      ],
+      "reasons": [],
+      "status": "HOLD"
+    }
+  ]
+}
