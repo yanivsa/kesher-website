@@ -4,7 +4,6 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from PIL import Image
 
 import scripts.kesher_cloud_article_generator as generator
 from tests.test_kesher_editorial_quality import EditorialQualityTests
@@ -87,53 +86,37 @@ class CloudArticleGeneratorTests(unittest.TestCase):
         generator.reject_near_duplicate_content(
             {"slug": "different-article", "content": "<p>" + "התפתחות רגשית ויסות תרגול " * 100 + "</p>"}, [old])
 
-    def test_hero_image_generation_dimensions_and_size(self):
-        with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
-            tmp_path = Path(tmp.name)
-        try:
-            size_bytes = generator.generate_hero_image(
-                "test-cloud-hero-spec",
-                "איך להתמודד עם מריחות זמן בהשכבה",
-                "הדרכת הורים",
-                tmp_path,
-            )
-            self.assertTrue(tmp_path.is_file())
-            self.assertGreaterEqual(size_bytes, 15000)
+    def test_retired_hero_generator_never_writes_shared_photo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "new.jpg"
+            with self.assertRaisesRegex(RuntimeError, "PROTECTED_ARTICLE_IMAGE_WORKER_REQUIRED"):
+                generator.generate_hero_image("candidate", "כותרת", "הדרכת הורים", output)
+            self.assertFalse(output.exists())
 
-            with Image.open(tmp_path) as img:
-                self.assertEqual(img.width, 1200)
-                self.assertEqual(img.height, 675)
-                ratio = round(img.width / img.height, 2)
-                self.assertEqual(ratio, 1.78)
-        finally:
-            if tmp_path.is_file():
-                tmp_path.unlink()
-
-    def test_production_hero_is_written_to_git_staging_public_path(self):
+    def test_new_candidate_is_text_only_and_source_identity_unchanged(self):
         from unittest.mock import patch
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            generated = []
-
-            def save_hero(slug, title, category, output_path):
-                generated.append(output_path)
-                output_path.parent.mkdir(parents=True, exist_ok=True)
-                output_path.write_bytes(b"verified hero path test fixture")
-                return output_path.stat().st_size
-
             with (
                 patch.object(generator, "ROOT", root),
                 patch.object(generator, "load_all_posts", return_value=[]),
-                patch.object(generator, "generate_hero_image", side_effect=save_hero),
+                patch.object(generator, "generate_hero_image") as hero,
                 patch.object(generator, "select_original_topic", return_value=reviewed_fixture()),
             ):
                 article = generator.generate_article("2026-11-22", dry_run=False)
-
-            expected = root / "public" / article["hero_image"].lstrip("/")
-            self.assertEqual(generated, [expected])
-            self.assertTrue(expected.is_file())
-            self.assertFalse((root / article["hero_image"].lstrip("/")).is_file())
+                original = dict(article["post"], image="/images/generated/blog/old.jpg",
+                                imageAlt="צילום", imageProvider="CuratedEditorial",
+                                imageSourceUrl="curated://shared", imageIsFallback=False)
+                ingested = generator.generate_article("2026-11-22", article_json=original)
+            hero.assert_not_called()
+            self.assertEqual(article["hero_status"], "pending_protected_image")
+            self.assertIsNone(article["hero_image"])
+            self.assertEqual(article["post"], ingested["post"])
+            self.assertEqual(article["source_sha256"], ingested["source_sha256"])
+            self.assertIn("image", original)
+            self.assertFalse(any(root.rglob("*")))
+            self.assertFalse(any(k.startswith("image") for k in article["post"]))
 
     def test_dry_run_does_not_mutate_files(self):
         recent_text_before = generator.RECENT_POSTS_FILE.read_text(encoding="utf-8")
@@ -280,7 +263,8 @@ class DailyTrendInputTests(unittest.TestCase):
         with patch.object(generator, "validate_article_candidate"):
             number, post = select_from_issues([issue], slot, posts)
         self.assertEqual(number, 1)
-        self.assertEqual(post["image"], "/images/generated/blog/daily-parenting-trend.jpg")
+        self.assertNotIn("image", post)
+        self.assertNotIn("imageProvider", post)
         self.assertEqual(post["date"], slot)
         self.assertEqual(post["content"], packet["article"]["content"])
 

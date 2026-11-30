@@ -233,14 +233,32 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
         self.assertFalse(out["contract_complete"])
         self.assertEqual(out["pr_number"], 8888)
+        self.assertEqual(out["hero_status"], "pending_protected_image")
         self.assertFalse(gen.call_args.kwargs["commit"])
         expected = f"content/kesher-cloud-publishing-safe-test-{sha[:12]}"
         commands = [call.args[0] for call in run.call_args_list]
         self.assertIn(["git", "push", "origin", f"HEAD:refs/heads/{expected}"], commands)
+        self.assertFalse(any("public/images/" in arg for cmd in commands for arg in cmd))
         self.assertFalse(any(cmd[:2] == ["git", "push"] and "main" in cmd for cmd in commands))
         client.dispatch.assert_not_called()
         client.merge_pr.assert_not_called()
         client.poll_workflow.assert_not_called()
+
+    def test_new_candidate_rejects_untrusted_image_claim_before_mutation(self):
+        from unittest.mock import Mock, patch
+
+        slug, sha = "cloud-image-claim-test", "a" * 64
+        article = {"slug": slug, "title": "מאמר", "source_sha256": sha,
+                   "canonical_url": f"https://kesher.saharoni.com/blog/{slug}",
+                   "post": {"id": slug, "imageProvider": "CuratedEditorial"}}
+        client = Mock()
+        client.lookup_cloud_candidate.return_value = None
+        with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
+             patch.object(publisher.subprocess, "run") as shell:
+            with self.assertRaisesRegex(RuntimeError, "CLOUD_CANDIDATE_MUST_BE_TEXT_ONLY"):
+                publisher.handle_run_now("2026-11-22", client, stage_only=True)
+        shell.assert_not_called()
+        client.create_cloud_candidate_pr.assert_not_called()
 
     def test_live_publish_adopts_existing_same_source_candidate(self):
         from unittest.mock import Mock, patch

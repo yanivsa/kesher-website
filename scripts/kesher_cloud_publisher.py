@@ -546,7 +546,7 @@ def handle_run_now(
     if not dry_run and not client:
         raise RuntimeError("CLOUD_ARTICLE_GITHUB_CLIENT_REQUIRED")
 
-    # Step 1: Generate article & hero image
+    # Step 1: Prepare editorial text; protected worker owns hero attachment
     from scripts.kesher_cloud_article_generator import generate_article
     art_res = generate_article(
         slot,
@@ -561,7 +561,6 @@ def handle_run_now(
     title = art_res["title"]
     source_sha = art_res["source_sha256"]
     article_url = art_res["canonical_url"]
-    hero_image = art_res["hero_image"]
     post = art_res.get("post")
 
     if dry_run:
@@ -604,7 +603,11 @@ def handle_run_now(
                 "contract_complete": False,
             }
     else:
+        if checkpoint:
+            checkpoint(hero_status="pending_protected_image")
         # Canonical staging: update src/data/posts.json via normalized_posts
+        if not isinstance(post, dict) or any(key.startswith("image") for key in post):
+            raise RuntimeError("CLOUD_CANDIDATE_MUST_BE_TEXT_ONLY")
         base_posts = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
         from scripts.kesher_article_normalizer import normalized_posts
         head_posts = normalized_posts(base_posts, post)
@@ -613,7 +616,6 @@ def handle_run_now(
         POSTS_FILE.write_text(json.dumps(head_posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         subprocess.run(["npm", "run", "generate"], check=True, cwd=ROOT, timeout=60)
 
-        hero_rel = "public/" + str(hero_image).lstrip("/")
         staged_paths = [
             "src/data/posts.json",
             "src/data/postSummaries.json",
@@ -621,7 +623,6 @@ def handle_run_now(
             "public/rss.xml",
             "public/llms.txt",
             "public/llms-full.txt",
-            hero_rel,
         ]
         subprocess.run(["git", "add", "--", *staged_paths], check=True, cwd=ROOT, timeout=30)
         subprocess.run(
@@ -653,6 +654,7 @@ def handle_run_now(
                 "slug": slug,
                 "title": title,
                 "status": "candidate_pr_pending_ci_and_authority",
+                "hero_status": "pending_protected_image",
                 "pr_number": pr["number"],
                 "pr_url": pr.get("html_url"),
                 "source_sha256": source_sha,
