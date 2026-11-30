@@ -163,7 +163,8 @@ class RecoveryTest(unittest.TestCase):
         data = receipt(action='daily', request_issue='', slug='', source_sha256='',
                        error='DAILY_EDITORIAL_INPUT_REQUIRED: no unused curated topic')
         self.assertIsNone(r.retry_identity(data, daily, lambda _: daily))
-        for state in ('candidate_pr_pending_ci_and_authority',
+        for state in ('editorial_candidate_ready_image_authority_required',
+                      'candidate_pr_pending_ci_and_authority',
                       'published_article_pending_protected_authority'):
             self.assertIsNone(r.retry_identity(receipt(status=state), run(), lambda _:run()))
 

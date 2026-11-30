@@ -219,8 +219,7 @@ def parse_issue(issue, slot, posts):
     if backlog_id:
         post["editorialBacklogId"] = backlog_id
     post.update(id=slug, slug=slug, date=slot, updatedAt=slot, author="שירה סהרוני",
-                controllerManaged=True, image=f"/images/generated/blog/{slug}.jpg",
-                imageProvider="CuratedEditorial", imageIsFallback=False)
+                controllerManaged=True)
     from scripts.kesher_cloud_article_generator import validate_article_candidate
     validate_article_candidate(post)
     from scripts.kesher_editorial_quality import candidate_errors

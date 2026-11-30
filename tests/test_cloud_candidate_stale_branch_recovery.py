@@ -96,6 +96,21 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         self.assertEqual([c.args[0][:2] for c in git_run.call_args_list],
                          [['git', 'ls-remote'], ['git', 'fetch']])
 
+    def test_orphan_branch_is_preserved_without_creating_unverified_pr(self):
+        self.branch = self.expected_branch
+        self.client.lookup_cloud_candidate.return_value = None
+        result, checkpoint, finish, git_run = self.recover(explicit_adoption_only=False)
+        self.assertEqual(result['status'], 'editorial_candidate_ready_image_authority_required')
+        self.assertEqual(result['preserved_remote_head'], self.head)
+        self.assertEqual(result['candidate_post'], self.post)
+        self.assertFalse(result['publication_authorized'])
+        self.assertFalse(result['contract_complete'])
+        self.assertNotIn('pr_number', result)
+        self.client.create_cloud_candidate_pr.assert_not_called()
+        finish.assert_not_called()
+        self.assertEqual([c.args[0][:2] for c in git_run.call_args_list],
+                         [['git', 'ls-remote'], ['git', 'fetch']])
+
     def test_adoption_stays_pending_even_if_pr_is_no_longer_draft(self):
         self.pr['draft'] = False
         result, _, finish, _ = self.recover()

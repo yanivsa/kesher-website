@@ -113,35 +113,8 @@ class GitHubActionsClient:
         return matches[0] if matches else None
 
     def create_cloud_candidate_pr(self, slug: str, title: str, source_sha: str, slot: str, branch: str) -> dict[str, Any]:
-        """Create a reviewable PR; never merge or mutate main in this request."""
-        url = f"{self.base_url}/pulls"
-        payload = {
-            "head": branch,
-            "base": "main",
-            "title": f"Publish Kesher article: {title[:160]}",
-            "body": (
-                "## Cloud article candidate (NOT published)\n\n"
-                f"Publication slot: `{slot}`\n"
-                f"Source slug: `{slug}`\n"
-                f"NotebookLM source SHA256: `{source_sha}`\n\n"
-                "Requires trusted content/image review, exact-head CI, "
-                "Schema-6 admission and approved merge before deployment or media."
-            ),
-            "draft": False,
-        }
-        request = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={**self._headers(), "Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(request, timeout=30) as resp:
-            if resp.status != 201:
-                raise RuntimeError("CLOUD_ARTICLE_PR_CREATION_NOT_CONFIRMED")
-            pr = json.loads(resp.read().decode("utf-8"))
-        if not isinstance(pr.get("number"), int) or pr.get("head", {}).get("ref") != branch:
-            raise RuntimeError("CLOUD_ARTICLE_PR_IDENTITY_NOT_CONFIRMED")
-        return pr
+        """The legacy cloud client cannot attest pre-PR image authority."""
+        raise RuntimeError("PROTECTED_PRE_PR_IMAGE_ADMISSION_REQUIRED")
 
     def merge_pr(self, pr_number: int, head_sha: str, commit_title: str | None = None) -> dict[str, Any]:
         """Retired release helper; kept as a fail-closed compatibility boundary."""
@@ -546,7 +519,7 @@ def handle_run_now(
     if not dry_run and not client:
         raise RuntimeError("CLOUD_ARTICLE_GITHUB_CLIENT_REQUIRED")
 
-    # Step 1: Generate article & hero image
+    # Step 1: Prepare editorial text; protected worker owns hero attachment
     from scripts.kesher_cloud_article_generator import generate_article
     art_res = generate_article(
         slot,
@@ -561,7 +534,6 @@ def handle_run_now(
     title = art_res["title"]
     source_sha = art_res["source_sha256"]
     article_url = art_res["canonical_url"]
-    hero_image = art_res["hero_image"]
     post = art_res.get("post")
 
     if dry_run:
@@ -604,64 +576,36 @@ def handle_run_now(
                 "contract_complete": False,
             }
     else:
-        # Canonical staging: update src/data/posts.json via normalized_posts
-        base_posts = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
-        from scripts.kesher_article_normalizer import normalized_posts
-        head_posts = normalized_posts(base_posts, post)
+        # #1463 requires a verified Hero before a publication PR exists.
+        # There is no approved pre-PR image admission in this cloud client.
+        # Retain the exact editorial snapshot in the existing result artifact,
+        # not a text-only PR, fake provider receipt, or competing image queue.
+        if not isinstance(post, dict) or any(key.startswith("image") for key in post):
+            raise RuntimeError("CLOUD_CANDIDATE_MUST_BE_TEXT_ONLY")
+        return pre_pr_image_hold(slot, slug, title, source_sha, article_url, post,
+                                 checkpoint=checkpoint)
 
-        subprocess.run(["git", "switch", "-c", branch], check=True, cwd=ROOT, timeout=30)
-        POSTS_FILE.write_text(json.dumps(head_posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        subprocess.run(["npm", "run", "generate"], check=True, cwd=ROOT, timeout=60)
-
-        hero_rel = "public/" + str(hero_image).lstrip("/")
-        staged_paths = [
-            "src/data/posts.json",
-            "src/data/postSummaries.json",
-            "public/sitemap.xml",
-            "public/rss.xml",
-            "public/llms.txt",
-            "public/llms-full.txt",
-            hero_rel,
-        ]
-        subprocess.run(["git", "add", "--", *staged_paths], check=True, cwd=ROOT, timeout=30)
-        subprocess.run(
-            ["git", "commit", "-m", f"feat(content): stage KESHER candidate {slug} [{source_sha[:12]}]"],
-            check=True, cwd=ROOT, timeout=45,
-        )
-        push_cmd = ["git", "push", "origin", f"HEAD:refs/heads/{branch}"]
-        res = subprocess.run(push_cmd, cwd=ROOT, timeout=90, capture_output=True, text=True)
-        if res.returncode != 0:
-            raise RuntimeError("CANDIDATE_BRANCH_PUSH_NOT_CONFIRMED")
-
-        try:
-            pr = client.create_cloud_candidate_pr(slug, title, source_sha, slot, branch)
-        except Exception as exc:
-            print(f"Warning: candidate PR creation returned {exc}; checking if PR exists...")
-            existing = client.lookup_cloud_candidate(slug, branch)
-            if existing:
-                pr = existing
-                print(f"Adopted existing candidate PR #{pr['number']}")
-            else:
-                raise
-
-        if stage_only:
-            if checkpoint:
-                checkpoint(stage_only=True, phase="candidate_pr", pr_number=pr["number"])
-            return {
-                "action": "run_now",
-                "slot": slot,
-                "slug": slug,
-                "title": title,
-                "status": "candidate_pr_pending_ci_and_authority",
-                "pr_number": pr["number"],
-                "pr_url": pr.get("html_url"),
-                "source_sha256": source_sha,
-                "article_url": article_url,
-                "contract_complete": False,
-            }
 
     return finish_candidate(slot, client, slug, title, source_sha, article_url, branch, pr,
                             checkpoint=checkpoint)
+
+
+def pre_pr_image_hold(slot, slug, title, source_sha, article_url, post,
+                      *, checkpoint=None, remote_head=None):
+    result = {
+        "action": "run_now", "slot": slot, "slug": slug, "title": title,
+        "source_sha256": source_sha, "article_url": article_url,
+        "status": "editorial_candidate_ready_image_authority_required",
+        "hero_status": "pre_pr_image_verification_required",
+        "publication_authorized": False, "contract_complete": False,
+        "snapshot_only": True, "requires_revalidation_before_consumption": True,
+        "candidate_post": post,
+    }
+    if remote_head is not None:
+        result["preserved_remote_head"] = remote_head
+    if checkpoint:
+        checkpoint(phase="pre_pr_image_hold", **{k: v for k, v in result.items() if k != "action"})
+    return result
 
 
 def finish_candidate(slot, client, slug, title, source_sha, article_url, branch, pr,
@@ -750,7 +694,11 @@ def recover_candidate(slot, client, slug, source_sha, *, checkpoint=None, candid
         raise RuntimeError("RECOVERY_CANDIDATE_SOURCE_MISMATCH")
     title = matches[0]["title"]
     if pr is None:
-        pr = client.create_cloud_candidate_pr(slug, title, source_sha, slot, branch)
+        # The exact orphan branch is preserved; neither its photo metadata nor
+        # bytes alone constitute an independently approved image receipt.
+        return pre_pr_image_hold(slot, slug, title, source_sha,
+                                 f"https://kesher.saharoni.com/blog/{slug}",
+                                 matches[0], checkpoint=checkpoint, remote_head=head)
     if (pr.get("head") or {}).get("sha") != head:
         raise RuntimeError("RECOVERY_PR_HEAD_CHANGED")
     if checkpoint:

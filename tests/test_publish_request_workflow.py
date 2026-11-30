@@ -198,7 +198,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
             )
             self.assertEqual(found["id"], 444)
 
-    def test_live_publish_stages_pr_and_never_pushes_main(self):
+    def test_new_article_retains_exact_snapshot_without_opening_pr(self):
         from unittest.mock import Mock, patch
 
         sha = "a" * 64
@@ -230,17 +230,46 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                 run.return_value.returncode = 0
                 with patch.object(publisher, "POSTS_FILE", mock_posts):
                     out = publisher.handle_run_now("2026-11-22", client, stage_only=True)
-        self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
+        self.assertEqual(out["status"], "editorial_candidate_ready_image_authority_required")
         self.assertFalse(out["contract_complete"])
-        self.assertEqual(out["pr_number"], 8888)
+        self.assertFalse(out["publication_authorized"])
+        self.assertTrue(out["snapshot_only"])
+        self.assertTrue(out["requires_revalidation_before_consumption"])
+        self.assertEqual(out["candidate_post"], post)
+        self.assertEqual(out["source_sha256"], sha)
+        self.assertEqual(out["hero_status"], "pre_pr_image_verification_required")
+        self.assertNotIn("pr_number", out)
         self.assertFalse(gen.call_args.kwargs["commit"])
-        expected = f"content/kesher-cloud-publishing-safe-test-{sha[:12]}"
-        commands = [call.args[0] for call in run.call_args_list]
-        self.assertIn(["git", "push", "origin", f"HEAD:refs/heads/{expected}"], commands)
-        self.assertFalse(any(cmd[:2] == ["git", "push"] and "main" in cmd for cmd in commands))
+        run.assert_not_called()
+        mock_posts.write_text.assert_not_called()
+        client.create_cloud_candidate_pr.assert_not_called()
         client.dispatch.assert_not_called()
         client.merge_pr.assert_not_called()
         client.poll_workflow.assert_not_called()
+
+    def test_retired_cloud_pr_creation_refuses_before_network(self):
+        from unittest.mock import patch
+        with patch.object(publisher.urllib.request, "urlopen") as net:
+            with self.assertRaisesRegex(RuntimeError, "PROTECTED_PRE_PR_IMAGE_ADMISSION_REQUIRED"):
+                publisher.GitHubActionsClient("test-only").create_cloud_candidate_pr(
+                    "slug", "title", "a"*64, "2026-11-22", "content/test")
+        net.assert_not_called()
+
+    def test_new_candidate_rejects_untrusted_image_claim_before_mutation(self):
+        from unittest.mock import Mock, patch
+
+        slug, sha = "cloud-image-claim-test", "a" * 64
+        article = {"slug": slug, "title": "מאמר", "source_sha256": sha,
+                   "canonical_url": f"https://kesher.saharoni.com/blog/{slug}",
+                   "post": {"id": slug, "imageProvider": "CuratedEditorial"}}
+        client = Mock()
+        client.lookup_cloud_candidate.return_value = None
+        with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
+             patch.object(publisher.subprocess, "run") as shell:
+            with self.assertRaisesRegex(RuntimeError, "CLOUD_CANDIDATE_MUST_BE_TEXT_ONLY"):
+                publisher.handle_run_now("2026-11-22", client, stage_only=True)
+        shell.assert_not_called()
+        client.create_cloud_candidate_pr.assert_not_called()
 
     def test_live_publish_adopts_existing_same_source_candidate(self):
         from unittest.mock import Mock, patch
@@ -298,10 +327,17 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                      patch.object(publisher, "deploy_to_cloudflare") as deploy, \
                      patch.object(publisher, "update_article_videos") as update:
                     out = publisher.handle_run_now("2026-11-22", client, stage_only=False, checkpoint=checkpoint)
-                self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
                 self.assertFalse(out["contract_complete"])
-                self.assertEqual(out["pr_head_sha"], "d" * 40)
-                checkpoint.assert_called_with(stage_only=True, pr_number=9999, phase="candidate_pr")
+                if existing is None:
+                    self.assertEqual(out["status"], "editorial_candidate_ready_image_authority_required")
+                    self.assertNotIn("pr_number", out)
+                    self.assertEqual(out["candidate_post"], post)
+                    client.create_cloud_candidate_pr.assert_not_called()
+                    run.assert_not_called()
+                else:
+                    self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
+                    self.assertEqual(out["pr_head_sha"], "d" * 40)
+                    checkpoint.assert_called_with(stage_only=True, pr_number=9999, phase="candidate_pr")
                 client.get_latest_run.assert_not_called()
                 client.poll_workflow.assert_not_called()
                 client.dispatch.assert_not_called()
