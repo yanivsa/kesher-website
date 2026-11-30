@@ -2264,11 +2264,13 @@
       "התארגנות"
     ],
     "shortHook": "לפעמים הילד לא מסרב לשיעורים — הוא פשוט לא יודע איך להתחיל.",
-    "image": "/images/generated/blog/child-refuses-homework.png",
-    "imageAlt": "איור עריכתי מקומי של מבוגר וילד באינטראקציה ביתית תומכת, בסביבה רגועה שמתאימה לתוכן הדרכת הורים.",
-    "imageProvider": "Local",
-    "imageSourceUrl": "local://public/images/generated/services/parenting-room.jpg",
-    "imageIsFallback": true
+    "image": "/images/generated/blog/child-refuses-homework-photo-20261130.jpg",
+    "imageAlt": "צילום ידיים של ילד הכותב במחברת לצד מחשב נייד על שולחן",
+    "imageProvider": "Pexels",
+    "imageSourceUrl": "https://www.pexels.com/photo/crop-ethnic-schoolboy-with-copybook-and-laptop-at-desk-5905882/",
+    "imageIsFallback": true,
+    "imageCredit": "צילום דרך Pexels",
+    "imageCreditUrl": "https://www.pexels.com/photo/crop-ethnic-schoolboy-with-copybook-and-laptop-at-desk-5905882/"
   },
   {
     "id": "jealousy-in-relationships",
