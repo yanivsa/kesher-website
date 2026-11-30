@@ -364,7 +364,7 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(replacement["technical_retry_count"], 1)
         self.assertEqual(replacement["retry_of"], old["id"])
 
-    def test_technical_retry_is_bounded_to_four_fresh_generations(self) -> None:
+    def test_technical_retry_is_bounded_to_three_fresh_generations(self) -> None:
         today = post("today")
         self.write_posts([today])
         source = pipeline.source_metadata(today)
@@ -380,6 +380,81 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(saved["status"], "released_without_short")
         self.assertEqual(saved["release_reason"], "fresh_generation_budget_exhausted")
         self.assertEqual(reconcile.unresolved_items(pipeline.load_state()), [])
+
+    def test_exact_overview_recovery_records_third_voice_hold_and_never_restarts(self) -> None:
+        today = post("today")
+        self.write_posts([today])
+        source = pipeline.source_metadata(today)
+        rejected = pipeline.new_item(source)
+        rejected.update(type="video_overview", status="rejected",
+                        technical_verified=False, fresh_generation_attempt=3,
+                        technical_retry_count=2, failure_signature="wrong_narrator_gender",
+                        task_id="third-native-overview")
+        pipeline.save_state({"version": 1, "items": [rejected]})
+        with mock.patch.dict(os.environ, {"KESHER_MEDIA_MODE": "video_overview",
+                                         "TARGET_CONTENT_SHA256": source["content_sha256"],
+                                         "TARGET_ITEM_ID": rejected["id"],
+                                         "KESHER_RECOVERY_MODE": "true"}):
+            self.assertEqual(reconcile.prepare_generation("today"), 0)
+        with mock.patch.dict(os.environ, {"KESHER_MEDIA_MODE": "video_overview",
+                                         "TARGET_CONTENT_SHA256": source["content_sha256"],
+                                         "TARGET_ITEM_ID": ""}):
+            with mock.patch.object(reconcile, "workflow_output") as output:
+                self.assertEqual(reconcile.prepare_generation("today"), 0)
+                output.assert_any_call("skip_generation", "true")
+        rows = pipeline.load_state()["items"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["fresh_generation_attempt"], 3)
+        self.assertEqual(rows[0]["task_id"], "third-native-overview")
+        self.assertFalse(rows[0]["upload_eligible"])
+        self.assertEqual(rows[0]["quality_status"], "QUALITY_HOLD")
+        self.assertEqual(rows[0]["release_reason"], "female_narration_attempts_exhausted_no_upload")
+
+    def test_exact_overview_uncertain_pitch_holds_without_new_task(self) -> None:
+        today = post("today")
+        self.write_posts([today])
+        source = pipeline.source_metadata(today)
+        rejected = pipeline.new_item(source)
+        rejected.update(type="video_overview", status="rejected",
+                        technical_verified=False, fresh_generation_attempt=1,
+                        task_id="original-native-overview",
+                        review_notes={"technical": "Voice pitch analysis inconclusive"})
+        pipeline.save_state({"version": 1, "items": [rejected]})
+        with mock.patch.dict(os.environ, {"KESHER_MEDIA_MODE": "video_overview",
+                                         "TARGET_CONTENT_SHA256": source["content_sha256"],
+                                         "TARGET_ITEM_ID": rejected["id"],
+                                         "KESHER_RECOVERY_MODE": "true"}):
+            self.assertEqual(reconcile.prepare_generation("today"), 0)
+        rows = pipeline.load_state()["items"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["fresh_generation_attempt"], 1)
+        self.assertEqual(rows[0]["task_id"], "original-native-overview")
+        self.assertFalse(rows[0]["upload_eligible"])
+        self.assertEqual(rows[0]["quality_status"], "QUALITY_HOLD")
+        self.assertEqual(rows[0]["narration_qa_status"], "QA_PENDING")
+
+    def test_targeted_short_never_restarts_exhausted_voice_budget(self) -> None:
+        today = post("today")
+        self.write_posts([today])
+        source = pipeline.source_metadata(today)
+        rejected = pipeline.new_item(source)
+        rejected.update(type="article_short", source_mode="direct-short",
+                        status="rejected", technical_verified=False,
+                        fresh_generation_attempt=3, technical_retry_count=2,
+                        failure_signature="wrong_narrator_gender",
+                        task_id="third-native-short")
+        pipeline.save_state({"version": 1, "items": [rejected]})
+        with mock.patch.dict(os.environ, {"KESHER_MEDIA_MODE": "article_short",
+                                         "TARGET_CONTENT_SHA256": source["content_sha256"]}):
+            self.assertEqual(reconcile.prepare_generation("today"), 0)
+            self.assertEqual(reconcile.prepare_generation("today"), 0)
+        rows = pipeline.load_state()["items"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["status"], "released_without_short")
+        self.assertEqual(rows[0]["fresh_generation_attempt"], 3)
+        self.assertEqual(rows[0]["task_id"], "third-native-short")
+        self.assertFalse(rows[0]["upload_eligible"])
+        self.assertEqual(rows[0]["quality_status"], "QUALITY_HOLD")
 
     def test_explicit_release_marks_existing_item_and_prevents_fifo_retry(self) -> None:
         today = post("today")
@@ -624,24 +699,24 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(saved[0]["superseded_reason"], "unpublished_article_draft")
         self.assertEqual(saved[1]["source"]["slug"], "today")
 
-    def test_prepare_generation_supersedes_unverified_upload_and_initializes_fresh_item(self) -> None:
+    def test_prepare_generation_requires_reconciliation_of_unverified_short_upload(self) -> None:
         today = post("today")
         self.write_posts([today])
         source = pipeline.source_metadata(today)
         # Stale item with uploaded=True but failing valid delivery guard (no video signature, no valid public verification)
         legacy_item = pipeline.new_item(source)
+        legacy_item["type"] = "article_short"
+        legacy_item["source_mode"] = "direct-short"
         legacy_item["uploaded"] = True
         legacy_item["status"] = "uploaded"
         pipeline.save_state({"version": 1, "items": [legacy_item], "updated_at": pipeline.utc_now()})
 
-        self.assertEqual(reconcile.prepare_generation("today"), 0)
+        with self.assertRaisesRegex(pipeline.PipelineError, "EXACT_SHORT_HISTORY_REQUIRES_RECONCILIATION"):
+            reconcile.prepare_generation("today")
         saved = pipeline.load_state()["items"]
-        self.assertEqual(len(saved), 2)
-        self.assertEqual(saved[0]["status"], "superseded")
-        self.assertEqual(saved[0]["superseded_reason"], "unverified_or_legacy_short")
-        self.assertFalse(saved[0]["uploaded"])
-        self.assertEqual(saved[1]["status"], "source_selected")
-        self.assertEqual(saved[1]["source_mode"], "direct-short")
+        self.assertEqual(len(saved), 1)
+        self.assertEqual(saved[0]["status"], "uploaded")
+        self.assertTrue(saved[0]["uploaded"])
 
     def test_active_item_returns_none_when_target_slug_does_not_match(self) -> None:
         today = post("today")
@@ -693,6 +768,8 @@ class VideoReconcileTests(unittest.TestCase):
         self.write_posts([today])
         source = pipeline.source_metadata(today)
         item = pipeline.new_item(source)
+        item["type"] = "article_short"
+        item["source_mode"] = "direct-short"
         item["status"] = "downloaded"
         item["technical_verified"] = False
         manifest_path = pipeline.STATE_DIR / f"{item['id']}-short-manifest.json"
@@ -1023,6 +1100,146 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(len(saved), 1)
         self.assertEqual(saved[0]["id"], item["id"])
         self.assertEqual(saved[0]["status"], "source_selected")
+
+    def test_authorize_defective_replacement_preserves_old_item_and_initializes_lineage(self) -> None:
+        row = post("guidance-75a5ccf5-188", day="2026-08-19")
+        self.posts_file.write_text(json.dumps([row], ensure_ascii=False), encoding="utf-8")
+        source = pipeline.source_metadata(row)
+        old_item = pipeline.new_item(source)
+        old_item.update({
+            "type": "video_overview",
+            "status": "uploaded",
+            "uploaded": True,
+            "youtube_id": "Xip8gNjN2Yc",
+            "fresh_generation_attempt": 3,
+            "technical_verified": True,
+            "task_id": "historical-task-id",
+            "artifact_id": "historical-artifact-id",
+        })
+        pipeline.save_state({"version": 1, "items": [old_item]})
+
+        state = pipeline.load_state()
+        replacement = reconcile.authorize_defective_replacement(state, old_item["id"])
+        self.assertIsNotNone(replacement)
+        self.assertEqual(replacement["replacement_lineage"], f"replacement-{old_item['id']}")
+        self.assertEqual(replacement["replacement_of"], old_item["id"])
+        self.assertEqual(replacement["fresh_generation_attempt"], 1)
+        self.assertEqual(replacement["replacement_attempt"], 1)
+        self.assertTrue(replacement["id"].endswith("-rep1"))
+
+        # Verify old item was superseded with reason and receipts preserved
+        saved_items = pipeline.load_state()["items"]
+        self.assertEqual(len(saved_items), 2)
+        old_saved = saved_items[0]
+        self.assertEqual(old_saved["id"], old_item["id"])
+        self.assertEqual(old_saved["status"], "superseded")
+        self.assertEqual(old_saved["superseded_reason"], "defective_male_narration_replacement_authorized")
+        self.assertFalse(old_saved["upload_eligible"])
+        self.assertEqual(old_saved["quality_status"], "QUALITY_HOLD")
+        self.assertEqual(old_saved["youtube_id"], "Xip8gNjN2Yc")
+        self.assertEqual(old_saved["fresh_generation_attempt"], 3)
+        self.assertEqual(old_saved["task_id"], "historical-task-id")
+
+    def test_prepare_generation_replacement_lineage_admits_attempts_and_caps_at_three(self) -> None:
+        row = post("guidance-75a5ccf5-188", day="2026-08-19")
+        self.posts_file.write_text(json.dumps([row], ensure_ascii=False), encoding="utf-8")
+        source = pipeline.source_metadata(row)
+        old_item = pipeline.new_item(source)
+        old_item.update({
+            "type": "video_overview",
+            "status": "uploaded",
+            "uploaded": True,
+            "youtube_id": "Xip8gNjN2Yc",
+            "fresh_generation_attempt": 3,
+            "technical_verified": True,
+        })
+        pipeline.save_state({"version": 1, "items": [old_item]})
+        output = self.root / "github-output.txt"
+
+        # 1. Normal mode without replacement authorization blocks 4th attempt
+        with mock.patch.dict(os.environ, {
+            "KESHER_MEDIA_MODE": "video_overview",
+            "TARGET_CONTENT_SHA256": source["content_sha256"],
+            "GITHUB_OUTPUT": str(output),
+        }, clear=False):
+            self.assertEqual(reconcile.prepare_generation(source["slug"]), 0)
+        self.assertIn("skip_generation=true", output.read_text(encoding="utf-8"))
+
+        # 2. Replacement mode initializes attempt 1
+        with mock.patch.dict(os.environ, {
+            "KESHER_MEDIA_MODE": "video_overview",
+            "TARGET_CONTENT_SHA256": source["content_sha256"],
+            "REPLACE_ITEM_ID": old_item["id"],
+            "GITHUB_OUTPUT": str(output),
+        }, clear=False):
+            self.assertEqual(reconcile.prepare_generation(source["slug"]), 0)
+        self.assertIn("skip_generation=false", output.read_text(encoding="utf-8"))
+
+        # 3. Simulate failure of replacement attempt 1 and attempt 2, leading to attempt 3
+        state = pipeline.load_state()
+        rep1 = [r for r in state["items"] if r.get("replacement_lineage") and r.get("id") != old_item["id"]][0]
+        rep1["status"] = "rejected"
+        rep1["technical_verified"] = False
+        rep1["failure_signature"] = "wrong_narrator_gender"
+        rep1["review_notes"] = {"technical": "נפסל טכנית: Detected male voice pitch (120 Hz < 155 Hz)"}
+
+        # Technical retry creates attempt 2
+        rep2 = reconcile.retry_technical_rejection(state, rep1)
+        self.assertIsNotNone(rep2)
+        self.assertEqual(rep2["fresh_generation_attempt"], 2)
+        self.assertEqual(rep2["replacement_lineage"], rep1["replacement_lineage"])
+
+        rep2["status"] = "rejected"
+        rep2["technical_verified"] = False
+        rep2["failure_signature"] = "wrong_narrator_gender"
+        rep2["review_notes"] = {"technical": "נפסל טכנית: Detected male voice pitch (121 Hz < 155 Hz)"}
+
+        # Technical retry creates attempt 3
+        rep3 = reconcile.retry_technical_rejection(state, rep2)
+        self.assertIsNotNone(rep3)
+        self.assertEqual(rep3["fresh_generation_attempt"], 3)
+        self.assertEqual(rep3["replacement_lineage"], rep1["replacement_lineage"])
+
+        # Attempt 3 rejected -> technical retries exhausted, never a 4th attempt
+        rep3["status"] = "rejected"
+        rep3["technical_verified"] = False
+        rep3["failure_signature"] = "wrong_narrator_gender"
+        rep3["review_notes"] = {"technical": "נפסל טכנית: Detected male voice pitch (122 Hz < 155 Hz)"}
+        rep4 = reconcile.retry_technical_rejection(state, rep3)
+        self.assertIsNone(rep4)
+        self.assertFalse(rep3["upload_eligible"])
+        self.assertEqual(rep3["quality_status"], "QUALITY_HOLD")
+
+    def test_verify_single_upload_authority_permits_replacement_item(self) -> None:
+        row = post("guidance-75a5ccf5-188", day="2026-08-19")
+        self.posts_file.write_text(json.dumps([row], ensure_ascii=False), encoding="utf-8")
+        source = pipeline.source_metadata(row)
+        old_item = pipeline.new_item(source)
+        old_item.update({
+            "type": "video_overview",
+            "status": "superseded",
+            "superseded_reason": "defective_male_narration_replacement_authorized",
+            "uploaded": True,
+            "upload_eligible": False,
+            "youtube_id": "Xip8gNjN2Yc",
+            "fresh_generation_attempt": 3,
+            "technical_verified": True,
+        })
+        rep_item = pipeline.new_item(source)
+        rep_item.update({
+            "type": "video_overview",
+            "status": "approved",
+            "technical_verified": True,
+            "fresh_generation_attempt": 1,
+            "replacement_lineage": f"replacement-{old_item['id']}",
+            "replacement_of": old_item["id"],
+        })
+        state = {"version": 1, "items": [old_item, rep_item]}
+        pipeline.save_state(state)
+
+        # verify_single_upload_authority must accept rep_item and not fail with AMBIGUOUS_LONG_UPLOAD_AUTHORITY
+        auth = pipeline.verify_single_upload_authority(state, source["slug"], source["content_sha256"], rep_item["id"])
+        self.assertEqual(auth["id"], rep_item["id"])
 
 
 if __name__ == "__main__":

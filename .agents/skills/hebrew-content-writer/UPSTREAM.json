@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/skills-il/localization",
+  "tag": "v1.3.0-hebrew-content-writer",
+  "commit": "c021611ab6684b854cc74c3f57bdbbf392646127",
+  "license": "MIT",
+  "files": {
+    "SKILL.md": "d742e7a63da2896943f53b94a0aa3309e356106b14ed14439efde6ced8417764",
+    "SKILL_HE.md": "2f300776d2184d340a7cf2ffa5d0ccfbd7a72c27328ee69904bdb9c179a06491",
+    "references/hebrew-grammar-quick-ref.md": "a32e0b81f0bf5e26d7758d2a2e2034b533aeb8659f08c0803cac19cbf7c1dd6d",
+    "LICENSE": "cdbc9963ca21a7c9230c10889ed04e5e5d4a5ca0f4708699f3919e6f4c960c2c"
+  }
+}

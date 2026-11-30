@@ -68,3 +68,7 @@ description: Answer Engine Optimization (AEO) and Generative Engine Optimization
 - **בוטי חיפוש ואחזור (Search & Retrieval):** יש לאפשר גישה מלאה ל-`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`.
 - **בוטי אימון (Model Training):** יישארו חסומים ב-`robots.txt` (`GPTBot`, `ClaudeBot`, `Google-Extended`, `CCBot`). אין לפתוח בוטים אלו לשם נראות AEO.
 - **`llms.txt`:** קובץ עזר שימושי אך אינו תחליף לרינדור HTML סטטי איכותי וסכמה תקינה.
+
+
+## 7. שילוב חובה בכתיבת מאמרים
+לפני כתיבה קרא את [מדריך הסגנון KESHER](../kesher-editorial/SKILL.md) ואת [Hebrew Content Writer המקומי](../hebrew-content-writer/SKILL.md). אין לתרגם או להעתיק מאמרי ייחוס; אין לעקוף שערי הפרסום.

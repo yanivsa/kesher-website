@@ -16,6 +16,11 @@ on:
           - rebuild
           - recovery
           - adopt-public
+          - replace-defective
+      replace_item_id:
+        description: Exact defective item ID to replace with an authorized replacement lineage
+        required: false
+        type: string
       adopt_youtube_id:
         description: Existing public YouTube video ID, exact-source verification only; no upload
         required: false
@@ -61,6 +66,7 @@ jobs:
       KESHER_STATE_DIR: ${{ github.workspace }}/.kesher-video-state
       NOTEBOOKLM_BIN: notebooklm
       KESHER_NOTEBOOK_ID: e101e7d7-5305-45b3-a611-21a5475ceb63
+      KESHER_NEW_SOURCE_NOTEBOOK_ID: cb535ed5-e750-4a24-841d-4d225d1be9f3
       KESHER_WHISPER_MODEL: small
       HF_HOME: ${{ github.workspace }}/.cache/huggingface
       NOTEBOOKLM_HOME: ${{ github.workspace }}/.notebooklm
@@ -346,7 +352,7 @@ jobs:
           PY
 
       - name: Materialize NotebookLM credentials without exposing them
-        if: ${{ github.event_name != 'pull_request' && (inputs.operation == 'preflight' || inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'rebuild' || inputs.operation == 'recovery') }}
+        if: ${{ github.event_name != 'pull_request' && (inputs.operation == 'preflight' || inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
         env:
           NOTEBOOKLM_STORAGE_STATE_SECRET: ${{ secrets.NOTEBOOKLM_AUTH_JSON || secrets.NOTEBOOKLM_STORAGE_STATE_JSON }}
           NOTEBOOKLM_MASTER_TOKEN_SECRET: ${{ secrets.NOTEBOOKLM_MASTER_TOKEN_JSON }}
@@ -411,8 +417,17 @@ jobs:
         run: python -m unittest tests.kesher_daily_pipeline_suite tests.test_video_review_policy tests.test_video_review_schema tests.test_video_reconcile tests.test_production_contract_v3 tests.test_notebooklm_auth_precedence tests.test_kesher_free_stock_broll -v
 
       - name: NotebookLM read-only preflight
-        if: ${{ github.event_name != 'pull_request' && (inputs.operation == 'preflight' || inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'recovery') }}
-        run: python -u scripts/kesher_daily_pipeline.py --preflight
+        if: ${{ github.event_name != 'pull_request' && (inputs.operation == 'preflight' || inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
+        run: |
+          set -euo pipefail
+          if ! python -u scripts/kesher_daily_pipeline.py --preflight; then
+            echo "NotebookLM preflight failed. Refreshing the saved session and verifying access."
+            if ! notebooklm auth refresh --verify --quiet >/dev/null 2>&1; then
+              echo "::error::NotebookLM session refresh could not verify access."
+              exit 1
+            fi
+            python -u scripts/kesher_daily_pipeline.py --preflight
+          fi
 
       - name: Inventory existing native NotebookLM source and video IDs without mutation
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.operation == 'preflight' }}
@@ -560,21 +575,23 @@ jobs:
 
       - name: Prepare exact daily Video Overview generation
         id: prepare_generation
-        if: ${{ inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'recovery' }}
+        if: ${{ inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective' }}
         env:
           TARGET_SLUG: ${{ inputs.target_slug }}
           TARGET_CONTENT_SHA256: ${{ inputs.target_content_sha256 }}
           TARGET_ITEM_ID: ${{ inputs.target_item_id }}
+          REPLACE_ITEM_ID: ${{ inputs.replace_item_id }}
           OPERATION: ${{ inputs.operation }}
           KESHER_RECOVERY_MODE: ${{ inputs.operation == 'recovery' && 'true' || 'false' }}
         run: python -u scripts/kesher_video_reconcile.py --prepare-generation
 
       - name: Generate or resume exact Video Overview
-        if: ${{ (inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'recovery') && steps.prepare_generation.outputs.skip_generation != 'true' }}
+        if: ${{ (inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') && steps.prepare_generation.outputs.skip_generation != 'true' }}
         env:
           TARGET_SLUG: ${{ inputs.target_slug }}
           TARGET_CONTENT_SHA256: ${{ inputs.target_content_sha256 }}
           OPERATION: ${{ inputs.operation }}
+          REPLACE_ITEM_ID: ${{ inputs.replace_item_id }}
           KESHER_RECOVERY_MODE: ${{ inputs.operation == 'recovery' && 'true' || 'false' }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -594,7 +611,7 @@ jobs:
           python -u scripts/kesher_daily_pipeline.py --remotion-rebuild-item "${{ inputs.rebuild_item_id }}"
 
       - name: Detect pending advisory Jules review
-        if: ${{ (inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'rebuild' || inputs.operation == 'recovery') && inputs.skip_jules_advisory != true }}
+        if: ${{ (inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') && inputs.skip_jules_advisory != true }}
         id: pending
         continue-on-error: true
         run: |
@@ -665,7 +682,7 @@ jobs:
 
       - name: Prepare technically verified upload
         id: prepare_upload
-        if: ${{ !cancelled() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery') }}
+        if: ${{ success() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
         env:
           KESHER_REQUESTED_TARGET_SLUG: ${{ inputs.target_slug }}
           KESHER_REQUESTED_TARGET_CONTENT_SHA256: ${{ inputs.target_content_sha256 }}
@@ -677,7 +694,7 @@ jobs:
         run: python -u scripts/kesher_video_reconcile.py --prepare-upload
 
       - name: Upload exact technically verified MP4
-        if: ${{ !cancelled() && steps.prepare_upload.outputs.ready == 'true' && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery') }}
+        if: ${{ success() && steps.prepare_upload.outputs.ready == 'true' && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -716,7 +733,7 @@ jobs:
           python -u scripts/kesher_daily_pipeline.py --upload-only --slug "$TARGET_SLUG" --item-id "$TARGET_ITEM_ID"
 
       - name: Remove uploaded MP4 files after public verification
-        if: ${{ success() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery') }}
+        if: ${{ success() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
         run: python -u scripts/kesher_daily_pipeline.py --prune-uploaded-media
 
       - name: Seal refreshed NotebookLM credentials into durable state

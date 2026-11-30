@@ -87,3 +87,20 @@ describe('canonical route redirects', () => {
     expect(canonicalRedirectTarget('https://kesher.saharoni.com/about')).toBeNull();
   });
 });
+
+
+describe('parenting coordination legacy inquiry', () => {
+  it('redirects before hydration and removes only the service query parameter', () => {
+    expect(canonicalRedirectTarget('https://kesher.saharoni.com/contact?service=parenting_coordination')).toBe(
+      'https://kesher.saharoni.com/contact/parenting-coordination',
+    );
+    expect(canonicalRedirectTarget('https://kesher.saharoni.com/contact/?utm_source=legacy&service=parenting_coordination&ref=old')).toBe(
+      'https://kesher.saharoni.com/contact/parenting-coordination?utm_source=legacy&ref=old',
+    );
+  });
+  it('does not redirect generic inquiries or the dedicated destination', () => {
+    for (const path of ['/contact', '/contact?service=couples', '/contact/parenting-coordination']) {
+      expect(canonicalRedirectTarget('https://kesher.saharoni.com' + path)).toBeNull();
+    }
+  });
+});
