@@ -335,6 +335,8 @@ class ExistingDeployReceiptTests(unittest.TestCase):
             return 200, self.json.dumps(self.manifest).encode()
         if url == SITE_URL + self.post["image"]:
             return 200, self.hero
+        if url == SITE_URL + "/blog/" + self.post["slug"]:
+            return 200, self.page.encode("utf-8")
         return 404, b""
 
     def test_exact_legacy_exclusion_is_durable_hold_not_success_or_retry(self):
@@ -391,4 +393,66 @@ class ExistingDeployReceiptTests(unittest.TestCase):
         self.assertTrue(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
         self.assertEqual(self.state["article"]["deploy_attempts"], 5)
         self.assertEqual(self.state["article"]["deploy_status"], "completed_success")
+        self.assertEqual(self.gh.dispatches, [])
+
+    def test_inconsistent_second_read_never_settles(self):
+        from unittest.mock import Mock
+        original = self.get_bytes
+        target = SITE_URL + "/blog/" + self.post["slug"]
+        reads = []
+        def moving(url):
+            if url == target:
+                reads.append(url)
+                if len(reads) > 1:
+                    return 200, b"different public bytes"
+            return original(url)
+        self.site.get_bytes = moving
+        self.assertIsNone(self.ctrl._observe_existing_deploy(self.state, self.post, self.page))
+        self.assertEqual(len(reads), 2)
+        reads.clear()
+        def moving_hero(url):
+            if url == SITE_URL + self.post["image"]:
+                reads.append(url)
+                if len(reads) > 1:
+                    return 200, b"different hero bytes"
+            return original(url)
+        self.site.get_bytes = moving_hero
+        self.assertIsNone(self.ctrl._observe_existing_deploy(self.state, self.post, self.page))
+        self.assertEqual(len(reads), 2)
+
+    def test_exact_recovery_holds_unsettled_intents_and_archives_exact_terminal_intent(self):
+        from tests.test_kesher_article_public import html_fixture
+        from scripts.kesher_publication_manifest import generate
+        from pathlib import Path
+        import tempfile
+        self.post["image"] = "/images/generated/blog/exact.png"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            route = root / "blog" / self.post["slug"] / "index.html"
+            route.parent.mkdir(parents=True)
+            route.write_bytes(html_fixture(self.post, markers=False))
+            path = root / self.post["image"].lstrip("/")
+            path.parent.mkdir(parents=True)
+            path.write_bytes(self.hero)
+            self.manifest = generate(root, [self.post], self.deploy)
+            self.page = route.read_text()
+        self.site.responses[SITE_URL + "/blog/" + self.post["slug"]] = (200, self.page)
+        self.ctrl._reconcile_existing_current_day_article = lambda state, posts: [self.post]
+        workflow = controller.DEPLOY_WORKFLOW
+        pending = {"cycle": self.state["cycle"], "status": "uncertain", "dispatch_head_sha": self.deploy}
+        self.state["pending_dispatches"] = {workflow: pending}
+        self.assertFalse(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertEqual(self.state["pending_dispatches"][workflow], pending)
+        self.assertEqual(self.state["article"]["deploy_attempts"], 5)
+        pending.update(status="completed_success", conclusion="success", observed_active_run_id=123)
+        self.gh.runs = [{"workflow": workflow, "status": "in_progress"}]
+        self.assertFalse(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertEqual(self.state["pending_dispatches"][workflow], pending)
+        self.gh.runs = []
+        self.assertTrue(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertNotIn(workflow, self.state["pending_dispatches"])
+        self.assertEqual(self.state["article"]["settled_deploy_intents"][0]["settled_pending_deploy"], pending)
+        self.assertEqual(self.state["article"]["deploy_attempts"], 5)
+        self.assertTrue(self.ctrl._ensure_article_public_and_deployed(self.state)[0])
+        self.assertEqual(len(self.state["article"]["settled_deploy_intents"]), 1)
         self.assertEqual(self.gh.dispatches, [])

@@ -2695,6 +2695,9 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
             excluded = [x for x in exclusions if isinstance(x, dict) and x.get("id") == slug]
             hero_sha = hashlib.sha256(current_hero).hexdigest()
             html_bytes = page.encode("utf-8")
+            article_url = v5.core.SITE_URL + "/blog/" + slug
+            if self.site.get_bytes(article_url) != (200, html_bytes):
+                return None
             html_sha = hashlib.sha256(html_bytes).hexdigest()
             if slug in records:
                 if excluded or not path.startswith("/images/generated/blog/"):
@@ -2719,7 +2722,9 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
                 outcome = "unsupported_legacy_hero_path"
             # A moving deploy or main invalidates this readback, even if the
             # article itself had remained identical on the two initial refs.
-            if (self.github.main_sha() != main
+            if (self.site.get_bytes(article_url) != (200, html_bytes)
+                    or self.site.get_bytes(v5.core.SITE_URL + path) != (200, current_hero)
+                    or self.github.main_sha() != main
                     or self.site.get_bytes(url) != (200, raw_manifest)
                     or self.github.workflow_run_by_id(run_id) != run):
                 return None
@@ -2822,12 +2827,44 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
                             "Exact deployed content and hero bytes verified; canonical manifest excludes legacy hero. Reviewed image adoption required, not redeployment.")
                     return False, v5.core.Action("blocked", code)
                 if is_pub and observed["outcome"] == "exact_public_manifest_record":
+                    # A public byte match is not proof that a competing dispatch
+                    # has settled. Retain ambiguous intents and the attempt budget.
+                    pending_map = state.get("pending_dispatches") or {}
+                    pending = pending_map.get(v5.core.DEPLOY_WORKFLOW)
+                    settled = pending is None or (
+                        isinstance(pending, dict)
+                        and pending.get("cycle") == state.get("cycle")
+                        and pending.get("status") == "completed_success"
+                        and pending.get("conclusion") == "success"
+                        and pending.get("dispatch_head_sha") == observed["deploy_sha"]
+                        and pending.get("observed_active_run_id") == observed["run_id"]
+                    )
+                    try:
+                        active = self.github.active_workflow_run(v5.core.DEPLOY_WORKFLOW)
+                    except Exception:
+                        active = True
+                    if active or not settled:
+                        state["article"]["live"] = False
+                        return False, v5.core.Action("wait", "exact deployment readback; pending deployment reconciliation")
+                    if pending is not None:
+                        evidence = {"settled_pending_deploy": copy.deepcopy(pending),
+                                    "receipt": copy.deepcopy(observed)}
+                        history = state["article"].setdefault("settled_deploy_intents", [])
+                        if evidence not in history:
+                            history.append(evidence)
+                        pending_map.pop(v5.core.DEPLOY_WORKFLOW)
                     state["article"]["deploy_status"] = "completed_success"
                     state["article"]["deploy_run_id"] = observed["run_id"]
 
         if state["article"].get("deploy_status") == "hero_contract_hold":
             state["article"]["live"] = False
             return False, v5.core.Action("blocked", "ARTICLE_HERO_CONTRACT_HOLD")
+        if (is_pub and state["article"].get("deploy_status") == "exhausted"
+                and state["article"].get("deploy_run_id") is not None):
+            # A recorded failed/exhausted deployment requires exact run reconciliation.
+            # Preserve the separate legacy external-deployment case with no recorded run.
+            state["article"]["live"] = False
+            return False, v5.core.Action("block", "DEPLOY_ATTEMPTS_EXHAUSTED")
 
         if is_pub:
             self._in_memory_verified_articles.add(slug)
