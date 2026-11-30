@@ -197,7 +197,7 @@ def retry_identity(receipt, run, lookup_run):
             'recovery_attempt': str(attempt + 1), 'stage_only': 'false', 'dry_run': 'false', **payload}
 
 
-def choose_recovery(runs, receipt_for, lookup_run, issue_open, *, today, now):
+def choose_recovery(runs, receipt_for, lookup_run, issue_open, *, today, now, planning_allowed=None):
     """Newest receipt per root wins; complete or exhausted roots cannot replay."""
     if any(r.get('status') in ACTIVE for r in runs):
         return None
@@ -235,6 +235,11 @@ def choose_recovery(runs, receipt_for, lookup_run, issue_open, *, today, now):
         prior = sum(1 for r in runs if (m := RECOVERY_TITLE.fullmatch(r.get('display_title', ''))) and m.group(1) == str(run['id']))
         if prior >= MAX_RETRIES:
             continue
+        # Skip blocked identity-less daily roots rather than starving older
+        # exact-source recovery requests behind them.
+        if (target['action'] == 'daily'
+                and (planning_allowed is None or not planning_allowed(target['slot']))):
+            continue
         return int(run['id']), target
     return None
 
@@ -248,6 +253,8 @@ def catalog_and_candidates(repo, slot):
             raise ValueError(f'Invalid article catalog: {path}')
         occupied.update(p.get('slug') or p.get('id') or '<unknown>' for p in posts if p['date'] == slot)
     prs = api(repo, 'pulls?state=open&per_page=100')
+    if not isinstance(prs, list) or len(prs) >= 100 or any(not isinstance(p, dict) for p in prs):
+        raise ValueError('RECOVERY_CANDIDATE_INVENTORY_INCOMPLETE')
     candidates = [p for p in prs if (p.get('head') or {}).get('ref', '').startswith('content/kesher-')
                   and f'Publication slot: `{slot}`' in (p.get('body') or '')]
     return occupied, candidates
@@ -376,6 +383,8 @@ def main():
                     raise ValueError('RECOVERY_PARENT_SUPERSEDED')
         if identity['action'] == 'daily':
             occupied, candidates = catalog_and_candidates(repo, identity['slot'])
+            if occupied:
+                raise ValueError('RECOVERY_PLANNING_SLOT_ALREADY_OCCUPIED')
             if candidates:
                 raise ValueError('RECOVERY_PLANNING_SLOT_HAS_OPEN_CANDIDATE')
         if identity['action'] == 'resume' and isinstance(receipt.get('candidate_post'), dict):
@@ -402,14 +411,15 @@ def main():
             and not daily_candidate_blockers(candidates, runs, receipt_for, slot=slot, now=now)):
         output({'allow': 'true', 'slot': slot, 'recovery_run_id': ''})
         return 0
-    choice = choose_recovery(runs, receipt_for, lookup_run, issue_open, today=local.date(), now=now)
+    def planning_allowed(target_slot):
+        existing, pending = catalog_and_candidates(repo, target_slot)
+        return not existing and not pending
+
+    choice = choose_recovery(runs, receipt_for, lookup_run, issue_open,
+                             today=local.date(), now=now,
+                             planning_allowed=planning_allowed)
     if choice:
         run_id, identity = choice
-        if identity['action'] == 'daily':
-            old_occupied, old_candidates = catalog_and_candidates(repo, identity['slot'])
-            if old_candidates:
-                output({'allow': 'false', 'reason': 'planning_slot_has_open_candidate'})
-                return 0
         output({'allow': 'true', 'slot': identity['slot'], 'recovery_run_id': run_id})
         return 0
     output({'allow': 'false', 'reason': 'no_safe_work'})
