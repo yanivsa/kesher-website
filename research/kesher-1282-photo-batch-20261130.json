@@ -2,7 +2,7 @@
   "schema_version": 1,
   "reviewed_on": "2026-11-30",
   "publication_authorized": false,
-  "scope": "Existing image retrofit only; no media, dates or article content changed. Actual source and derivative inspected; Pexels free commercial license checked. Not a controller image action receipt.",
+  "scope": "Existing image retrofit only; no media, dates or article content changed. Actual source and derivative inspected; Pexels free commercial license checked. Not a controller image action receipt. Exact individual public source pages and the Pexels license were checked on 2026-11-30. Source SHA is the effective catalog identity before internal-link backfill; rendered source hashes record the unchanged post-backfill identity separately.",
   "items": [
     {
       "slug": "gifted-test-first-emotional-preparation-parents",
@@ -26,10 +26,18 @@
         ],
         "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
         "visual_review": "צילום ידיים של ילד המחזיק עיפרון כתום וכותב בספר לימוד",
-        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied."
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 6986428,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "846448fba6c0f718beb4eb48e2ec635f37f5eb6fc7b1c4e6994acfd6b1fee75b",
+      "rendered_source_sha256_after": "846448fba6c0f718beb4eb48e2ec635f37f5eb6fc7b1c4e6994acfd6b1fee75b"
     },
     {
       "slug": "child-not-selected-gifted-program-parent-response",
@@ -53,10 +61,18 @@
         ],
         "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
         "visual_review": "צילום ידיים של ילד הצובע ציור בעיפרון צבעוני על שולחן",
-        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied."
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 31769062,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "6044663cfb1d5a3f18db881856dd36430fbb90ec89b624abfce2052d6fa8f276",
+      "rendered_source_sha256_after": "6044663cfb1d5a3f18db881856dd36430fbb90ec89b624abfce2052d6fa8f276"
     },
     {
       "slug": "after-gifted-identification-next-steps-family",
@@ -72,7 +88,7 @@
         "downloaded_original_sha256": "320fd043e92cf4cb808ac00da105ed72e369fe1cef9638500ac97490bf1ecce9",
         "source_url": "https://www.pexels.com/photo/hand-of-a-child-playing-with-educational-toy-blocks-12585860/",
         "download_url": "https://images.pexels.com/photos/12585860/pexels-photo-12585860.jpeg",
-        "photographer": "BOOM Photography",
+        "photographer": "BOOM 💥 Photography",
         "license_url": "https://www.pexels.com/license/",
         "dimensions": [
           1200,
@@ -80,10 +96,18 @@
         ],
         "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
         "visual_review": "צילום תקריב של יד ילד המשחקת בקוביות חשבון צבעוניות על שולחן",
-        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied."
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 12585860,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "98b25394694d19f04129c137f6afadfe4e5b148d973eed286f1858ca7b2b0c9f",
+      "rendered_source_sha256_after": "98b25394694d19f04129c137f6afadfe4e5b148d973eed286f1858ca7b2b0c9f"
     },
     {
       "slug": "how-to-talk-to-child-about-being-gifted",
@@ -107,10 +131,18 @@
         ],
         "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
         "visual_review": "צילום תקריב של ידיים של מבוגר וילד בעת כתיבה משותפת במחברת",
-        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied."
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 4173333,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "f1871623399430e11a038d8833dbac188fead2b3e7d26e9a9d9ed9baa5622fb5",
+      "rendered_source_sha256_after": "f1871623399430e11a038d8833dbac188fead2b3e7d26e9a9d9ed9baa5622fb5"
     },
     {
       "slug": "gifted-child-pressure-to-achieve-parent-guide",
@@ -134,10 +166,18 @@
         ],
         "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
         "visual_review": "צילום תקריב של יד ילד עם עיפרון ודף בסביבת למידה",
-        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied."
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 1722402,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "daeb9cb8c508d6dc2f7136b356ea313457c5bb5d1ef3f7ea54ff225fe6f20808",
+      "rendered_source_sha256_after": "daeb9cb8c508d6dc2f7136b356ea313457c5bb5d1ef3f7ea54ff225fe6f20808"
     },
     {
       "slug": "gifted-child-emotional-sensitivity-myths",
@@ -161,10 +201,18 @@
         ],
         "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
         "visual_review": "צילום חיבוק בין הורה לילד על ספה, ללא פנים מזוהות",
-        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied."
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 6624323,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "5b23f1c9c4aa029c1be21df010d5d71dbf0275f48a20b1025e834ac08d6b6f18",
+      "rendered_source_sha256_after": "5b23f1c9c4aa029c1be21df010d5d71dbf0275f48a20b1025e834ac08d6b6f18"
     },
     {
       "slug": "child-refuses-homework",
@@ -188,10 +236,18 @@
         ],
         "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
         "visual_review": "צילום ידיים של ילד הכותב במחברת לצד מחשב נייד על שולחן",
-        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied."
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 5905882,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "ad6f5d05405950144222821b43e35fcef0feda431c33ea834b70231a9057107a",
+      "rendered_source_sha256_after": "ad6f5d05405950144222821b43e35fcef0feda431c33ea834b70231a9057107a"
     }
   ]
 }

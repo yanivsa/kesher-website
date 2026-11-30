@@ -2,7 +2,7 @@
   "schema_version": 1,
   "reviewed_on": "2026-11-30",
   "publication_authorized": false,
-  "scope": "Remaining 27 existing image retrofits. Source page and Pexels license checked, actual pixels and crops visually inspected; not independent human approval or controller attach receipt. No source text, publication date, slug, or media binding changed.",
+  "scope": "Remaining 27 existing image retrofits. Source page and Pexels license checked, actual pixels and crops visually inspected; not independent human approval or controller attach receipt. No source text, publication date, slug, or media binding changed. Exact individual public source pages and the Pexels license were checked on 2026-11-30. Source SHA is the effective catalog identity before internal-link backfill; rendered source hashes record the unchanged post-backfill identity separately.",
   "items": [
     {
       "slug": "child-argues-every-request-boundaries",
@@ -36,10 +36,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "הורה וילדה מקפלות בגדים יחד ליד סל כביסה",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Annushka Ahuja",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 8055697,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "315ec678a8f0311e90bc2bfd6c7e3c07b91f61898b6955111e1c97857ec8fd71",
+      "rendered_source_sha256_after": "315ec678a8f0311e90bc2bfd6c7e3c07b91f61898b6955111e1c97857ec8fd71"
     },
     {
       "slug": "child-meltdown-after-school",
@@ -73,10 +82,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "צילום תקריב של קערת אוכל על שולחן ביתי וידיים של ילד היושב לידו",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Bulat Khamitov",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 5603232,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "72664589378a20d45dc8b137b7961018c0413064bc122d261398016096cabe00",
+      "rendered_source_sha256_after": "72664589378a20d45dc8b137b7961018c0413064bc122d261398016096cabe00"
     },
     {
       "slug": "prepare-for-first-grade",
@@ -110,10 +128,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "תלמידה מסדרת מחברות וכלי כתיבה בתיק גב על שולחן",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Pavel Danilyuk",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 8423856,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "1b886e9cc28f2688bb96ac194c5042b11b798133af3d651bba56bd6837e3e5dd",
+      "rendered_source_sha256_after": "1b886e9cc28f2688bb96ac194c5042b11b798133af3d651bba56bd6837e3e5dd"
     },
     {
       "slug": "first-grade-readiness",
@@ -147,10 +174,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "ידיים של שני ילדים מציירים בעפרונות צבעוניים ליד שולחן צהוב",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Artem Podrez",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 8087934,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "c203bdb566673aac345fbaba35b83092c1b8d49632b395f617807f0120443d23",
+      "rendered_source_sha256_after": "c203bdb566673aac345fbaba35b83092c1b8d49632b395f617807f0120443d23"
     },
     {
       "slug": "potty-training-age-3-problems",
@@ -184,10 +220,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "הורה מסייע לילד בשטיפת ידיים ליד כיור בחדר הרחצה",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Keira Burton",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 6623867,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "351a792a471ac19444347be7c181d979504d5029022200454306254d835419d8",
+      "rendered_source_sha256_after": "351a792a471ac19444347be7c181d979504d5029022200454306254d835419d8"
     },
     {
       "slug": "nighttime-potty-training",
@@ -221,10 +266,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "ידיים של ילד המחזיקות דובון על שמיכה רכה",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Koushalya Karthikeyan",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 32435405,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "054104dca2be9dfa58abbc409db1b5cdac4737dabf54808947aa58560b9b3436",
+      "rendered_source_sha256_after": "054104dca2be9dfa58abbc409db1b5cdac4737dabf54808947aa58560b9b3436"
     },
     {
       "slug": "potty-training-regression",
@@ -258,10 +312,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "ידיים של הורה וילד תחת זרם מים בכיור ביתי",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Ketut Subiyanto",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 4474062,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "35471a03917d2df87147536e7d891295ab85fae7177753f064a3fa46b4b725e9",
+      "rendered_source_sha256_after": "35471a03917d2df87147536e7d891295ab85fae7177753f064a3fa46b4b725e9"
     },
     {
       "slug": "first-grade-adjustment",
@@ -295,10 +358,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "הורה וילד עם תיק גב צועדים יחד לעבר בית הספר, מבט מאחור",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Caleb Oquendo",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 3877563,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e",
+      "rendered_source_sha256_after": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e"
     },
     {
       "slug": "toilet-fear-children",
@@ -332,10 +404,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "חדר שירותים ביתי ובו אסלה לבנה וכיור, ללא אנשים",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Samuel Peter",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 12196322,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb",
+      "rendered_source_sha256_after": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb"
     },
     {
       "slug": "first-grade-maturity",
@@ -369,10 +450,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "ידיים של הורה וילד מרכיבות פאזל צבעוני יחד על הרצפה",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "kaboompics",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 7269455,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7",
+      "rendered_source_sha256_after": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7"
     },
     {
       "slug": "kindergarten-adjustment-difficulties",
@@ -406,10 +496,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "ידיים של מבוגר וילד משחקות יחד בקוביות עץ צבעוניות",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Ksenia Chernaya",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 7301357,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "7292321e866ac4950243bf75a6c8fac028ea7f3119efbd468cec6f26eea2bb5a",
+      "rendered_source_sha256_after": "7292321e866ac4950243bf75a6c8fac028ea7f3119efbd468cec6f26eea2bb5a"
     },
     {
       "slug": "municipal-kindergarten-adjustment",
@@ -443,10 +542,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "ילדים עוסקים בפעילות ציור משותפת ליד שולחן בגן",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Ida Rizkha",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 7415985,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "d4ece4f847e979ca900a5c98f65bc5b4eecbe994f000d277a353753581f2d836",
+      "rendered_source_sha256_after": "d4ece4f847e979ca900a5c98f65bc5b4eecbe994f000d277a353753581f2d836"
     },
     {
       "slug": "daycare-adjustment-difficulties",
@@ -480,10 +588,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "ידיים של ילד אוחזות בקוביות עץ מעל סל משחקים",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Ron Lach",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 10554833,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8",
+      "rendered_source_sha256_after": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8"
     },
     {
       "slug": "transition-to-municipal-kindergarten",
@@ -517,10 +634,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "הורה מסייע לילדה לסדר את תיק הגב לפני היציאה מהבית",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Tiger Lily",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 8260495,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "d171a906611f14d768eff5040334146bc3c220e109c3ee9a5f7b16b2f9214f9b",
+      "rendered_source_sha256_after": "d171a906611f14d768eff5040334146bc3c220e109c3ee9a5f7b16b2f9214f9b"
     },
     {
       "slug": "child-poops-in-pants",
@@ -554,10 +680,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "ידיים של ילד לבוש המשחק בגלילי נייר טואלט",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Elina Fairytale",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 4008829,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce",
+      "rendered_source_sha256_after": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce"
     },
     {
       "slug": "potty-training-constipation",
@@ -591,10 +726,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "יד של ילדה מוזגת מים מקנקן לכוסות על שולחן בבית",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Annushka Ahuja",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 8054766,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a",
+      "rendered_source_sha256_after": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a"
     },
     {
       "slug": "how-to-stop-repeating-arguments",
@@ -628,10 +772,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "ידיים של בני זוג בשיחה ליד כוסות ודפים על שולחן בבית",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Mikhail Nilov",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 6963884,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "c97dd1b5b094ba0b4ab4ec9d0b6bc5d2524f82191313a17a0963d524ac7af6a1",
+      "rendered_source_sha256_after": "c97dd1b5b094ba0b4ab4ec9d0b6bc5d2524f82191313a17a0963d524ac7af6a1"
     },
     {
       "slug": "stop-keeping-score-relationship",
@@ -665,10 +818,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "שני מבוגרים חולקים משימת כביסה ליד מכונת כביסה וסל",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "RDNE Stock project",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 5591840,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "5b06a2fb2fa4cf575366d906ca2e920621b0f72da04b6131b6d12494d92ebcf0",
+      "rendered_source_sha256_after": "5b06a2fb2fa4cf575366d906ca2e920621b0f72da04b6131b6d12494d92ebcf0"
     },
     {
       "slug": "returning-to-israel-after-relocation-relationship",
@@ -702,10 +864,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "שני מבוגרים פורקים חפצים מקופסאות קרטון בדירה חדשה",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Ketut Subiyanto",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 4246180,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "7fed3aa5d89421b80c4851be80048a998a80798104d51dec4486a5dff063792d",
+      "rendered_source_sha256_after": "7fed3aa5d89421b80c4851be80048a998a80798104d51dec4486a5dff063792d"
     },
     {
       "slug": "child-starting-school-high-cognition",
@@ -739,10 +910,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "מחברות פתוחות, קלמר ותיק גב ליד שולחן בכיתה",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Katerina Holmes",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 5905437,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "761ddbece9a09fa643aacba9e52f140585d15ec0a5f7cd4cdc5a10bb78f3a7ff",
+      "rendered_source_sha256_after": "761ddbece9a09fa643aacba9e52f140585d15ec0a5f7cd4cdc5a10bb78f3a7ff"
     },
     {
       "slug": "school-entry-readiness-emotional-regulation-skills",
@@ -776,10 +956,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "הורה וילד מציירים יחד בצבעים על דף ליד שולחן עץ",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Kamaji Ogino",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 5093987,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "c7c08a664e4f0fa1f2bfbd046da0b03fb2b9c043b583061ae3d2f2cf06fff435",
+      "rendered_source_sha256_after": "c7c08a664e4f0fa1f2bfbd046da0b03fb2b9c043b583061ae3d2f2cf06fff435"
     },
     {
       "slug": "gifted-children-social-difficulties",
@@ -813,10 +1002,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "מבט מלמעלה על ידיים של ילדים חולקים ארוחת ביניים ליד שולחן",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Yan Krukau",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 8617541,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "314381db5991fec3b7048f2382d5453aff748467f43bb51ef818d59fce57612b",
+      "rendered_source_sha256_after": "314381db5991fec3b7048f2382d5453aff748467f43bb51ef818d59fce57612b"
     },
     {
       "slug": "older-singles-friendship-changes-loneliness",
@@ -850,10 +1048,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "מבט מלמעלה על כוסות קפה וידיים של חברים סביב שולחן עגול",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "RDNE Stock project",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 4920848,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "824a8b4ff855e791711e077fbc85e1f525e394c3051da3821dbdf1464f333661",
+      "rendered_source_sha256_after": "824a8b4ff855e791711e077fbc85e1f525e394c3051da3821dbdf1464f333661"
     },
     {
       "slug": "first-year-boundaries-origin-families",
@@ -887,10 +1094,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "יד מסמנת משימות בלוח תכנון ובמחברת על שולחן עץ",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Ahmed ؜",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 19915780,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "78b55a2668d820e3da4b580024e245a899c79efae7b07f8f85a5d952a6f02063",
+      "rendered_source_sha256_after": "78b55a2668d820e3da4b580024e245a899c79efae7b07f8f85a5d952a6f02063"
     },
     {
       "slug": "navigating-new-relationships-dating-balance",
@@ -924,10 +1140,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "שני אנשים אוחזים בכוסות קפה בשולחן עץ, ללא פנים מזוהות",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Mikhail Nilov",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 8351183,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "79946b7f1665d53db17b0150c3346af9f5c8fe6c1dd645a468582e97775c0c45",
+      "rendered_source_sha256_after": "79946b7f1665d53db17b0150c3346af9f5c8fe6c1dd645a468582e97775c0c45"
     },
     {
       "slug": "unattached-adults-missed-chances-regrets",
@@ -961,10 +1186,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "יד כותבת במחברת ליד ספל על שולחן, ללא פנים מזוהות",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "RDNE Stock project",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 6517146,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "14edfb8a97ab97e4dda3aa6afea38fb39d0a32a008ff78e4ebcb693733988a92",
+      "rendered_source_sha256_after": "14edfb8a97ab97e4dda3aa6afea38fb39d0a32a008ff78e4ebcb693733988a92"
     },
     {
       "slug": "premarital-counseling-divorced-parents",
@@ -998,10 +1232,19 @@
         ],
         "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
         "visual_review": "תקריב של ידיים של בני זוג עם טבעות נישואים",
-        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER.",
+        "photographer": "Valeria Boltneva",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 14081238,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
       },
       "review_only": true,
-      "publication_authorized": false
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "020004f3d835f26811b2434db6f38c0ad76f0a17b89b76f6ace079dbf60a5432",
+      "rendered_source_sha256_after": "020004f3d835f26811b2434db6f38c0ad76f0a17b89b76f6ace079dbf60a5432"
     }
   ]
 }
