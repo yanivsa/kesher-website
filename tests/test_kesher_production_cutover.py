@@ -405,6 +405,61 @@ class CredentialGatewayTests(unittest.TestCase):
         self.assertEqual(supplier(backend.read_snapshot())['controller_sha'],original.blob_sha)
         self.assertFalse(any('/dispatches' in p or '/deployments' in p for _,p,_ in raw.calls))
 
+    def test_historical_git_material_requires_exact_ancestor_blob_path_and_source(self):
+        import base64
+        import hashlib
+        from scripts.kesher_daily_pipeline import source_metadata
+        from scripts.kesher_runtime.live_cutover import verify_historical_sources
+        post = {'id':'historical-post','date':'2026-10-06','title':'כותרת מקורית',
+                'category':'משפחה','excerpt':'תיאור בעברית','content':'<p>תוכן מלא בעברית</p>'}
+        source = source_metadata(post)
+        old, main = 'a'*40, 'b'*40
+        path = 'src/data/postsRecent.json'
+        raw = json.dumps([post],ensure_ascii=False).encode()
+        blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+        record = {'commit_sha':old,'blob_sha':blob,'path':path,'source':source}
+        class Git:
+            def __init__(self):
+                self.compare = {'base_commit':{'sha':old},'merge_base_commit':{'sha':old},
+                                'status':'ahead','ahead_by':2,'behind_by':0}
+                self.row = {'type':'file','sha':blob,'encoding':'none'}
+                self.blob = {'sha':blob,'encoding':'base64','content':base64.b64encode(raw).decode()}
+                self.other_raw = b'[]'
+                self.calls = []
+            def request(self, method, route):
+                self.calls.append((method, route))
+                assert method == 'GET'
+                if route == '/repos/owner/repo/compare/'+old+'...'+main+'?per_page=1&page=1':
+                    return self.compare
+                if route == '/repos/owner/repo/contents/src/data/posts.json?ref='+old:
+                    other_blob=hashlib.sha1(b'blob '+str(len(self.other_raw)).encode()+b'\0'+self.other_raw).hexdigest()
+                    return {'type':'file','sha':other_blob,'encoding':'base64','content':base64.b64encode(self.other_raw).decode()}
+                if route == '/repos/owner/repo/contents/'+path+'?ref='+old:
+                    return self.row
+                if route == '/repos/owner/repo/git/blobs/'+blob:
+                    return self.blob
+                raise AssertionError(route)
+        git=Git()
+        verify_historical_sources(git,'owner/repo',main,[record])
+        self.assertEqual(len(git.calls),4)
+        for defect, message in (
+            ('diverged','NOT_MAIN_ANCESTOR'),('wrong_path','PATH_INVALID'),
+            ('wrong_blob','BLOB_MISMATCH'),('wrong_bytes','BLOB_MISMATCH'),
+            ('wrong_source','SOURCE_MISMATCH'),('duplicate','DUPLICATE_HISTORICAL_SOURCE'),
+            ('cross_catalog_duplicate','CATALOG_AMBIGUOUS')):
+            with self.subTest(defect=defect):
+                git=Git();candidate=copy.deepcopy(record);rows=[candidate]
+                if defect=='diverged':git.compare.update(status='diverged',behind_by=1)
+                if defect=='wrong_path':candidate['path']='scripts/private.py'
+                if defect=='wrong_blob':candidate['blob_sha']='f'*40
+                if defect=='wrong_bytes':git.blob['content']=base64.b64encode(b'changed').decode()
+                if defect=='wrong_source':candidate['source']['title']='כותרת אחרת'
+                if defect=='duplicate':rows.append(copy.deepcopy(candidate))
+                if defect=='cross_catalog_duplicate':git.other_raw=raw
+                with self.assertRaisesRegex(StateInvalid,message):
+                    verify_historical_sources(git,'owner/repo',main,rows)
+                self.assertTrue(all(method=='GET' for method,_ in git.calls))
+
     def test_migration_inputs_recover_original_exact_blob_after_schema_import(self):
         from scripts.kesher_runtime.live_cutover import OriginalMigrationInputs
         from scripts.kesher_runtime.handover_github import GitHubHandover
@@ -432,6 +487,9 @@ class CredentialGatewayTests(unittest.TestCase):
         self.assertEqual(recovered['main_sha'],'b'*40)
         with self.assertRaises(StateInvalid):OriginalMigrationInputs(raw,'owner/repo',main_sha='b'*40,
             material=material,approved_digest='f'*64)
+        supplier.material['now']='2026-11-30T00:00:00Z'
+        with self.assertRaisesRegex(StateInvalid,'CUTOVER_REVIEWED_MIGRATION_MATERIAL_REQUIRED'):
+            supplier(original)
 
     def test_actual_gateway_refuses_general_publication_and_arbitrary_git_objects(self):
         from scripts.kesher_runtime.cutover_gateway import GuardedGitHub

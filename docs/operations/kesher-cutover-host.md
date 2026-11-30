@@ -150,7 +150,12 @@ Migration material contains the existing `sources`, `artifacts`, `now`,
 source. Independently read **both** `src/data/posts.json` and
 `src/data/postsRecent.json` at the pinned main SHA; missing, unreadable or duplicate
 catalog identities refuse preflight. Preserve the actual fixed catalog path for
-each source. A missing hero remains unverified and blocked; adoption does not
+each source. Historical source records preserve their exact original `path` (legacy
+records without `path` refer only to `src/data/posts.json`). Before native exclusion
+or import, the reviewed material digest, ancestor relationship to pinned main,
+both historical catalogs, exact Git blob bytes and full source metadata are
+independently read back; missing or ambiguous catalog identities refuse.
+A missing hero remains unverified and blocked; adoption does not
 invent image or public-media evidence. The Oct6 and Oct10 recent publications
 must be explicitly accounted for when those dates fall inside the reviewed
 window. Re-review after main or the cutover date changes. Initial preflight

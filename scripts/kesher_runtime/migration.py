@@ -111,6 +111,9 @@ def prepare_migration(*, controller: dict, controller_sha: str, main_sha: str,
     catchup = _post_freeze_sources(controller,current_sources,now,post_freeze_boundary)
     for historical in historical_sources or []:
         require_sha(historical['commit_sha'], 40); require_sha(historical['blob_sha'], 40)
+        path = historical.get('path', 'src/data/posts.json')
+        if path not in {'src/data/posts.json', 'src/data/postsRecent.json'}:
+            raise StateInvalid('MIGRATION_HISTORICAL_SOURCE_PATH_INVALID')
         source = historical['source']; identity = _identity(source)
         if text_hash(source['body']) != identity.content_sha256:
             raise StateInvalid('Historical Git source body does not match its exact identity')
@@ -120,7 +123,7 @@ def prepare_migration(*, controller: dict, controller_sha: str, main_sha: str,
             continue
         authoritative[identity.key] = copy.deepcopy(source)
         source_origins[identity.key] = {key: historical[key] for key in ('commit_sha', 'blob_sha')}
-        source_origins[identity.key]['path'] = 'src/data/posts.json'
+        source_origins[identity.key]['path'] = path
     migration['source_git_origins'] = copy.deepcopy(source_origins)
     expected_items = {}
     records = [(controller, None), *((record, None) for record in (controller.get('backlog') or []))]

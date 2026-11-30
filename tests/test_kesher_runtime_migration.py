@@ -107,6 +107,21 @@ class RuntimeMigrationTests(unittest.TestCase):
         self.assertEqual(old[0]['legacy_import']['source_git_origin'],
                          {'commit_sha': 'd'*40, 'blob_sha': 'e'*40, 'path': 'src/data/posts.json'})
 
+    def test_historical_recent_catalog_path_is_preserved_and_arbitrary_path_rejected(self):
+        from scripts.kesher_runtime.provider import text_hash
+        args, params = inputs()
+        current = copy.deepcopy(args['source']); current['body'] += '\nתוכן חדש'
+        current['content_sha256'] = text_hash(current['body'])
+        params['sources'] = [current]
+        historical = {'source':args['source'],'commit_sha':'d'*40,'blob_sha':'e'*40,
+                      'path':'src/data/postsRecent.json'}
+        state = prepare_migration(**params,historical_sources=[historical])
+        self.assertEqual(snapshots(state,args['identity'])[0]['legacy_import']['source_git_origin'],
+            {'commit_sha':'d'*40,'blob_sha':'e'*40,'path':'src/data/postsRecent.json'})
+        self.assertFalse(any(row.get('complete') for row in state['slots'].values()))
+        with self.assertRaisesRegex(StateInvalid,'MIGRATION_HISTORICAL_SOURCE_PATH_INVALID'):
+            prepare_migration(**params,historical_sources=[{**historical,'path':'unrelated.json'}])
+
     def test_live_upload_capability_is_sealed_for_exact_identity_and_duplicate_copies_reuse_it(self):
         from scripts.kesher_runtime.sealed import seal, unseal
         args, params = inputs()
