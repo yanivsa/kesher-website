@@ -1,0 +1,27 @@
+{
+  "review_only": true,
+  "publication_authorized": false,
+  "contract_complete": false,
+  "slug": "guidance-75a5ccf5-190",
+  "existing_issue": 1535,
+  "prior_source_commit": "6369864308d4ffaf0f6b6fc6611ff773e6e032e9",
+  "historical_source_sha256": "5e834080629d24c41905cb12c776b920edd38c5884f0ce752f33a850d58365f8",
+  "candidate_source_sha256": "dfe63ab08cb1a7685ba9b1984bc47ce8c0b6fa77aaf0654d0e9c2b2e7927f903",
+  "historic_video_binding": {
+    "youtubeId": "mkHGQdueYrU",
+    "youtubeShortId": "cnCdiTEx8oQ",
+    "shortYoutubeId": "cnCdiTEx8oQ"
+  },
+  "historic_video_fields": {
+    "youtubeVideoId": "mkHGQdueYrU",
+    "youtubeShortId": "cnCdiTEx8oQ"
+  },
+  "candidate_media_binding": null,
+  "candidate_hero": "/images/generated/blog/guidance-75a5ccf5-190.jpg",
+  "hero_acceptance": "pending existing image rights and relevance review; not asserted",
+  "reason": "Existing inaccurate neuroscience claim and mismatched citations; distinct parent-led pause and return scope rather than duplicate parent-apology article. Original URLs/date retained. Historical public video IDs preserved but not attached to different source. No NotebookLM generation authorized by this edit.",
+  "evidence_urls": [
+    "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/disciplining-your-child.aspx",
+    "https://developingchild.harvard.edu/resource-guides/guide-adult-capabilities/"
+  ]
+}
