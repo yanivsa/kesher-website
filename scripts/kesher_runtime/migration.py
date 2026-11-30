@@ -26,15 +26,52 @@ def _stage_claim(stage: dict) -> dict:
     return {key: copy.deepcopy(stage[key]) for key in (*STAGE_IDS, *BUDGET_FIELDS, 'status') if key in stage}
 
 
+def _stage_alias_claims(record: dict, kind: str, name: str) -> list[dict]:
+    """Keep each known alias's identifiers and budget fields, without copying credentials."""
+    media = record.get('media') or {}
+    if not isinstance(media, dict):
+        raise StateInvalid('MIGRATION_LEGACY_STAGE_ALIAS_INVALID')
+    aliases = [(name, record.get(name)), ('media.' + name, media.get(name))]
+    if kind != name:
+        aliases.append(('media.' + kind, media.get(kind)))
+    claims = []
+    for location, stage in aliases:
+        if stage is None or stage == {}:
+            continue
+        if not isinstance(stage, dict):
+            raise StateInvalid('MIGRATION_LEGACY_STAGE_ALIAS_INVALID')
+        claim = _stage_claim(stage)
+        if claim:
+            public_evidence(claim)
+            claims.append({'location': location, 'claim': claim})
+    return claims
+
+
+def _record_unresolved_youtube(migration: dict, unresolved: dict, source_claim: dict) -> None:
+    for kind, name in [('overview', 'long_video'), ('short', 'short')]:
+        for row in unresolved['stage_alias_claims'][name]:
+            stage = row['claim']
+            if stage.get('youtube_id'):
+                migration['observed_youtube_ids'].setdefault(stage['youtube_id'], []).append({
+                    'origin': 'controller', 'source_claim': copy.deepcopy(source_claim),
+                    'kind': kind, 'item_id': stage.get('item_id'),
+                    'stage_alias': row['location'],
+                    'legacy_record_sha256': unresolved['legacy_record_sha256']})
+
+
 def _unresolved_record(record: dict) -> dict:
     article = record.get('article') or {}
     media = record.get('media') or {}
+    if not isinstance(media, dict):
+        raise StateInvalid('MIGRATION_LEGACY_STAGE_ALIAS_INVALID')
     return {'legacy_record_sha256': digest(record), 'slot': article.get('published_date') or record.get('cycle'),
             'article': {key: copy.deepcopy(article[key]) for key in
                         ('slug', 'published_date', 'quality_content_sha256', 'pr_number', 'run_id', 'provider_id', 'status')
                         if key in article},
             'stages': {name: _stage_claim(record.get(name) or media.get(name) or media.get(kind) or {})
-                       for kind, name in [('overview', 'long_video'), ('short', 'short')]}}
+                       for kind, name in [('overview', 'long_video'), ('short', 'short')]},
+            'stage_alias_claims': {name: _stage_alias_claims(record, kind, name)
+                                   for kind, name in [('overview', 'long_video'), ('short', 'short')]}}
 
 
 def _identity(source: dict) -> SourceIdentity:
@@ -147,14 +184,10 @@ def prepare_migration(*, controller: dict, controller_sha: str, main_sha: str,
             unresolved = _unresolved_record(controller)
             unresolved.update(failure_class='LEGACY_TARGETED_SOURCE_UNRESOLVED', source_claim=source_claim)
             state['quarantine'].append(unresolved)
-            for kind, name in [('overview', 'long_video'), ('short', 'short')]:
-                stage = controller.get(name) or {}
-                if stage.get('youtube_id'):
-                    migration['observed_youtube_ids'].setdefault(stage['youtube_id'], []).append({
-                        'origin': 'controller', 'source_claim': source_claim, 'kind': kind, 'item_id': stage.get('item_id')})
+            _record_unresolved_youtube(migration, unresolved, source_claim)
         else:
             source = matches[0]
-            media_record = {name: copy.deepcopy(controller.get(name) or {}) for name in ('long_video', 'short')}
+            media_record = {name: copy.deepcopy(controller.get(name) or {}) for name in ('long_video', 'short', 'media')}
             media_record['article'] = {'slug': source['slug'], 'published_date': source['date'],
                                        'quality_content_sha256': source['content_sha256']}
             records.append((media_record, source))
@@ -165,11 +198,13 @@ def prepare_migration(*, controller: dict, controller_sha: str, main_sha: str,
         matches = [(key, source) for key, source in current_sources.items() if source['date'] == slot and source['slug'] == slug]
         if not matches and exact_source is None:
             unresolved = _unresolved_record(record)
-            if article or any(unresolved['stages'].values()):
+            if article or any(unresolved['stage_alias_claims'].values()):
                 migration['unresolved_controller_records'].append(unresolved)
-            if slug or any(any(stage.get(field) for field in STAGE_IDS) for stage in unresolved['stages'].values()):
+            if slug or any(any(row['claim'].get(field) for field in STAGE_IDS)
+                           for aliases in unresolved['stage_alias_claims'].values() for row in aliases):
                 state['quarantine'].append({'failure_class': 'LEGACY_SOURCE_UNRESOLVED', 'slot': slot, 'slug': slug,
                                             **unresolved})
+            _record_unresolved_youtube(migration, unresolved, {'slot': slot, 'slug': slug})
             continue
         if len(matches) > 1:
             raise StateInvalid('Ambiguous authoritative migration slot/source')
@@ -197,20 +232,17 @@ def prepare_migration(*, controller: dict, controller_sha: str, main_sha: str,
                                         'reason': 'LEGACY_SOURCE_VERSION_AMBIGUOUS',
                                         'slot': identity.slot, 'slug': identity.slug,
                                         'candidate_source_keys': versions})
-            for kind, name in [('overview', 'long_video'), ('short', 'short')]:
-                stage = unresolved['stages'][name]
-                if stage.get('youtube_id'):
-                    migration['observed_youtube_ids'].setdefault(stage['youtube_id'], []).append({
-                        'origin': 'controller', 'source_claim': {'slot':identity.slot,'slug':identity.slug},
-                        'kind':kind, 'item_id':stage.get('item_id'),
-                        'legacy_record_sha256':unresolved['legacy_record_sha256']})
+            _record_unresolved_youtube(migration, unresolved, {'slot': identity.slot, 'slug': identity.slug})
             continue
         quality_hash = quality_hash or identity.content_sha256
         require_sha(quality_hash)
         claimed_source = SourceIdentity(identity.slot, identity.slug, quality_hash)
         media = record.get('media') or {}
         for kind, legacy_name in [('overview', 'long_video'), ('short', 'short')]:
-            stage = record.get(legacy_name) or media.get(legacy_name) or media.get(kind) or {}
+            aliases = _stage_alias_claims(record, kind, legacy_name)
+            if len({digest(row['claim']) for row in aliases}) > 1:
+                raise StateInvalid('MIGRATION_LEGACY_STAGE_ALIAS_AMBIGUOUS')
+            stage = aliases[0]['claim'] if aliases else {}
             target = MediaIdentity(claimed_source, kind)
             migration['legacy_stage_budgets'][target.key] = {name: copy.deepcopy(stage[name]) for name in BUDGET_FIELDS if name in stage}
             if any(stage.get(name) for name in STAGE_IDS):

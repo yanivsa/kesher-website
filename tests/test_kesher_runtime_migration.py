@@ -159,6 +159,44 @@ class RuntimeMigrationTests(unittest.TestCase):
             self.assertEqual(result['failure_class'],'LEGACY_EVIDENCE_UNRESOLVED')
         self.assertFalse(any(row.get('complete') for row in state['slots'].values()))
 
+    def test_unresolved_multiple_stage_aliases_preserve_all_claims_and_budgets(self):
+        from unittest.mock import Mock
+        from scripts.kesher_runtime.identity import SourceIdentity
+        from scripts.kesher_runtime.media_observer import observe_media
+        from scripts.kesher_runtime.provider import text_hash
+        args, params = inputs()
+        current = copy.deepcopy(args['source']); current['body'] += ' revised'
+        current['content_sha256'] = text_hash(current['body'])
+        params['sources'] = [current]
+        params['controller']['article'].pop('quality_content_sha256')
+        params['controller']['media'] = {
+            'short': {'youtube_id':'other-short', 'attempt_count':91, 'task_id':'other-task'},
+            'long_video': {'youtube_id':'old-long', 'attempt_count':7},
+            'overview': {'youtube_id':'other-long', 'attempt_count':12}}
+        historical = {'source':args['source'], 'commit_sha':'d'*40, 'blob_sha':'e'*40}
+        state = prepare_migration(**params, historical_sources=[historical])
+        hold, = [q for q in state['quarantine'] if q.get('reason') == 'LEGACY_SOURCE_VERSION_AMBIGUOUS']
+        self.assertEqual([r['claim']['attempt_count'] for r in hold['stage_alias_claims']['short']], [55,91])
+        self.assertEqual([r['claim']['attempt_count'] for r in hold['stage_alias_claims']['long_video']], [7,12])
+        for video_id in (args['item']['youtube_id'], 'other-short','old-long','other-long'):
+            self.assertTrue(any('stage_alias' in c and 'target' not in c
+                for c in state['migration']['observed_youtube_ids'][video_id]))
+        active = SourceIdentity(current['date'],current['slug'],current['content_sha256'])
+        for identity, source in [(active,current),(args['identity'].source,args['source'])]:
+            for kind in ('short','overview'):
+                target=MediaIdentity(identity,kind)
+                self.assertNotIn(target.key,state['migration']['legacy_stage_budgets'])
+                result=observe_media(state,target,source,inventory=args['inventory'],now=NOW,audit=Mock())
+                self.assertEqual(result['failure_class'],'LEGACY_EVIDENCE_UNRESOLVED')
+        self.assertEqual(state['commands'],{})
+        self.assertFalse(any(r.get('complete') for r in state['slots'].values()))
+
+    def test_conflicting_stage_aliases_on_exact_source_refuse_import(self):
+        args, params = inputs()
+        params['controller']['media'] = {'short': {'youtube_id':'other-short','attempt_count':91}}
+        with self.assertRaisesRegex(StateInvalid,'MIGRATION_LEGACY_STAGE_ALIAS_AMBIGUOUS'):
+            prepare_migration(**params)
+
     def test_live_upload_capability_is_sealed_for_exact_identity_and_duplicate_copies_reuse_it(self):
         from scripts.kesher_runtime.sealed import seal, unseal
         args, params = inputs()
