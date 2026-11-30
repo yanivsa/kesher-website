@@ -62,6 +62,10 @@ class PublishRequestWorkflowTests(unittest.TestCase):
             ([], [dict(post, date="2026-11-31")], RuntimeError, "RESUME_CATALOG_INVALID"),
             ([], [dict(post, id=" recent-exact ")], RuntimeError, "RESUME_CATALOG_INVALID"),
             ([], [dict(post, slug="different")], RuntimeError, "RESUME_CATALOG_INVALID"),
+            ([], [dict(post, slug=0)], RuntimeError, "RESUME_CATALOG_INVALID"),
+            ([], [dict(post, slug=None)], RuntimeError, "RESUME_CATALOG_INVALID"),
+            ([], [dict(post, id="../recent-exact")], RuntimeError, "RESUME_CATALOG_INVALID"),
+            ([], [{"slug":"recent-exact","date":"2026-11-30"}], RuntimeError, "RESUME_CATALOG_INVALID"),
             ([], {}, PipelineError, "Article catalogs must contain lists"),
         ]
         for historical, recent, error, message in cases:
@@ -72,6 +76,28 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                  patch.object(publisher, "run_supervisor_audit") as audit:
                 client = Mock()
                 with self.assertRaisesRegex(error, message):
+                    publisher.handle_resume("2026-11-30", client, target_slug="recent-exact", expected_source_sha="a"*64)
+                recover.assert_not_called()
+                audit.assert_not_called()
+                self.assertEqual(client.mock_calls, [])
+
+    def test_resume_rejects_ambiguous_raw_json_before_recovery(self):
+        from unittest.mock import Mock, patch
+
+        raw_cases = [
+            '[{"id":"recent-exact","id":"other","date":"2026-11-30"}]',
+            '[{"id":"other","date":"2026-11-30","metadata":{"id":1,"id":2}}]',
+            '[{"id":"other","date":"2026-11-30","value":NaN}]',
+            '[{"id":"other","date":"2026-11-30","value":1e999}]',
+        ]
+        for raw in raw_cases:
+            with self.subTest(raw=raw), \
+                 patch.object(publisher, "POSTS_FILE", Mock(read_text=Mock(return_value="[]"))), \
+                 patch.object(publisher, "RECENT_POSTS_FILE", Mock(read_text=Mock(return_value=raw))), \
+                 patch.object(publisher, "recover_candidate") as recover, \
+                 patch.object(publisher, "run_supervisor_audit") as audit:
+                client = Mock()
+                with self.assertRaisesRegex(RuntimeError, "RESUME_CATALOG_INVALID"):
                     publisher.handle_resume("2026-11-30", client, target_slug="recent-exact", expected_source_sha="a"*64)
                 recover.assert_not_called()
                 audit.assert_not_called()
