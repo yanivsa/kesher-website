@@ -1,0 +1,1007 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "publication_authorized": false,
+  "scope": "Remaining 27 existing image retrofits. Source page and Pexels license checked, actual pixels and crops visually inspected; not independent human approval or controller attach receipt. No source text, publication date, slug, or media binding changed.",
+  "items": [
+    {
+      "slug": "child-argues-every-request-boundaries",
+      "catalog": "src/data/postsRecent.json",
+      "source_sha256": "e0594f772f3f11baacc0ae5c53b7ef9ce9f88f871ee3b6e8c8f67b024b8b8bbc",
+      "unchanged_content_html_sha256": "ce012703a6fda921a51f9b31c940e4ffae288688389929f07951385b46eade63",
+      "old_image": {
+        "path": "/images/generated/blog/child-argues-every-request-boundaries.png",
+        "sha256": "059f45fd730d1b8fdc6c8831ac4a8d7c0d6772785eb66c21046cd7961466e690"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/child-argues-every-request-boundaries-photo-20261130.jpg",
+        "sha256": "67526097b70a28bceccd3cf997a3720814ae63cbebbc3fcad53d133d866c84cc",
+        "downloaded_original_sha256": "7c36599eb5ce56482e7c147edbe9d8f74be4454afea81be872772161fccb4ba7",
+        "source_url": "https://www.pexels.com/photo/mother-and-daughter-sitting-beside-a-laundry-basket-8055697/",
+        "download_url": "https://images.pexels.com/photos/8055697/pexels-photo-8055697.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          4000,
+          6000
+        ],
+        "crop_box_pixels": [
+          240,
+          3360,
+          3960,
+          5520
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "הורה וילדה מקפלות בגדים יחד ליד סל כביסה",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "child-meltdown-after-school",
+      "catalog": "src/data/postsRecent.json",
+      "source_sha256": "4f5b0dfa23a56b7088fd332cc3f538a6d0bca9b1e7c09b601d43ec6e8d464e9a",
+      "unchanged_content_html_sha256": "c8c8e5b4451cfc37719782a31462143b33f4b8df93510f996d56f468e3fee8ca",
+      "old_image": {
+        "path": "/images/generated/blog/child-meltdown-after-school.png",
+        "sha256": "669b89495e9c9484799991c0cd198b01a3371ebf3d2d93ecee95806b698c983a"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/child-meltdown-after-school-photo-20261130.jpg",
+        "sha256": "5b5db81b8cce09409986ccd4b64cb06c38c326305397de7563e19708c6619553",
+        "downloaded_original_sha256": "8eaee4e5cafdf4fa4f6b03368ee31c46769f8ae29eb75944b336d27620ae6b6e",
+        "source_url": "https://www.pexels.com/photo/child-sitting-at-table-eating-breakfast-5603232/",
+        "download_url": "https://images.pexels.com/photos/5603232/pexels-photo-5603232.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          4272,
+          2848
+        ],
+        "crop_box_pixels": [
+          769,
+          1737,
+          3759,
+          2820
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "צילום תקריב של קערת אוכל על שולחן ביתי וידיים של ילד היושב לידו",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "prepare-for-first-grade",
+      "catalog": "src/data/postsRecent.json",
+      "source_sha256": "5f6a80273b7a2ed9a45eadcf6dd62a63223e9a5664c3e3c25e226003d8874b15",
+      "unchanged_content_html_sha256": "1d75a4af6f457798dda67c06841152b0eeb574e79783ad1e56cc82539eb31b3c",
+      "old_image": {
+        "path": "/images/generated/blog/prepare-for-first-grade.png",
+        "sha256": "fdc1fff4f91520289e5cb9fa1e4c5e9651f04684b535b735243c48226a97f972"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/prepare-for-first-grade-photo-20261130.jpg",
+        "sha256": "d6f99a3d288573c575ef7ee5f046110dc855df03dbc11e5ad7dfa13db6f971cf",
+        "downloaded_original_sha256": "7abe524da7749d7c9419a823e9fd50ef3de8b9e68001215477b49f28f90452ff",
+        "source_url": "https://www.pexels.com/photo/a-student-placing-her-notebook-in-a-backpack-8423856/",
+        "download_url": "https://images.pexels.com/photos/8423856/pexels-photo-8423856.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          5453,
+          3640
+        ],
+        "crop_box_pixels": [
+          654,
+          1492,
+          4526,
+          3567
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "תלמידה מסדרת מחברות וכלי כתיבה בתיק גב על שולחן",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "first-grade-readiness",
+      "catalog": "src/data/postsRecent.json",
+      "source_sha256": "c203bdb566673aac345fbaba35b83092c1b8d49632b395f617807f0120443d23",
+      "unchanged_content_html_sha256": "3bb097ac4c31a83ab8b2d8ba3303f95c2e91af78c1322dca348f40c35422a99a",
+      "old_image": {
+        "path": "/images/generated/blog/first-grade-readiness.png",
+        "sha256": "8891648357f3d9eea13e73a2d5d2b822d506b4a12940a172cef38e7eb7639dbf"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/first-grade-readiness-photo-20261130.jpg",
+        "sha256": "2d274bde673088c15482a053b122b4af0004d597b14902c8cb765b62dd1ba0b5",
+        "downloaded_original_sha256": "399cbea20b4b77133103bbf36054114a104776b23979ca97987870d2cb2d2f87",
+        "source_url": "https://www.pexels.com/photo/kids-drawing-on-white-sheets-8087934/",
+        "download_url": "https://images.pexels.com/photos/8087934/pexels-photo-8087934.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          6144,
+          3456
+        ],
+        "crop_box_pixels": [
+          0,
+          0,
+          6144,
+          3456
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "ידיים של שני ילדים מציירים בעפרונות צבעוניים ליד שולחן צהוב",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "potty-training-age-3-problems",
+      "catalog": "src/data/postsRecent.json",
+      "source_sha256": "351a792a471ac19444347be7c181d979504d5029022200454306254d835419d8",
+      "unchanged_content_html_sha256": "3b3d8ea246cafbfeae40d377c280af4dbaab9b74c02220957b5ce95ec92a7604",
+      "old_image": {
+        "path": "/images/generated/blog/potty-training-age-3-problems.png",
+        "sha256": "cd73b16f7810b50cfe3d7e64478beb679e076d7054ebe9ad4141896fa10038e7"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/potty-training-age-3-problems-photo-20261130.jpg",
+        "sha256": "84e59473dd109049039472a8684bc027c09632ca92ccdd949e4e0be917c79dd2",
+        "downloaded_original_sha256": "968da23f5bf0d2c8f3e888865e3a6b570bd842950ae482c54af10b3da308fe1c",
+        "source_url": "https://www.pexels.com/photo/crop-father-and-son-near-sink-in-bathroom-6623867/",
+        "download_url": "https://images.pexels.com/photos/6623867/pexels-photo-6623867.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          6000,
+          4000
+        ],
+        "crop_box_pixels": [
+          0,
+          320,
+          6000,
+          3800
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "הורה מסייע לילד בשטיפת ידיים ליד כיור בחדר הרחצה",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "nighttime-potty-training",
+      "catalog": "src/data/postsRecent.json",
+      "source_sha256": "054104dca2be9dfa58abbc409db1b5cdac4737dabf54808947aa58560b9b3436",
+      "unchanged_content_html_sha256": "787c5d9177225559c3d85e4ad250e14f9eedcbfb1764e98ac39c46dd0f3e7e50",
+      "old_image": {
+        "path": "/images/generated/blog/nighttime-potty-training.png",
+        "sha256": "c30862284aaa0c00b5bc6b4f5aeee0b61a6f55cd3b7577f1bc725da86e4e47d0"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/nighttime-potty-training-photo-20261130.jpg",
+        "sha256": "12097911c93ec67b8333eea5493a8d1d515dce8f775a4ed096b8dc63b66b33e5",
+        "downloaded_original_sha256": "6e7054e58559c39c8b2054a37534da2689e5d374ba9ef8ab4db07cfe3a43b5e7",
+        "source_url": "https://www.pexels.com/photo/child-holding-plush-teddy-bear-on-soft-blanket-32435405/",
+        "download_url": "https://images.pexels.com/photos/32435405/pexels-photo-32435405.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          3376,
+          6000
+        ],
+        "crop_box_pixels": [
+          0,
+          1140,
+          3376,
+          4200
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "ידיים של ילד המחזיקות דובון על שמיכה רכה",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "potty-training-regression",
+      "catalog": "src/data/postsRecent.json",
+      "source_sha256": "35471a03917d2df87147536e7d891295ab85fae7177753f064a3fa46b4b725e9",
+      "unchanged_content_html_sha256": "f7b2608b849d27e9dc3b860412fe29ef94d39a136417538f3fcaef060a7f2022",
+      "old_image": {
+        "path": "/images/generated/blog/potty-training-regression.png",
+        "sha256": "6f7459382320e482f4a08fead58c65102ed0d3e63d63be4252575e969cb08eed"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/potty-training-regression-photo-20261130.jpg",
+        "sha256": "e65d749f615a8a3a9bf42be98837f7e56bda0b79d0680de97fb31cedc6c14eda",
+        "downloaded_original_sha256": "d21d0e6f8f6e8a38d24ad1e9b7e075c779a5f2ae870d15068f052265b9be5867",
+        "source_url": "https://www.pexels.com/photo/anonymous-mother-washing-hands-of-kid-with-running-water-4474062/",
+        "download_url": "https://images.pexels.com/photos/4474062/pexels-photo-4474062.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          4000,
+          5604
+        ],
+        "crop_box_pixels": [
+          0,
+          1233,
+          4000,
+          4875
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "ידיים של הורה וילד תחת זרם מים בכיור ביתי",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "first-grade-adjustment",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e",
+      "unchanged_content_html_sha256": "841a652ebf1c11f42a167224b7706fce0f79955b43dd12c6a38dce1e4c5ab18d",
+      "old_image": {
+        "path": "/images/generated/blog/first-grade-adjustment.png",
+        "sha256": "c7e25458bf9d733da51ee891a1e1a7b13d355d43954fc0ab77e065659fe6dea6"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/first-grade-adjustment-photo-20261130.jpg",
+        "sha256": "1e43bd1d8796201fcedd1c30d9727615bb0ad651aae2b9816ecc332ca911b728",
+        "downloaded_original_sha256": "0851d93a87f53f8a7409df5f41b85e1d2804dfb781e2a73fdfd1a453bf2c6ddc",
+        "source_url": "https://www.pexels.com/photo/anonymous-mother-leading-daughter-to-school-in-city-3877563/",
+        "download_url": "https://images.pexels.com/photos/3877563/pexels-photo-3877563.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          3648,
+          5472
+        ],
+        "crop_box_pixels": [
+          0,
+          2298,
+          3648,
+          5089
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "הורה וילד עם תיק גב צועדים יחד לעבר בית הספר, מבט מאחור",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "toilet-fear-children",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb",
+      "unchanged_content_html_sha256": "332bc00903f54b0ec6292ca74218fba85ba32589a8bb0e6007759867f0540927",
+      "old_image": {
+        "path": "/images/generated/blog/toilet-fear-children.png",
+        "sha256": "9fa965f89be43b736f02c1f11d3281650b2b379d4e2d213a3419c0717c32d386"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/toilet-fear-children-photo-20261130.jpg",
+        "sha256": "d14698327a47fdb5cdf05a4c294f5fc71b66e6fb7dfd634fc1995b5180264a8b",
+        "downloaded_original_sha256": "b3a4ccc80762bfe8198d9e13238d1912c5d132a6598fed9f3a1bb10ce72caf44",
+        "source_url": "https://www.pexels.com/photo/white-ceramic-sink-beside-toilet-seat-in-a-bathroom-12196322/",
+        "download_url": "https://images.pexels.com/photos/12196322/pexels-photo-12196322.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          5284,
+          3523
+        ],
+        "crop_box_pixels": [
+          0,
+          0,
+          5284,
+          3523
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "חדר שירותים ביתי ובו אסלה לבנה וכיור, ללא אנשים",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "first-grade-maturity",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7",
+      "unchanged_content_html_sha256": "72dd36fd24be5f9cc1b6e6170cae18edb786247a3dba3ed464ea0eb0235ab9c1",
+      "old_image": {
+        "path": "/images/generated/blog/first-grade-maturity.png",
+        "sha256": "c4de7aeb88152b9b4e40eac7ae482ba2b1232748d2e418905d16372dbf0cc9aa"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/first-grade-maturity-photo-20261130.jpg",
+        "sha256": "1586076bfea11b3e1a837b63c65b7f1935375dddc117a1c54f215959d3985d41",
+        "downloaded_original_sha256": "1481cbfb0725dba5587c5bc6b9f245482ba377978374092466fcd915fa6c2624",
+        "source_url": "https://www.pexels.com/photo/child-doing-puzzle-with-parent-7269455/",
+        "download_url": "https://images.pexels.com/photos/7269455/pexels-photo-7269455.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          6299,
+          4199
+        ],
+        "crop_box_pixels": [
+          0,
+          924,
+          6299,
+          4199
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "ידיים של הורה וילד מרכיבות פאזל צבעוני יחד על הרצפה",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "kindergarten-adjustment-difficulties",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "7292321e866ac4950243bf75a6c8fac028ea7f3119efbd468cec6f26eea2bb5a",
+      "unchanged_content_html_sha256": "65f36e843f5ba5ceaace386ca0513e0e14ba29d8a61537921937d47751503040",
+      "old_image": {
+        "path": "/images/generated/blog/kindergarten-adjustment-difficulties.png",
+        "sha256": "12d58b57fd0347bb3699ffd4373bea24bcda85a74343f3383d27416ccf244782"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/kindergarten-adjustment-difficulties-photo-20261130.jpg",
+        "sha256": "3331aa7bcb51babd2022bd4db2299b8a38928e08821bf829e3369ea892ca43cd",
+        "downloaded_original_sha256": "78c7413abfe2128be16abdfd5f6f08cc807a92f551bf537f0ee415c0c5e6d71a",
+        "source_url": "https://www.pexels.com/photo/child-holding-a-wooden-toy-7301357/",
+        "download_url": "https://images.pexels.com/photos/7301357/pexels-photo-7301357.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          4000,
+          2670
+        ],
+        "crop_box_pixels": [
+          0,
+          0,
+          4000,
+          2670
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "ידיים של מבוגר וילד משחקות יחד בקוביות עץ צבעוניות",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "municipal-kindergarten-adjustment",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "d4ece4f847e979ca900a5c98f65bc5b4eecbe994f000d277a353753581f2d836",
+      "unchanged_content_html_sha256": "0b90962da7b1823970c0e9c8a670daa5becf6bd5fae9dd0159686a5580a81913",
+      "old_image": {
+        "path": "/images/generated/blog/municipal-kindergarten-adjustment.png",
+        "sha256": "cf93be1ec43c6437a928452366beb658009e736cb3ddd990711b0913937817b9"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/municipal-kindergarten-adjustment-photo-20261130.jpg",
+        "sha256": "2dd846efb26bd4f75bdfa38d72c9c087b63f12051170b9fdd88024c2b6639fec",
+        "downloaded_original_sha256": "399d7927ee6d0622bedb44aa4d0387f33422f2976dba906a14e87ef20b167b9d",
+        "source_url": "https://www.pexels.com/photo/preschool-kids-drawing-in-day-care-7415985/",
+        "download_url": "https://images.pexels.com/photos/7415985/pexels-photo-7415985.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          5184,
+          3456
+        ],
+        "crop_box_pixels": [
+          0,
+          1313,
+          5184,
+          3456
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "ילדים עוסקים בפעילות ציור משותפת ליד שולחן בגן",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "daycare-adjustment-difficulties",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8",
+      "unchanged_content_html_sha256": "d0cba932bad462201f4b150ff0024f851ba9ecfe567a61cda1058cc29b1836d9",
+      "old_image": {
+        "path": "/images/generated/blog/daycare-adjustment-difficulties.png",
+        "sha256": "c720c08386a55beb395879c2b0b41d519a677e082b5800d1b404b00b1f96cdda"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/daycare-adjustment-difficulties-photo-20261130.jpg",
+        "sha256": "83d4a9fb38e056cee10d62299feecb25e33967984e61e1f616eb24d606fc3e60",
+        "downloaded_original_sha256": "a830685df4ed8ee7a99c84d34e47026924b5738b1ae876d9043d87d1ef1c2c0f",
+        "source_url": "https://www.pexels.com/photo/hands-holding-building-blocks-over-a-bag-10554833/",
+        "download_url": "https://images.pexels.com/photos/10554833/pexels-photo-10554833.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          2432,
+          3648
+        ],
+        "crop_box_pixels": [
+          0,
+          1094,
+          2432,
+          3429
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "ידיים של ילד אוחזות בקוביות עץ מעל סל משחקים",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "transition-to-municipal-kindergarten",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "d171a906611f14d768eff5040334146bc3c220e109c3ee9a5f7b16b2f9214f9b",
+      "unchanged_content_html_sha256": "b2816ed900fd71676429568cbf0408899c39409f48b5b8bb0fd303edd8db271f",
+      "old_image": {
+        "path": "/images/generated/blog/transition-to-municipal-kindergarten.png",
+        "sha256": "d0e6c5bfbb3b9088f00c6542974906285de0826098099234f60f585dfd92edb2"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/transition-to-municipal-kindergarten-photo-20261130.jpg",
+        "sha256": "fe4d6e1805d2fe204f1878f6196798f7d44c32ef0ca3938d67541e55906b0924",
+        "downloaded_original_sha256": "3c19a6968c7cb3bfd759acd8a4b9d93d23e65ee5081b19a96f03034d58cda034",
+        "source_url": "https://www.pexels.com/photo/girl-in-white-shirt-and-brown-and-white-plain-shorts-wearing-brown-backpack-8260495/",
+        "download_url": "https://images.pexels.com/photos/8260495/pexels-photo-8260495.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          4640,
+          6961
+        ],
+        "crop_box_pixels": [
+          464,
+          2784,
+          4362,
+          5221
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "הורה מסייע לילדה לסדר את תיק הגב לפני היציאה מהבית",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "child-poops-in-pants",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce",
+      "unchanged_content_html_sha256": "6497cdd0926c5c3350f30f7ff4fc1bd955296f03a9ccd61f1581145f49e78e9f",
+      "old_image": {
+        "path": "/images/generated/blog/child-poops-in-pants.png",
+        "sha256": "7b510cec37dc6e0b2313166008f7950f91edef29f3112de8057424177d63b8fd"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/child-poops-in-pants-photo-20261130.jpg",
+        "sha256": "8d99559b0d9a055cb3b4709e54c5c7583e9a6bb995328b6400c1dff36e32c59e",
+        "downloaded_original_sha256": "9544596478db4e89eef3774ecfb2c7133c62b88d6376ec570f4374f65d0bf844",
+        "source_url": "https://www.pexels.com/photo/boy-playing-with-toilet-paper-rolls-4008829/",
+        "download_url": "https://images.pexels.com/photos/4008829/pexels-photo-4008829.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          3840,
+          5760
+        ],
+        "crop_box_pixels": [
+          0,
+          2650,
+          3840,
+          5184
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "ידיים של ילד לבוש המשחק בגלילי נייר טואלט",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "potty-training-constipation",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a",
+      "unchanged_content_html_sha256": "c780686d4df01701763356d4a0d7a85a7bb23cc953e59ef9e7473017bc429ad6",
+      "old_image": {
+        "path": "/images/generated/blog/potty-training-constipation.png",
+        "sha256": "bca3be91dc3ea3f8ca1df27fb5059a866855187f6f1f659970976c7ce31edf05"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/potty-training-constipation-photo-20261130.jpg",
+        "sha256": "0db51696668b7556a3bf945dc0b2d28612c805406135753ee4607b4c6a17f022",
+        "downloaded_original_sha256": "9aa7ea2f2c25311b3931defb6b50f2bd1c1ffa9f5b02cb713b79a76e94b6d3ec",
+        "source_url": "https://www.pexels.com/photo/kid-pouring-water-on-drinking-glasses-8054766/",
+        "download_url": "https://images.pexels.com/photos/8054766/pexels-photo-8054766.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          6000,
+          4000
+        ],
+        "crop_box_pixels": [
+          2400,
+          1600,
+          6000,
+          3880
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "יד של ילדה מוזגת מים מקנקן לכוסות על שולחן בבית",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "how-to-stop-repeating-arguments",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "1a51acdfc37b0519150bbd3e60d4c7a06cfd60ddf9737c43ae97e65e019db794",
+      "unchanged_content_html_sha256": "a91ccfbd4e7371c9ce1b92eac2e2e44ca5e63daa9ff922201e0d25a173704458",
+      "old_image": {
+        "path": "/images/generated/blog/2026-10-08-recurring-arguments.png",
+        "sha256": "7ccdeec0031d550f9ce8f5670c56d42def7cfd9b99f278fb959dbed3d726d06a"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/how-to-stop-repeating-arguments-photo-20261130.jpg",
+        "sha256": "080584ae0b9759ac1ebb62b799b6b1104bc351231cd6686542aa4466e9742812",
+        "downloaded_original_sha256": "816517fa05a06e94a2f20e571dbf86cccc07fe6755032f08bb8033fecaa50b43",
+        "source_url": "https://www.pexels.com/photo/a-couple-sitting-at-a-desk-discussing-about-a-document-6963884/",
+        "download_url": "https://images.pexels.com/photos/6963884/pexels-photo-6963884.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          3097,
+          2388
+        ],
+        "crop_box_pixels": [
+          31,
+          1098,
+          3066,
+          2316
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "ידיים של בני זוג בשיחה ליד כוסות ודפים על שולחן בבית",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "stop-keeping-score-relationship",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "5b06a2fb2fa4cf575366d906ca2e920621b0f72da04b6131b6d12494d92ebcf0",
+      "unchanged_content_html_sha256": "56dda8cae55a82bd9715e3078868d373edd08d14d2b2a418e86b2377080b85f2",
+      "old_image": {
+        "path": "/images/generated/blog/stop-keeping-score-relationship.png",
+        "sha256": "50874186dd5ee0d8997f0fd2f4f76aab19c7a982f0f6a3aee8897dc144b9eb2d"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/stop-keeping-score-relationship-photo-20261130.jpg",
+        "sha256": "bfaf097885ee7fc0fdc4f5f9a7f57cdfbb443a65d051fe07484f8146d17893f6",
+        "downloaded_original_sha256": "556cac2e3fe69f19d3b113d78cbcfa30cbd42e2570e2ef65aa4ff4331678fbe4",
+        "source_url": "https://www.pexels.com/photo/man-loading-clothes-in-a-washing-machine-while-woman-is-holding-a-laundry-basket-5591840/",
+        "download_url": "https://images.pexels.com/photos/5591840/pexels-photo-5591840.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          5069,
+          3379
+        ],
+        "crop_box_pixels": [
+          659,
+          1183,
+          4309,
+          3311
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "שני מבוגרים חולקים משימת כביסה ליד מכונת כביסה וסל",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "returning-to-israel-after-relocation-relationship",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "3ca2ce643ca610e89465259704eeb106919bfa0f7b4eec3416d011ef9cb58758",
+      "unchanged_content_html_sha256": "f0bf1caef150fd5d51c925d9a988ae9b478e2b0c9a29443d7c0e165ee7a21a90",
+      "old_image": {
+        "path": "/images/generated/blog/returning-to-israel-after-relocation-relationship.png",
+        "sha256": "d47242250f2f72dc974d46988db1ea0528422fc1c099c6028e9747fa9b6b7d2a"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/returning-to-israel-after-relocation-relationship-photo-20261130.jpg",
+        "sha256": "0b8dd7221c81df043436869d57eb2c37aec8a286b1ef0e9a329ad3137d2b2f1a",
+        "downloaded_original_sha256": "400e2dbe86d483d337ae126c30e4711eed66ffcc219407aad1cb6a8ba806d81f",
+        "source_url": "https://www.pexels.com/photo/crop-couple-unpacking-boxes-after-relocation-4246180/",
+        "download_url": "https://images.pexels.com/photos/4246180/pexels-photo-4246180.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          6000,
+          3375
+        ],
+        "crop_box_pixels": [
+          0,
+          0,
+          6000,
+          3375
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "שני מבוגרים פורקים חפצים מקופסאות קרטון בדירה חדשה",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "child-starting-school-high-cognition",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "761ddbece9a09fa643aacba9e52f140585d15ec0a5f7cd4cdc5a10bb78f3a7ff",
+      "unchanged_content_html_sha256": "e1a520c9bcd8086987e8e2c7324f4c446f43d92389c4f1281549ee75a04e4559",
+      "old_image": {
+        "path": "/images/generated/blog/child-starting-school-high-cognition.png",
+        "sha256": "493fcd1e24b8942c216fddd4d5ce731f71e5ff489ffcfd47ef3d15c6ec407ec7"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/child-starting-school-high-cognition-photo-20261130.jpg",
+        "sha256": "28dd50af01d4acc7f0683162d9c73f682d3c24145e36f566eb73631f1faf7f51",
+        "downloaded_original_sha256": "15e6aaef395d1bd082a8cbc55f798a6686cc38b983b90c5a85cc11d815241a17",
+        "source_url": "https://www.pexels.com/photo/desk-with-papers-and-textbooks-in-classroom-5905437/",
+        "download_url": "https://images.pexels.com/photos/5905437/pexels-photo-5905437.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          4000,
+          6000
+        ],
+        "crop_box_pixels": [
+          0,
+          1680,
+          4000,
+          5400
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "מחברות פתוחות, קלמר ותיק גב ליד שולחן בכיתה",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "school-entry-readiness-emotional-regulation-skills",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "c7c08a664e4f0fa1f2bfbd046da0b03fb2b9c043b583061ae3d2f2cf06fff435",
+      "unchanged_content_html_sha256": "3cc0400c8e9f0938bdc632fa8040ac9978b7e5b1b1c6069d976cd4092fc301a4",
+      "old_image": {
+        "path": "/images/generated/blog/school-entry-readiness-emotional-regulation-skills.png",
+        "sha256": "fed672c143ce4804e12ec177279fc1429be7e5fec4b1e8c122a1f99841f27b69"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/school-entry-readiness-emotional-regulation-skills-photo-20261130.jpg",
+        "sha256": "54f6b90afdc2ff66f8b691af6120067d2ec16536a4497050223d7c399036bbc6",
+        "downloaded_original_sha256": "560110e74660c56dbc7c0eac191f50682a8d8f5d362dbb5e928613a55162bdf1",
+        "source_url": "https://www.pexels.com/photo/crop-parent-and-child-drawing-at-table-5093987/",
+        "download_url": "https://images.pexels.com/photos/5093987/pexels-photo-5093987.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          6000,
+          4000
+        ],
+        "crop_box_pixels": [
+          0,
+          600,
+          6000,
+          4000
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "הורה וילד מציירים יחד בצבעים על דף ליד שולחן עץ",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "gifted-children-social-difficulties",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "28f9af746d4e19a0a452de708dc20e96506bdfe4056635ffec0d349f1862c876",
+      "unchanged_content_html_sha256": "12a7ae46dba4d7c2adc7af4f8ac9e0d64ae56ba5721618527c0b50be20cd4038",
+      "old_image": {
+        "path": "/images/generated/blog/gifted-children-social-difficulties.png",
+        "sha256": "9ffae1e8ba7a8f6def452f8238c0fec8646e1bf0ea7a09062a0ffb25070f0dc9"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/gifted-children-social-difficulties-photo-20261130.jpg",
+        "sha256": "82e0193692a4de9b27919ca47302d68b4dfdde7e07b004f5c4f7f6f98fc6f1ed",
+        "downloaded_original_sha256": "8bf37ea53419b141bf4892ad9f9fee0cb3f4891645b54e7c2d13e3511ed8dcbe",
+        "source_url": "https://www.pexels.com/photo/children-eating-together-8617541/",
+        "download_url": "https://images.pexels.com/photos/8617541/pexels-photo-8617541.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          6000,
+          4000
+        ],
+        "crop_box_pixels": [
+          0,
+          0,
+          6000,
+          4000
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "מבט מלמעלה על ידיים של ילדים חולקים ארוחת ביניים ליד שולחן",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "older-singles-friendship-changes-loneliness",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "824a8b4ff855e791711e077fbc85e1f525e394c3051da3821dbdf1464f333661",
+      "unchanged_content_html_sha256": "e06c00396b1247b724d6ecee20939fd30e38a442eb9f6403cc36804df61d3fe4",
+      "old_image": {
+        "path": "/images/generated/blog/older-singles-friendship-changes-loneliness.png",
+        "sha256": "5c5debc38a0675449963aa873daf8d6153252f153b86eb11253c785d85406a7d"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/older-singles-friendship-changes-loneliness-photo-20261130.jpg",
+        "sha256": "0b114d6b4872fa5293e2419940c35847fe5e2b9573e9693a1ba74e941bc917ad",
+        "downloaded_original_sha256": "5c47be61d6216e391d83da685e64de5e7e4cf696d0f0d5bc7848ab5578c78cfa",
+        "source_url": "https://www.pexels.com/photo/coffee-drink-on-ceramic-cups-on-table-top-4920848/",
+        "download_url": "https://images.pexels.com/photos/4920848/pexels-photo-4920848.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          5794,
+          3863
+        ],
+        "crop_box_pixels": [
+          116,
+          464,
+          4288,
+          3399
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "מבט מלמעלה על כוסות קפה וידיים של חברים סביב שולחן עגול",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "first-year-boundaries-origin-families",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "00fb087f45c99ab1e4e61d5e4a7d61cdd97233641bfad3a21da00585b02b2868",
+      "unchanged_content_html_sha256": "6917c2af421a989cd871f4270181761c01c099a8bd1814403bacb98ed8271e12",
+      "old_image": {
+        "path": "/images/generated/blog/first-year-boundaries-origin-families.png",
+        "sha256": "a3693328b4e676bd67bc57d9a1f5ffca2b7690a229e7ed494cd8529bb633bbd9"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/first-year-boundaries-origin-families-photo-20261130.jpg",
+        "sha256": "77665ec85902d58b84f88ba0e50e43dac0bafbe2e46e2a9ccaad0d753f8289ec",
+        "downloaded_original_sha256": "061e2c24c0b0e18f557d2c6113cfff8b3dbdc9cfdc3e604a997ee340b3f6b319",
+        "source_url": "https://www.pexels.com/photo/woman-hand-with-marker-over-notepad-and-calendar-19915780/",
+        "download_url": "https://images.pexels.com/photos/19915780/pexels-photo-19915780.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          7008,
+          4672
+        ],
+        "crop_box_pixels": [
+          0,
+          0,
+          7008,
+          4672
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "יד מסמנת משימות בלוח תכנון ובמחברת על שולחן עץ",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "navigating-new-relationships-dating-balance",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "79946b7f1665d53db17b0150c3346af9f5c8fe6c1dd645a468582e97775c0c45",
+      "unchanged_content_html_sha256": "eeeea1c20e26a1878248c8e1816a9de8e0008d7e3c5e79a8bb6b189ef9349014",
+      "old_image": {
+        "path": "/images/generated/blog/navigating-new-relationships-dating-balance.png",
+        "sha256": "7a665380c18df078d85c538fc2e03497b25b86b1449bda59f4eb2f23894cab12"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/navigating-new-relationships-dating-balance-photo-20261130.jpg",
+        "sha256": "31128765f1145033bf5944482b3f9144605e6aa2c8e94bdcfeb21a58d8b58155",
+        "downloaded_original_sha256": "9125299a66b0d2c0d87f36db6023efc03247b71221c11e175214de6d4d17c6b7",
+        "source_url": "https://www.pexels.com/photo/close-up-photo-of-people-holding-cups-8351183/",
+        "download_url": "https://images.pexels.com/photos/8351183/pexels-photo-8351183.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          4000,
+          6000
+        ],
+        "crop_box_pixels": [
+          0,
+          2100,
+          4000,
+          5100
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "שני אנשים אוחזים בכוסות קפה בשולחן עץ, ללא פנים מזוהות",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "unattached-adults-missed-chances-regrets",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "14edfb8a97ab97e4dda3aa6afea38fb39d0a32a008ff78e4ebcb693733988a92",
+      "unchanged_content_html_sha256": "d3c2abec9f28add64f407ae5b27b0b12e966626b83d2ad633f1a33b47220dd3b",
+      "old_image": {
+        "path": "/images/generated/blog/unattached-adults-missed-chances-regrets.png",
+        "sha256": "0373cb82a6bf02f77e80506678459694aa8eef30df41cfd6d00de57048b0da60"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/unattached-adults-missed-chances-regrets-photo-20261130.jpg",
+        "sha256": "e84b4fbeed7fd3a21772f85ae7042d380078acde5020be38ae9c555c918d4451",
+        "downloaded_original_sha256": "f6822cc444fe1a5b08bd3552b7d1cc4ce0e4de83b1be8f280c1e0123fe134a6a",
+        "source_url": "https://www.pexels.com/photo/a-person-s-hand-writing-near-a-cup-6517146/",
+        "download_url": "https://images.pexels.com/photos/6517146/pexels-photo-6517146.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          5605,
+          3737
+        ],
+        "crop_box_pixels": [
+          0,
+          0,
+          5605,
+          3737
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "יד כותבת במחברת ליד ספל על שולחן, ללא פנים מזוהות",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    },
+    {
+      "slug": "premarital-counseling-divorced-parents",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "020004f3d835f26811b2434db6f38c0ad76f0a17b89b76f6ace079dbf60a5432",
+      "unchanged_content_html_sha256": "15eb75e88063beb5c2da3630c39c9916acbe769b265a39749a19c79f0fe692ed",
+      "old_image": {
+        "path": "/images/generated/blog/premarital-counseling-divorced-parents.png",
+        "sha256": "298495bf82e7b51deae7482ec86a0d884e26ff3391db275b70630a44394ada82"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/premarital-counseling-divorced-parents-photo-20261130.jpg",
+        "sha256": "f15494c8bc3ea61ade199dd60c0539f904868d14028cf932ce759fb2e32c035d",
+        "downloaded_original_sha256": "d4e7c49bad62f6b0c090b2e151603d909f98d1bd9d6f04f0961d1314a49df0dc",
+        "source_url": "https://www.pexels.com/photo/close-up-shot-of-couple-holding-hands-14081238/",
+        "download_url": "https://images.pexels.com/photos/14081238/pexels-photo-14081238.jpeg",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "original_dimensions": [
+          5464,
+          8192
+        ],
+        "crop_box_pixels": [
+          0,
+          2540,
+          5464,
+          6144
+        ],
+        "processing": "EXIF transpose, reviewed context/face-excluding crop, 16:9 resize and JPEG encoding",
+        "visual_review": "תקריב של ידיים של בני זוג עם טבעות נישואים",
+        "editorial_context": "Neutral illustrative stock; no depiction implies that a person is a client, has a diagnosis, is distressed, or endorses KESHER."
+      },
+      "review_only": true,
+      "publication_authorized": false
+    }
+  ]
+}
