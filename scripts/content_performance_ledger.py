@@ -49,13 +49,19 @@ METRIC_FIELDS = {
 def private_path(path: Path) -> Path:
     """CLI storage must be explicitly outside Git, in an owner-only directory."""
     path = Path(path)
-    if not path.is_absolute() or path.is_symlink():
+    if not path.is_absolute() or path.is_symlink() or path.name.endswith(".lock"):
         raise ValueError("Explicit absolute, non-symlink private path required")
     resolved = path.resolve()
     for candidate in (path, resolved):
         for parent in candidate.parents:
-            if parent.name == ".git" or (parent / ".git").exists():
+            if parent.name == ".git" or (parent / ".git").exists() or (parent / ".git").is_symlink() or ((parent / "HEAD").is_file() and (parent / "objects").is_dir() and (parent / "refs").is_dir()):
                 raise ValueError("Analytics storage must be outside Git repositories")
+    if resolved.name.endswith(".lock"):
+        raise ValueError("Reserved lock filename")
+    for ancestor in resolved.parents:
+        info = ancestor.stat()
+        if info.st_uid not in (0, os.getuid()) or (info.st_mode & 0o022 and not info.st_mode & stat.S_ISVTX):
+            raise ValueError("Untrusted writable analytics ancestor")
     parent = resolved.parent.stat()
     if not stat.S_ISDIR(parent.st_mode) or parent.st_uid != os.getuid() or parent.st_mode & 0o077:
         raise ValueError("Use an existing owner-only private directory (0700)")
@@ -67,6 +73,7 @@ def private_path(path: Path) -> Path:
 
 
 def atomic_private_write(path: Path, payload: str) -> None:
+    path = private_path(path)
     tmp = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
@@ -199,8 +206,8 @@ def upsert(path: Path, record: dict[str, Any]) -> None:
 
 
 def upsert_many(path: Path, records: list[dict[str, Any]], *, unavailable_keys=(), checked_at=None) -> None:
+    path = private_path(path)
     validated = [validate_record(record) for record in records]
-    path.parent.mkdir(parents=True, exist_ok=True)
     lock_path = path.with_name(path.name + '.lock')
     fd = os.open(lock_path, os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, 'a') as lock:
@@ -222,10 +229,18 @@ def upsert_many(path: Path, records: list[dict[str, Any]], *, unavailable_keys=(
         for row in validated:
             key = observation_key(row)
             previous = rows.get(key)
-            if previous and stamp(row["observed_at"]) < max(stamp(previous["observed_at"]), stamp(previous.get("last_unavailable_at", previous["observed_at"]))):
-                continue
-            if previous and {k:v for k,v in previous.items() if k != 'observed_at'} == {k:v for k,v in row.items() if k != 'observed_at'}:
-                continue
+            if previous:
+                incoming = stamp(row["observed_at"])
+                observed = stamp(previous["observed_at"])
+                unavailable = previous.get("last_unavailable_at")
+                # An unavailable refresh wins a tie; only a strictly newer
+                # measured observation can clear the marker.
+                if incoming < observed or (unavailable and incoming <= stamp(unavailable)):
+                    continue
+                if incoming == observed:
+                    if {k:v for k,v in previous.items() if k != "observed_at"} != {k:v for k,v in row.items() if k != "observed_at"}:
+                        raise ValueError("Conflicting observations at equal timestamp")
+                    continue
             rows[key] = row
         payload = "".join(json.dumps(rows[key], ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n" for key in sorted(rows))
         if path.exists() and path.read_text(encoding='utf-8') == payload:
