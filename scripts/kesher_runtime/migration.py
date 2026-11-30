@@ -45,6 +45,7 @@ def _stage_alias_claims(record: dict, kind: str, name: str) -> list[dict]:
         claim = _stage_claim(stage)
         if claim:
             public_evidence(claim)
+            _budget_floor({}, {key: claim[key] for key in BUDGET_FIELDS if key in claim})
             claims.append({'location': location, 'claim': claim})
     return claims
 
@@ -63,19 +64,15 @@ def _record_unresolved_youtube(migration: dict, unresolved: dict, source_claim: 
 
 def _unresolved_record(record: dict) -> dict:
     article = record.get('article') or {}
-    media = record.get('media')
-    if media is None:
-        media = {}
-    if not isinstance(media, dict):
-        raise StateInvalid('MIGRATION_LEGACY_STAGE_ALIAS_INVALID')
+    aliases = {name: _stage_alias_claims(record, kind, name)
+               for kind, name in [('overview', 'long_video'), ('short', 'short')]}
     return {'legacy_record_sha256': digest(record), 'slot': article.get('published_date') or record.get('cycle'),
             'article': {key: copy.deepcopy(article[key]) for key in
                         ('slug', 'published_date', 'quality_content_sha256', 'pr_number', 'run_id', 'provider_id', 'status')
                         if key in article},
-            'stages': {name: _stage_claim(record.get(name) or media.get(name) or media.get(kind) or {})
-                       for kind, name in [('overview', 'long_video'), ('short', 'short')]},
-            'stage_alias_claims': {name: _stage_alias_claims(record, kind, name)
-                                   for kind, name in [('overview', 'long_video'), ('short', 'short')]}}
+            'stages': {name: copy.deepcopy(rows[0]['claim']) if rows else {}
+                       for name, rows in aliases.items()},
+            'stage_alias_claims': aliases}
 
 
 def _identity(source: dict) -> SourceIdentity:
@@ -191,7 +188,7 @@ def prepare_migration(*, controller: dict, controller_sha: str, main_sha: str,
             _record_unresolved_youtube(migration, unresolved, source_claim)
         else:
             source = matches[0]
-            media_record = {name: copy.deepcopy(controller.get(name) or {}) for name in ('long_video', 'short', 'media')}
+            media_record = {name: copy.deepcopy(controller[name]) for name in ('long_video', 'short', 'media') if name in controller}
             media_record['article'] = {'slug': source['slug'], 'published_date': source['date'],
                                        'quality_content_sha256': source['content_sha256']}
             records.append((media_record, source))
@@ -247,7 +244,9 @@ def prepare_migration(*, controller: dict, controller_sha: str, main_sha: str,
                 raise StateInvalid('MIGRATION_LEGACY_STAGE_ALIAS_AMBIGUOUS')
             stage = aliases[0]['claim'] if aliases else {}
             target = MediaIdentity(claimed_source, kind)
-            migration['legacy_stage_budgets'][target.key] = {name: copy.deepcopy(stage[name]) for name in BUDGET_FIELDS if name in stage}
+            budget = {name: copy.deepcopy(stage[name]) for name in BUDGET_FIELDS if name in stage}
+            budgets = migration['legacy_stage_budgets']
+            budgets[target.key] = _budget_floor(budgets.get(target.key, {}), budget)
             if any(stage.get(name) for name in STAGE_IDS):
                 migration['legacy_stage_claims'].setdefault(target.key, []).append({'target': target.to_dict(), **_stage_claim(stage)})
             if stage.get('item_id'):
@@ -393,15 +392,42 @@ def _union(old, fresh):
 
 
 def _budget_floor(old, fresh):
-    result = copy.deepcopy(old)
-    for name, value in fresh.items():
-        prior = result.get(name)
-        if name not in result:
-            result[name] = copy.deepcopy(value)
-        elif type(prior) is int and type(value) is int:
-            result[name] = max(prior, value)
-        elif isinstance(prior, dict) and isinstance(value, dict):
-            result[name] = _budget_floor(prior, value)
+    """Merge cumulative counters without resetting them or guessing metadata.
+
+    Watchdog identifiers and timestamps are not counters. Conflicting values
+    require adjudication rather than manufacturing a combined watchdog state.
+    """
+    def count(value):
+        if type(value) is not int or value < 0:
+            raise StateInvalid('MIGRATION_LEGACY_BUDGET_INVALID')
+        return value
+
+    def merge(a, b, mode):
+        if not isinstance(a, dict) or not isinstance(b, dict):
+            raise StateInvalid('MIGRATION_LEGACY_BUDGET_INVALID')
+        result = {}
+        for key in sorted(a.keys() | b.keys()):
+            if not isinstance(key, str):
+                raise StateInvalid('MIGRATION_LEGACY_BUDGET_INVALID')
+            values = [row[key] for row in (a, b) if key in row]
+            if mode == 'root' and key == 'failure_count_by_type':
+                result[key] = merge(values[0], values[-1], 'counts')
+            elif mode == 'root' and key == 'watchdog':
+                result[key] = merge(values[0], values[-1], 'watchdog')
+            elif (mode == 'counts' or
+                  mode == 'root' and key in BUDGET_FIELDS or
+                  mode == 'watchdog' and key in {'recovery_count', 'nudge_count', 'worker_restart_count'}):
+                result[key] = max(count(value) for value in values)
+            else:
+                if mode == 'root':
+                    raise StateInvalid('MIGRATION_LEGACY_BUDGET_INVALID')
+                if any(digest(value) != digest(values[0]) for value in values):
+                    raise StateInvalid('MIGRATION_LEGACY_BUDGET_METADATA_CONFLICT')
+                result[key] = copy.deepcopy(values[0])
+        return result
+
+    result = merge(old, fresh, 'root')
+    public_evidence(result)
     return result
 
 
