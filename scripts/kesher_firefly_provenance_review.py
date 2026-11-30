@@ -61,3 +61,91 @@ def screen(report):
             return hold('CREATION_LINEAGE_HOLD')
     return {**result, 'eligible_for_independent_review': True,
             'active_manifest': active, 'hold': 'INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED'}
+
+
+def verify_derivative(review_path):
+    """Verify preserved bytes against a trusted review manifest, not authority."""
+    import hashlib
+    import io
+    import json
+    from pathlib import Path
+    import PIL
+    from PIL import Image
+
+    result = dict(review_only=True, publication_authorized=False,
+                  provider_receipt=False, production_approved=False,
+                  independently_signed=False, derivative_verified=False)
+    def hold(code):
+        return {**result, 'hold': code}
+    try:
+        path = Path(review_path)
+        review = json.loads(path.read_bytes())
+        d = review['derivation_review_only']
+        if (review['review_only'] is not True or review['publication_authorized'] is not False
+                or review['provider_receipt'] is not False or d['production_approved'] is not False
+                or d['independently_signed'] is not False):
+            return hold('AUTHORITY_FLAGS_HOLD')
+        if PIL.__version__ != '12.3.0' or d['encoder'] != (
+                'Pillow 12.3.0; RGB JPEG quality=95 subsampling=0 optimize=False progressive=False'):
+            return hold('ENCODER_HOLD')
+        def read_exact(key, hash_key):
+            rel = Path(d[key])
+            root = path.parent.resolve()
+            file = (root / rel).resolve()
+            if rel.is_absolute() or '..' in rel.parts or not file.is_relative_to(root):
+                raise ValueError('unsafe path')
+            data = file.read_bytes()
+            if hashlib.sha256(data).hexdigest() != d[hash_key]:
+                raise ValueError('hash mismatch')
+            return data
+        original = read_exact('original_path', 'original_sha256')
+        report = read_exact('validation_report_path', 'validation_report_sha256')
+        derivative = read_exact('derivative_path', 'derivative_sha256')
+        if (review['original_sha256'] != d['original_sha256']
+                or review['verifier_report_sha256'] != d['validation_report_sha256']
+                or review['bytes'] != len(original)):
+            return hold('EVIDENCE_BINDING_HOLD')
+        report = json.loads(report)
+        screening = screen(report)
+        if (not screening['eligible_for_independent_review']
+                or screening != review['screening']
+                or report['active_manifest'] != review['active_manifest']
+                or report['validation_state'] != review['validation_state']):
+            return hold('C2PA_REPORT_HOLD')
+        with Image.open(io.BytesIO(original)) as src:
+            src.load()
+            w, h = src.size
+            if src.format != 'JPEG' or list(src.size) != review['dimensions']:
+                return hold('ORIGINAL_GEOMETRY_HOLD')
+            k = min(w // 16, h // 9)
+            cw, ch = 16*k, 9*k
+            x, y = (w-cw)//2, (h-ch)//2
+            box = [x, y, x+cw, y+ch]
+            if (not k or d['crop_box'] != box or d['dimensions'] != [cw,ch]
+                    or d['exact_16_9'] is not True):
+                return hold('CROP_GEOMETRY_HOLD')
+            out = io.BytesIO()
+            src.convert('RGB').crop(tuple(box)).save(
+                out, format='JPEG', quality=95, subsampling=0,
+                optimize=False, progressive=False)
+        with Image.open(io.BytesIO(derivative)) as dst:
+            dst.load()
+            if dst.format != 'JPEG' or dst.size != (cw,ch):
+                return hold('DERIVATIVE_GEOMETRY_HOLD')
+        if out.getvalue() != derivative:
+            return hold('DERIVATIVE_BYTES_HOLD')
+        return {**result, 'derivative_verified': True,
+                'hold': 'INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED'}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, Image.DecompressionBombError):
+        return hold('EVIDENCE_INVALID')
+
+
+if __name__ == '__main__':
+    import argparse
+    import json
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('review_path')
+    args = parser.parse_args()
+    result = verify_derivative(args.review_path)
+    print(json.dumps(result, sort_keys=True))
+    raise SystemExit(0 if result['derivative_verified'] else 1)
