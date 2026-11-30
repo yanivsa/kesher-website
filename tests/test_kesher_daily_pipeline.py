@@ -192,7 +192,7 @@ class PipelineTestCase(unittest.TestCase):
             f"wrong_narrator_gender:prompt-sha:{source['content_sha256']}",
         )
 
-    def test_voice_runtime_rejects_early_male_audio_then_accepts_configured_fallback(self) -> None:
+    def test_voice_runtime_rejects_male_audio_on_all_attempts(self) -> None:
         with mock.patch.object(pipeline, "estimate_voice_pitch", return_value=129.0):
             early = pipeline.validate_female_voice(
                 Path("unused.mp4"),
@@ -204,14 +204,56 @@ class PipelineTestCase(unittest.TestCase):
             )
 
         self.assertFalse(early[0])
-        self.assertTrue(fallback[0])
-        self.assertIn("fallback accepted", fallback[2])
+        self.assertFalse(fallback[0])
+        self.assertIn("Israeli female voice required", fallback[2])
 
     def test_latin_visible_metadata_is_rejected(self) -> None:
         post = hebrew_post()
         post["title"] = "טיפ Parenting"
         with self.assertRaisesRegex(pipeline.PipelineError, "Latin"):
             pipeline.source_metadata(post)
+
+    def test_gta6_owner_keyword_only_in_exact_article_title(self) -> None:
+        post = hebrew_post("gta-6-parental-boundaries")
+        post["title"] = "GTA 6 לילדים: למה דווקא לי אסור?"
+        post["videoTitle"] = "איך מדברים עם ילדים על משחקים וגבולות?"
+        post["shortTitle"] = "גבולות משחקים בקצרה"
+        source = pipeline.source_metadata(post)
+        self.assertEqual(source["title"], post["title"])
+        self.assertTrue(source["body"].startswith(post["title"]))
+        self.assertEqual(source["video_title"], post["videoTitle"])
+        self.assertEqual(source["short_title"], post["shortTitle"])
+        self.assertEqual(source["youtube_metadata"]["title"], post["videoTitle"])
+        self.assertEqual(source["short_youtube_metadata"]["title"], post["shortTitle"])
+        self.assertNotIn("GTA", source["youtube_metadata"]["title"])
+        self.assertIn(post["videoTitle"], pipeline.generation_prompt(source))
+
+    def test_gta6_title_exception_never_weakens_other_language_guards(self) -> None:
+        original = hebrew_post("gta-6-parental-boundaries")
+        original.update({
+            "title": "GTA 6 לילדים: למה דווקא לי אסור?",
+            "videoTitle": "שיחה עם ילדים על משחקים",
+            "shortTitle": "גבולות במשחקים",
+        })
+        cases = [
+            ("different article", {"id": "different-article", "slug": "different-article"}),
+            ("divergent slug", {"slug": "unrelated-article"}),
+            ("lowercase", {"title": "gta 6 לילדים?"}),
+            ("not at start", {"title": "האם GTA 6 מתאים לילדים?"}),
+            ("changed number", {"title": "GTA 7 לילדים?"}),
+            ("missing separator", {"title": "GTA 6לילדים?"}),
+            ("no Hebrew after acronym", {"title": "GTA 6 !"}),
+            ("extra title Latin", {"title": "GTA 6 לילדים – online"}),
+            ("excerpt Latin", {"excerpt": "הדרכה על screen time"}),
+            ("visible body Latin", {"content": "<p>דיון על GTA 6 בבית</p>"}),
+            ("media title Latin", {"videoTitle": "GTA 6 סרטון"}),
+            ("short media title Latin", {"shortTitle": "GTA 6 בקצרה"}),
+            ("tags Latin", {"videoTags": ["GTA 6"]}),
+        ]
+        for label, changed in cases:
+            with self.subTest(label=label):
+                with self.assertRaisesRegex(pipeline.PipelineError, "Latin|no Hebrew"):
+                    pipeline.source_metadata({**original, **changed})
 
     def test_auth_json_must_be_nonempty_storage_state(self) -> None:
         with mock.patch.dict(os.environ, {"NOTEBOOKLM_HOME": str(self.root / "missing")}, clear=True):
@@ -1303,7 +1345,7 @@ class PipelineTestCase(unittest.TestCase):
         self.assertEqual(blocked["status"], "rejected")
         self.assertNotIn("youtube_url", blocked)
 
-    def test_jules_valid_approved_review_preserves_review_and_upload_eligible(self) -> None:
+    def test_advisory_review_alone_cannot_authorize_upload(self) -> None:
         _, item = self.make_pending_item()
         args = SimpleNamespace(
             review_item=item["id"],
@@ -1327,10 +1369,13 @@ class PipelineTestCase(unittest.TestCase):
         ), mock.patch.object(
             pipeline, "verify_public_upload", return_value={"privacy_status": "public", "processing_status": "succeeded"}
         ):
-            self.assertEqual(pipeline.upload_only(item_id=item["id"]), 0)
+            with self.assertRaisesRegex(pipeline.PipelineError, "FEMALE_NARRATION_QA_PENDING"):
+                pipeline.upload_only(item_id=item["id"])
+            pipeline.start_resumable_upload.assert_not_called()
+            pipeline.upload_bytes.assert_not_called()
 
         uploaded = pipeline.load_state()["items"][0]
-        self.assertTrue(uploaded["uploaded"])
+        self.assertFalse(uploaded["uploaded"])
 
     def test_technical_verification_failure_fatal_and_blocks_upload(self) -> None:
         state, item = self.make_pending_item()
@@ -1689,9 +1734,11 @@ class YoutubeMetadataRecoveryTest(unittest.TestCase):
                  pipeline.PipelineError("PUBLIC_METADATA_INVALID: remote tags differ from source-derived tags"),
                  {"channel_id": pipeline.YOUTUBE_CHANNEL_ID, "privacy_status": "public", "processing_status": "succeeded"},
              ]), \
-             mock.patch.object(pipeline, "repair_persisted_youtube_metadata", mock_repair):
+             mock.patch.object(pipeline, "repair_persisted_youtube_metadata", mock_repair), \
+             mock.patch.object(pipeline, "require_verified_female_narration") as narration_gate:
             res = pipeline.upload_only(item_id=item["id"], state=state)
 
+        narration_gate.assert_called_once_with(item, video_file)
         self.assertEqual(res, 0)
         self.assertEqual(item["youtube_id"], "new-yt-id")
         self.assertTrue(item["uploaded"])

@@ -248,9 +248,60 @@ def catalog_and_candidates(repo, slot):
             raise ValueError(f'Invalid article catalog: {path}')
         occupied.update(p.get('slug') or p.get('id') or '<unknown>' for p in posts if p['date'] == slot)
     prs = api(repo, 'pulls?state=open&per_page=100')
-    candidates = [p['number'] for p in prs if (p.get('head') or {}).get('ref', '').startswith('content/kesher-')
+    candidates = [p for p in prs if (p.get('head') or {}).get('ref', '').startswith('content/kesher-')
                   and f'Publication slot: `{slot}`' in (p.get('body') or '')]
     return occupied, candidates
+
+
+def daily_candidate_blockers(candidates, runs, receipt_for, *, slot, now):
+    """Exclude only exact, successfully staged custom IssueOps candidates.
+
+    An unknown, expired or conflicting identity remains a blocker. This is
+    only for fresh daily planning; recovery keeps its original stricter gate.
+    """
+    if not candidates:
+        return []
+    pending = {p['number']: p for p in candidates}
+    custom = set()
+    conflicting = set()
+    for run in runs:
+        if not valid_run(run):
+            continue
+        updated = datetime.fromisoformat(run['updated_at'].replace('Z', '+00:00'))
+        if updated < now - timedelta(days=3):
+            continue
+        receipt = receipt_for(run)
+        if not isinstance(receipt, dict) or receipt.get('slot') != slot:
+            continue
+        number = receipt.get('pr_number')
+        if type(number) is not int or number not in pending:
+            continue
+        pr = pending[number]
+        slug = str(receipt.get('slug', ''))
+        sha = str(receipt.get('source_sha256', ''))
+        branch = (pr.get('head') or {}).get('ref', '')
+        body = pr.get('body') or ''
+        match = ISSUE_TITLE.match(run.get('display_title', ''))
+        exact = (SLUG.fullmatch(slug) and SHA.fullmatch(sha)
+                 and branch == f'content/kesher-{slug}-{sha[:12]}'
+                 and f'Source slug: `{slug}`' in body
+                 and f'NotebookLM source SHA256: `{sha}`' in body
+                 and f'Publication slot: `{slot}`' in body)
+        if (exact and run.get('event') == 'issues' and match
+                and run.get('conclusion') == 'success'
+                and receipt.get('action') == 'run_now'
+                and receipt.get('stage_only') is True
+                and receipt.get('dry_run') is False
+                and receipt.get('contract_complete') is False
+                and receipt.get('status') in {'candidate_pr_pending_ci_and_authority', 'candidate_pr_exists'}
+                and str(receipt.get('request_issue', '')) == match.group(1)
+                and str(receipt.get('request_root', '')) == str(run['id'])
+                and type(receipt.get('recovery_attempt')) is int
+                and receipt['recovery_attempt'] == 0):
+            custom.add(number)
+        else:
+            conflicting.add(number)
+    return [pr for pr in candidates if pr['number'] not in custom - conflicting]
 
 
 def output(fields):
@@ -347,7 +398,8 @@ def main():
     # article for a populated slot or an open candidate.
     daily_seen = any(r.get('display_title') == f'Kesher Publish (daily) - {slot}'
                      and (r.get('actor') or {}).get('login') == 'github-actions[bot]' for r in runs)
-    if local.hour >= 1 and not occupied and not candidates and not daily_seen:
+    if (local.hour >= 1 and not occupied and not daily_seen
+            and not daily_candidate_blockers(candidates, runs, receipt_for, slot=slot, now=now)):
         output({'allow': 'true', 'slot': slot, 'recovery_run_id': ''})
         return 0
     choice = choose_recovery(runs, receipt_for, lookup_run, issue_open, today=local.date(), now=now)

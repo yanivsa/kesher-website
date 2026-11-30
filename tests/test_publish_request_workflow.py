@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 
 import scripts.kesher_cloud_publisher as publisher
+from tests.test_cloud_candidate_stale_branch_recovery import StaleCandidateRecoveryTests  # Included in the registered publisher CI suite.
 
 
 class PublishRequestWorkflowTests(unittest.TestCase):
@@ -250,11 +251,35 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         gen.assert_not_called()
 
     def test_handle_run_now_dry_run(self):
-        res = publisher.handle_run_now("2026-11-21", client=None, dry_run=True)
+        from unittest.mock import patch
+        from scripts import kesher_cloud_article_generator as generator
+        from tests.test_cloud_article_generator import reviewed_fixture
+
+        # Exercise the actual generator and publisher without depending on
+        # today's live catalog or reviving an exhausted template.
+        with patch.object(generator, "load_all_posts", return_value=[]), \
+             patch.object(generator, "select_original_topic", return_value=reviewed_fixture()), \
+             patch.object(generator, "generate_hero_image") as hero:
+            res = publisher.handle_run_now("2026-11-21", client=None, dry_run=True)
+        hero.assert_not_called()
         self.assertEqual(res["action"], "run_now")
         self.assertEqual(res["status"], "dry_run_success")
+        self.assertFalse(res["contract_complete"])
         self.assertTrue(res["slug"])
         self.assertTrue(res["article_url"].startswith("https://kesher.saharoni.com/blog/"))
+
+    def test_handle_run_now_dry_run_exhausted_catalog_fails_closed(self):
+        from unittest.mock import patch
+        from scripts import kesher_cloud_article_generator as generator
+
+        occupied = [dict(topic) for topic in generator.TOPIC_RESERVOIR]
+        with patch.object(generator, "load_all_posts", return_value=occupied), \
+             patch.object(generator, "generate_hero_image") as hero, \
+             patch.object(generator, "synthesize_article_from_brief") as synth:
+            with self.assertRaisesRegex(ValueError, "DAILY_EDITORIAL_INPUT_REQUIRED"):
+                publisher.handle_run_now("2026-11-21", client=None, dry_run=True)
+        hero.assert_not_called()
+        synth.assert_not_called()
 
     def test_extract_video_state_rejection_allows_retry(self):
         import io
