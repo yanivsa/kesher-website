@@ -100,3 +100,18 @@ class DerivativeTests(unittest.TestCase):
         self.review['derivation_review_only']['production_approved'] = True
         self.save()
         self.assertEqual(self.verify()['hold'], 'AUTHORITY_FLAGS_HOLD')
+
+    def test_exact_byte_objects_for_future_adoption(self):
+        from scripts.kesher_firefly_provenance_review import verify_derivative_bytes
+        d = self.review['derivation_review_only']
+        original, report, derivative = [
+            (self.path.parent / d[key]).read_bytes()
+            for key in ('original_path', 'validation_report_path', 'derivative_path')]
+        # A future consumer verifies the same immutable bytes it would attach,
+        # not a file that could change between verification and consumption.
+        self.assertEqual(verify_derivative_bytes(self.review, original, report, derivative), self.verify())
+        for changed in (derivative+b'x', bytearray(derivative), b''):
+            result = verify_derivative_bytes(self.review, original, report, changed)
+            self.assertFalse(result['derivative_verified'])
+            self.assertFalse(result['provider_receipt'])
+        self.assertFalse(verify_derivative_bytes(self.review, original, report, derivative)['publication_authorized'])

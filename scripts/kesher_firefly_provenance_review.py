@@ -64,11 +64,36 @@ def screen(report):
 
 
 def verify_derivative(review_path):
-    """Verify preserved bytes against a trusted review manifest, not authority."""
+    """Load preserved evidence once; never treat a path as authority."""
+    import json
+    from pathlib import Path
+    try:
+        path = Path(review_path)
+        review = json.loads(path.read_bytes())
+        d = review['derivation_review_only']
+        root = path.parent.resolve()
+        def read_exact(key):
+            rel = Path(d[key])
+            file = (root / rel).resolve()
+            if rel.is_absolute() or '..' in rel.parts or not file.is_relative_to(root):
+                raise ValueError('unsafe path')
+            return file.read_bytes()
+        return verify_derivative_bytes(review, read_exact('original_path'),
+                                       read_exact('validation_report_path'),
+                                       read_exact('derivative_path'))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return verify_derivative_bytes({}, b'', b'', b'')
+
+
+def verify_derivative_bytes(review, original, report, derivative):
+    """Verify the exact immutable byte objects a future adoption port consumes.
+
+    No trust roots, approval or command authority are inferred from the report.
+    This primitive never returns a provider candidate or writes a journal.
+    """
     import hashlib
     import io
     import json
-    from pathlib import Path
     import PIL
     from PIL import Image
 
@@ -78,8 +103,6 @@ def verify_derivative(review_path):
     def hold(code):
         return {**result, 'hold': code}
     try:
-        path = Path(review_path)
-        review = json.loads(path.read_bytes())
         d = review['derivation_review_only']
         if (review['review_only'] is not True or review['publication_authorized'] is not False
                 or review['provider_receipt'] is not False or d['production_approved'] is not False
@@ -88,19 +111,13 @@ def verify_derivative(review_path):
         if PIL.__version__ != '12.3.0' or d['encoder'] != (
                 'Pillow 12.3.0; RGB JPEG quality=95 subsampling=0 optimize=False progressive=False'):
             return hold('ENCODER_HOLD')
-        def read_exact(key, hash_key):
-            rel = Path(d[key])
-            root = path.parent.resolve()
-            file = (root / rel).resolve()
-            if rel.is_absolute() or '..' in rel.parts or not file.is_relative_to(root):
-                raise ValueError('unsafe path')
-            data = file.read_bytes()
-            if hashlib.sha256(data).hexdigest() != d[hash_key]:
-                raise ValueError('hash mismatch')
-            return data
-        original = read_exact('original_path', 'original_sha256')
-        report = read_exact('validation_report_path', 'validation_report_sha256')
-        derivative = read_exact('derivative_path', 'derivative_sha256')
+        for data, key in ((original, 'original_sha256'),
+                          (report, 'validation_report_sha256'),
+                          (derivative, 'derivative_sha256')):
+            if type(data) is not bytes or not 0 < len(data) <= 8 * 1024 * 1024:
+                return hold('EVIDENCE_INVALID')
+            if hashlib.sha256(data).hexdigest() != d[key]:
+                return hold('EVIDENCE_INVALID')
         if (review['original_sha256'] != d['original_sha256']
                 or review['verifier_report_sha256'] != d['validation_report_sha256']
                 or review['bytes'] != len(original)):
