@@ -456,6 +456,8 @@ def handle_daily(
 ) -> dict[str, Any]:
     print(f"📅 Checking daily publication status for {slot}...")
     audit = run_supervisor_audit(slot)
+    if audit.get("error"):
+        raise RuntimeError("DAILY_AUDIT_UNAVAILABLE")
     if audit["complete"]:
         print(f"✅ Daily triad for {slot} is ALREADY COMPLETE. No duplicate generation required.")
         return {
@@ -496,8 +498,6 @@ def handle_daily(
 
     # A failed audit is not proof that no article exists. Verify both
     # canonical catalogs before starting a fresh publication.
-    if audit.get("error"):
-        raise RuntimeError("DAILY_AUDIT_UNAVAILABLE")
     for catalog in (POSTS_FILE, RECENT_POSTS_FILE):
         posts = json.loads(catalog.read_text(encoding="utf-8"))
         if not isinstance(posts, list) or any(not isinstance(p, dict) or not isinstance(p.get("date"), str) for p in posts):
@@ -523,10 +523,10 @@ def handle_daily(
             if checkpoint:
                 checkpoint(stage_only=True, trend_brief_issue=issue_number)
             return handle_run_now(slot, client, article_json=post, stage_only=True, checkpoint=checkpoint)
-    if stage_only and not dry_run and os.environ.get("GITHUB_ACTOR") == "github-actions[bot]":
-        return {"action": "daily", "slot": slot, "status": "validated_editorial_input_required",
-                "contract_complete": False}
-    return handle_run_now(slot, client, dry_run=dry_run, stage_only=True, checkpoint=checkpoint)
+    # No actor name, manual dispatch, or dry-run flag supplies editorial input.
+    # Curated fallback research must arrive in the same validated TrendBrief.
+    return {"action": "daily", "slot": slot, "status": "validated_editorial_input_required",
+            "contract_complete": False}
 
 
 def handle_run_now(
