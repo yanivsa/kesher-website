@@ -122,6 +122,43 @@ class RuntimeMigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(StateInvalid,'MIGRATION_HISTORICAL_SOURCE_PATH_INVALID'):
             prepare_migration(**params,historical_sources=[{**historical,'path':'unrelated.json'}])
 
+    def test_missing_legacy_quality_hash_never_assigns_media_to_revised_source(self):
+        from unittest.mock import Mock
+        from scripts.kesher_runtime.identity import SourceIdentity
+        from scripts.kesher_runtime.media_observer import observe_media
+        from scripts.kesher_runtime.provider import text_hash
+        args, params = inputs()
+        current = copy.deepcopy(args['source']); current['body'] += '\nתוכן חדש'
+        current['content_sha256'] = text_hash(current['body'])
+        params['sources'] = [current]
+        historical = {'source':args['source'],'commit_sha':'d'*40,'blob_sha':'e'*40,
+                      'path':'src/data/postsRecent.json'}
+        params['controller']['article'].pop('quality_content_sha256')
+        # Older controllers also retained stage claims inside media.
+        short = params['controller'].pop('short')
+        params['controller']['media']={'short':short}
+        state=prepare_migration(**params,historical_sources=[historical])
+        active=SourceIdentity(current['date'],current['slug'],current['content_sha256'])
+        old=args['identity'].source
+        self.assertEqual(state['slots'][active.slot]['source_key'],active.key)
+        held=[q for q in state['quarantine'] if q.get('reason')=='LEGACY_SOURCE_VERSION_AMBIGUOUS']
+        self.assertEqual(len(held),1)
+        self.assertEqual(held[0]['candidate_source_keys'],sorted([active.key,old.key]))
+        self.assertEqual(held[0]['stages']['short']['attempt_count'],55)
+        self.assertEqual(held[0]['stages']['short']['youtube_id'],short['youtube_id'])
+        self.assertEqual(held[0]['stages']['short']['item_id'],short['item_id'])
+        self.assertNotIn(MediaIdentity(active,'short').key,state['migration']['legacy_stage_budgets'])
+        self.assertNotIn(MediaIdentity(active,'short').key,state['migration']['legacy_stage_claims'])
+        self.assertEqual(snapshots(state,MediaIdentity(active,'short')),[])
+        self.assertEqual(snapshots(state,args['identity'])[0]['item']['youtube_id'],short['youtube_id'])
+        self.assertTrue(any(c.get('origin')=='controller' and 'target' not in c for c in
+                            state['migration']['observed_youtube_ids'][short['youtube_id']]))
+        for identity,source in [(active,current),(old,args['source'])]:
+            result=observe_media(state,MediaIdentity(identity,'short'),source,
+                                 inventory=args['inventory'],now=NOW,audit=Mock())
+            self.assertEqual(result['failure_class'],'LEGACY_EVIDENCE_UNRESOLVED')
+        self.assertFalse(any(row.get('complete') for row in state['slots'].values()))
+
     def test_live_upload_capability_is_sealed_for_exact_identity_and_duplicate_copies_reuse_it(self):
         from scripts.kesher_runtime.sealed import seal, unseal
         args, params = inputs()

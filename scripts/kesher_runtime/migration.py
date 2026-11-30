@@ -28,11 +28,13 @@ def _stage_claim(stage: dict) -> dict:
 
 def _unresolved_record(record: dict) -> dict:
     article = record.get('article') or {}
+    media = record.get('media') or {}
     return {'legacy_record_sha256': digest(record), 'slot': article.get('published_date') or record.get('cycle'),
             'article': {key: copy.deepcopy(article[key]) for key in
                         ('slug', 'published_date', 'quality_content_sha256', 'pr_number', 'run_id', 'provider_id', 'status')
                         if key in article},
-            'stages': {name: _stage_claim(record.get(name) or {}) for name in ('long_video', 'short')}}
+            'stages': {name: _stage_claim(record.get(name) or media.get(name) or media.get(kind) or {})
+                       for kind, name in [('overview', 'long_video'), ('short', 'short')]}}
 
 
 def _identity(source: dict) -> SourceIdentity:
@@ -180,7 +182,30 @@ def prepare_migration(*, controller: dict, controller_sha: str, main_sha: str,
             state = bind_source(state, identity, now=now, previous_source_key=active)
             migration = state['migration']
             state['slots'][identity.slot]['complete'] = False
-        quality_hash = article.get('quality_content_sha256') or identity.content_sha256
+        quality_hash = article.get('quality_content_sha256')
+        versions = sorted(key for key, candidate in authoritative.items()
+                          if candidate['date'] == identity.slot and candidate['slug'] == identity.slug)
+        if not quality_hash and len(versions) > 1:
+            # A legacy record without an exact content hash cannot distinguish
+            # historical media from a revised article on the same URL. Preserve
+            # claims and budgets verbatim, but assign no target or retry budget
+            # to a guessed version. The existing slot/slug quarantine blocks
+            # media effects on BOTH versions until explicit adjudication.
+            unresolved = _unresolved_record(record)
+            migration['unresolved_controller_records'].append(copy.deepcopy(unresolved))
+            state['quarantine'].append({**unresolved, 'failure_class': 'LEGACY_SOURCE_UNRESOLVED',
+                                        'reason': 'LEGACY_SOURCE_VERSION_AMBIGUOUS',
+                                        'slot': identity.slot, 'slug': identity.slug,
+                                        'candidate_source_keys': versions})
+            for kind, name in [('overview', 'long_video'), ('short', 'short')]:
+                stage = unresolved['stages'][name]
+                if stage.get('youtube_id'):
+                    migration['observed_youtube_ids'].setdefault(stage['youtube_id'], []).append({
+                        'origin': 'controller', 'source_claim': {'slot':identity.slot,'slug':identity.slug},
+                        'kind':kind, 'item_id':stage.get('item_id'),
+                        'legacy_record_sha256':unresolved['legacy_record_sha256']})
+            continue
+        quality_hash = quality_hash or identity.content_sha256
         require_sha(quality_hash)
         claimed_source = SourceIdentity(identity.slot, identity.slug, quality_hash)
         media = record.get('media') or {}
