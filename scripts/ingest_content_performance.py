@@ -12,7 +12,10 @@ Invariants:
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date, timedelta
+from zoneinfo import ZoneInfo
+import re
+import math
 import hashlib
 import json
 import os
@@ -167,105 +170,18 @@ def generate_weekly_report(ledger_path: Path, output_path: Path | None = None) -
             "",
         ])
     else:
-        # Score and rank 7d contents
-        scored = []
-        for r in rows_7d:
-            s = calculate_performance_score(r.get("metrics") or {})
-            scored.append((s, r))
-        scored.sort(key=lambda x: x[0], reverse=True)
-
-        lines.extend([
-            "| דירוג | כותרת המאמר | קטגוריה / תת-קטגוריה | סוג תוכן | ציון ביצועים | כניסות (7d) | פניות/קליקים | זמן ממוצע | החלטה |",
-            "| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
-        ])
-
-        top_3 = scored[:3]
-        for rank, (score, item) in enumerate(top_3, start=1):
-            metrics = item.get("metrics") or {}
-            dec_key, dec_label = determine_strategic_decision(item)
-            dec_display = ALLOWED_DECISIONS_MAP.get(item.get("decision") or dec_key, "להמשיך נושא")
-            content_type_icon = "מאמר 📄" if item.get("content_type") == "article" else "וידאו 🎬"
-            topic = item.get("topic") or "זוגיות"
-            url = item.get("public_url") or f"https://kesher.saharoni.com/blog/{item.get('slug')}"
-            title = item.get("title") or item.get("slug")
-            pageviews = metrics.get("pageviews") or metrics.get("users") or 0
-            leads = metrics.get("lead_clicks") or 0
-            eng = int(metrics.get("engagement_seconds") or 0)
-
-            lines.append(
-                f"| **{rank}** | [{title}]({url}) | {topic} | {content_type_icon} | **{score}** | {pageviews} | {leads} | {eng} שנ' | `{dec_display}` |"
-            )
-
-        lines.extend([
-            "",
-            "---",
-            "",
-            "## 2. שלוש שאילתות החיפוש המובילות (Top 3 Search Console Queries)",
-            "",
-            "| שאילתת חיפוש | קליקים (7d) | חשיפות | CTR | מאמר משויך |",
-            "| :--- | :---: | :---: | :---: | :--- |",
-        ])
-
-        # Top queries if present in provenance or metrics
-        has_query = False
-        for _, item in top_3:
-            metrics = item.get("metrics") or {}
-            top_q = metrics.get("top_query")
-            if top_q:
-                has_query = True
-                clicks = metrics.get("search_clicks") or 0
-                imp = metrics.get("search_impressions") or 0
-                ctr = f"{(float(metrics.get('search_ctr') or 0) * 100):.1f}%"
-                title = item.get("title") or item.get("slug")
-                lines.append(f"| **{top_q}** | {clicks} | {imp} | {ctr} | {title} |")
-
-        if not has_query:
-            lines.append("| *נתוני שאילתות ברמת שאילתה בודדת יסונכרנו עם הרשאות GSC* | - | - | - | - |")
-
-        # Recommendation for Jules
-        best_item = top_3[0][1]
-        best_topic = best_item.get("topic") or "זוגיות"
-        dec_code, dec_reason = determine_strategic_decision(best_item)
-
-        lines.extend([
-            "",
-            "---",
-            "",
-            "## 3. המלצה לתוכן הבא של Jules (Actionable Next Content Recommendation)",
-            "",
-            f"> **נושא מוצע:** העמקה בתחום {best_topic} בעקבות ביצועי 7 ימים מובילים",
-            ">",
-            f"> **קטגוריה:** `{best_topic}`",
-            ">",
-            f"> **נימוק מבוסס נתונים:** {dec_reason}",
-            ">",
-            f"> **החלטה אסטרטגית:** `{dec_code}` ({ALLOWED_DECISIONS_MAP.get(dec_code, dec_code)})",
-            "",
-            "---",
-            "",
-            "## 4. טבלת מעקב ביצועים מלאה לכלל התכנים",
-            "",
-            "| תאריך | סוג | נושא / כותרת | קישור | 24h צפיות | 7d כניסות | זמן בדף | פניות | החלטה אסטרטגית |",
-            "| :--- | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |",
-        ])
-
-        for _, item in scored:
-            metrics = item.get("metrics") or {}
-            dec_code, dec_reason = determine_strategic_decision(item)
-            dec_display = ALLOWED_DECISIONS_MAP.get(item.get("decision") or dec_code, "להמשיך נושא")
-            content_type_icon = "📄" if item.get("content_type") == "article" else "🎬"
-            title = item.get("title") or item.get("slug")
-            date = item.get("publish_date") or "-"
-            url = item.get("public_url") or f"https://kesher.saharoni.com/blog/{item.get('slug')}"
-            views_24h = "-"
-            views_7d = metrics.get("pageviews") or metrics.get("users") or 0
-            eng = f"{int(metrics.get('engagement_seconds') or 0)}s"
-            leads = metrics.get("lead_clicks") or 0
-            lines.append(
-                f"| {date} | {content_type_icon} | **{title}** | [קישור]({url}) | {views_24h} | {views_7d} | {eng} | {leads} | **{dec_display}**: {dec_reason} |"
-            )
-
+        lines.append("מדידות חלקיות: אין דירוג או המלצה עד להשלמת מדדים בני השוואה.")
         lines.append("")
+        lines.append("| מאמר | חלון | צפיות | קליקים בחיפוש | חשיפות | זמן בדף | פניות |")
+        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+        def display(metrics, key):
+            value = metrics.get(key)
+            return "לא נמדד" if value is None else str(value)
+        for item in rows:
+            metrics = item["metrics"]
+            lines.append("| " + " | ".join([item["slug"], item["window"]] +
+                [display(metrics,k) for k in ("pageviews","search_clicks","search_impressions","engagement_seconds","lead_clicks")]) + " |")
+        lines.append("\nשאילתות חיפוש: לא נמדדו במסלול זה.\n")
 
     report_content = "\n".join(lines) + "\n"
     if output_path:
@@ -275,23 +191,107 @@ def generate_weekly_report(ledger_path: Path, output_path: Path | None = None) -
     return report_content
 
 
-def ingest(ledger_path: Path) -> None:
-    """Fetch verified external metrics and upsert into the ledger.
+def collect_article(slug, window, *, root, session, property_id, site, now):
+    """One canonical article, publication calendar dates, native API timezones.
 
-    Fail-closed: exits non-zero without touching ledger if credentials or data are missing.
+    GA4 has no finalized flag; a conservative seven-day processing lag is
+    required, not a guarantee of immutability. GSC requests final data only.
     """
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug) or window not in ledger.ALLOWED_WINDOWS:
+        raise IngestionError('Invalid exact article/window')
+    posts = []
+    for name in ('posts.json', 'postsRecent.json'):
+        posts.extend(json.loads((root / 'src/data' / name).read_text()))
+    matches = [p for p in posts if p.get('slug') == slug]
+    if not matches or any(p != matches[0] for p in matches):
+        raise IngestionError('Canonical article missing or ambiguous')
+    post = matches[0]
+    if post.get('id') != slug or post.get('draft') or post.get('noindex'):
+        raise IngestionError('Article not eligible')
+    start = date.fromisoformat(post['date'])
+    end = start + timedelta(days=0 if window == '24h' else 6)
+    url = 'https://kesher.saharoni.com/blog/' + slug
+    if site not in ('sc-domain:kesher.saharoni.com', 'https://kesher.saharoni.com/'):
+        raise IngestionError('Search Console property does not match canonical site')
+    if not re.fullmatch(r'[0-9]+', property_id):
+        raise IngestionError('Invalid GA4 property ID')
+    from urllib.parse import quote
+    def query(method, endpoint, body=None):
+        response = session.request(method, endpoint, json=body, timeout=60)
+        response.raise_for_status()
+        data = response.json()
+        if not isinstance(data, dict):
+            raise IngestionError('Invalid API response')
+        return data, {'endpoint': endpoint, 'request': body,
+                      'response_sha256': hashlib.sha256(response.content).hexdigest()}
+    prop, prop_proof = query('GET', 'https://analyticsadmin.googleapis.com/v1beta/properties/' + property_id)
+    if prop.get('name') != 'properties/' + property_id:
+        raise IngestionError('GA4 property identity mismatch')
+    tz = prop['timeZone']
+    for zone in (tz, 'America/Los_Angeles'):
+        if (now.astimezone(ZoneInfo(zone)).date() - end).days < 7:
+            raise IngestionError('Window not mature; wait for processing')
+    dates = {'startDate':start.isoformat(),'endDate':end.isoformat()}
+    ga_names = ['screenPageViews']
+    ga_body = {'dateRanges':[dates], 'metrics':[{'name':n} for n in ga_names],
+               'dimensionFilter':{'andGroup':{'expressions':[
+                   {'filter':{'fieldName':'hostName','stringFilter':{'matchType':'EXACT','value':'kesher.saharoni.com','caseSensitive':True}}},
+                   {'filter':{'fieldName':'pagePath','stringFilter':{'matchType':'EXACT','value':'/blog/'+slug,'caseSensitive':True}}}]}},
+               'keepEmptyRows':False}
+    ga, ga_proof = query('POST','https://analyticsdata.googleapis.com/v1beta/properties/'+property_id+':runReport',ga_body)
+    meta = ga.get('metadata',{})
+    if meta.get('timeZone') != tz or meta.get('subjectToThresholding') or meta.get('dataLossFromOtherRow') or meta.get('samplingMetadatas'):
+        raise IngestionError('GA4 response incomplete or timezone mismatch')
+    if ga.get('rowCount') != 1 or len(ga.get('rows',[])) != 1 or [h['name'] for h in ga['metricHeaders']] != ga_names:
+        raise IngestionError('GA4 exact observation absent')
+    raw = ga['rows'][0]['metricValues']
+    if len(raw)!=1 or not re.fullmatch(r'[0-9]+',raw[0]['value']):
+        raise IngestionError('Invalid GA4 pageviews')
+    gsc_body = {**dates,'type':'web','dataState':'final','dimensions':['page'],
+                'dimensionFilterGroups':[{'filters':[{'dimension':'page','operator':'equals','expression':url}]}],
+                'rowLimit':2}
+    endpoint = 'https://searchconsole.googleapis.com/webmasters/v3/sites/'+quote(site,safe='')+'/searchAnalytics/query'
+    gsc, gsc_proof = query('POST',endpoint,gsc_body)
+    rows = gsc.get('rows',[])
+    if len(rows)!=1 or rows[0].get('keys') != [url]:
+        raise IngestionError('GSC exact observation absent')
+    metrics = {'pageviews':int(raw[0]['value'])}
+    for key in ('clicks','impressions','ctr','position'):
+        value = rows[0][key]
+        if type(value) not in (int,float) or not math.isfinite(value) or value<0:
+            raise IngestionError('Invalid GSC metric')
+        metrics['search_'+key]=value
+    record = dict(schema_version=1,content_id='article:'+slug,content_type='article',
+                  slug=slug,publish_date=start.isoformat(),topic=post['category'],title=post['title'],
+                  public_url=url,window=window,source='ga4+search-console',
+                  observed_at=now.isoformat(),metrics=metrics,decision='observe',
+                  provenance={'collector':'google-rest-v1','window_semantics':'publication_calendar_days_inclusive',
+                              'dates':dates,'ga4_timezone':tz,'gsc_timezone':'America/Los_Angeles',
+                              'ga4_finality':'seven_day_lag_not_guaranteed_final','gsc_data_state':'final',
+                              'property':prop_proof,'ga4':ga_proof,'gsc':gsc_proof})
+    return ledger.validate_record(record)
+
+
+def ingest(ledger_path: Path, slug=None, window=None) -> None:
     ready, missing = check_credentials()
     if not ready:
-        missing_str = ", ".join(missing)
-        print(
-            f"KESHER_INGESTION_BLOCKED: missing required credentials: {missing_str}\n"
-            f"Authentication failed closed: ledger at '{ledger_path}' left untouched.",
-            file=sys.stderr,
-        )
-        raise IngestionError(f"Missing credentials: {missing_str}")
-
-    # If credentials exist, live API queries proceed here...
-    print("KESHER_INGESTION_AUTHENTICATED: credentials verified.")
+        raise IngestionError('Missing credentials: '+', '.join(missing))
+    if not slug or not window:
+        raise IngestionError('Explicit --slug and --window required')
+    try:
+        import google.auth
+        from google.auth.transport.requests import AuthorizedSession
+        credentials, _ = google.auth.default(scopes=[
+            'https://www.googleapis.com/auth/analytics.readonly',
+            'https://www.googleapis.com/auth/webmasters.readonly'])
+        with AuthorizedSession(credentials) as session:
+            record = collect_article(slug,window,root=Path(__file__).resolve().parents[1],
+                session=session,property_id=os.environ[GA4_PROPERTY_ENV].strip(),
+                site=os.environ[GSC_SITE_URL_ENV].strip(),now=datetime.now(timezone.utc))
+        ledger.upsert_many(ledger_path,[record])
+    except Exception as exc:
+        raise IngestionError('Collection failed closed: '+type(exc).__name__+
+                             (': '+str(exc) if isinstance(exc,IngestionError) else '')) from exc
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -299,6 +299,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ledger", type=Path, default=Path("analytics/content-performance.jsonl"))
     parser.add_argument("--generate-report", action="store_true", help="Generate weekly learning report from ledger")
     parser.add_argument("--report-output", type=Path, default=Path("reports/content_learning_weekly.md"))
+    parser.add_argument("--slug")
+    parser.add_argument("--window", choices=sorted(ledger.ALLOWED_WINDOWS))
     args = parser.parse_args(argv)
 
     if args.generate_report:
@@ -307,9 +309,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     try:
-        ingest(args.ledger)
+        ingest(args.ledger,args.slug,args.window)
         return 0
-    except IngestionError:
+    except IngestionError as exc:
+        print(f"KESHER_INGESTION_BLOCKED: {exc}",file=sys.stderr)
         return 1
 
 
