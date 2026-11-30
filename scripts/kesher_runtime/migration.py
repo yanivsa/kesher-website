@@ -28,7 +28,9 @@ def _stage_claim(stage: dict) -> dict:
 
 def _stage_alias_claims(record: dict, kind: str, name: str) -> list[dict]:
     """Keep each known alias's identifiers and budget fields, without copying credentials."""
-    media = record.get('media') or {}
+    media = record.get('media')
+    if media is None:
+        media = {}
     if not isinstance(media, dict):
         raise StateInvalid('MIGRATION_LEGACY_STAGE_ALIAS_INVALID')
     aliases = [(name, record.get(name)), ('media.' + name, media.get(name))]
@@ -61,7 +63,9 @@ def _record_unresolved_youtube(migration: dict, unresolved: dict, source_claim: 
 
 def _unresolved_record(record: dict) -> dict:
     article = record.get('article') or {}
-    media = record.get('media') or {}
+    media = record.get('media')
+    if media is None:
+        media = {}
     if not isinstance(media, dict):
         raise StateInvalid('MIGRATION_LEGACY_STAGE_ALIAS_INVALID')
     return {'legacy_record_sha256': digest(record), 'slot': article.get('published_date') or record.get('cycle'),
@@ -237,7 +241,6 @@ def prepare_migration(*, controller: dict, controller_sha: str, main_sha: str,
         quality_hash = quality_hash or identity.content_sha256
         require_sha(quality_hash)
         claimed_source = SourceIdentity(identity.slot, identity.slug, quality_hash)
-        media = record.get('media') or {}
         for kind, legacy_name in [('overview', 'long_video'), ('short', 'short')]:
             aliases = _stage_alias_claims(record, kind, legacy_name)
             if len({digest(row['claim']) for row in aliases}) > 1:

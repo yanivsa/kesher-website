@@ -191,6 +191,14 @@ class RuntimeMigrationTests(unittest.TestCase):
         self.assertEqual(state['commands'],{})
         self.assertFalse(any(r.get('complete') for r in state['slots'].values()))
 
+    def test_malformed_falsey_media_aliases_are_not_treated_as_empty(self):
+        for value in ([], False, 0, ""):
+            with self.subTest(value=value):
+                args, params = inputs()
+                params['controller']['media'] = value
+                with self.assertRaisesRegex(StateInvalid, 'MIGRATION_LEGACY_STAGE_ALIAS_INVALID'):
+                    prepare_migration(**params)
+
     def test_conflicting_stage_aliases_on_exact_source_refuse_import(self):
         args, params = inputs()
         params['controller']['media'] = {'short': {'youtube_id':'other-short','attempt_count':91}}
