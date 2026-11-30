@@ -158,7 +158,8 @@ def retry_identity(receipt, run, lookup_run):
     if (receipt.get('action') == 'daily'
             and str(receipt.get('error') or '').startswith('DAILY_EDITORIAL_INPUT_REQUIRED')):
         return None
-    if receipt.get('status') in {'candidate_pr_pending_ci_and_authority',
+    if receipt.get('status') in {'editorial_candidate_ready_image_authority_required',
+                                 'candidate_pr_pending_ci_and_authority',
                                  'candidate_pr_exists',
                                  'published_article_pending_protected_authority',
                                  'protected_repair_authority_required'}:
