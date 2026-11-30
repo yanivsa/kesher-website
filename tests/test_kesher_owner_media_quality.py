@@ -23,6 +23,7 @@ class OwnerMediaQualityGateTests(unittest.TestCase):
             "type": "video_overview",
             "status": "pending_review",
             "technical_verified": True,
+            "task_id": "fixture-native-task",
             "source": {"slug": "approved-topic", "content_sha256": "1" * 64},
             "final_sha256": "2" * 64,
             "manifest_sha256": "3" * 64,
@@ -44,6 +45,8 @@ class OwnerMediaQualityGateTests(unittest.TestCase):
             "source_file_sha256": self.item["source_file_sha256"],
             "frame_sha256": self.item["frame_sha256"],
             "reviewed_by": "OWNER",
+            "narration": {"status": "approved", "female_only": True, "language": "he-IL",
+                          "full_audio_reviewed": True, "task_id": "fixture-native-task"},
             "reviewed_at": "2026-11-09T15:00:00Z",
             "checks": {
                 "visual": "approved",
@@ -85,6 +88,33 @@ class OwnerMediaQualityGateTests(unittest.TestCase):
     def test_exact_owner_approved_media_with_rights_passes(self) -> None:
         self.write()
         self.check()
+
+    def test_canonical_gate_rejects_missing_male_mixed_or_uncertain_narration(self) -> None:
+        original = copy.deepcopy(self.approval)
+        for field, value in (("female_only", False), ("language", "en-US"),
+                             ("full_audio_reviewed", False), ("status", "pending"),
+                             ("task_id", "unrelated-task")):
+            with self.subTest(field=field):
+                self.approval = copy.deepcopy(original)
+                self.approval["narration"][field] = value
+                self.write()
+                with self.assertRaisesRegex(StateInvalid, "FEMALE_NARRATION_QA_PENDING"):
+                    self.check()
+        self.approval = copy.deepcopy(original)
+        self.approval.pop("narration")
+        self.write()
+        with self.assertRaisesRegex(StateInvalid, "FEMALE_NARRATION_QA_PENDING"):
+            self.check()
+
+    def test_native_short_requires_its_own_narration_receipt(self) -> None:
+        self.item["type"] = "article_short"
+        self.approval["media_kind"] = "short"
+        target = self.root / "approved-topic--short.json"
+        target.write_text(json.dumps(self.approval), encoding="utf-8")
+        require_owner_media_quality(self.item, "short", approval_root=self.root)
+        self.item["task_id"] = "different-short-task"
+        with self.assertRaisesRegex(StateInvalid, "FEMALE_NARRATION_QA_PENDING"):
+            require_owner_media_quality(self.item, "short", approval_root=self.root)
 
     def test_refuses_jules_or_external_reviewer_and_unsupported_audio_method(self) -> None:
         self.approval["reviewed_by"] = "jules"

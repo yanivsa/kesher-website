@@ -111,8 +111,8 @@ class MediaWorkerTests(unittest.TestCase):
         self.assertIsNone(self.server.document['items'][self.worker.target.key]['phase'])
 
     def test_voice_rejection_is_durable_and_exact_but_resolution_rejection_is_not_fresh_generation(self):
-        for female_ok in (False, True):
-            with self.subTest(female_ok=female_ok):
+        for female_ok, pitch_hz in ((False, 120.), (False, None), (True, 180.)):
+            with self.subTest(female_ok=female_ok, pitch_hz=pitch_hz):
                 self.setUp()
                 with tempfile.TemporaryDirectory() as folder:
                     root = Path(folder)
@@ -132,13 +132,13 @@ class MediaWorkerTests(unittest.TestCase):
                             patch.object(core, 'run_notebooklm', side_effect=[{'source_id': 'exact-source'}, {'task_id': 'exact-task'}, {'status': 'completed'}]), \
                             patch.object(core, 'download_artifact', side_effect=download), \
                             patch.object(core, 'validate_and_manifest', side_effect=reject), \
-                            patch.object(core, 'validate_female_voice', return_value=(female_ok, 120., 'fixture')), \
+                            patch.object(core, 'validate_female_voice', return_value=(female_ok, pitch_hz, 'fixture')), \
                             patch.object(core, 'upload_only', side_effect=AssertionError('rejected output cannot upload')):
                         with self.assertRaises(StateInvalid):
                             run_media(self.worker, encryption_key='test-only-encryption-key-for-fixtures')
                     persisted = CanonicalMediaState(self.worker, core.new_item(self.source)).item
                     self.assertEqual(persisted['status'], 'rejected')
-                    if not female_ok:
+                    if not female_ok and pitch_hz is not None:
                         self.assertEqual(persisted['generation_rejection'], {'reason': 'voice', 'attempt': 1,
                             'raw_sha256': core.sha256_file(root / 'raw.mp4'), 'artifact_id': 'exact-task'})
                     else:

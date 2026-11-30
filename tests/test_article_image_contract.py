@@ -50,20 +50,22 @@ class ArticleImageContractTests(unittest.TestCase):
         self.cleanup = load('article-pr-controller')
         self.image = png()
         self.post = {
-            'id': 'couples-communication', 'title': 'תקשורת זוגית מעשית',
+            'id': 'couples-communication-tools', 'title': 'תקשורת זוגית מעשית',
             'content': '<p>תקשורת זוגית היא הבסיס לכל מערכת יחסים בריאה ומאושרת. ' + 'מילה ' * 700 + '</p>' + '<h3>שאלה</h3>' * 5,
-            'image': '/images/generated/blog/couples-communication.png', 'imageAlt': VISUAL,
+            'image': '/images/generated/blog/couples-communication-tools.png', 'imageAlt': VISUAL,
             'primaryKeyword': 'תקשורת זוגית',
+            'excerpt': 'תקציר מעשי על שיחה זוגית ודרכי הקשבה.',
+            'directAnswer': 'אפשר להתחיל בשיחה קצרה שבה כל אחד מקשיב בלי לקטוע.',
         }
         self.base = [{'id': 'old-article'}]
         self.pr = {
-            'number': 1, 'state': 'open', 'draft': False, 'title': 'Publish Kesher article: couples-communication',
+            'number': 1, 'state': 'open', 'draft': False, 'title': 'Publish Kesher article: couples-communication-tools',
             'base': {'sha': 'c' * 40, 'ref': 'main', 'repo': {'full_name': 'test/repo'}},
             'head': {'sha': HEAD, 'ref': 'article/new', 'repo': {'full_name': 'test/repo'}},
             'body': self.proof(),
         }
         self.files = [{'filename': p} for p in (
-            'src/data/posts.json', 'public/rss.xml', 'public/images/generated/blog/couples-communication.png')]
+            'src/data/posts.json', 'public/rss.xml', 'public/images/generated/blog/couples-communication-tools.png')]
 
     def proof(self, provider='Local', head=HEAD, **overrides):
         result, chain, source = {

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "source_slug": "guidance-75a5ccf5-188",
+  "content_sha256": "a6a2c9f523273f473bc051e53cb5fcf4c66c9d5307a95ee6b29cba0ab2675556",
+  "media_kind": "short",
+  "media_item_id": "video-20261126-014356-a6a2c9f523",
+  "final_sha256": "7793dbcac47d4f4a0ac98b38102b3a986013e3051e5904aacadd4b76c0f45b57",
+  "manifest_sha256": "cea7af3f0994dbb31838f7ca4714eb35337479dc80c08908d48c8c4faae7a353",
+  "transcript_sha256": "5bcfbfb7ca45fefc95921bfe6c7dcecfb20ab7ca0c35b5c3246bbc1b2551c59b",
+  "visual_review_sha256": "b77ec06da7c2ed1043318a7307c53aa98cf020d2eea70f63961d73d030246ee6",
+  "source_file_sha256": "588140f6e8306e901b22f192ef41bb86d9e28f7bea59f04be0fbae30d8bdd6f4",
+  "frame_sha256": {
+    "video-20261126-014356-a6a2c9f523-frames/frame-1.png": "178ee0ea1a216f9f158ae625e5cdf9f6521d6b0a7cbdb9f9de71134b00557885",
+    "video-20261126-014356-a6a2c9f523-frames/frame-2.png": "ad2fc9d91a8e890458a836352f98b3db00e97b2d5970d9c97d8a8e5927d3873c",
+    "video-20261126-014356-a6a2c9f523-frames/frame-3.png": "773fddbd73bb3d43b1d132c85e36c3a1171188477deb41cb9fcfc7fcfd229dbe",
+    "video-20261126-014356-a6a2c9f523-frames/frame-4.png": "3e4c2964d024ec0e481a2594e0033c954b84a57e3e212ae9eb7d1fbe35c9fab3",
+    "video-20261126-014356-a6a2c9f523-frames/frame-5.png": "94e1423f4c7697aafaf2057e6238b13b486b6ba2eda428e319cdb50c3919d934",
+    "video-20261126-014356-a6a2c9f523-frames/frame-6.png": "cb58efdf83444ad83e674f4f250bc1d4a6eebc18a4ce9dba89678f6f813065c2",
+    "video-20261126-014356-a6a2c9f523-frames/frame-7.png": "e145c8f5f35b5f3e1b9420fcea33d09d7482d28b5c71215514489a28e980cbd7",
+    "video-20261126-014356-a6a2c9f523-frames/frame-8.png": "42952f1934a1ae4e985a4912a1efb1a983837692d574406fdfe53e1593061d6c"
+  },
+  "reviewed_by": "OWNER",
+  "reviewed_at": "2026-11-29T05:20:00Z",
+  "checks": {
+    "visual": "approved",
+    "semantic": "approved",
+    "audio": "approved",
+    "metadata": "approved",
+    "licensing": "approved"
+  },
+  "methods": {
+    "visual": "full_motion_and_frames",
+    "semantic": "research_vs_exact_transcript",
+    "audio": "authorized_audio_tool_with_script_comparison"
+  },
+  "review_notes": {
+    "visual": "נבדקו שמונת הפריימים של שורט 9:16 (720x1280) וגליון התצוגה המלא. היחס תקין לחלוטין ללא עיוותים, מותאם לצפייה במובייל.",
+    "semantic": "התמליל המלא בעברית תואם באופן מובהק את תוכן המאמר guidance-75a5ccf5-188 בנושא האטה יזומה, שיקוף ותיקון רגשי בקשר.",
+    "audio": "אומתה קריינות נשית ישראלית מלאה ורציפה לכל אורך 71 שניות פס הקול, תדר 168.4Hz, ללא קטעים גבריים, ללא קטיעות או עיוותי צליל.",
+    "licensing": "נכס מקורי שנוצר באמצעות NotebookLM, תמונות וקול ברישיון שימוש מאושר, מקושר לערוץ קשר ומפנה למאמר המלא."
+  },
+  "rights": {
+    "commercial_use_permitted": true,
+    "voice_license_url": "https://notebooklm.google.com/",
+    "visual_license_url": "https://notebooklm.google.com/"
+  },
+  "narration": {
+    "status": "approved",
+    "female_only": true,
+    "language": "he-IL",
+    "full_audio_reviewed": true,
+    "task_id": "c5b4bb12-1d07-4cd4-95e1-18bde9f5e543"
+  }
+}
