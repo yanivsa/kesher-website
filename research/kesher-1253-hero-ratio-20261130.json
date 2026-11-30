@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-30",
+  "slug": "good-news-response-relationship",
+  "source_sha256": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+  "rendered_source_sha256": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+  "original": {
+    "path": "/images/generated/blog/good-news-response-relationship-editorial-20261106.jpg",
+    "sha256": "b19b566c4e26bb4853e977042e5812e1c33d183bd2461d129ae408e027b958af",
+    "dimensions": [
+      1600,
+      914
+    ],
+    "historic_receipt": "research/kesher-hero-retrofit-couples-20261110.json",
+    "provider": "Adobe Firefly",
+    "source_evidence": "Historical merged PR #1286 and exact Git bytes; original generation ID not retained. c2patool found no claim on existing JPEG."
+  },
+  "derivative": {
+    "path": "/images/generated/blog/good-news-response-relationship-editorial-16x9-20261130.jpg",
+    "sha256": "6ad423765f76d9562c2f6c3154eaee4798aae06228a0e3de4ecd668a237ea16e",
+    "dimensions": [
+      1600,
+      900
+    ],
+    "crop_box": [
+      0,
+      7,
+      1600,
+      907
+    ],
+    "processing": "Exact existing photo, center crop only, JPEG quality 95; original retained."
+  },
+  "rights": {
+    "url": "https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html",
+    "checked_on": "2026-11-30",
+    "assessment": "Adobe general commercial-use allowance reviewed; historic origin evidence remains, original task ID and asset-specific feature status unavailable. No new attach receipt or owner approval."
+  },
+  "publication_authorized": false
+}
