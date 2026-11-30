@@ -58,11 +58,13 @@ STATE_DIR = Path(os.environ.get("KESHER_STATE_DIR", PROJECT_DIR / "notebooklm-ou
 STATE_FILE = STATE_DIR / "state.json"
 STATE_LOCK_FILE = STATE_FILE.with_name(STATE_FILE.name + ".lock")
 NOTEBOOK_ID = os.environ.get("KESHER_NOTEBOOK_ID", "e101e7d7-5305-45b3-a611-21a5475ceb63")
+NEW_SOURCE_NOTEBOOK_ID = os.environ.get("KESHER_NEW_SOURCE_NOTEBOOK_ID") or NOTEBOOK_ID
 NOTEBOOKLM_BIN = os.environ.get("NOTEBOOKLM_BIN", "notebooklm")
-NOTEBOOKLM_REQUIRED_VERSION = "0.8.0"
+NOTEBOOKLM_REQUIRED_VERSION = "0.8.6"
 YOUTUBE_CHANNEL_ID = "UCx5fEFvdVf28HLAR2dFW64Q"
 SITE_URL = "https://kesher.saharoni.com"
 APPOINTMENT_URL = f"{SITE_URL}/appointment"
+PARENTING_COORDINATION_INTAKE_URL = f"{SITE_URL}/contact?service=parenting_coordination"
 DISPLAY_URL = "kesher.saharoni.com"
 STATE_VERSION = 1
 POLL_INTERVAL_SECONDS = 30
@@ -210,14 +212,31 @@ def require_hebrew(value: str, field: str, allow_url: bool = False) -> None:
         raise PipelineError(f"{field} contains no Hebrew")
 
 
-def validate_youtube_description_links(description: str, canonical_url: str) -> None:
+def require_article_title_hebrew(title: str, post: dict[str, Any]) -> None:
+    """Allow one owner-approved SEO proper noun only in one article title.
+
+    The original complete title remains in the canonical source SHA. This
+    exception must never flow to article prose, excerpts or media metadata.
+    """
+    if (post.get("id") == "gta-6-parental-boundaries"
+            and (post.get("slug") or post.get("id")) == post.get("id")
+            and title.startswith("GTA 6 ")):
+        require_hebrew(title[len("GTA 6 "):], "title")
+    else:
+        require_hebrew(title, "title")
+
+
+def validate_youtube_description_links(description: str, canonical_url: str, category: str = "") -> None:
     lines = [line.strip() for line in str(description).splitlines() if line.strip()]
     if not canonical_url or canonical_url not in lines:
         raise PipelineError("YouTube description is missing the exact article URL")
     if SITE_URL not in lines:
         raise PipelineError("YouTube description is missing the standalone Kesher site URL")
-    if APPOINTMENT_URL not in lines:
-        raise PipelineError("YouTube description is missing the appointment URL")
+    intake = category == "תיאום הורי"
+    required_cta = PARENTING_COORDINATION_INTAKE_URL if intake else APPOINTMENT_URL
+    if required_cta not in lines:
+        cta_name = "parenting coordination intake URL" if intake else "appointment URL"
+        raise PipelineError(f"YouTube description is missing the {cta_name}")
 
 
 def apply_enhancement_media_credits(item: dict[str, Any]) -> dict[str, Any]:
@@ -266,8 +285,8 @@ def source_metadata(post: dict[str, Any]) -> dict[str, Any]:
     short_title = str(post.get("shortTitle") or title).strip()
     short_hook = str(post.get("shortHook") or "").strip()
     canonical_url = f"{SITE_URL}/blog/{slug}"
+    require_article_title_hebrew(title, post)
     for field, value in (
-        ("title", title),
         ("excerpt", excerpt),
         ("article", article_text),
         ("category", category),
@@ -297,13 +316,16 @@ def source_metadata(post: dict[str, Any]) -> dict[str, Any]:
         require_hebrew(tag, "tag")
     video_tags = media_tags(post, "videoTags", tags)
     short_tags = media_tags(post, "shortTags", tags)
+    intake = category == "תיאום הורי"
+    cta_label = "לבירור התאמה ראשוני" if intake else "לתיאום פגישה"
+    cta_url = PARENTING_COORDINATION_INTAKE_URL if intake else APPOINTMENT_URL
     description = (
         f"{excerpt}\n\nלקריאת המאמר המלא:\n{canonical_url}"
         f"\n\nלאתר קשר:\n{SITE_URL}"
-        f"\n\nלתיאום פגישה:\n{APPOINTMENT_URL}"
+        f"\n\n{cta_label}:\n{cta_url}"
     )
     require_hebrew(description, "description", allow_url=True)
-    validate_youtube_description_links(description, canonical_url)
+    validate_youtube_description_links(description, canonical_url, category)
     source = {
         "id": str(post["id"]),
         "slug": slug,
@@ -350,6 +372,31 @@ def load_posts() -> list[dict[str, Any]]:
     return combine_post_catalogs(historical, recent)
 
 
+def load_targeted_media_posts() -> list[dict[str, Any]]:
+    """Extra published topic articles for EXPLICIT media requests only.
+
+    The ordinary automatic FIFO must keep reading posts.json + postsRecent.json.
+    Keeping this catalog separate prevents a one-off manual media project from
+    reordering the daily production schedule or creating new automatic work.
+    """
+    catalog = POSTS_FILE.with_name("parentingCoordinationPosts.json")
+    if not catalog.exists():
+        return []
+    try:
+        rows = json.loads(catalog.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise PipelineError("Targeted parenting-coordination catalog is unreadable") from exc
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise PipelineError("Targeted parenting-coordination catalog must contain article objects")
+    seen: set[str] = set()
+    for row in rows:
+        slug = str(row.get("slug") or row.get("id") or "").strip()
+        if not slug or slug in seen or row.get("category") != "תיאום הורי":
+            raise PipelineError("Targeted parenting-coordination article identity is invalid or duplicated")
+        seen.add(slug)
+    return rows
+
+
 def combine_post_catalogs(historical: Any, recent: Any) -> list[dict[str, Any]]:
     """The shared publication catalog contract for local and exact Git readers."""
     if not isinstance(historical, list) or not isinstance(recent, list):
@@ -387,12 +434,17 @@ def select_newest_unused_article(state: dict[str, Any]) -> dict[str, Any]:
 
 
 def article_by_slug(slug: str) -> dict[str, Any]:
-    posts = load_posts()
-    for post in posts:
-        target = str(post.get("slug") or post.get("id") or "").strip()
-        if target == slug:
-            return source_metadata(post)
-    raise PipelineError(f"Article with slug {slug} not found")
+    # Exact targeted requests may use the separate topic catalog. Never add
+    # these entries to load_posts(): it owns the daily FIFO selection contract.
+    candidates = [
+        post for post in [*load_posts(), *load_targeted_media_posts()]
+        if str(post.get("slug") or post.get("id") or "").strip() == slug
+    ]
+    if not candidates:
+        raise PipelineError(f"Article with slug {slug} not found")
+    if len(candidates) != 1:
+        raise PipelineError(f"Duplicate article identity for targeted media: {slug}")
+    return source_metadata(candidates[0])
 
 
 def notebooklm_env() -> dict[str, str]:
@@ -468,6 +520,28 @@ def nested_identifier(payload: Any, keys: tuple[str, ...]) -> str | None:
     return None
 
 
+def prune_notebooklm_sources(notebook_id: str, keep_count: int = 35) -> None:
+    """Ensure NotebookLM notebook does not exceed Google's hard 50-source quota."""
+    try:
+        payload = run_notebooklm(["source", "list", "--notebook", notebook_id], timeout=120)
+        sources = payload.get("sources") if isinstance(payload, dict) else None
+        if not isinstance(sources, list) or len(sources) <= keep_count:
+            return
+        excess = len(sources) - keep_count
+        print(f"NOTEBOOKLM_CAPACITY_MANAGEMENT: total_sources={len(sources)} pruning_excess={excess}")
+        for src in sources[:excess]:
+            sid = src.get("id") or src.get("source_id")
+            if not sid:
+                continue
+            try:
+                run_notebooklm(["source", "delete", sid, "-y", "--notebook", notebook_id], timeout=60)
+                print(f"NOTEBOOKLM_PRUNED_SOURCE: source_id={sid}")
+            except Exception as err:
+                print(f"WARN: failed to delete source {sid}: {err}")
+    except Exception as exc:
+        print(f"WARN: prune_notebooklm_sources failed: {exc}")
+
+
 def auth_preflight() -> dict[str, Any]:
     try:
         version = importlib.metadata.version("notebooklm-py")
@@ -526,7 +600,7 @@ def new_item(source: dict[str, Any]) -> dict[str, Any]:
         "status": "source_selected",
         "source": {key: value for key, value in source.items() if key != "body"},
         "youtube_metadata": source["youtube_metadata"],
-        "notebook_id": NOTEBOOK_ID,
+        "notebook_id": NEW_SOURCE_NOTEBOOK_ID,
         "source_id": None,
         "task_id": None,
         "artifact_id": None,
@@ -593,13 +667,23 @@ def active_item(
     if target_item_id:
         # Missing/terminal exact items may never fall through to new generation.
         return existing_item(state, target_item_id, target_slug)
+    target_sha = os.environ.get("TARGET_CONTENT_SHA256", "").strip() if target_slug else ""
+
+    def targets_requested_revision(item: dict[str, Any]) -> bool:
+        source = item.get("source") or {}
+        if target_slug and source.get("slug") != target_slug:
+            return False
+        # A legacy item without a recorded hash remains ambiguous and must
+        # stop exact selection. An item with a known different hash is separate.
+        return not target_sha or source.get("content_sha256") in (None, "", target_sha)
+
     active_statuses = {"source_selected", "source_added", "generating", "downloaded", "pending_review", "approved", "uploading"}
     media_type = os.environ.get("KESHER_MEDIA_MODE") or "video_overview"
     if media_type not in {'video_overview', 'article_short'}:
         raise PipelineError('EXACT_MEDIA_IDENTITY_MISMATCH: unknown media kind')
     if any(not item.get('uploaded') and item.get('status') in active_statuses
            and item.get('type') not in {'video_overview', 'article_short'}
-           and (not target_slug or (item.get('source') or {}).get('slug') == target_slug)
+           and targets_requested_revision(item)
            for item in state['items']):
         raise PipelineError('EXACT_MEDIA_IDENTITY_MISMATCH: unclassified active artifact; refusing duplicate generation')
     matches = [
@@ -608,7 +692,7 @@ def active_item(
             item.get("status") in active_statuses
             or (item.get("status") == "rejected" and item.get("technical_verified") is True)
         )
-        and (not target_slug or (item.get("source") or {}).get("slug") == target_slug)
+        and targets_requested_revision(item)
     ]
     if len(matches) > 1:
         raise PipelineError("More than one active video exists; EXACT_MEDIA_ITEM_ID_REQUIRED: supply the initiating item ID")
@@ -622,17 +706,19 @@ def export_item_target(item: dict[str, Any]) -> None:
 
 
 def article_body_for_item(item: dict[str, Any]) -> str:
-    posts = load_posts()
+    # Reuse the exact same published-source resolver as the selector and
+    # reconciliation stages. A target from a separate editorial catalog must
+    # not disappear between source selection and NotebookLM source creation.
     target_slug = str(item.get("source", {}).get("slug") or item.get("source", {}).get("id") or "").strip()
-    for post in posts:
-        slug = str(post.get("slug") or post.get("id") or "").strip()
-        if slug != target_slug:
-            continue
-        source = source_metadata(post)
-        if source["content_sha256"] != item["source"]["content_sha256"]:
-            raise PipelineError("Article content changed after selection")
-        return source["body"]
-    raise PipelineError("Selected article no longer exists")
+    try:
+        source = article_by_slug(target_slug)
+    except PipelineError as exc:
+        if str(exc) == f"Article with slug {target_slug} not found":
+            raise PipelineError("Selected article no longer exists") from exc
+        raise
+    if source["content_sha256"] != item["source"]["content_sha256"]:
+        raise PipelineError("Article content changed after selection")
+    return source["body"]
 
 
 def reconcile_legacy_effect(
@@ -843,9 +929,40 @@ def legacy_external_effect(
     return receipt
 
 
-def add_source(state: dict[str, Any], item: dict[str, Any]) -> None:
+def _authorize_exact_recovery_provider_advance(item: dict[str, Any], stage: str) -> None:
+    if not is_recovery_mode():
+        return
+    target_item_id = (os.environ.get("TARGET_ITEM_ID") or "").strip()
+    target_slug = (os.environ.get("TARGET_SLUG") or os.environ.get("DERIVE_SLUG") or "").strip()
+    target_sha = (os.environ.get("TARGET_CONTENT_SHA256") or "").strip()
+    source = item.get("source") or {}
+    if not target_item_id or not target_slug or not target_sha:
+        raise PipelineError("RECOVERY_MODE_VIOLATION: exact recovery identity is incomplete")
+    if str(item.get("id") or "").strip() != target_item_id:
+        raise PipelineError("RECOVERY_MODE_VIOLATION: recovery item mismatch")
+    if str(source.get("slug") or "").strip() != target_slug:
+        raise PipelineError("RECOVERY_MODE_VIOLATION: recovery slug mismatch")
+    if str(source.get("content_sha256") or "").strip() != target_sha:
+        raise PipelineError("RECOVERY_MODE_VIOLATION: recovery content hash mismatch")
+    if stage == "source":
+        if item.get("status") != "source_selected":
+            raise PipelineError("RECOVERY_MODE_VIOLATION: source creation requires source_selected")
+        if item.get("source_id") or item.get("task_id") or item.get("artifact_id"):
+            raise PipelineError("RECOVERY_MODE_VIOLATION: provider identifiers already exist before source recovery")
+    elif stage == "generation":
+        if item.get("status") != "source_added" or not item.get("source_id"):
+            raise PipelineError("RECOVERY_MODE_VIOLATION: generation recovery requires one bound source")
+        if item.get("task_id") or item.get("artifact_id"):
+            raise PipelineError("RECOVERY_MODE_VIOLATION: provider generation identifier already exists")
+    else:
+        raise PipelineError("RECOVERY_MODE_VIOLATION: unknown recovery provider stage")
+
+
+def add_source(state: dict[str, Any], item: dict[str, Any], *, allow_exact_recovery: bool = False) -> None:
     if is_recovery_mode():
-        raise PipelineError("RECOVERY_MODE_VIOLATION: add_source forbidden in same-identity recovery mode")
+        if not allow_exact_recovery:
+            raise PipelineError("RECOVERY_MODE_VIOLATION: add_source forbidden without exact recovery authorization")
+        _authorize_exact_recovery_provider_advance(item, "source")
     from scripts.kesher_runtime.media_state import CanonicalMediaState
     from scripts.kesher_runtime.legacy_retirement import media_mutation
     media_mutation(state)
@@ -854,23 +971,49 @@ def add_source(state: dict[str, Any], item: dict[str, Any]) -> None:
     if isinstance(state, CanonicalMediaState):
         title = f"kesher:{state.context.target.key}:{item.get('fresh_generation_attempt', 1)}"
 
+    notebook_id = item.get("notebook_id") or NOTEBOOK_ID
+    if notebook_id != NEW_SOURCE_NOTEBOOK_ID and not isinstance(state, CanonicalMediaState):
+        effect = (item.get("external_effects") or {}).get("provider_source")
+        if not effect and item.get("id"):
+            effect = _load_remote_media_intent(item["id"], "provider_source")
+        if not any(item.get(key) for key in ("source_id", "task_id", "artifact_id")):
+            if not effect or effect.get("status") == "failed":
+                notebook_id = NEW_SOURCE_NOTEBOOK_ID
+            else:
+                # An unfinished or completed write belongs to the notebook
+                # recorded in its intent, including after a runner restart.
+                notebook_id = (effect.get("request") or {}).get("notebook_id") or notebook_id
+
     def create_source():
-        payload = run_notebooklm(
-            ["source", "add", body, "--type", "text", "--title", title, "--notebook", NOTEBOOK_ID],
-            timeout=180,
-        )
+        try:
+            payload = run_notebooklm(
+                ["source", "add", body, "--type", "text", "--title", title, "--notebook", notebook_id],
+                timeout=180,
+            )
+        except PipelineError as exc:
+            # Exact OWNER-targeted media work must not delete any earlier notebook source.
+            # An exhausted notebook quota is an explicit blocker, never an archive purge.
+            if (os.environ.get("TARGET_SLUG") or os.environ.get("DERIVE_SLUG") or "").strip():
+                raise PipelineError("EXACT_SOURCE_ADD_BLOCKED_NO_NOTEBOOK_PRUNE") from exc
+            print(f"WARN: source add failed ({exc}), pruning older notebook sources and retrying...")
+            prune_notebooklm_sources(notebook_id, keep_count=25)
+            payload = run_notebooklm(
+                ["source", "add", body, "--type", "text", "--title", title, "--notebook", notebook_id],
+                timeout=180,
+            )
         source_id = nested_identifier(payload, ("source_id", "sourceId", "id"))
         if not source_id:
             raise PipelineError("NotebookLM source add returned no source ID")
         return {"source_id": source_id}
 
-    request = {"notebook_id": NOTEBOOK_ID, "title": title, "body_sha256": sha256_text(body),
+    request = {"notebook_id": notebook_id, "title": title, "body_sha256": sha256_text(body),
                "body_normalized_sha256": sha256_text(' '.join(body.split()))}
     if isinstance(state, CanonicalMediaState):
         receipt = state.external('provider_source', request, create_source)
     else:
         receipt = legacy_external_effect(state, item, 'provider_source', request, create_source)
     source_id = receipt["source_id"]
+    item["notebook_id"] = notebook_id
     item["source_id"] = source_id
     item["status"] = "source_added"
     item["updated_at"] = utc_now()
@@ -878,9 +1021,11 @@ def add_source(state: dict[str, Any], item: dict[str, Any]) -> None:
     print(f"SOURCE_ADDED item={item['id']} source_id={source_id}")
 
 
-def start_generation(state: dict[str, Any], item: dict[str, Any]) -> None:
+def start_generation(state: dict[str, Any], item: dict[str, Any], *, allow_exact_recovery: bool = False) -> None:
     if is_recovery_mode():
-        raise PipelineError("RECOVERY_MODE_VIOLATION: start_generation forbidden in same-identity recovery mode")
+        if not allow_exact_recovery:
+            raise PipelineError("RECOVERY_MODE_VIOLATION: start_generation forbidden without exact recovery authorization")
+        _authorize_exact_recovery_provider_advance(item, "generation")
     from scripts.kesher_runtime.media_state import CanonicalMediaState
     from scripts.kesher_runtime.legacy_retirement import media_mutation
     media_mutation(state)
@@ -891,7 +1036,7 @@ def start_generation(state: dict[str, Any], item: dict[str, Any]) -> None:
     def create_generation():
         payload = run_notebooklm(
             [
-                "generate", "video", "--prompt-file", str(prompt_path), "--notebook", NOTEBOOK_ID,
+                "generate", "video", "--prompt-file", str(prompt_path), "--notebook", item.get("notebook_id") or NOTEBOOK_ID,
                 "--source", item["source_id"], "--format", "explainer", "--style", "auto",
                 "--language", "he", "--no-wait",
             ],
@@ -902,7 +1047,7 @@ def start_generation(state: dict[str, Any], item: dict[str, Any]) -> None:
             raise PipelineError("NotebookLM generation returned no task ID")
         return {"task_id": task_id, "artifact_id": task_id}
 
-    request = {"notebook_id": NOTEBOOK_ID, "source_id": item["source_id"], "format": "explainer",
+    request = {"notebook_id": item.get("notebook_id") or NOTEBOOK_ID, "source_id": item["source_id"], "format": "explainer",
                "style": "auto", "language": "he", "prompt_sha256": sha256_text(prompt), "prompt": prompt}
     if isinstance(state, CanonicalMediaState):
         receipt = state.external('provider_generation', request, create_generation)
@@ -930,7 +1075,7 @@ def wait_for_generation(state: dict[str, Any], item: dict[str, Any], max_wait_se
     deadline = time.monotonic() + max(0, max_wait_seconds)
     while True:
         try:
-            payload = run_notebooklm(["artifact", "poll", item["task_id"], "--notebook", NOTEBOOK_ID], timeout=120)
+            payload = run_notebooklm(["artifact", "poll", item["task_id"], "--notebook", item.get("notebook_id") or NOTEBOOK_ID], timeout=120)
         except PipelineError as exc:
             msg = str(exc).lower()
             if any(term in msg for term in ("network error", "timed out", "connection reset", "502", "503", "504", "request timed out")):
@@ -967,7 +1112,7 @@ def download_artifact(state: dict[str, Any], item: dict[str, Any]) -> Path:
     for attempt in range(1, 4):
         try:
             run_notebooklm(
-                ["download", "video", str(raw_path), "--notebook", NOTEBOOK_ID, "--artifact", item["artifact_id"], "--force"],
+                ["download", "video", str(raw_path), "--notebook", item.get("notebook_id") or NOTEBOOK_ID, "--artifact", item["artifact_id"], "--force"],
                 timeout=900,
             )
             if raw_path.exists() and raw_path.stat().st_size >= 1024:
@@ -1110,37 +1255,49 @@ def validate_female_voice(
 ) -> tuple[bool, float | None, str]:
     pitch = estimate_voice_pitch(media_path)
     if pitch is None:
-        return True, None, "Voice pitch analysis inconclusive (insufficient voiced segments)"
+        return False, None, "Voice pitch analysis inconclusive; female Hebrew narration not verified"
     if pitch < FEMALE_PITCH_MIN_HZ:
-        try:
-            contract = json.loads(PRODUCTION_CONTRACT_FILE.read_text(encoding="utf-8"))
-            policy = contract["video"]["voice_policy"]
-            attempt = max(1, int((item or {}).get("fresh_generation_attempt") or 1))
-            female_attempts = int(policy["female_attempts_before_fallback"])
-            allow_fallback = (
-                policy["fallback_voice_after_failed_female_attempts"] == "male"
-                and policy["accept_male_on_final_female_attempt"] is True
-                and attempt >= female_attempts
-            )
-        except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-            raise PipelineError(
-                f"Voice fallback policy is unreadable: {type(exc).__name__}"
-            ) from exc
-        if allow_fallback:
-            return (
-                True,
-                pitch,
-                f"Male voice fallback accepted on attempt {attempt} after "
-                f"{female_attempts - 1} rejected female-voice attempts",
-            )
-        return False, pitch, f"Detected male voice pitch ({pitch:.1f} Hz < {FEMALE_PITCH_MIN_HZ:.0f} Hz threshold); Israeli female voice required"
-    return True, pitch, f"Female voice pitch verified ({pitch:.1f} Hz)"
+        return False, pitch, f"Suspected male voice: pitch {pitch:.1f} Hz below {FEMALE_PITCH_MIN_HZ:.0f} Hz screening threshold; Israeli female voice required"
+    return True, pitch, f"Voice pitch screening passed ({pitch:.1f} Hz); full audio review still required"
+
+
+def require_verified_female_narration(item: dict[str, Any], media_path: Path) -> None:
+    """Check the exact reviewed approval file from the protected checkout.
+
+    No mutable state flag, pitch estimate or transcript can substitute for a
+    full audio review. Reuse the canonical media-quality approval verifier.
+    """
+    from scripts.kesher_runtime.media_worker import require_owner_media_quality
+    from scripts.kesher_runtime.state import StateInvalid
+
+    kind = "short" if item.get("type") == "article_short" else "overview"
+    try:
+        approval = require_owner_media_quality(item, kind)
+    except StateInvalid as exc:
+        raise PipelineError(f"FEMALE_NARRATION_QA_PENDING: {exc}") from exc
+    review = approval.get("narration") if isinstance(approval, dict) else None
+    digest = sha256_file(media_path)
+    if (
+        not isinstance(review, dict)
+        or review.get("status") != "approved"
+        or review.get("female_only") is not True
+        or review.get("language") != "he-IL"
+        or review.get("full_audio_reviewed") is not True
+        or not str(item.get("task_id") or "").strip()
+        or review.get("task_id") != item.get("task_id")
+        or approval.get("final_sha256") != digest
+        or item.get("final_sha256") != digest
+        or item.get("final_attempt_fallback") is True
+        or item.get("voice_gate_waived_after_attempt")
+    ):
+        raise PipelineError("FEMALE_NARRATION_QA_PENDING: exact full-audio female Hebrew review required")
 
 
 def _render_context():
     from types import SimpleNamespace
     return SimpleNamespace(PROJECT_DIR=PROJECT_DIR, STATE_DIR=STATE_DIR,
-        sha256_file=sha256_file, atomic_json_write=atomic_json_write, PipelineError=PipelineError)
+        sha256_file=sha256_file, atomic_json_write=atomic_json_write, PipelineError=PipelineError,
+        ffprobe=ffprobe)
 
 
 def remotion_cache_is_reusable(item: dict[str, Any], output_path: Path) -> bool:
@@ -1321,7 +1478,15 @@ def validate_and_manifest(state: dict[str, Any], item: dict[str, Any], raw_path:
             item["updated_at"] = utc_now()
             # DO NOT SAVE STALE SNAPSHOT! Raise immediately to protect authoritative disk state!
             raise PipelineError(f"STALE_SNAPSHOT_SUPERSEDED: item {item.get('id')} superseded by fallback winner")
-    final_path = render_remotion_video(raw_path, item)
+    from scripts.kesher_runtime.native_media import native_render_requested, render_native_provider
+    if native_render_requested():
+        signature_name = prepare_signature_asset()
+        final_path = render_native_provider(
+            _render_context(), raw_path, item, kind="overview",
+            signature_path=STATE_DIR / signature_name,
+        )
+    else:
+        final_path = render_remotion_video(raw_path, item)
     media = ffprobe(final_path)
     sheet = create_contact_sheet(final_path, item, media["duration"])
     item["final_mp4"] = final_path.name
@@ -1367,11 +1532,15 @@ def validate_and_manifest(state: dict[str, Any], item: dict[str, Any], raw_path:
             f"יחס התמונה {media['width']}x{media['height']} אינו יחס אופקי טבעי 16:9"
         )
     female_ok, pitch_hz, pitch_msg = validate_female_voice(final_path, item)
-    if not female_ok:
+    item["narration_screening"] = {"passed": female_ok, "pitch_hz": pitch_hz, "message": pitch_msg}
+    item["narration_qa_status"] = "QA_PENDING"
+    if not female_ok and pitch_hz is not None:
         item["failure_signature"] = "wrong_narrator_gender"
         item["failure_fingerprint"] = voice_failure_fingerprint(item)
         technical_failures.append(pitch_msg)
     else:
+        # Inconclusive screening is not proof of a wrong narrator.
+        # Preserve the exact candidate for full-audio QA, which still gates every upload.
         item.pop("failure_signature", None)
         item.pop("failure_fingerprint", None)
     metadata = apply_enhancement_media_credits(item)
@@ -1384,6 +1553,7 @@ def validate_and_manifest(state: dict[str, Any], item: dict[str, Any], raw_path:
         validate_youtube_description_links(
             metadata["description"],
             str((item.get("source") or {}).get("canonical_url") or ""),
+            str((item.get("source") or {}).get("category") or ""),
         )
     except (KeyError, PipelineError) as exc:
         metadata_failure = f"המטא־דאטה אינו עומד בשער העברית והמקור: {exc}"
@@ -1546,8 +1716,10 @@ def run_generation(
         if item.get("uploaded") is True or item["status"] in {"pending_review", "approved", "rejected", "uploading", "uploaded", "superseded"}:
             print(f"NO_GENERATION recovery mode active_item={item['id']} status={item['status']}")
             return 0
-        if is_recovery_mode() and item["status"] in {"source_selected", "source_added"}:
-            raise PipelineError(f"RECOVERY_MODE_VIOLATION: target item {target_item_id} has invalid status {item['status']} for recovery; provider source creation/generation forbidden")
+        if item["status"] == "source_selected":
+            add_source(state, item, allow_exact_recovery=True)
+        if item["status"] == "source_added":
+            start_generation(state, item, allow_exact_recovery=True)
         if item["status"] == "generating":
             if not item.get("task_id") or not item.get("source_id"):
                 raise PipelineError("RECOVERY_MODE_VIOLATION: generating item missing required task_id or source_id")
@@ -1697,7 +1869,7 @@ def rebuild_rejected_with_remotion(item_id: str) -> int:
         print(f"Original NotebookLM MP4 is missing. Attempting to redownload artifact {item.get('artifact_id')}")
         raw_path = STATE_DIR / f"{item['id']}-notebooklm.mp4"
         run_notebooklm(
-            ["download", "video", str(raw_path), "--notebook", NOTEBOOK_ID, "--artifact", item["artifact_id"], "--force"],
+            ["download", "video", str(raw_path), "--notebook", item.get("notebook_id") or NOTEBOOK_ID, "--artifact", item["artifact_id"], "--force"],
             timeout=900,
         )
         if not raw_path.exists() or raw_path.stat().st_size < 1024:
@@ -1763,7 +1935,7 @@ def durable_media_restore_required(
     The lightweight state is sufficient for provider polling and fresh technical
     retries. Local MP4/evidence bytes are required only when the next legal step
     consumes those bytes directly (render/review/upload), plus the explicit final
-    wrong-voice fallback which revalidates the third provider artifact in place.
+    no fallback may waive a voice rejection.
     """
     op = (operation or os.environ.get("OPERATION") or "").strip().lower()
     if op in {"upload", "rebuild"}:
@@ -1799,37 +1971,6 @@ def durable_media_restore_required(
            for row in candidates):
         return True
 
-    try:
-        contract = json.loads(PRODUCTION_CONTRACT_FILE.read_text(encoding="utf-8"))
-        voice_policy = contract["video"]["voice_policy"]
-        female_attempts = int(voice_policy["female_attempts_before_fallback"])
-        final_male_fallback = (
-            voice_policy["fallback_voice_after_failed_female_attempts"] == "male"
-            and voice_policy["accept_male_on_final_female_attempt"] is True
-        )
-    except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-        raise PipelineError(f"Voice fallback policy is unreadable: {type(exc).__name__}") from exc
-
-    if final_male_fallback:
-        for row in candidates:
-            technical_note = str((row.get("review_notes") or {}).get("technical") or "")
-            wrong_voice = (
-                row.get("failure_signature") == "wrong_narrator_gender"
-                or "Detected male voice" in technical_note
-            )
-            try:
-                attempt = int(row.get("fresh_generation_attempt") or 1)
-            except (TypeError, ValueError):
-                attempt = 1
-            if (
-                row.get("status") == "rejected"
-                and row.get("technical_verified") is not True
-                and wrong_voice
-                and attempt >= female_attempts
-                and bool(str(row.get("raw_mp4") or "").strip())
-                and bool(str(row.get("task_id") or "").strip())
-            ):
-                return True
 
     return False
 
@@ -1938,6 +2079,27 @@ def verify_authenticated_channel(token: str) -> None:
     ids = [row.get("id") for row in payload.get("items", [])]
     if ids != [YOUTUBE_CHANNEL_ID]:
         raise PipelineError("Authenticated YouTube channel does not match the Kesher channel")
+
+
+def update_youtube_privacy(video_id: str, privacy_status: str = "unlisted") -> dict[str, Any]:
+    token = youtube_access_token()
+    verify_authenticated_channel(token)
+    response = requests.put(
+        "https://www.googleapis.com/youtube/v3/videos",
+        params={"part": "status"},
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={
+            "id": video_id,
+            "status": {
+                "privacyStatus": privacy_status
+            }
+        },
+        timeout=30,
+    )
+    if response.status_code != 200:
+        raise PipelineError(f"Failed to update YouTube video privacy for {video_id}: HTTP {response.status_code} {response.text}")
+    print(f"YOUTUBE_VIDEO_PRIVACY_UPDATED id={video_id} privacy={privacy_status}")
+    return response.json()
 
 
 def start_resumable_upload(state: dict[str, Any], item: dict[str, Any], token: str, video_path: Path) -> str:
@@ -2168,7 +2330,7 @@ def verify_public_upload(item: dict[str, Any], token: str, timeout_seconds: int 
         process_status = processing.get("processingStatus")
         if status.get("privacyStatus") == "public" and process_status == "succeeded" and metadata_evidence is not None:
             uploaded_description = str(snippet.get("description", ""))
-            validate_youtube_description_links(uploaded_description, str((item.get("source") or {}).get("canonical_url") or ""))
+            validate_youtube_description_links(uploaded_description, str((item.get("source") or {}).get("canonical_url") or ""), str((item.get("source") or {}).get("category") or ""))
             require_hebrew(str(snippet.get("title", "")), "uploaded title")
             require_hebrew(uploaded_description, "uploaded description", allow_url=True)
             return {
@@ -2252,7 +2414,14 @@ def can_short_item_proceed_toward_publication(item: dict[str, Any] | None) -> bo
         height = int(media.get("height") or 0)
     except (TypeError, ValueError):
         return False
-    if width != 1080 or height != 1920 or height <= width:
+    from scripts import kesher_e2e_delivery_guard as delivery_guard
+    from scripts.kesher_runtime.native_media import native_short_dimensions_valid
+    if item.get("visual_pipeline") == delivery_guard.CANONICAL_NATIVE_SHORT_PIPELINE:
+        # NotebookLM's native 9:16 Shorts can be either HD or Full HD.
+        # Keep strict 1080x1920 output for non-native/Remotion Shorts.
+        if not native_short_dimensions_valid(width, height):
+            return False
+    elif width != 1080 or height != 1920 or height <= width:
         return False
 
     raw = item.get("provider_raw_media") or {}
@@ -2359,6 +2528,7 @@ def verify_single_upload_authority(
     uploaded = [
         row for row in items
         if row.get("uploaded") is True and bool(str(row.get("youtube_id") or "").strip())
+        and row.get("status") != "superseded" and row.get("upload_eligible") is not False
     ]
     if len(uploaded) > 1:
         raise PipelineError(
@@ -2431,7 +2601,6 @@ def verify_single_upload_authority(
 
 
 def upload_only(slug: str | None = None, item_id: str | None = None, *, state: dict | None = None) -> int:
-    state_provided = state is not None
     state = load_state() if state is None else state
     item = existing_item(state, item_id, slug)
     target_slug = slug or str((item.get("source") or {}).get("slug") or "")
@@ -2445,7 +2614,7 @@ def upload_only(slug: str | None = None, item_id: str | None = None, *, state: d
     is_long = item_type in {"video_overview", None}
 
     if is_long:
-        if not state_provided and STATE_FILE.is_file() and item.get("id"):
+        if STATE_FILE.is_file() and item.get("id"):
             auth_state = load_state()
             state = auth_state
             auth_items_by_id = {str(r.get("id")): r for r in auth_state.get("items", []) if isinstance(r, dict)}
@@ -2530,6 +2699,7 @@ def upload_only(slug: str | None = None, item_id: str | None = None, *, state: d
     validate_youtube_description_links(
         description,
         str((item.get("source") or {}).get("canonical_url") or ""),
+        str((item.get("source") or {}).get("category") or ""),
     )
     for tag in metadata.get("tags") or []:
         require_hebrew(str(tag), "YouTube tag")
@@ -2537,6 +2707,7 @@ def upload_only(slug: str | None = None, item_id: str | None = None, *, state: d
     verify_authenticated_channel(token)
     session_uri = item.get("upload_session_uri")
     if not session_uri:
+        require_verified_female_narration(item, video_path)
         session_uri = start_resumable_upload(state, item, token, video_path)
         offset = 0
         video_id = None
@@ -2544,6 +2715,17 @@ def upload_only(slug: str | None = None, item_id: str | None = None, *, state: d
         resumed = resume_upload_status(session_uri, token, video_path.stat().st_size)
         offset = resumed["offset"]
         video_id = resumed["video_id"]
+        if video_id is None:
+            require_verified_female_narration(item, video_path)
+        else:
+            # A completed remote upload is a receipt, not permission to upload again.
+            # Preserve the ID while leaving unverified narration pending review.
+            try:
+                require_verified_female_narration(item, video_path)
+            except PipelineError as exc:
+                if not str(exc).startswith("FEMALE_NARRATION_QA_PENDING:"):
+                    raise
+                item["narration_qa_status"] = "QA_PENDING"
     if video_id is None:
         from scripts.kesher_runtime.media_state import CanonicalMediaState
 
@@ -2603,11 +2785,12 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--review-item")
     mode.add_argument("--remotion-rebuild-item")
     mode.add_argument("--prune-uploaded-media", action="store_true")
+    mode.add_argument("--prune-sources", action="store_true")
     mode.add_argument("--requires-durable-media-restore", action="store_true")
     mode.add_argument("--report-json", action="store_true")
     parser.add_argument("--slug")
     parser.add_argument("--item-id")
-    parser.add_argument("--operation", choices=("full", "generate", "recovery", "upload", "rebuild", "preflight"))
+    parser.add_argument("--operation", choices=("full", "generate", "recovery", "upload", "rebuild", "preflight", "replace-defective"))
     parser.add_argument("--max-wait-seconds", type=int, default=3600)
     parser.add_argument("--require-israel-hour", type=int, choices=range(24))
     parser.add_argument("--visual-status", choices=sorted(ALLOWED_REVIEW))
@@ -2641,6 +2824,9 @@ def main() -> int:
         return rebuild_rejected_with_remotion(args.remotion_rebuild_item)
     if args.prune_uploaded_media:
         return prune_uploaded_media()
+    if args.prune_sources:
+        prune_notebooklm_sources(NOTEBOOK_ID)
+        return 0
     if args.requires_durable_media_restore:
         state = load_state()
         required = durable_media_restore_required(

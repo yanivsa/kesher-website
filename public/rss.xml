@@ -5,10 +5,640 @@
     <link>https://kesher.saharoni.com/blog</link>
     <description>מאמרים מקצועיים, תובנות וכלים מעשיים בנושאי ייעוץ זוגי, הדרכת הורים וגישור משפחתי מאת שירה סהרוני.</description>
     <language>he-IL</language>
-    <lastBuildDate>Tue, 27 Oct 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
     <managingEditor>shira@saharoni.com (Shira Saharoni)</managingEditor>
     <webMaster>shira@saharoni.com (Shira Saharoni)</webMaster>
     <atom:link href="https://kesher.saharoni.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 5)</title>
+      <link>https://kesher.saharoni.com/blog/guidance-75a5ccf5-190</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/guidance-75a5ccf5-190</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מדריך מקצועי ומעשי מאת שירה סהרוני: כלים להתמודדות עם שיתוף פעולה ותקשורת, הבנת שורש הקושי ובניית תקשורת בטוחה ומקרבת בבית.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 4)</title>
+      <link>https://kesher.saharoni.com/blog/guidance-75a5ccf5-189</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/guidance-75a5ccf5-189</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מדריך מקצועי ומעשי מאת שירה סהרוני: כלים להתמודדות עם שיתוף פעולה ותקשורת, הבנת שורש הקושי ובניית תקשורת בטוחה ומקרבת בבית.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 3)</title>
+      <link>https://kesher.saharoni.com/blog/guidance-75a5ccf5-188</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/guidance-75a5ccf5-188</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מדריך מקצועי ומעשי מאת שירה סהרוני: כלים להתמודדות עם שיתוף פעולה ותקשורת, הבנת שורש הקושי ובניית תקשורת בטוחה ומקרבת בבית.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>טמפרמנט שונה אצל אחים: מתי יחס זהה אינו יחס הוגן?</title>
+      <link>https://kesher.saharoni.com/blog/siblings-different-temperaments-goodness-of-fit</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/siblings-different-temperaments-goodness-of-fit</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>ילד אחד נהנה מההפתעה והשני מבקש לצאת? כך מתאימים את ההשתתפות למזג של כל ילד בעזרת כרטיס יציאה, תוך שמירה על גבולות משותפים.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 2)</title>
+      <link>https://kesher.saharoni.com/blog/guidance-75a5ccf5-186</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/guidance-75a5ccf5-186</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מדריך מקצועי ומעשי מאת שירה סהרוני: כלים להתמודדות עם שיתוף פעולה ותקשורת, הבנת שורש הקושי ובניית תקשורת בטוחה ומקרבת בבית.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>עומס מנטלי בזוגיות: למה חלוקת המטלות לא תמיד מונעת שחיקה?</title>
+      <link>https://kesher.saharoni.com/blog/cognitive-household-labor-mental-load-couples</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/cognitive-household-labor-mental-load-couples</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>גם כשהמטלות מתחלקות, מי זוכר, מתכנן ובודק שהכול בוצע? ארבעת שלבי העבודה הקוגניטיבית של דמינגר ותרגיל זוגי להעברת אחריות מלאה.</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר</title>
+      <link>https://kesher.saharoni.com/blog/guidance-75a5ccf5</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/guidance-75a5ccf5</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מדריך מקצועי ומעשי מאת שירה סהרוני: כלים להתמודדות עם שיתוף פעולה ותקשורת, הבנת שורש הקושי ובניית תקשורת בטוחה ומקרבת בבית.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך מתמודדים עם קנאת אחים אחרי לידת תינוק חדש בלי כעס ועונשים?</title>
+      <link>https://kesher.saharoni.com/blog/sibling-rivalry-jealousy-newborn-cooperation</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/sibling-rivalry-jealousy-newborn-cooperation</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>לידת אח חדש מערערת את מקומו הבטוח של הבכור בבית. למה מופיעות נסיגות התנהגותיות ותוקפנות, ואיך מייצרים מרחב בטוח לכל ילד בלי כעס ואשמה?</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך להתמודד עם חרדת מבחנים אצל ילדים? מדריך מעשי לחיזוק הקשר</title>
+      <link>https://kesher.saharoni.com/blog/exam-anxiety-children-coping-tools</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/exam-anxiety-children-coping-tools</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מדריך מקצועי ומעשי מאת שירה סהרוני: כלים להתמודדות עם חרדת מבחנים אצל ילדים, הבנת שורש הקושי ובניית תקשורת בטוחה ומקרבת בבית.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך להתמודד עם הילד לא מקשיב בלי צעקות? מדריך מעשי לחיזוק הקשר</title>
+      <link>https://kesher.saharoni.com/blog/child-not-listening-without-yelling</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/child-not-listening-without-yelling</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מדריך מקצועי ומעשי מאת שירה סהרוני: כלים להתמודדות עם הילד לא מקשיב בלי צעקות, הבנת שורש הקושי ובניית תקשורת בטוחה ומקרבת בבית.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הילד לא הוזמן ליום הולדת? כך עוזרים לו להתמודד עם העלבון</title>
+      <link>https://kesher.saharoni.com/blog/child-not-invited-birthday-social-rejection</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/child-not-invited-birthday-social-rejection</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>הילד מספר שכולם הוזמנו למסיבה ורק הוא נשאר בחוץ? איך להקשיב לעלבון, מתי לפנות לצוות החינוכי ומה לא כדאי לעשות כדי לא להחריף את הפגיעה.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>למה שתיקה רועמת כואבת יותר מצעקות? כך יוצאים מהברוגז הזוגי</title>
+      <link>https://kesher.saharoni.com/blog/silent-treatment-emotional-distance-repair</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/silent-treatment-emotional-distance-repair</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>שתיקה ממושכת אחרי ויכוח יוצרת תחושת ניכור ובדידות בתוך הבית. למה אנחנו משתתקים כשאנחנו פגועים, ואיך שוברים את מעגל השתיקה בלי להיכנע?</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>למה הילד נזכר להיות צמא דווקא בהשכבה? כך שמים סוף למריחת הזמן</title>
+      <link>https://kesher.saharoni.com/blog/bedtime-delay-tactics-parenting-boundaries</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/bedtime-delay-tactics-parenting-boundaries</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>עוד כוס מים, עוד סיפור ועוד חיבוק אחרון: למה ילדים מפתחים טקטיקות עיכוב בשעת ההשכבה, ואיך מייצרים שגרת ערב עקבית בלי כעס ועצבים?</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?</title>
+      <link>https://kesher.saharoni.com/blog/roommates-syndrome-emotional-distance-marriage</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/roommates-syndrome-emotional-distance-marriage</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>השיחות ביניכם מסתכמות במי מוציא את הילדים, מה קונים בסופר ומתי משלמים את החשבון? תסמונת השותפים לדירה אינה מעידה שהאהבה מתה, אלא ששגרת החיים דחקה הצידה את המרחב הרגשי. כך תזהו את הסימנים ותחזירו את החיבור.</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>מעברים חלקים בין פעילויות: איך לעזור לילדים להיפרד ממשחק בלי התפרצויות</title>
+      <link>https://kesher.saharoni.com/blog/smooth-transitions-toddler-activities-cooperation</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/smooth-transitions-toddler-activities-cooperation</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>המעבר מפעילות מהנה לסיום משחק, לארוחת ערב או למקלחת הוא מוקש יומיומי להורים רבים. למה ילדים מתקשים להיפרד מהפעילות הנוכחית, ואיך הכנה נכונה, טקסי מעבר ותיווך רגשי מסייעים להם לשתף פעולה ללא מאבקי כוח.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>התפרצויות זעם אצל ילדים: מה קורה במוח שלהם ברגע ההצפה — ומה אסור להגיד?</title>
+      <link>https://kesher.saharoni.com/blog/child-tantrums-emotional-meltdown-co-regulation</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/child-tantrums-emotional-meltdown-co-regulation</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+      <description>הילד משתטח על הרצפה, צועק או משליך חפצים ואתם מרגישים חסרי אונים? מודל כף היד של המוח מסביר למה ברגע של הצפה רגשית אי אפשר להתווכח בהיגיון — ואיך נוכחות רגועה וויסות משותף עוזרים לו להתאושש.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>למה כל שיחה בינינו נתקעת — ואיך יוצאים ממעגל הרדיפה וההתרחקות?</title>
+      <link>https://kesher.saharoni.com/blog/couple-conversation-stuck-pursue-withdraw-cycle</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/couple-conversation-stuck-pursue-withdraw-cycle</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <description>אחד לוחץ לדבר, השני מתרחק, ושניכם מרגישים שלא מקשיבים לכם? כך מזהים מעגל דרישה–נסיגה, מתאמים הפסקה וחוזרים לשיחה אחת בלי להפוך את השקט למלחמה.</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>ירידה בהכנסה או אובדן עבודה: איך מתארגנים כמשפחה?</title>
+      <link>https://kesher.saharoni.com/blog/dealing-with-income-drop-as-family</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/dealing-with-income-drop-as-family</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>אחרי ירידה בהכנסה כדאי לאסוף מידע על מקורות הכנסה וזכויות אפשריות, למפות הוצאות חיוניות ומועדי התחייבויות, ולבנות תכנון קצר טווח שניתן לעדכון.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>נולד ילד: איך מתאימים את תקציב המשפחה?</title>
+      <link>https://kesher.saharoni.com/blog/planning-budget-new-baby</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/planning-budget-new-baby</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>כשמשפחה מתרחבת, כדאי למפות הוצאות חד־פעמיות מול הוצאות שוטפות, לבדוק הכנסה צפויה בתקופת הלידה והחזרה לעבודה, ולהשאיר מקום לשינויים.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך משתפים ילדים בתקציב המשפחה בלי להלחיץ?</title>
+      <link>https://kesher.saharoni.com/blog/children-family-budget-participation</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/children-family-budget-participation</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>שיתוף ילדים בתקציב צריך להיות מותאם לגיל וממוקד בהחלטות קטנות ובטוחות.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הילד מבקש לקנות הכול: איך מציבים גבולות?</title>
+      <link>https://kesher.saharoni.com/blog/child-purchase-demands-boundaries</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/child-purchase-demands-boundaries</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>כשילד מבקש לקנות שוב ושוב, כדאי להכין ציפיות מראש, להבחין בין רצון לצורך ולהציע בחירה מצומצמת במקום משא ומתן אינסופי.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>דמי כיס לילדים: מתי מתחילים ואיך קובעים כללים?</title>
+      <link>https://kesher.saharoni.com/blog/allowance-kids-guide</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/allowance-kids-guide</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>אפשר להתחיל דמי כיס כשיש לילד יכולת להבין בחירה בין קנייה עכשיו לבין המתנה למטרה, ובהתאם לגיל ולמצב המשפחה.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך מדברים עם ילדים על כסף בכל גיל?</title>
+      <link>https://kesher.saharoni.com/blog/talking-money-with-kids-by-age</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/talking-money-with-kids-by-age</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>חינוך פיננסי מתאים לגיל מתחיל בהבדל בין רצון לצורך ובחוויה של בחירה מתוך אפשרויות מוגבלות.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>כשההוצאות גבוהות מההכנסות: צעדים ראשונים למשפחה</title>
+      <link>https://kesher.saharoni.com/blog/income-expense-gap-first-steps</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/income-expense-gap-first-steps</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>כאשר ההוצאות עולות על ההכנסות, ממפים תחילה את גודל הפער, את מועדי התשלום ואת ההוצאות החיוניות.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הכנסה לא קבועה: איך מנהלים תקציב משפחתי?</title>
+      <link>https://kesher.saharoni.com/blog/variable-income-family-budget</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/variable-income-family-budget</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>כאשר ההכנסה משתנה, מתחילים ממיפוי הכנסות שהתקבלו בפועל לאורך כמה תקופות ומזהים סכום שמרני לצורכי תכנון, בלי להניח שחודש חזק יחזור.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך מתכננים הוצאות שנתיות בלי הפתעות?</title>
+      <link>https://kesher.saharoni.com/blog/annual-family-expenses</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/annual-family-expenses</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>ממפים מראש הוצאות שאינן מתרחשות בכל חודש, מסמנים את מועדן המשוער ומעריכים את עלותן על בסיס נתונים קודמים או הצעות מחיר.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>מרוויחים יפה ועדיין במינוס: מאיפה מתחילים?</title>
+      <link>https://kesher.saharoni.com/blog/good-income-negative-balance</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/good-income-negative-balance</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>הכנסה גבוהה אינה מבטיחה תזרים חיובי.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>לאן נעלם הכסף בכל חודש? כך ממפים הוצאות</title>
+      <link>https://kesher.saharoni.com/blog/tracking-family-expenses</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/tracking-family-expenses</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>כדי לזהות לאן הולך הכסף, מרכזים הוצאות של תקופה מייצגת, מסווגים אותן לקבועות, משתנות ועונתיות ובודקים גם מועד חיוב בפועל.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך בונים תקציב משפחתי שאפשר לחיות איתו?</title>
+      <link>https://kesher.saharoni.com/blog/family-budget-guide</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/family-budget-guide</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>בניית תקציב משפחתי מתחילה מרישום הכנסות נטו, מיפוי הוצאות קבועות ומשתנות והפיכת הוצאות שנתיות להקצאה חודשית.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך מציבים גבולות להוצאות בלי להפוך את הכסף לכלי שליטה?</title>
+      <link>https://kesher.saharoni.com/blog/financial-boundaries-couples</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/financial-boundaries-couples</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>גבול כלכלי בריא הוא הסכמה הדדית שמשרתת מטרה משותפת ומשאירה לכל צד מרחב בחירה.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>שיחת כסף שבועית: 20 דקות בלי לריב</title>
+      <link>https://kesher.saharoni.com/blog/weekly-money-conversation</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/weekly-money-conversation</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>בחרו זמן קבוע לשיחת כסף של כעשרים דקות, עם שלושה חלקים: מה צפוי בשבוע הקרוב, אילו החלטות צריך לקבל, ועל מה נרצה לעקוב.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>חשבון משותף או נפרד: איך זוגות יכולים להחליט?</title>
+      <link>https://kesher.saharoni.com/blog/couples-joint-or-separate-accounts</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/couples-joint-or-separate-accounts</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>אין מבנה חשבון שמתאים לכל זוג.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>מרוויחים סכומים שונים: איך מחלקים אחריות כלכלית בבית?</title>
+      <link>https://kesher.saharoni.com/blog/unequal-income-fair-budget</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/unequal-income-fair-budget</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>חלוקת הוצאות הוגנת אינה חייבת להיות חלוקה של חצי־חצי.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>בן הזוג מסתיר הוצאות או חובות: איך מתחילים לדבר?</title>
+      <link>https://kesher.saharoni.com/blog/financial-secrecy-couples</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/financial-secrecy-couples</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>כשמתגלה הוצאה או התחייבות שהוסתרה, כדאי להתחיל בשיחה מוגדרת: אילו עובדות חסרות, מה ההשפעה המעשית על הבית, ומה יאפשר לכל אחד להרגיש בטוח יותר בהמשך.</description>
+      <category>כלכלת המשפחה</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>לא צריך עוד צעצוע: 10 דקות שבהן הילד מוביל את המשחק</title>
+      <link>https://kesher.saharoni.com/blog/child-led-play-10-minutes-connection</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/child-led-play-10-minutes-connection</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+      <description>הילד מבקש שוב שתשחקו? המרכז האמריקאי לבקרת מחלות ממליץ על זמן קצר של משחק בהובלת הילד. כך מצטרפים בלי לנהל, לשאול שאלות בלי סוף או להרגיש שחייבים לבדר אותו.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>מה עושים כשהילד מספר שמציקים לו בבית הספר?</title>
+      <link>https://kesher.saharoni.com/blog/child-bullied-at-school-what-parents-can-do</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/child-bullied-at-school-what-parents-can-do</guid>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 GMT</pubDate>
+      <description>הילד מספר שמציקים לו בבית הספר? כך מקשיבים בלי להאשים, מבדילים בין ריב לבריונות, פונים לצוות ומחזירים תחושת ביטחון.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הורים, מותר להגיד סליחה לילד: מה המחקר מצא על התנצלות בלי ״אבל״</title>
+      <link>https://kesher.saharoni.com/blog/parent-apology-without-but</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/parent-apology-without-but</guid>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+      <description>צעקתם על הילד ומפחדים שהתנצלות תפגע בסמכות? מחקרים מ־2025 על מתבגרים בודקים מה משתנה כשמבוגר לוקח אחריות, ואיך מתנצלים בלי להאשים את הילד.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הורות נמר: האם לחץ על ציונים באמת עוזר לילדים להצליח?</title>
+      <link>https://kesher.saharoni.com/blog/tiger-parenting-myth-vs-supportive-parenting</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/tiger-parenting-myth-vs-supportive-parenting</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מה המחקר באמת מצא על הורות נמר והורות תומכת? מחקר אורך של 444 משפחות מלמד על הקשר בין לחץ לימודי, תחושת ערך וגבולות בבית.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>תמיכה בבן הזוג: למה דווקא עזרה טובה יכולה להרחיק — ואיך להציע אותה אחרת?</title>
+      <link>https://kesher.saharoni.com/blog/invisible-support-couples-responsive-help</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/invisible-support-couples-responsive-help</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>למה בן הזוג לפעמים מתרחק כשאנחנו מנסים לעזור? מחקרים על תמיכה בלתי נראית ותגובתיות מלמדים איך להקשיב לצורך, לכבד גבולות ולתת עזרה מדויקת.</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>האם שני ההורים חייבים להסכים לתיאום הורי?</title>
+      <link>https://kesher.saharoni.com/blog/can-one-parent-start-parenting-coordination</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/can-one-parent-start-parenting-coordination</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>הורה אחד מעוניין בתיאום הורי והאחר מסרב? ההבדל בין פנייה פרטית, בירור ראשוני והפניה משפטית, ומה חשוב לבדוק לפני התחלה.</description>
+      <category>תיאום הורי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>זמני שהות, חגים וחופשות אחרי גירושין: איך מפחיתים מחלוקות?</title>
+      <link>https://kesher.saharoni.com/blog/parenting-time-holidays-after-divorce</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/parenting-time-holidays-after-divorce</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>איך מתכננים חגים, שינויים בזמני שהות וחופשות בלי להכניס את הילדים לוויכוח? כללים מעשיים לתקשורת ולתכנון, ומתי לבדוק תיאום הורי.</description>
+      <category>תיאום הורי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>תקשורת בין הורים גרושים: איך מתאמים בלי להיגרר לריב?</title>
+      <link>https://kesher.saharoni.com/blog/divorced-parents-communication</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/divorced-parents-communication</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>שבעה עקרונות מעשיים להעברת מידע, תיאום זמני שהות והגנה על הילדים מפני ויכוחים בין ההורים — לצד סימנים למקרים שדורשים מענה מקצועי.</description>
+      <category>תיאום הורי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>תיאום הורי לעומת גישור: מה ההבדל ומתי פונים?</title>
+      <link>https://kesher.saharoni.com/blog/parenting-coordination-vs-mediation</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/parenting-coordination-vs-mediation</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>גישור, תיאום הורי והדרכת הורים עוסקים בנושאים משיקים, אך אינם אותו שירות. מדריך שמבהיר את המטרות, התנאים והתפקיד של כל מסגרת.</description>
+      <category>תיאום הורי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>מה זה תיאום הורי ולמי הוא מתאים?</title>
+      <link>https://kesher.saharoni.com/blog/what-is-parenting-coordination</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/what-is-parenting-coordination</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מהו תיאום הורי, במה הוא שונה מהדרכת הורים, אילו סוגי מחלוקות הוא נועד לסייע לנהל ומתי חשוב לבדוק התאמה ובטיחות לפני תחילת התהליך?</description>
+      <category>תיאום הורי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>תודה בזוגיות: איך הכרת תודה אמיתית מחזקת קרבה בלי להישמע מזויפת?</title>
+      <link>https://kesher.saharoni.com/blog/gratitude-relationship-genuine-thank-you</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/gratitude-relationship-genuine-thank-you</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מתי תודה לבן הזוג מקרבת באמת, ומתי היא מרגישה כמו חובה? מה מחקרים על הכרת תודה בזוגיות מצאו, ואיך אומרים משפט קטן שנוגע בלי לזייף.</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>תהודה חיובית בזוגיות: הרגעים הקטנים שמחזקים את הקשר</title>
+      <link>https://kesher.saharoni.com/blog/positivity-resonance-marriage-micro-moments</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/positivity-resonance-marriage-micro-moments</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <description>לא תמיד צריך דייט גדול: מה מגלה מחקר על 154 זוגות נשואים ורגעי חום, חיוך והקשבה? כך תשלבו תהודה חיובית בזוגיות בלי הבטחות מדעיות מוגזמות.</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>כישלון פורה: למה לא כדאי למהר לפתור לילד כל קושי בלמידה?</title>
+      <link>https://kesher.saharoni.com/blog/productive-failure-parents-learning-resilience</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/productive-failure-parents-learning-resilience</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <description>הילד נתקע בשיעורי הבית? מחקרי מאנו קאפור מראים איך ניסיון לפני הסבר יכול לסייע ללמידה. מדריך מעשי להורים: מתי לחכות, מתי לעזור ואיך להימנע מתסכול מיותר.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>קוד 7500 בזוגיות: 5 סימנים שהקשר שלכם נכנס למצב חירום</title>
+      <link>https://kesher.saharoni.com/blog/relationship-code-7500</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/relationship-code-7500</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <description>איך יודעים שהזוגיות במשבר? חמישה סימנים למשבר בזוגיות: ביקורת אישית, זלזול, מגננה, הסתגרות וקושי בתיקון אחרי ריב. מדריך מעשי ומבוסס מחקר, בלי אבחון או הבטחות.</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>ילד לא משחק בגן ויושב בצד: מתי לתת לו זמן ומתי לעזור?</title>
+      <link>https://kesher.saharoni.com/blog/child-not-playing-kindergarten</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/child-not-playing-kindergarten</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <description>הילד לא משחק בגן, עומד ליד החברים או מעדיף לשחק לבד? כך מבדילים בין התבוננות רגועה, ביישנות וקושי חברתי מתמשך, ומה אפשר לעשות יחד עם הצוות.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>מעבר לחדר נפרד: איך לעזור לילד לישון בחדר שלו בלי מאבק?</title>
+      <link>https://kesher.saharoni.com/blog/transition-to-separate-room</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/transition-to-separate-room</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מתי אפשר להעביר תינוק לחדר משלו, ואיך עוזרים לפעוט להסתגל למיטה ולחדר חדשים? מדריך שמפריד בין כללי שינה בטוחה לתינוקות לבין צעדים הדרגתיים לילדים גדולים יותר.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הילד מרגיש הכול בעוצמה? רגישות יתרון והכוח של סביבה תומכת</title>
+      <link>https://kesher.saharoni.com/blog/vantage-sensitivity-sensitive-gifted-children</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/vantage-sensitivity-sensitive-gifted-children</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
+      <description>רגישות לרעש, תגיות והצפה רגשית אינה בהכרח חולשה. מה תיאוריית רגישות היתרון של מייקל פלואס באמת מצאה, ואיך הורים יכולים לסייע?</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך להירגע באמצע ריב זוגי? שינוי קטן בדיבור הפנימי שיכול לעזור</title>
+      <link>https://kesher.saharoni.com/blog/self-distancing-couple-arguments</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/self-distancing-couple-arguments</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
+      <description>איך להירגע בזמן ריב זוגי לפני שעונים בכעס? הכירו תרגיל פשוט של דיבור פנימי בשם הפרטי, עם דוגמאות, גבולות השיטה וארבעה צעדים מעשיים.</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הילד מדבר כמו גדול ומתפרק כמו ילד? א־סינכרוניות אצל מחוננים</title>
+      <link>https://kesher.saharoni.com/blog/gifted-asynchronous-development-inner-loneliness</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/gifted-asynchronous-development-inner-loneliness</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
+      <description>ילד מחונן יכול להבין רעיונות מורכבים ועדיין להתקשות בוויסות רגשי או בקשרים חברתיים. מהי התפתחות א־סינכרונית, ואיך הורים מגיבים בלי להעמיס ציפיות?</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג</title>
+      <link>https://kesher.saharoni.com/blog/stress-crossover-after-work</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/stress-crossover-after-work</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
+      <description>גם כשהיום במשרד נגמר, העומס לא תמיד נעלם. מה מחקרי הקורטיזול בזוגות באמת מצאו, ואיך בונים מעבר רגוע והוגן מהעבודה לבית?</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>האם באמת תמיד היה רע? כך משבר בהווה משנה את זיכרונות הזוגיות</title>
+      <link>https://kesher.saharoni.com/blog/relationship-memory-reconstruction</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/relationship-memory-reconstruction</guid>
+      <pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate>
+      <description>כשהקשר כואב בהווה, גם הזיכרונות מתחילת הדרך עלולים להיצבע אחרת. מה מלמד המחקר על שחזור זיכרונות זוגיים, ואיך בודקים את הסיפור המשותף בלי למחוק כאב אמיתי?</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הכנה למעון: איך להכין פעוט שהיה עד עכשיו עם מטפלת?</title>
+      <link>https://kesher.saharoni.com/blog/prepare-toddler-for-daycare</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/prepare-toddler-for-daycare</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <description>איך מכינים פעוט שרגיל ליחס אישי בסביבה המוכרת של הבית למעבר למעון או לגן? צעדים מעשיים שכדאי לעשות בשבועות שלפני הכניסה למסגרת הקבוצתית, מה כדאי לשאול את הצוות, ואיך אפשר לעזור להם ולנו בהסתגלות למסגרת החדשה.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הילד עושה לי דווקא? מלכודת ייחוס הכוונות שמדליקה את הכעס ההורי</title>
+      <link>https://kesher.saharoni.com/blog/parental-hostile-attributions</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/parental-hostile-attributions</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <description>כשהילד מסרב להתלבש או מתעלם, קל לפרש זאת כהתרסה מכוונת. מה מלמדים מחקרי ייחוס כוונות ועוררות הורית, ואיך מחליפים מאבק כוח בגבול רגוע וברור?</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>ילד לא רוצה ללכת לגן: מה לבדוק לפני שאומרים שזה יעבור?</title>
+      <link>https://kesher.saharoni.com/blog/child-does-not-want-kindergarten</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/child-does-not-want-kindergarten</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+      <description>מאבקי הבוקר מתארכים, הבכי בשער קורע לב, ואתם תוהים אם זו סתם תקופה או משהו עמוק יותר. ילד לא רוצה ללכת לגן מסיבות שונות, וכדי לעזור לו למצוא שוב את השקט, כדאי לשים לב לכמה נורות אזהרה.</description>
+      <category>הנחיית הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>איך לריב בלי לפגוע? שפת אנחנו בזוגיות יכולה לשנות את התמונה</title>
+      <link>https://kesher.saharoni.com/blog/we-language-relationships</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/we-language-relationships</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
+      <description>רגעים של מתח או קונפליקט בין בני זוג נוטים להסלים מהר. מה היה קורה אם במקום להטיח האשמות זה בזה, היינו מתייחסים לבעיה כמשהו משותף? הכירו את &apos;שפת אנחנו&apos; – לא פתרון קל ומיידי, אבל גישה שמחקרים מראים שעשויה לרכך את הדינמיקה ברגעים מאתגרים.</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>תינוק בוכה במעון: מתי זו הסתגלות רגילה ומתי זו נורת אזהרה?</title>
+      <link>https://kesher.saharoni.com/blog/baby-cries-at-daycare</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/baby-cries-at-daycare</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
+      <description>הפרידה בבוקר מלווה בבכי קורע לב, ובמהלך היום אתם תוהים אם התינוק שלכם בוכה במעון יותר מהרגיל. האם זו הסתגלות טבעית, או נורת אזהרה שמצריכה בירור מול הצוות?</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>תיאוריית הבסיס החברתי בזוגיות: למה הכול מרגיש כבד יותר כשאנחנו מרגישים לבד?</title>
+      <link>https://kesher.saharoni.com/blog/couples-social-baseline-theory</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/couples-social-baseline-theory</guid>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
+      <description>תיאוריית הבסיס החברתי בזוגיות מציעה שהמוח מצפה לזמינות של קשרים קרובים ומשאבים חברתיים. מה באמת הראו מחקרי אחיזת היד, תפיסת המאמץ והגלוקוז — ואיך אפשר לתרגם את הרעיון לצעד זוגי קטן בלי להפוך תיאוריה להבטחה?</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>התאפקות קקי בגמילה: למה הוא מחזיק כל כך הרבה זמן ואיך לשחרר את הלחץ?</title>
+      <link>https://kesher.saharoni.com/blog/stool-withholding-potty-training</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/stool-withholding-potty-training</guid>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
+      <description>ילדים רבים בשלב הגמילה מסוגלים להתאפק שעות ואפילו ימים. למה זה קורה, ואיך אפשר לעזור להם לשחרר במקום להעצים את הלחץ והמאבק סביב העניין.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>הילד מדבר כמו בן 13 ומתפרק כמו בן 7? מה הורים לילדים מחוננים חייבים לדעת על א־סינכרוניות</title>
+      <link>https://kesher.saharoni.com/blog/gifted-children-asynchronous-development</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/gifted-children-asynchronous-development</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+      <description>ילד מחונן יכול לחשוב ברמה מתקדמת מאוד ובאותו זמן להזדקק לעזרה בוויסות, בחברה או בתסכול. מהי התפתחות א־סינכרונית, איפה הורים טועים, ומה עושים בזמן הצפה בלי לבייש את הילד.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>למה תגובה לבשורות טובות בזוגיות חשובה לא פחות מריבים, ואיך להגיב נכון</title>
+      <link>https://kesher.saharoni.com/blog/good-news-response-relationship</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/good-news-response-relationship</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+      <description>כולם מדברים על איך לריב נכון, אבל מחקרי קפיטליזציה מזכירים רגע חשוב נוסף: איך אנחנו מגיבים כשבן או בת הזוג מביאים בשורה טובה. ארבעת סגנונות התגובה וכלי פשוט לתגובה אקטיבית־בונה.</description>
+      <category>זוגיות</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>קקי רק בחיתול: למה הילד מסרב לעשות בשירותים ומה עושים?</title>
+      <link>https://kesher.saharoni.com/blog/poop-only-in-diaper</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/poop-only-in-diaper</guid>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+      <description>הילד עושה פיפי בשירותים אבל מבקש חיתול לקקי? למה זה קורה, איך להימנע ממאבקי כוח, ומהם הצעדים ההדרגתיים שיעזרו לו להרגיש בטוח לעשות קקי באסלה.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>צחוק משותף בזוגיות: למה הסנכרון הקטן הזה קשור לאינטימיות וקרבה</title>
+      <link>https://kesher.saharoni.com/blog/shared-laughter-couples-intimacy</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/shared-laughter-couples-intimacy</guid>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+      <description>מחקר על 71 זוגות מצא שדווקא רגעים של צחוק בו־זמני קשורים לאיכות הקשר, לקרבה ולתמיכה. מה אפשר ללמוד מזה על אינטימיות — ומה המדע עדיין לא הוכיח?</description>
+      <category>זוגיות</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>קשיי הסתגלות לכיתה א׳: בכי, כעס, כאבי בטן וסירוב — מה עושים?</title>
+      <link>https://kesher.saharoni.com/blog/first-grade-adjustment-difficulties</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/first-grade-adjustment-difficulties</guid>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+      <description>המעבר לכיתה א&apos; יכול להיות מלווה בבכי, כעס או סירוב ללכת לבית הספר. איך נבדיל בין קושי זמני לנורות אזהרה, ומתי כדאי לפנות לצוות החינוכי.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>פחד מאסלה אצל ילדים: איך עוזרים בלי לחץ ובלי מאבק?</title>
+      <link>https://kesher.saharoni.com/blog/toilet-fear-children</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/toilet-fear-children</guid>
+      <pubDate>Thu, 29 Oct 2026 00:00:00 GMT</pubDate>
+      <description>הילד בוכה, מסרב להתקרב לאסלה, ואתם מוצאים את עצמכם במאבק יומיומי. פחד מאסלה אצל ילדים הוא שלב שעלול לתקוע את הגמילה ולתסכל את כולם. איך מזהים שמדובר בחשש אמיתי, למה לחץ רק מחמיר את המצב, ואיך אפשר לעזור להם לעשות את זה ברוגע ובהדרגתיות בלי להפוך את השירותים לזירת קרב?</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>למה הסתגלות לכיתה א׳ קשה לפעמים ומה עושים כשהילד בוכה?</title>
+      <link>https://kesher.saharoni.com/blog/first-grade-adjustment</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/first-grade-adjustment</guid>
+      <pubDate>Thu, 29 Oct 2026 00:00:00 GMT</pubDate>
+      <description>המעבר למסגרת בית הספר עשוי לעורר עייפות ושינויים בהתנהגות. נבחן מה יכול להיות חלק מתהליך הסתגלות טבעי ואיך כדאי לתמוך בילדים בשבועות הראשונים, בבית ומול הצוות החינוכי.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>בשלות לכיתה א: מתי כדאי לחכות ומתי הילד באמת מוכן למעבר?</title>
+      <link>https://kesher.saharoni.com/blog/first-grade-maturity</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/first-grade-maturity</guid>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
+      <description>ההתלבטות אם הילד מוכן לעלות לכיתה א מלווה הורים רבים. מהם הסימנים הרגשיים, החברתיים והתפקודיים שכדאי לשים לב אליהם, ומתי כדאי להתייעץ כדי לקבל החלטה שקולה שלא מבוססת רק על גיל או ציפיות הסביבה?</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
     <item>
       <title>קשיי הסתגלות לגן: למה הבכי מתעכב ואיך להתמודד?</title>
       <link>https://kesher.saharoni.com/blog/kindergarten-adjustment-difficulties</link>
@@ -253,11 +883,11 @@
       <author>shira@saharoni.com (Shira Saharoni)</author>
     </item>
     <item>
-      <title>למה אני לא מוצאת זוגיות? מה שעוצר אותנו מלהיכנס לקשר ואיך אפשר להסתכל על זה אחרת</title>
+      <title>קושי ביצירת קשר זוגי: למה קשה לי למצוא זוגיות?</title>
       <link>https://kesher.saharoni.com/blog/why-cant-i-find-a-relationship</link>
       <guid isPermaLink="true">https://kesher.saharoni.com/blog/why-cant-i-find-a-relationship</guid>
       <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
-      <description>השאלה &apos;למה אני לא מוצאת זוגיות&apos; מנקרת אצל רבים, במיוחד אחרי עוד דייט שלא צלח או מערכת יחסים קצרה שהסתיימה. לפעמים החיפוש הופך למעגל מתסכל של השוואות וביקורת עצמית. הנה מבט אחר על מה שלעתים מקשה עלינו למצוא קשר.</description>
+      <description>קושי ביצירת קשר זוגי יכול להיות קשור לציפיות, לפחד להיפגע או לשחיקה בדייטים. במאמר נבחן מה עלול לעצור היכרות מלהפוך לקשר, ואיך אפשר לגשת לכך אחרת.</description>
       <category>זוגיות</category>
       <author>shira@saharoni.com (Shira Saharoni)</author>
     </item>

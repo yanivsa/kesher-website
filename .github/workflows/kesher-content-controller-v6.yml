@@ -15,6 +15,22 @@ on:
         description: Optional exact article PR number
         required: false
         type: string
+      short_artifact_id:
+        description: Optional existing immutable Short archive artifact id for read-only QA
+        required: false
+        type: string
+      short_item_id:
+        description: Optional exact native Short item id for read-only QA
+        required: false
+        type: string
+      qa_mode:
+        description: Read-only QA path; diagnose existing raw media or verify final approved media
+        required: false
+        default: approved
+        type: choice
+        options:
+          - approved
+          - diagnose_raw
   pull_request:
     branches: [main]
     paths:
@@ -120,3 +136,217 @@ jobs:
         with:
           name: kesher-v6-production-shadow
           path: /tmp/kesher-v6-production-shadow.json
+
+  diagnose-existing-raw-short:
+    # This never changes provider or uploader state. Final-media QA remains separate.
+    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && inputs.qa_mode == 'diagnose_raw' && inputs.short_artifact_id != '' && inputs.short_item_id != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch only immutable allowed Short state artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.short_artifact_id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]{6,15}$ ]] || exit 2
+          name="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}" --jq .name)"
+          test "$name" = "kesher-short-v4-state"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > /tmp/kesher-short-raw-state.zip
+      - name: Install ffmpeg and ffprobe for read-only original media inspection
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          command -v ffprobe
+          command -v ffmpeg
+      - name: Verify original SHA and extract non-public diagnostic evidence
+        env:
+          SHORT_ITEM_ID: ${{ inputs.short_item_id }}
+          ARTICLE_SLUG: ${{ inputs.target_slug }}
+          ARTICLE_SHA: ${{ inputs.target_content_sha256 }}
+          SHORT_ARTIFACT: ${{ inputs.short_artifact_id }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,re,subprocess
+          from pathlib import Path
+          from zipfile import ZipFile
+          item_id=os.environ['SHORT_ITEM_ID'].strip()
+          slug=os.environ['ARTICLE_SLUG'].strip()
+          sha=os.environ['ARTICLE_SHA'].strip()
+          assert re.fullmatch(r'video-[0-9]{8}-[0-9]{6}-[a-f0-9]{10,64}',item_id)
+          assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug)
+          assert re.fullmatch(r'[0-9a-f]{64}',sha)
+          out=Path('short-raw-forensics');out.mkdir(exist_ok=True)
+          with ZipFile('/tmp/kesher-short-raw-state.zip') as archive:
+              state=json.loads(archive.read('state.json'))
+              matches=[i for i in state['items'] if isinstance(i,dict) and i.get('id')==item_id]
+              assert len(matches)==1,'SHORT_ITEM_ID_NOT_UNIQUE'
+              item=matches[0]
+              assert item.get('type')=='article_short' and item.get('source_mode')=='direct-short'
+              assert item.get('provider_video_format')=='short' and item.get('provider_native_short') is True
+              assert item.get('status')=='downloaded','ONLY_DOWNLOADED_SOURCE_PERMITTED'
+              assert (item.get('source') or {}).get('slug')==slug
+              assert (item.get('source') or {}).get('content_sha256')==sha
+              name=item.get('raw_mp4','')
+              assert name==item_id+'-notebooklm.mp4','RAW_PATH_IDENTITY_MISMATCH'
+              assert len([i for i in archive.infolist() if i.filename==name])==1
+              size=archive.getinfo(name).file_size
+              assert 0<size<=256*1024*1024,'RAW_SIZE_OUT_OF_BOUNDS'
+              expected=item.get('raw_sha256','')
+              assert re.fullmatch(r'[0-9a-f]{64}',expected)
+              dst=out/'original-short-private.mp4'
+              digest=hashlib.sha256()
+              with archive.open(name) as src,dst.open('wb') as target:
+                  while chunk:=src.read(1<<20):
+                      target.write(chunk);digest.update(chunk)
+              assert digest.hexdigest()==expected,'RAW_MEDIA_SHA256_MISMATCH'
+          probe=json.loads(subprocess.check_output([
+              'ffprobe','-v','error','-show_streams','-show_format','-of','json',str(dst)],timeout=30))
+          video=next((x for x in probe['streams'] if x['codec_type']=='video'),None)
+          audio=next((x for x in probe['streams'] if x['codec_type']=='audio'),None)
+          assert video is not None and audio is not None,'SOURCE_MISSING_VIDEO_OR_AUDIO'
+          width,height=int(video['width']),int(video['height'])
+          duration=float(probe['format']['duration'])
+          portrait=height>width and .53<=width/height<=.60
+          evidence={'source_slug':slug,'content_sha256':sha,'short_item_id':item_id,
+              'provider_task_id':item.get('task_id'),'provider_source_id':item.get('source_id'),
+              'artifact_id':os.environ['SHORT_ARTIFACT'],'raw_sha256':expected,
+              'size_bytes':size,'duration_seconds':duration,'width':width,'height':height,
+              'portrait_native_9_16':portrait,'audio_codec':audio.get('codec_name'),
+              'video_codec':video.get('codec_name'),'technical_verified':False,
+              'voice_qa':'PENDING','visual_qa':'PENDING','license_qa':'PENDING','published':False}
+          (out/'evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8')
+          for count,factor in enumerate([.1,.5,.9],start=1):
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(duration*factor),
+                  '-i',str(dst),'-frames:v','1',str(out/f'frame-{count}.jpg')],check=True,timeout=60)
+          subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(dst),
+              '-vn','-t','30','-acodec','aac','-b:a','96k',str(out/'original-audio-30s.m4a')],
+              check=True,timeout=60)
+          # Do not expose the unapproved original video in the review artifact.
+          dst.unlink()
+          print('SHORT_ORIGINAL_FORENSIC_RESULT='+json.dumps(evidence,ensure_ascii=False))
+          PY
+      - name: Retain only small private QA evidence, no YouTube upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kesher-short-original-diagnosis
+          path: short-raw-forensics/evidence.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain private original 3-frame and sound review samples
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kesher-short-private-samples
+          path: |
+            short-raw-forensics/frame-*.jpg
+            short-raw-forensics/original-audio-30s.m4a
+          if-no-files-found: error
+          retention-days: 3
+
+  recover-original-for-qa:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && inputs.short_artifact_id != '' && inputs.short_item_id != '' && inputs.qa_mode != 'diagnose_raw' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch only approved type of original immutable media artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPORT_ARTIFACT_ID: ${{ inputs.short_artifact_id }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPORT_ARTIFACT_ID" =~ ^[0-9]{6,15}$ ]] || exit 2
+          artifact_name="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${EXPORT_ARTIFACT_ID}" --jq .name)"
+          [ "$artifact_name" = "kesher-short-v4-state" ] || { echo 'Refusing unknown artifact class'; exit 2; }
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${EXPORT_ARTIFACT_ID}/zip" > /tmp/kesher-short-source.zip
+
+      - name: Install ffprobe package for Short QA
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          command -v ffprobe
+
+      - name: Validate exact native 9:16 Short and export only approved review evidence
+        env:
+          EXPORT_ITEM: ${{ inputs.short_item_id }}
+          EXPORT_SLUG: ${{ inputs.target_slug }}
+          EXPORT_SHA: ${{ inputs.target_content_sha256 }}
+          EXPORT_ARTIFACT_ID: ${{ inputs.short_artifact_id }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          from zipfile import ZipFile
+          item_id = os.environ['EXPORT_ITEM'].strip()
+          slug = os.environ['EXPORT_SLUG'].strip()
+          sha = os.environ['EXPORT_SHA'].strip()
+          assert re.fullmatch(r'video-[0-9]{8}-[0-9]{6}-[0-9a-f]{10,64}', item_id)
+          assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug)
+          assert re.fullmatch(r'[0-9a-f]{64}', sha)
+          output = Path('kesher-short-qa')
+          output.mkdir(exist_ok=True)
+          with ZipFile('/tmp/kesher-short-source.zip') as archive:
+              state = json.loads(archive.read('state.json'))
+              items = [x for x in state.get('items', []) if isinstance(x,dict) and x.get('id')==item_id]
+              assert len(items)==1, 'Short item not unique'
+              item = items[0]
+              assert item.get('type')=='article_short'
+              assert item.get('source_mode')=='direct-short', 'Not native vertical Short'
+              assert item.get('source',{}).get('slug')==slug
+              assert item.get('source',{}).get('content_sha256')==sha
+              assert item.get('technical_verified') is True
+              assert item.get('uploaded') is not True, 'Already uploaded; verify before proceeding'
+              assert item.get('status') in ('pending_review','approved')
+              targets=[
+                (item['final_mp4'],item['final_sha256'],'short-final.mp4'),
+                (item['visual_review_path'],item['visual_review_sha256'],'visual-review.png'),
+                (item['transcript_path'],item['transcript_sha256'],'transcript-he.txt'),
+                (item['source_path'],item['source_file_sha256'],'source-he.txt'),
+                (item['manifest_path'],item['manifest_sha256'],'manifest.json'),
+              ]
+              frames=item.get('frame_paths') or []
+              assert len(frames)==8
+              for i,name in enumerate(frames,1):
+                  assert name.startswith(item_id+'-frames/frame-') and name.endswith('.png')
+                  targets.append((name,item['frame_sha256'][name],f'frame-{i}.png'))
+              for member,expected,destination in targets:
+                  assert member in archive.namelist()
+                  assert sum(info.filename==member for info in archive.infolist())==1
+                  digest=hashlib.sha256()
+                  with archive.open(member) as src,(output/destination).open('wb') as dst:
+                      while chunk:=src.read(1024*1024):
+                          dst.write(chunk);digest.update(chunk)
+                  assert digest.hexdigest()==expected, f'SHA256 mismatch: {destination}'
+              (output/'identity.json').write_text(json.dumps({
+                  'short_item_id':item_id, 'source_slug':slug, 'source_sha256':sha,
+                  'artifact_id':os.environ['EXPORT_ARTIFACT_ID'],
+                  'final_sha256':item['final_sha256'],
+                  'native_portrait':True,'technical_verified':True,
+                  'visual_review':'PENDING_INDEPENDENT_REVIEW',
+                  'semantic_review':'PENDING_INDEPENDENT_REVIEW',
+                  'youtube_upload':'NOT_ATTEMPTED',
+              },indent=2),encoding='utf-8')
+          print('SHORT_ORIGINAL_SOURCE_AND_MEDIA_HASHES_VERIFIED')
+          PY
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height -show_entries format=duration -of json kesher-short-qa/short-final.mp4 > /tmp/qa-probe.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open('/tmp/qa-probe.json'))
+          streams=p['streams']
+          assert any(s.get('codec_type')=='video' and s.get('codec_name')=='h264' and s.get('width')==1080 and s.get('height')==1920 for s in streams)
+          assert any(s.get('codec_type')=='audio' for s in streams)
+          assert 1 <= float(p['format']['duration']) <= 180
+          print('SHORT_ORIGINAL_9_16_VIDEO_AUDIO_VERIFIED')
+          PY
+
+      - name: Upload only derived evidence for independent review (never to YouTube)
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kesher-short-independent-qa-${{ github.run_id }}
+          path: kesher-short-qa/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6

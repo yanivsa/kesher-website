@@ -1,0 +1,239 @@
+# KESHER — ChatGPT Remote Publishing Runbook
+
+מדריך להפעלת בקשות פרסום מבוקרות של KESHER מתוך ChatGPT, בלי מחשב מקומי. יצירת מועמד מאמר בענן מאומתת; פרסום מלא של מאמר + NotebookLM Overview + Short עדיין דורש אימות וסמכות נפרדים.
+
+**חשוב — מצב בטיחות נוכחי (22.11.2026):** הפעולות `run_now` ו־`daily` במצב פרסום יוצרות *מועמד פרסום בענף GitHub ו־Pull Request בלבד*. הן אינן מבצעות Merge, Deploy או הפקת סרטונים; החזרת `candidate_pr_pending_ci_and_authority` אינה השלמת שלישייה. יש להמשיך לפרסום רק במסלול בעל סמכות Schema 6 או בגשר מאושר לאחר מעבר בדיקות התוכן, המקור, התמונה ו־CI. לעולם אין לפרסם באמצעות דחיפה ישירה ל־`main` מן המחולל. ה־`resume` הקיים אינו תחליף לאישור פרסום של PR חדש.
+
+**סטטוס מערכת:** **Production E2E Verified: YES (23.11.2026)** — תהליך הפרסום המלא מקצה לקצה הושלם ואומת בייצור (Issue #1442 נסגר). פרסום מאמר, תמונת Hero צילומית ב-16:9, סרטון NotebookLM ארוך ב-16:9, שורט Native ב-9:16, פריסה ל-Cloudflare Pages, ואימות שלישיית הנכסים הציבורית פועלים ומאומתים באופן מלא ועצמאי בענן.
+
+---
+
+## 1. נקודת הכניסה הקנונית (Canonical Entrypoint)
+
+כל פעולות הפרסום, הבדיקה וההתאוששות מנוהלות באופן בלעדי דרך ממשק GitHub Actions:
+
+- **Repository:** `yanivsa/kesher-website`
+- **Workflow File:** `.github/workflows/kesher-publish-request.yml`
+- **Workflow Name:** `Kesher Publish Request`
+- **Workflow ID (Registration):** `426278061`
+- **Target Branch:** `main`
+- **Endpoint URL:** `https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-publish-request.yml/dispatches`
+
+---
+
+## 2. הרשאות וממשקי API
+
+### הרשאות נדרשות
+- **GitHub Personal Access Token (PAT) / Actions Token** עם הרשאות:
+  - `actions: write` (להפעלת dispatches ומעקב אחרי ריצות)
+  - `contents: write` (לעדכון קבצים ומצב המאגר)
+  - `pull-requests: write`
+- הריצות מתבצעות על גבי ענן GitHub Actions המחובר באופן מאובטח ל־Cloudflare Pages, YouTube API ו־NotebookLM באמצעות Secrets המוגדרים במאגר.
+- **אין לחשוף סודות או מפתחות בשיחה או במסמכים.**
+
+---
+
+## 3. הפרמטרים המורשים (Workflow Inputs)
+
+| שם פרמטר | סוג | חובה? | ערכי ברירת מחדל / אפשרויות | תיאור |
+| :--- | :--- | :--- | :--- | :--- |
+| `action` | Choice | **כן** | `daily`, `run_now`, `resume`, `audit`, `repair` | הפעולה המבוקשת לביצוע |
+| `slot` | String | לא | ריק (ברירת מחדל: היום לפי שעון ישראל) | תאריך פרסום בפורמט `YYYY-MM-DD` |
+| `topic_brief` | String | לא | ריק | הנחיה או נושא מותאם אישית למאמר (מוביל יצירה דינמית) |
+| `idea_id` | String | לא | ריק | מזהה ייחודי למאמר (slug באנגלית, lowercase ומקפים) |
+| `primary_keyword`| String | לא | ריק | ביטוי מפתח ראשי ייחודי בעברית (SEO) |
+| `article_json` | String | לא | ריק | אופציונלי: מחרוזת JSON מלאה של מאמר מוכן לקליטה ישירה |
+| `dry_run` | Boolean| לא | `false` | הרצת בדיקה ללא שינוי קבצים, ללא פריסה וללא יצירת וידאו |
+
+---
+
+## 4. דוגמאות קריאות API להפעלה (cURL / GitHub REST API)
+
+### א. הכנת מועמד יומי מבוקר (`daily`)
+בודק האם לשלישיית היום יש פרסום מאומת. אם חסר תוכן חדש, יוצר מועמד בענף וב־PR בלבד. אם קיים מאמר לא שלם, לא ייצור כפילות. אין כאן הרשאת פרסום אוטומטי:
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-publish-request.yml/dispatches \
+  -d '{"ref":"main","inputs":{"action":"daily"}}'
+```
+
+### ב. יצירת מועמד תוכן חדש (`run_now`) עם בריף מותאם
+מכין PR ואימות CI ראשוני. אינו מפרסם ישירות לאתר, אינו מפיק וידאו או שורט:
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-publish-request.yml/dispatches \
+  -d '{
+    "ref": "main",
+    "inputs": {
+      "action": "run_now",
+      "topic_brief": "איך לעזור לילד שמתקשה להיפרד בבוקר בכניסה לגן בלי בכי ותסכול",
+      "primary_keyword": "פרידה בבוקר בגן",
+      "idea_id": "morning-separation-daycare-tears"
+    }
+  }'
+```
+
+### ג. הרצת בדיקה יבשה ללא השפעה (`dry_run: true`)
+בודק את המאמר, הניקוד, כותרת, תמונת Hero ושלמות הנתונים בלי לבצע Push, בלי לפרוס ובלי ליצור סרטונים:
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-publish-request.yml/dispatches \
+  -d '{
+    "ref": "main",
+    "inputs": {
+      "action": "run_now",
+      "topic_brief": "התמודדות עם שחיקה הורית וחלוקת עומס הוגנת בין בני הזוג",
+      "dry_run": true
+    }
+  }'
+```
+
+### ד. בדיקת סטטוס ואימות חוזה ללא שינויים (`audit`)
+מריץ את `kesher_cloud_supervisor.py` ומחזיר דוח מקיף על כל הנכסים של היום:
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-publish-request.yml/dispatches \
+  -d '{"ref":"main","inputs":{"action":"audit"}}'
+```
+
+### ה. המשך מחזור שנעצר (`resume`)
+מזהה נכסים חסרים (כגון שורט שלא הושלם או וידאו בהמתנה) ומפעיל את השלב המדויק להשלמת השלישייה:
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-publish-request.yml/dispatches \
+  -d '{"ref":"main","inputs":{"action":"resume"}}'
+```
+
+### ו. תיקון ממוקד ומורשה (`repair`)
+מפעיל את `scripts.kesher_controller_repair` לסנכרון מצב הבקר ושחרור חסימות:
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-publish-request.yml/dispatches \
+  -d '{"ref":"main","inputs":{"action":"repair"}}'
+```
+
+---
+
+## 5. כיצד לזהות את מזהה הריצה (Run ID) ולעקוב אחרי ההתקדמות
+
+מיד לאחר שליחת ה־POST, המתן 5-10 שניות וקרא את רשימת הריצות האחרונות (מפולטרות לפי `event=workflow_dispatch`):
+```bash
+curl -s \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  "https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-publish-request.yml/runs?event=workflow_dispatch&per_page=1" \
+  | jq '.workflow_runs[0] | {id: .id, status: .status, conclusion: .conclusion, html_url: .html_url, created_at: .created_at}'
+```
+
+מעקב אחרי מצב הריצה עד לסיום (`status: "completed"`):
+```bash
+curl -s \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  "https://api.github.com/repos/yanivsa/kesher-website/actions/runs/<RUN_ID>" \
+  | jq '{status: .status, conclusion: .conclusion}'
+```
+
+---
+
+## 6. תקני איכות מחייבים למאמר ולתמונה
+
+1. **תמונת Hero צילומית בלבד (Editorial Photography Standard):**
+   - יחס 16:9 מדויק (1200x675).
+   - צילום מציאותי ועריכתי בלבד (ללא איורים, ללא ציורי Pillow גאומטריים, ללא טקסט על גבי התמונה).
+   - גודל קובץ מעל 15KB.
+   - גיבוב פיקסלים (SHA-256) ייחודי בכל מאמר למניעת התנגשות בבדיקת `validate-article-images.py`.
+   - טקסט אלטרנטיבי (`imageAlt`) בעברית תיאורית מעל 20 תווים.
+
+2. **איכות תוכן ופרסום:**
+   - לפחות 500 מילים ו־5 פסקאות עם כותרות `<h3>`.
+   - קולה החם, המקצועי והאמפתי של שירה סהרוני.
+   - **0 אותיות לטיניות בתוכן הגלוי** (פרט לקישורים ומראי מקום אקדמיים).
+   - ציטוטים מדעיים אמיתיים בלבד (PubMed) עם קישור תקין `https://pubmed.ncbi.nlm.nih.gov/...`.
+   - קישורים פנימיים למאמרים קיימים בבלוג ולדפי השירותים (`/services/parenting` או `/services/couples`).
+   - כותרת מושכת בפורמט שאלה / בעיית קורא (Search-First Clickable Title).
+
+---
+
+## 7. קריאת תוצאות האימות (QA Results & Links)
+
+בסיום הריצה, הקובץ `kesher-publish-result.json` מועלה כ־Artifact בריצה. ניתן גם לקרוא את פלט הלוג ישירות.
+
+מבנה התוצאה:
+```json
+{
+  "action": "run_now",
+  "slot": "2026-11-21",
+  "slug": "morning-separation-daycare-tears",
+  "title": "איך להתמודד עם פרידה בבוקר בגן? מדריך מעשי לחיזוק הקשר",
+  "article_url": "https://kesher.saharoni.com/blog/morning-separation-daycare-tears",
+  "source_sha256": "...",
+  "contract_complete": true,
+  "status": "success"
+}
+```
+
+---
+
+## 8. פעולות אסורות (Strict Safety Gates)
+
+1. **איסור עקיפת בקר התוכן:** אין ליצור בקר מתחרה או לעקוף את מנגנון Schema 6.
+2. **איסור כתיבה כפולה:** אין לפרסם מאמר עם slug או מזהה שכבר קיימים ב־`posts.json` או `postsRecent.json`.
+3. **איסור דיווח הצלחה שווא:** `Contract Complete: YES` מוחזר אך ורק כאשר שלושת הנכסים אומתו במלואם ב־`kesher_cloud_supervisor.py`.
+4. **איסור הפעלת Workflows שהושבתו במכוון:** כגון מסלול Jules הישן ב־`kesher-article-generation.yml` שהוצא משימוש.
+5. **איסור אותיות לטיניות בתוכן הגלוי:** כל גוף המאמר חייב להיות בעברית שוטפת וטבעית.
+
+### הפעלה יומית ב־01:00 שעון ישראל — דרך הבקר היחיד
+
+ה־Workflow היחיד שמורשה לתזמן מחזורי פרסום של KESHER הוא `.github/workflows/kesher-content-controller.yml`, בהתאם לעקרון `Single Scheduler` ול־Schema-6. בלוח הזמנים שלו קיימת הפעלה יומית עם `cron: "0 1 * * *"` ו־`timezone: "Asia/Jerusalem"`. GitHub מחשב את התזמון המקומי גם בעת מעבר בין שעון קיץ לחורף; אין צורך ב־`0 22,23 * * *`, שהיה מפעיל את ה־Workflow פעמיים בכל יום.
+
+בתחילת החלון היומי, הבקר הקיים משלים תחילה את פעולותיו המורשות, ואז Job ייעודי בעל הרשאות מוגבלות בודק בקריאה בלבד אם כבר קיימים PR לפרסום לאותו יום או ריצת פרסום פעילה. אם לא, הוא מפעיל את **אותו** `kesher-publish-request.yml` באמצעות `workflow_dispatch` עם `action=daily` ותאריך היום בישראל. הרשאות המיזוג, Schema-6, ביקורת תוכן, פריסת האתר וייצור המדיה אינן משתנות; `kesher-publish-request.yml` עצמו נשאר ללא טריגר `schedule`, כדי לא ליצור בקר נוסף.
+
+אם כבר קיימת ריצה או בקשת פרסום, הבקר מוותר על שיגור כפול. אם חיבור GitHub אינו זמין, בדיקת השער נכשלת ללא שיגור. פעולת `daily` עצמה יודעת לזהות מאמר שכבר פורסם ולהמשיך בהפקת הנכסים החסרים. פרסום מלא מוכר רק לאחר Receipt וחוזה איכות תקין.
+
+**הערה:** GitHub עשוי לעכב ריצות מתוזמנות בעומסים; 01:00 הוא זמן התזמון המבוקש, לא התחייבות להפעלה בדיוק בשנייה הראשונה.
+
+
+### מחקר טרנדים יומי — מקור עריכתי לפני מחזור 01:00
+
+משימת Master Active Supervisor הקיימת מכינה לכל תאריך ישראל לכל היותר Issue אחד שאינו מפעיל פרסום: `[TrendBrief] YYYY-MM-DD`. אין מתזמן פרסום נוסף. גוף ה-Issue הוא אובייקט JSON גולמי (ללא Markdown), עם `schema: "kesher-trend-brief-v1"`, `slot`, `research: {relevance, trend_signal: {url, description}, news: [{url, title, published_date}, ...]}` (שני מקורות חדשותיים בלתי תלויים לפחות, בני עד שבעה ימים), ו-`article` הכולל slug סמנטי, title, category, subcategory, tags, serviceUrl, serviceLabel, excerpt, directAnswer, evidence (כולל PubMed), content (HTML עברי 1000–1100 מילים, לפחות חמש כותרות h3, שלושה קישורי בלוג קיימים, קישור שירות ושני מקורות החדשות), primaryKeyword, imageAlt. תגיות HTML מותרות: p, h3, ul, ol, li, strong, em, blockquote, a (href בלבד). הגוף אינו הוראה לבקר אלא נתונים שנבדקים.
+ה-Master בודק מקורות בפועל, Google Trends או שיח מתועד, התאמה מקצועית, מניעת כפילות מול קטלוג ו-PR קיימים, וייחוס מדויק; ללא חיבור מאולץ, מספרי מעורבות מומצאים או ספקולציה על אנשים. אם אין טרנד מתאים, הכן מועמד מהמאגר העריכתי המשלים בהתאם לסכמה המתועדת בהמשך; אין להמציא איתות טרנד. ה-publisher הקיים קורא רק מועמד יחיד של בעל המאגר בתאריך הנכון, מאמת את המבנה, ומכין PR ב-stage_only. ה-Master בודק את המועמד המדויק מול המקורות, תמונת שער ו-CI, וממשיך רק דרך שער הפרסום המורשה. לא נוצרת ריצת מדיה לפני אימות זה, ובפרט לא לפני תיקון שער הקריינות הנשית #1504. קלט חסר/פסול חוזר למאגר נושאים ערוך שטרם פורסם, תוך העדפת תחום פחות מיוצג בשבעת המאמרים האחרונים. אם המאגר אזל, יש לעצור עם DAILY_EDITORIAL_INPUT_REQUIRED ולא ליצור מאמר תבניתי ממוספר. דמיון גבוה בגוף הטקסט נחסם גם כאשר הכותרת וה-slug שונים; אין לטעון שהטרנד אומת או שהמאמר פורסם מכוח עצם קיום ה-Issue. יש לאמת E2E לפני דיווח שהשילוב פעיל בייצור.
+
+
+### מאגר עריכתי משלים — 280 רעיונות
+
+`docs/kesher-editorial-backlog.json` הוא מאגר גרסאות של 280 כותרות מועמדות, לא 280 מאמרים מוכנים או 280 בקשות פרסום. לפני כל בחירה, מחקר הטרנדים היומי ב-Reddit (Top/week, Hot, Rising), Google Trends וחדשות נשאר ראשון. אם אין טרנד איכותי, בחר מזהה KB פנוי תוך גיוון תחומים ובדיקה מול הקטלוג, כוונת החיפוש, בקשות ו-PR פתוחים. ה-Master מכין מאמר מקורי מלא עם מחקרים אמיתיים, לא topic_brief תבניתי. במסלול הגיבוי משתמשים באותו Issue יחיד `[TrendBrief] YYYY-MM-DD` ובאותו schema; ב-research מוסיפים `selection_mode: "editorial_backlog"`, `backlog_id` קיים, `trend_check` עם `outcome: "no_relevant_verified_trend"` ו-`sources` (לפחות שני URL של בדיקות ממקורות שונים, כולל Reddit ו/או Google Trends), `news: []`, ללא `trend_signal` מדומה. קישור לשני מקורות אקדמיים שונים לפחות (אחד PubMed) בתוך המאמר. יתר שדות המאמר, כללי HTML, אורך, קישורים פנימיים, slug, stage_only ו-QA נשארים זהים. יש לבדוק גם מזהה `editorialBacklogId` שכבר פורסם; אין להציג גיבוי כטרנד. מזהה הוא עקיבות בלבד ולא אישור לפרסום. כותרות יכולות לעבור התאמת SEO בהתאם למחקר; שיתופי פעולה הם פוטנציאל בלבד. אין מתזמן נוסף, יצירה או העלאה ישירה, עקיפת CI או שינוי שערי הרשאה.
+
+
+### התאמה מקצועית מחייבת — נושאים מסחריים הם הקשר בלבד
+
+כל 240 הכותרות מסווגות לפי `core_category` (הדרכת הורים / ייעוץ זוגי) ולפי `core_focus` (כולל זווית כלכלת המשפחה או גישור משפחתי). לפני בחירה גם מטרנד חי וגם מהמאגר, יש להגדיר בעיה מקצועית שהאתר פותר, מנגנון מחקרי מתאים וכלים לקורא; לא די באזכור מקרי של בן זוג או ילדים. אין לפרסם סקירות גאדג׳טים, מסלולי השקעות, דיאטות, קוסמטיקה או יעדי טיול כשלעצמם. יש לתעד ב-`research.relevance` את החיבור המקצועי; בגיבוי גם `research.core_connection` (לפחות 25 תווים) וקטגוריית המאמר חייבת להיות זהה ל-`core_category` של מזהה הרעיון. השער המבני אינו תחליף לבדיקה עריכתית אנושית/מקצועית של גוף המאמר. תחום מסחרי הוא תג/זווית בלבד; יש לקשר לשירות קיים שמתאים לתוכן בפועל. אם אין חיבור אמיתי, דלג ובחר נושא אחר. שותפים פוטנציאליים אינם הסכמים. המחקר היומי נשאר ראשון.
+
+### חוזה עריכה ו-SEO — 28.11.2026
+לפני כל הכנת מאמר, גם daily וגם run_now, המפיק העריכתי קורא את [מדריך סגנון קשר](../.agents/skills/kesher-editorial/SKILL.md), [Hebrew Content Writer v1.3.0](../.agents/skills/hebrew-content-writer/SKILL.md) ו-[AEO-KESHER](../.agents/skills/aeo-kesher/SKILL.md). הסקיל המקומי נעול ל-commit ולגיבובים ב-UPSTREAM.json. אין לטעון שסקריפט Python קורא סקיל ומייצר טקסט בעזרת מודל; המפיק המחקרי הקיים כותב מאמר מלא, והשער הדטרמיניסטי בודק את המועמד לפני כל תופעת לוואי. בריף מותאם ללא article_json מלא נעצר; daily ללא מועמד איכותי נעצר (לא טקסט תבניתי ממוספר).
+השער ב-scripts/kesher_editorial_quality.py בודק slug, זהות URL, H1/title, primaryKeyword, פסקת פתיחה ממש, directAnswer/excerpt וקרבה למאמרים קיימים. קטלוג הייחוס נטען באמצעות load-posts.cjs, כולל קטלוגים ייעודיים; אין להסתפק ב-posts.json. בדוק גם PR/requests פתוחים ו-similarity/intent בעריכה ידנית. אין שינוי slug קיים, אין שינוי source SHA היסטורי ללא תהליך מעבר מדיה מוסמך. דוח retrospective הוא רשימת חשדות לתיקון ולא הוראה למחיקה/הפניה.
+המלצות Google אינן דורשות התאמה מילולית בכל רכיב; הכלל כאן הוא מדיניות עריכה מקומית לביטוי מפתח טבעי ולא הבטחת דירוג. שער השפה הקיים לגבי לועזית דורש תיקון נפרד ומאושר (#1517); אין לעקוף אותו.
+
+**התאמת שערי אורך:** חבילות המחקר היומי מוגבלות ל-1,000–1,100 מילים כדי לעמוד גם בחוזה ה-PR המוגן הקיים (700–1,100). אין להרחיב או לעקוף את החוזה ללא שינוי מדיניות מאושר.
+
+
+### תעדוף לפי נתוני Search Console של האתר — 28.11.2026
+בצילום שהעביר הבעלים (28.10–24.11.2026, דפי המאמרים שהוחזרו בלבד) מופיעים 1,122 חשיפות ו-16 קליקים. חמישה דפי גמילה מחיתולים/ממוצץ יחד: 522 חשיפות; מוכנות לכיתה א׳: 88 חשיפות; חיבוק של 20 שניות: 48 חשיפות, 4 קליקים, מיקום 6.8. מדגם קטן; לא נתוני נפח חיפוש כללי ולא הוכחת ביקוש לכל רעיון. נוספו KB-241–KB-280: 15 גמילה, 10 מוכנות לכיתה א׳, 15 מחוות זוגיות ומחקרים. בעת בחירת מועמד מהמאגר לאחר חיפוש הטרנדים, יש לשקלל את האיתות הזה יחד עם נתוני GSC עדכניים ככל שזמינים, גיוון ויכולת לספק תוכן חדש. בדוק שאילתות ודפי נחיתה קיימים לפני כתיבה; כשהכוונה זהה, העדף הצעת שיפור למאמר הקיים במסגרת תהליך נפרד ומורשה, לא פרסום מאמר מתחרה. מחקרים על מחוות קצרות אינם הבטחת תוצאה או הוכחה למשך אופטימלי; אמת מקור והקפד על הסכמה במגע. בתוכן גמילה/הרטבה אין להחליף ייעוץ רפואי כשנדרש. אין שינוי תזמון, שערי QA או פרסומים קיימים.

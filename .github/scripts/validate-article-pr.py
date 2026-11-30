@@ -277,6 +277,13 @@ def evaluate_content(pr, files_data, base_posts, head_posts, image_loader, extra
             validate_primary_keyword_contract(post, body, owner_topic_brief=owner_topic_brief)
         )
 
+    # Apply the shared editorial floor to every newly admitted publication.
+    # The existing primary keyword contract above still owns trusted stems.
+    from scripts.kesher_editorial_quality import candidate_errors
+    catalog = {str(p.get("slug") or p.get("id") or ""): p
+               for p in list(published_catalog or []) + list(extra_base_posts or []) + list(base_posts)}
+    content_errors.extend(candidate_errors(post, list(catalog.values())))
+
     # Pipeline v2 invariant: publication without an independently verified local
     # image is impossible. Provider outages must have been absorbed by the
     # trusted repository-curated fallback before this gate runs.

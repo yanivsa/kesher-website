@@ -16,8 +16,15 @@ function testControllerHardening() {
     '.github/workflows/jules-weekly-content-review.yml',
   ]) {
     const workflow = read(path);
-    assert(workflow.includes('strictly defined as a couples counselor'), `${path} must define the professional role`);
-    assert(workflow.includes('family mediation (גישור)'), `${path} must retain the mediation exclusion`);
+    const currentTopicScope = workflow.includes('The existing service portfolio includes')
+      && workflow.includes('newly published תיאום הורי')
+      && workflow.includes('Do NOT claim that Shira has formal parenting-coordinator certification');
+    const legacyScope = workflow.includes('strictly defined as a couples counselor')
+      && workflow.includes('family mediation (גישור)');
+    assert(currentTopicScope || legacyScope, `${path} must define the professional and editorial boundaries`);
+    if (path.includes('jules-daily-seo-geo-review') || path.includes('jules-daily-mobile-review')) {
+      assert(currentTopicScope, `${path} must recognize the published parenting-coordination topic without unverified credentials`);
+    }
   }
   assert(!articlePolicy.includes('מגשרת מוסמכת'));
   assert(!articlePolicy.includes('עורכת דין בהכשרתה'));
@@ -37,6 +44,42 @@ function testContentValidatorContracts() {
   ]) {
     assert(validator.includes(`"${phrase}"`), `Missing observed phrase guard: ${phrase}`);
   }
+}
+
+function testGta6TitleLiteralException() {
+  const { hasUnsupportedLatinVisibleProse } = require('../scripts/validate-content.cjs');
+  const post = {
+    id: 'gta-6-parental-boundaries',
+    slug: 'gta-6-parental-boundaries',
+    title: 'GTA 6 לילדים: למה דווקא לי אסור?',
+    excerpt: 'איך מציבים גבולות במשחקים בלי לפגוע בקשר?',
+    content: '<h3>גבולות מותאמים</h3><p>מדברים עם הילד בעברית בלבד.</p>',
+  };
+  assert.strictEqual(hasUnsupportedLatinVisibleProse(post), false);
+  for (const [name, changes] of [
+    ['different article', { id: 'other-article', slug: 'other-article' }],
+    ['divergent slug', { slug: 'different-article' }],
+    ['lowercase acronym', { title: 'gta 6 לילדים?' }],
+    ['acronym elsewhere', { title: 'האם GTA 6 מתאים לילדים?' }],
+    ['different number', { title: 'GTA 7 לילדים?' }],
+    ['missing separator', { title: 'GTA 6לילדים?' }],
+    ['no Hebrew remainder', { title: 'GTA 6 !' }],
+    ['extra English in title', { title: 'GTA 6 לילדים – online' }],
+    ['English in excerpt', { excerpt: 'איך מציבים גבולות? screen time' }],
+    ['English in visible body', { content: '<p>גבולות GTA 6 לילדים</p>' }],
+    ['English in heading', { content: '<h3>online</h3><p>גבולות לילדים</p>' }],
+  ]) {
+    assert.strictEqual(
+      hasUnsupportedLatinVisibleProse({ ...post, ...changes }),
+      true,
+      `Unsupported Latin prose slipped through: ${name}`,
+    );
+  }
+  // HTML attributes/URLs are not visible prose and retain their old treatment.
+  assert.strictEqual(
+    hasUnsupportedLatinVisibleProse({ ...post, content: '<p><a href="https://example.com">הקשבה</a></p>' }),
+    false,
+  );
 }
 
 function testTrustedArticleImageV2() {
@@ -135,13 +178,13 @@ head_sha = 'a' * 40
 base = [{'id':'older'}]
 content = '<p>תקשורת זוגית היא הבסיס לכל מערכת יחסים בריאה ומאושרת. ' + ('מילה ' * 700) + '</p>' + ('<h3>שאלה</h3>' * 5)
 base_pr = {
-  'state':'open','draft':False,'title':'Publish Kesher article: couples-communication',
+  'state':'open','draft':False,'title':'Publish Kesher article: couples-communication-tools',
   'base':{'sha':'c' * 40,'ref':'main','repo':{'full_name':'test/repo'}},
   'head':{'sha':head_sha,'repo':{'full_name':'test/repo'}},
 }
 checks = [{'name':'verify','conclusion':'success','head_sha':head_sha}]
 
-no_image = {'id':'couples-communication','title':'תקשורת זוגית מעשית','primaryKeyword':'תקשורת זוגית','content':content}
+no_image = {'id':'couples-communication-tools','title':'תקשורת זוגית מעשית','primaryKeyword':'תקשורת זוגית','excerpt':'כלים מעשיים לתקשורת זוגית','directAnswer':'אפשר להתחיל בשיחה קצרה ובהקשבה.','content':content}
 errors = evaluate(base_pr, [{'filename':'src/data/posts.json'}], checks, base, base+[no_image], lambda _: b'')
 assert any('no-image publication is forbidden' in e for e in errors), errors
 
@@ -149,7 +192,7 @@ output = io.BytesIO()
 Image.new('RGB', (1200,675), (96,127,150)).save(output, format='PNG')
 png = output.getvalue()
 sha = hashlib.sha256(png).hexdigest()
-post = dict(no_image, image='/images/generated/blog/couples-communication.png', imageAlt='זוג בשיחה פנים אל פנים המדגישה הקשבה ותקשורת באופן ברור')
+post = dict(no_image, image='/images/generated/blog/couples-communication-tools.png', imageAlt='זוג בשיחה פנים אל פנים המדגישה הקשבה ותקשורת באופן ברור')
 post_sha = hashlib.sha256(json.dumps(post, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 body = f'''Primary Keyword: תקשורת זוגית
 Image Pipeline Version: 2
@@ -160,11 +203,11 @@ Image Source URL: local://public/images/generated/blog/listening-in-relationship
 Image SHA-256: {sha}
 Image Dimensions: 1200x675
 Image Visual Match: זוג בשיחה פנים אל פנים המדגישה הקשבה ותקשורת באופן ברור
-Image Article ID: couples-communication
+Image Article ID: couples-communication-tools
 Image Article SHA-256: {post_sha}
 Image Evidence Head: {head_sha}'''
 pr = dict(base_pr, body=body)
-files = [{'filename':'src/data/posts.json'}, {'filename':'public/images/generated/blog/couples-communication.png'}]
+files = [{'filename':'src/data/posts.json'}, {'filename':'public/images/generated/blog/couples-communication-tools.png'}]
 errors = evaluate(pr, files, checks, base, base+[post], lambda _: png)
 assert errors == [], errors
 
@@ -262,6 +305,9 @@ function testTechnicalVideoPublicationCannotBeRegressed() {
   assert.strictEqual(contract.video.jules_review, 'advisory');
   assert.strictEqual(contract.video.durable_state_artifacts_to_keep, 3);
   assert.strictEqual(contract.video.max_attempts_per_stage, 3);
+  assert(daily.includes('skip_jules_advisory:'));
+  assert(daily.includes('default: true'));
+  assert(daily.includes('inputs.skip_jules_advisory != true'));
   assert(daily.includes('Dispatch strict advisory Jules review'));
   assert(daily.includes('gh workflow run kesher-video-advisory-review.yml'));
   assert(!daily.includes('Jules performs strict advisory review'));
@@ -284,6 +330,7 @@ function testTechnicalVideoPublicationCannotBeRegressed() {
 
 testControllerHardening();
 testContentValidatorContracts();
+testGta6TitleLiteralException();
 testTrustedArticleImageV2();
 testIndependentArticlePrGateRuntime();
 testArticleAutomergeAndRepairContracts();
