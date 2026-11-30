@@ -5,13 +5,11 @@ import SchemaOrg from '../../../components/SEO/SchemaOrg';
 import LeadMagnet from '../../../components/LeadMagnet/LeadMagnet';
 import ServiceFAQ from '../../../components/FAQ/ServiceFAQ';
 import TherapistBio from '../../../components/TherapistBio/TherapistBio';
-import faqs from '../../../data/faqs';
 import { FiMessageCircle, FiShield, FiStar, FiCheckCircle } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
 import styles from './CouplesCounseling.module.css';
 
-const couplesFaqs = faqs.filter(f => f.category === "ייעוץ זוגי");
 
 const schemaData = {
   "@context": "https://schema.org",
@@ -57,18 +55,6 @@ const schemaData = {
         }
       ]
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_CONFIG.url}/services/couples#faq`,
-      "mainEntity": couplesFaqs.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    }
   ]
 };
 

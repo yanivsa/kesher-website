@@ -13,12 +13,10 @@ import MetaTags from '../../../components/SEO/MetaTags';
 import SchemaOrg from '../../../components/SEO/SchemaOrg';
 import ServiceFAQ from '../../../components/FAQ/ServiceFAQ';
 import TherapistBio from '../../../components/TherapistBio/TherapistBio';
-import faqs from '../../../data/faqs';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
 import styles from '../shared/SpecialtyServicePage.module.css';
 
 const faqCategory = 'זוגיות בעלייה ורילוקיישן';
-const pageFaqs = faqs.filter((faq) => faq.category === faqCategory);
 const blogHref = '/blog?category=זוגיות&subcategory=זוגיות בעלייה ורילוקיישן';
 
 const schemaData = {
@@ -47,15 +45,6 @@ const schemaData = {
           item: `${SITE_CONFIG.url}/services/couples-aliyah-relocation`,
         },
       ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${SITE_CONFIG.url}/services/couples-aliyah-relocation#faq`,
-      mainEntity: pageFaqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
     },
   ],
 };
