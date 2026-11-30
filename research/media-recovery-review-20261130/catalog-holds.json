@@ -95,12 +95,37 @@
       "short_holds": [
         "EDITORIAL_QA_PENDING",
         "FRESH_AUTHENTICATED_YOUTUBE_READBACK_REQUIRED",
+        "HISTORICAL_PUBLIC_ID_RECONCILIATION_REQUIRED",
         "NOT_UPLOADED",
         "NO_PUBLIC_ID",
-        "RECORDED_YOUTUBE_IDENTITY_HOLD"
+        "RECORDED_YOUTUBE_IDENTITY_HOLD",
+        "SOURCE_FIDELITY_REPAIR_REQUIRED"
       ],
       "reasons": [],
-      "status": "HOLD"
+      "status": "HOLD",
+      "observed_short_reconciliation": {
+        "observed_public_short_id": "AYRdOS_1dWU",
+        "public_readback_log_id": "log_-19Sug_Cyutp",
+        "historical_source_sha256": "eb4a3aaa9d541a8c2e98b370035ffa5bc7d69557b3db349bf6181a340ca8fa27",
+        "historical_final_sha256": "8f368c52af6dfbea96526d67d84d830307f4efb0fe700d6587acd8cd6719ab85",
+        "historical_item_id": "video-20261106-124315-eb4a3aaa9d",
+        "historical_artifact_id": 13598066278,
+        "historical_artifact_current_readback": "HTTP_404",
+        "historical_comment_ids": [
+          6721462539,
+          6721516339,
+          6721625820
+        ],
+        "historical_binding_documented": true,
+        "current_exact_final_bytes_verified": false,
+        "editorial_fidelity": "HOLD: documented spoken claim at 00:56 is overly absolute; source explicitly allows genuine earlier problems; description correction is not audio correction",
+        "full_audio_reviewed": false,
+        "full_motion_reviewed": false,
+        "rights_verified": false,
+        "next_action": "quality replacement review only, not a missing-media generation; retain existing public ID until authorized compliant native replacement or verified acceptance",
+        "duplicate_generation_allowed": false,
+        "publication_authorized": false
+      }
     },
     {
       "slug": "parental-hostile-attributions",
