@@ -329,13 +329,14 @@ class ControllerRepairTests(unittest.TestCase):
         self.assertTrue(seen[0].endswith("ref=" + "a" * 40))
         self.assertTrue(seen[1].endswith("ref=" + "b" * 40))
 
-    def test_daily_cron_has_target_minute_for_both_israel_offsets(self):
+    def test_daily_cron_uses_native_israel_timezone_for_both_dst_offsets(self):
         from pathlib import Path
         import yaml
         path = Path(__file__).resolve().parents[1] / ".github/workflows/kesher-content-controller.yml"
         data = yaml.safe_load(path.read_text())
-        crons = [s["cron"] for s in data.get("on", data.get(True))["schedule"]]
-        self.assertIn("35 21,22 * * *", crons)
+        schedules = data.get("on", data.get(True))["schedule"]
+        self.assertIn({"cron": "0 1 * * *", "timezone": "Asia/Jerusalem"}, schedules)
+        self.assertNotIn("35 21,22 * * *", [item["cron"] for item in schedules])
 
     def test_workflow_invokes_coordinator_after_controller_failure(self):
         from pathlib import Path
@@ -349,6 +350,47 @@ class ControllerRepairTests(unittest.TestCase):
         # A stuck controller must time out before the entire job expires so the
         # always() repair step actually gets its execution window.
         self.assertLess(controller.get("timeout-minutes", 10), 10 - coordinator["timeout-minutes"])
+
+    def test_historical_human_blocker_does_not_mutate_store_on_healthy_tick(self):
+        self.store.value["incidents"]["hist-1"] = {
+            "status": "human_blocker", "reason": "ancient_blocker", "fingerprint": "fp1",
+            "created_at": (NOW - timedelta(days=20)).isoformat(), "affected": [],
+        }
+        self.store.value["incidents"]["hist-2"] = {
+            "status": "human_blocker", "reason": "ancient_blocker_2", "fingerprint": "fp2",
+            "created_at": (NOW - timedelta(days=15)).isoformat(), "affected": [],
+        }
+        saves_before = self.store.saves
+        result = self.run_repair(blocked() | {"cycle": "2026-10-30", "status": "complete", "last_error": None})
+        self.assertEqual(result["status"], "human_blocker")
+        self.assertEqual(self.store.saves, saves_before, "Historical blockers must not trigger CAS writes on healthy ticks")
+
+    def test_internal_deadline_breaks_gracefully_before_step_timeout(self):
+        self.store.value["incidents"]["active-1"] = {
+            "status": "intent", "created_at": NOW.isoformat(), "fingerprint": "fp_active",
+            "stage": "controller", "failure_class": "ERROR", "affected": [], "exact": {},
+        }
+        result = self.run_repair(blocked() | {"cycle": "2026-10-30", "status": "complete", "last_error": None}, deadline_seconds=-1.0)
+        self.assertEqual(result["status"], "uncertain")
+        self.assertEqual(result.get("reason"), "internal_deadline_exceeded")
+
+    def test_uncertain_retries_exhausted_becomes_human_blocker(self):
+        self.store.value["incidents"]["hanging-incident"] = {
+            "status": "uncertain", "created_at": NOW.isoformat(), "fingerprint": "fp_hang",
+            "stage": "article", "failure_class": "HANG", "affected": [], "exact": {},
+        }
+        def crash_list(fp):
+            raise ConnectionResetError("network connection reset")
+        self.jules.list_exact = crash_list
+
+        for _ in range(2):
+            res = self.run_repair(blocked() | {"cycle": "2026-10-30", "status": "complete", "last_error": None})
+            self.assertEqual(res["status"], "uncertain")
+
+        third_res = self.run_repair(blocked() | {"cycle": "2026-10-30", "status": "complete", "last_error": None})
+        self.assertEqual(third_res["status"], "human_blocker")
+        self.assertEqual(self.store.value["incidents"]["hanging-incident"]["status"], "human_blocker")
+        self.assertEqual(self.store.value["incidents"]["hanging-incident"]["reason"], "uncertain_reconcile_retries_exhausted")
 
 
 if __name__ == "__main__":

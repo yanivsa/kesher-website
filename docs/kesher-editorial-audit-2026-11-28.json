@@ -1,0 +1,1825 @@
+{
+  "articles": 207,
+  "flagged": [
+    {
+      "slug": "financial-secrecy-couples",
+      "title": "בן הזוג מסתיר הוצאות או חובות: איך מתחילים לדבר?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "unequal-income-fair-budget",
+      "title": "מרוויחים סכומים שונים: איך מחלקים אחריות כלכלית בבית?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "couples-joint-or-separate-accounts",
+      "title": "חשבון משותף או נפרד: איך זוגות יכולים להחליט?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "weekly-money-conversation",
+      "title": "שיחת כסף שבועית: 20 דקות בלי לריב",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "financial-boundaries-couples",
+      "title": "איך מציבים גבולות להוצאות בלי להפוך את הכסף לכלי שליטה?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "family-budget-guide",
+      "title": "איך בונים תקציב משפחתי שאפשר לחיות איתו?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "tracking-family-expenses",
+      "title": "לאן נעלם הכסף בכל חודש? כך ממפים הוצאות",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "good-income-negative-balance",
+      "title": "מרוויחים יפה ועדיין במינוס: מאיפה מתחילים?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "annual-family-expenses",
+      "title": "איך מתכננים הוצאות שנתיות בלי הפתעות?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "variable-income-family-budget",
+      "title": "הכנסה לא קבועה: איך מנהלים תקציב משפחתי?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "income-expense-gap-first-steps",
+      "title": "כשההוצאות גבוהות מההכנסות: צעדים ראשונים למשפחה",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "talking-money-with-kids-by-age",
+      "title": "איך מדברים עם ילדים על כסף בכל גיל?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "allowance-kids-guide",
+      "title": "דמי כיס לילדים: מתי מתחילים ואיך קובעים כללים?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-purchase-demands-boundaries",
+      "title": "הילד מבקש לקנות הכול: איך מציבים גבולות?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "children-family-budget-participation",
+      "title": "איך משתפים ילדים בתקציב המשפחה בלי להלחיץ?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "planning-budget-new-baby",
+      "title": "נולד ילד: איך מתאימים את תקציב המשפחה?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "dealing-with-income-drop-as-family",
+      "title": "ירידה בהכנסה או אובדן עבודה: איך מתארגנים כמשפחה?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "what-is-parenting-coordination",
+      "title": "מה זה תיאום הורי ולמי הוא מתאים?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "parenting-coordination-vs-mediation",
+      "title": "תיאום הורי לעומת גישור: מה ההבדל ומתי פונים?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "divorced-parents-communication",
+      "title": "תקשורת בין הורים גרושים: איך מתאמים בלי להיגרר לריב?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "parenting-time-holidays-after-divorce",
+      "title": "זמני שהות, חגים וחופשות אחרי גירושין: איך מפחיתים מחלוקות?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "can-one-parent-start-parenting-coordination",
+      "title": "האם שני ההורים חייבים להסכים לתיאום הורי?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "family-chores-quality-time-with-kids",
+      "title": "מטלות בית עם ילדים: פחות עומס, יותר זמן איכות",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "gifted-test-first-emotional-preparation-parents",
+      "title": "מבחן מחוננים ראשון: איך להכין את הילד רגשית — בלי להפוך את הבית למכון הכנה",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-not-selected-gifted-program-parent-response",
+      "title": "הילד לא עבר את מבחן המחוננים — איך מגיבים כהורים?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "after-gifted-identification-next-steps-family",
+      "title": "הילד עבר את מבחן המחוננים — ומה עכשיו? מדריך להורים אחרי התוצאה",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "how-to-talk-to-child-about-being-gifted",
+      "title": "איך לדבר עם ילד על זה שהוא מחונן — בלי להפוך את המחוננות לזהות מלחיצה",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "gifted-child-pressure-to-achieve-parent-guide",
+      "title": "ילד מחונן ולחץ להצטיין: איך הורים תומכים בלי להפוך יכולת לחובה",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "gifted-child-bored-at-school-parent-guide",
+      "title": "ילד מחונן משתעמם בבית הספר: מה הורים יכולים לעשות בלי להיכנס למלחמה עם המערכת",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "gifted-child-emotional-sensitivity-myths",
+      "title": "ילד מחונן ורגישות רגשית: מה באמת קשור למחוננות ומה עלול להיות מיתוס",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "smooth-transitions-toddler-activities-cooperation",
+      "title": "מעברים חלקים בין פעילויות: איך לעזור לילדים להיפרד ממשחק בלי התפרצויות",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "roommates-syndrome-emotional-distance-marriage",
+      "title": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-tantrums-emotional-meltdown-co-regulation",
+      "title": "התפרצויות זעם אצל ילדים: מה קורה במוח שלהם ברגע ההצפה — ומה אסור להגיד?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "couple-conversation-stuck-pursue-withdraw-cycle",
+      "title": "למה כל שיחה בינינו נתקעת — ואיך יוצאים ממעגל הרדיפה וההתרחקות?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-led-play-10-minutes-connection",
+      "title": "לא צריך עוד צעצוע: 10 דקות שבהן הילד מוביל את המשחק",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "parent-apology-without-but",
+      "title": "הורים, מותר להגיד סליחה לילד: מה המחקר מצא על התנצלות בלי ״אבל״",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "tiger-parenting-myth-vs-supportive-parenting",
+      "title": "הורות נמר: האם לחץ על ציונים באמת עוזר לילדים להצליח?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "invisible-support-couples-responsive-help",
+      "title": "תמיכה בבן הזוג: למה דווקא עזרה טובה יכולה להרחיק — ואיך להציע אותה אחרת?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "gratitude-relationship-genuine-thank-you",
+      "title": "תודה בזוגיות: איך הכרת תודה אמיתית מחזקת קרבה בלי להישמע מזויפת?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "transition-to-separate-room",
+      "title": "מעבר לחדר נפרד: איך לעזור לילד לישון בחדר שלו בלי מאבק?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-not-playing-kindergarten",
+      "title": "ילד לא משחק בגן ויושב בצד: מתי לתת לו זמן ומתי לעזור?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "relationship-code-7500",
+      "title": "קוד 7500 בזוגיות: 5 סימנים שהקשר שלכם נכנס למצב חירום",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "productive-failure-parents-learning-resilience",
+      "title": "כישלון פורה: למה לא כדאי למהר לפתור לילד כל קושי בלמידה?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "positivity-resonance-marriage-micro-moments",
+      "title": "תהודה חיובית בזוגיות: הרגעים הקטנים שמחזקים את הקשר",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "gifted-asynchronous-development-inner-loneliness",
+      "title": "הילד מדבר כמו גדול ומתפרק כמו ילד? א־סינכרוניות אצל מחוננים",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "self-distancing-couple-arguments",
+      "title": "איך להירגע באמצע ריב זוגי? שינוי קטן בדיבור הפנימי שיכול לעזור",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "vantage-sensitivity-sensitive-gifted-children",
+      "title": "הילד מרגיש הכול בעוצמה? רגישות יתרון והכוח של סביבה תומכת",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-argues-every-request-boundaries",
+      "title": "הילד מתווכח על כל בקשה? 6 דרכים להציב גבול בלי להיכנס למשא ומתן אינסופי",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-meltdown-after-school",
+      "title": "הילד מתפרץ אחרי בית הספר? למה דווקא בבית הוא מתפרק — ומה עושים ב־20 הדקות הראשונות",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "prepare-for-first-grade",
+      "title": "הכנה לכיתה א: איך להפוך את המעבר למוכר ורגוע יותר",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "first-grade-readiness",
+      "title": "מוכנות לכיתה א: איך לזהות מה הילד צריך בלי להפוך את זה למבחן",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "potty-training-age-3-problems",
+      "title": "גמילה מחיתולים בגיל 3: מה עושים כשהתהליך נתקע?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "nighttime-potty-training",
+      "title": "גמילה מחיתולים בלילה: מתי לנסות ואיך להגיב לתאונות?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "potty-training-regression",
+      "title": "רגרסיה בגמילה מחיתולים: למה זה קורה ומה עושים?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "stress-crossover-after-work",
+      "title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "guidance-75a5ccf5-190",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 5)",
+      "flags": [
+        "slug_shape_or_opaque",
+        "generic_or_missing_title"
+      ]
+    },
+    {
+      "slug": "guidance-75a5ccf5-189",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 4)",
+      "flags": [
+        "slug_shape_or_opaque",
+        "generic_or_missing_title"
+      ]
+    },
+    {
+      "slug": "guidance-75a5ccf5-188",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 3)",
+      "flags": [
+        "slug_shape_or_opaque",
+        "generic_or_missing_title"
+      ]
+    },
+    {
+      "slug": "guidance-75a5ccf5-186",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 2)",
+      "flags": [
+        "slug_shape_or_opaque",
+        "generic_or_missing_title"
+      ]
+    },
+    {
+      "slug": "siblings-different-temperaments-goodness-of-fit",
+      "title": "טמפרמנט שונה אצל אחים: מתי יחס זהה אינו יחס הוגן?",
+      "flags": [
+        "keyword_missing_opening"
+      ]
+    },
+    {
+      "slug": "guidance-75a5ccf5",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר",
+      "flags": [
+        "slug_shape_or_opaque",
+        "generic_or_missing_title"
+      ]
+    },
+    {
+      "slug": "cognitive-household-labor-mental-load-couples",
+      "title": "עומס מנטלי בזוגיות: למה חלוקת המטלות לא תמיד מונעת שחיקה?",
+      "flags": [
+        "keyword_missing_opening"
+      ]
+    },
+    {
+      "slug": "silent-treatment-emotional-distance-repair",
+      "title": "למה שתיקה רועמת כואבת יותר מצעקות? כך יוצאים מהברוגז הזוגי",
+      "flags": [
+        "keyword_missing_h1",
+        "keyword_missing_opening"
+      ]
+    },
+    {
+      "slug": "child-not-invited-birthday-social-rejection",
+      "title": "הילד לא הוזמן ליום הולדת? כך עוזרים לו להתמודד עם העלבון",
+      "flags": [
+        "keyword_missing_opening"
+      ]
+    },
+    {
+      "slug": "child-not-listening-without-yelling",
+      "title": "איך להתמודד עם הילד לא מקשיב בלי צעקות? מדריך מעשי לחיזוק הקשר",
+      "flags": [
+        "generic_or_missing_title"
+      ]
+    },
+    {
+      "slug": "exam-anxiety-children-coping-tools",
+      "title": "איך להתמודד עם חרדת מבחנים אצל ילדים? מדריך מעשי לחיזוק הקשר",
+      "flags": [
+        "generic_or_missing_title"
+      ]
+    },
+    {
+      "slug": "sibling-rivalry-jealousy-newborn-cooperation",
+      "title": "איך מתמודדים עם קנאת אחים אחרי לידת תינוק חדש בלי כעס ועונשים?",
+      "flags": [
+        "keyword_missing_h1",
+        "keyword_missing_opening"
+      ]
+    },
+    {
+      "slug": "bedtime-delay-tactics-parenting-boundaries",
+      "title": "למה הילד נזכר להיות צמא דווקא בהשכבה? כך שמים סוף למריחת הזמן",
+      "flags": [
+        "keyword_missing_h1",
+        "keyword_missing_opening"
+      ]
+    },
+    {
+      "slug": "child-bullied-at-school-what-parents-can-do",
+      "title": "מה עושים כשהילד מספר שמציקים לו בבית הספר?",
+      "flags": [
+        "slug_shape_or_opaque",
+        "keyword_missing_h1",
+        "keyword_missing_opening"
+      ]
+    },
+    {
+      "slug": "relationship-memory-reconstruction",
+      "title": "האם באמת תמיד היה רע? כך משבר בהווה משנה את זיכרונות הזוגיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "parental-hostile-attributions",
+      "title": "הילד עושה לי דווקא? מלכודת ייחוס הכוונות שמדליקה את הכעס ההורי",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "prepare-toddler-for-daycare",
+      "title": "הכנה למעון: איך להכין פעוט שהיה עד עכשיו עם מטפלת?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "child-does-not-want-kindergarten",
+      "title": "ילד לא רוצה ללכת לגן: מה לבדוק לפני שאומרים שזה יעבור?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "baby-cries-at-daycare",
+      "title": "תינוק בוכה במעון: מתי זו הסתגלות רגילה ומתי זו נורת אזהרה?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "we-language-relationships",
+      "title": "איך לריב בלי לפגוע? שפת אנחנו בזוגיות יכולה לשנות את התמונה",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "stool-withholding-potty-training",
+      "title": "התאפקות קקי בגמילה: למה הוא מחזיק כל כך הרבה זמן ואיך לשחרר את הלחץ?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "couples-social-baseline-theory",
+      "title": "תיאוריית הבסיס החברתי בזוגיות: למה הכול מרגיש כבד יותר כשאנחנו מרגישים לבד?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "good-news-response-relationship",
+      "title": "למה תגובה לבשורות טובות בזוגיות חשובה לא פחות מריבים, ואיך להגיב נכון",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "gifted-children-asynchronous-development",
+      "title": "הילד מדבר כמו בן 13 ומתפרק כמו בן 7? מה הורים לילדים מחוננים חייבים לדעת על א־סינכרוניות",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "poop-only-in-diaper",
+      "title": "קקי רק בחיתול: למה הילד מסרב לעשות בשירותים ומה עושים?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "first-grade-adjustment-difficulties",
+      "title": "קשיי הסתגלות לכיתה א׳: בכי, כעס, כאבי בטן וסירוב — מה עושים?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "shared-laughter-couples-intimacy",
+      "title": "צחוק משותף בזוגיות: למה הסנכרון הקטן הזה קשור לאינטימיות וקרבה",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "first-grade-adjustment",
+      "title": "למה הסתגלות לכיתה א׳ קשה לפעמים ומה עושים כשהילד בוכה?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "toilet-fear-children",
+      "title": "פחד מאסלה אצל ילדים: איך עוזרים בלי לחץ ובלי מאבק?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "first-grade-maturity",
+      "title": "בשלות לכיתה א: מתי כדאי לחכות ומתי הילד באמת מוכן למעבר?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "kindergarten-adjustment-difficulties",
+      "title": "קשיי הסתגלות לגן: למה הבכי מתעכב ואיך להתמודד?",
+      "flags": [
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "municipal-kindergarten-adjustment",
+      "title": "הסתגלות לגן עירייה: מתי הבכי טבעי ומתי כדאי להתערב?",
+      "flags": [
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "daycare-adjustment-difficulties",
+      "title": "קשיי הסתגלות למעון: מתי לתת זמן ומתי צריך לבדוק מה לא עובד?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "transition-to-municipal-kindergarten",
+      "title": "מעבר לגן עירייה: איך מכינים את הילד לשינוי הגדול בלי להעביר לו את הלחץ שלנו",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "changing-kindergarten-midyear",
+      "title": "מעבר גן באמצע שנה: איך לעזור לילד להיפרד ולהתחיל מחדש?",
+      "flags": [
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "child-poops-in-pants",
+      "title": "למה ילד עושה קקי במכנסיים אחרי שנגמל, ואיך להגיב נכון?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "potty-training-constipation",
+      "title": "עצירות בגמילה מחיתולים: למה הילד מתאפק ומה אפשר לעשות?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "potty-training-age-4",
+      "title": "גמילה מחיתולים בגיל 4: מתי לתת עוד זמן ומתי כדאי לבדוק?",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "pacifier-weaning",
+      "title": "גמילה ממוצץ בגיל שנתיים או שלוש: איך נפרדים בלי מאבקים מיותרים",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "potty-training-toddlers",
+      "title": "גמילה מטיטול: איך נדע שהגיע הזמן ואיך לצלוח את המעבר",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "transition-from-caregiver-to-daycare",
+      "title": "מעבר ממטפלת למעון: מה עושים עם הבכי ואיך צולחים ימי הסתגלות למעון",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "toddler-bed-transition",
+      "title": "מעבר למיטת מעבר: למה הוא כל כך מאתגר – ומה עושים כשהילד מסרב להישאר במיטה",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "why-is-it-so-hard-to-find-a-relationship",
+      "title": "למה כל כך קשה למצוא זוגיות: העייפות, השחיקה ואיך מתחילים לשנות גישה",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "fear-of-ending-up-alone-late-singleness",
+      "title": "הפחד להישאר לבד: מה עושים כשהחרדה מהרווקות מנהלת את קבלת ההחלטות?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "why-cant-i-find-a-relationship",
+      "title": "קושי ביצירת קשר זוגי: למה קשה לי למצוא זוגיות?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "returning-to-israel-relationship-struggles",
+      "title": "חוזרים לארץ אחרי רילוקיישן? למה החזרה הביתה מטלטלת את הזוגיות – ואיך מתמודדים",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "dating-apps-burnout-finding-a-partner",
+      "title": "קשה למצוא זוגיות? למה אפליקציות הכרויות גורמות לשחיקה ומה אפשר לעשות",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "how-to-repair-after-couple-fight",
+      "title": "איך משלימים אחרי ריב בזוגיות? 5 צעדים לתיקון שלא מתחיל ב״אבל״",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "why-couples-fight-at-night-fatigue",
+      "title": "למה זוגות רבים דווקא בערב? כשהעייפות הופכת שיחה קטנה לפיצוץ",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "how-to-stop-repeating-arguments",
+      "title": "איך מפסיקים לריב על אותו דבר? 5 צעדים לצאת מהלופ הזוגי",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "20-second-hug-relationship-stress",
+      "title": "חיבוק של 20 שניות: מה המחקר באמת אומר על סטרס, לחץ דם וזוגיות",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-refuses-homework",
+      "title": "הילד לא רוצה להכין שיעורי בית? כך מפסיקים את המלחמה של אחר הצהריים",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "jealousy-in-relationships",
+      "title": "קנאה בזוגיות: 5 סימנים שהיא כבר מנהלת את הקשר — ומה עושים במקום",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "relationship-crisis-flydubai-lessons",
+      "title": "זוגיות במשבר: 7 דברים שאפשר ללמוד מהדרמה בטיסת פליי דובאי על ריבים, שליטה ועבודת צוות",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "marshmallow-test-environmental-reliability",
+      "title": "חושבים שלילד אין כוח רצון? מה מבחן המרשמלו באמת גילה על אמון",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "new-couples-navigating-disappointments",
+      "title": "שנה ראשונה לנישואין: איך מתמודדים עם פער הציפיות במעבר לחיים משותפים?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "siblings-fairness-vs-equality",
+      "title": "מריבות אחים: למה הוא קיבל יותר? (ולמה שווה בשווה זה לא תמיד הוגן)",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "adhd-morning-conflict-dopamine-myth",
+      "title": "הפרעת קשב בבוקר: למה הילד מתחיל את היום בריב — ומה באמת ידוע על \"ציד דופמין\"",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "pre-wedding-stress-and-anxiety",
+      "title": "לחץ לפני החתונה: כשההתרגשות מתחלפת במועקה ואיך מתמודדים",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "stop-keeping-score-relationship",
+      "title": "פנקסנות בזוגיות: מי מקריב יותר למען הבית – ולמה הספירה שוחקת את הקשר?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "expectations-reality-search",
+      "title": "שחיקה מדייטים והפער בין הציפיות למציאות בחיפוש זוגיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "how-to-find-good-relationship",
+      "title": "איך למצוא זוגיות טובה: לחפש חברות לפני שניצוצות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "how-to-identify-a-gifted-child-parents-guide",
+      "title": "מה זה ילד מחונן? הגדרה, מאפיינים ומה חשוב להורים לדעת",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "why-is-it-so-hard-to-find-love",
+      "title": "למה כל כך קשה למצוא זוגיות? כשהחיפוש נראה כמו מבוי סתום",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "gottman-perpetual-problems-69-percent",
+      "title": "69% מהקונפליקטים בזוגיות הם \"בעיות תמידיות\": למה לא חייבים לפתור כל ריב",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "dating-apps-exhaustion",
+      "title": "אפליקציות הכרויות: למה אנחנו כל כך עייפים מהן ואיך יוצאים מהלופ?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "early-habits-building-calm-mornings-children",
+      "title": "הכנה לכיתה א: איך בונים שגרת בוקר שעובדת?",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "returning-to-israel-after-relocation-relationship",
+      "title": "חזרה לארץ אחרי רילוקיישן: כשהבית משתנה והזוגיות מחפשת עוגן",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-starting-school-high-cognition",
+      "title": "ילד מחונן בכיתה א: ההתמודדות הרגשית והחברתית",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "school-entry-readiness-emotional-regulation-skills",
+      "title": "הכנה רגשית לכיתה א: בניית תפקודים ניהוליים לקראת המעבר לבית הספר",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "gifted-children-social-difficulties",
+      "title": "ילדים מחוננים וקשיים חברתיים: להבין את הפער בין השכל לרגש",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "older-singles-friendship-changes-loneliness",
+      "title": "רווקות מאוחרת והחברים הנשואים: איך מתמודדים עם תחושת הבדידות החברתית",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "first-year-boundaries-origin-families",
+      "title": "הכנה לנישואים: איך מעצבים מחדש את הקשר עם משפחות המוצא בשנה הראשונה",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "navigating-new-relationships-dating-balance",
+      "title": "היכרות חדשה: דיוק צרכים, תקשורת וקצב בשלבים הראשונים",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "unattached-adults-missed-chances-regrets",
+      "title": "התמודדות עם תחושת החמצה ברווקות מאוחרת",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "newlyweds-domestic-duties-sharing",
+      "title": "חלוקת תפקידים ומטלות הבית בזוגיות: איך להגיע להסכמות הוגנות בלי מריבות מתישות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "parenting-back-to-school-screen-limits",
+      "title": "חזרה לשגרת מסכים בריאה לקראת שנת הלימודים: גבולות ברוגע בלי מלחמות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "aliyah-homesickness-balance",
+      "title": "זוגיות בעלייה ורילוקיישן: כשהגעגוע לארץ מפר את האיזון",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "smart-youth-focus-tasks-organization",
+      "title": "הילד נבון מאוד אבל מתקשה להתארגן: מה קורה כשהמחוננות פוגשת קשיי קשב",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "singlehood-holiday-meals-inquiries",
+      "title": "איך להתמודד עם שאלות על רווקות בארוחות משפחתיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "aliyah-couples-cultural-gaps-identity",
+      "title": "מדברים בשתי שפות: כיצד להתמודד עם פערי תרבות ושפה בזוגיות בעלייה",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "new-relationship-initial-intentions",
+      "title": "תקשורת בתחילת היכרות: מתי ואיך נכון לדבר על מה שמחפשים",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "dating-emotional-needs-vs-checklists",
+      "title": "עוד דייט, אותו תסריט: למה רשימות המכולת שלנו משאירות אותנו לבד",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "marriage-prep-financial-expectations-2026-08-24",
+      "title": "איך מדברים על כסף לפני החתונה ובשנה הראשונה לנישואים",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "couples-communication-distractions-presence",
+      "title": "לדבר אל הקיר: איך טלפונים והסחות דעת מכרסמים בזוגיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "relocation-language-barrier-isolation",
+      "title": "שפה שנייה, שתיקה ראשונה: איך קשיי שפה ברילוקיישן משפיעים על הזוגיות?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "gifted-children-framework-preparation",
+      "title": "הוא מחונן אבל מסרב להיכנס לשער: למה המעבר למסגרת חדשה כל כך מציף?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "dating-transition-to-relationship-boundaries",
+      "title": "המעבר מהיכרות לקשר: איך מנהלים את קצב ההתקרבות?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "first-grade-preparation-morning-routine",
+      "title": "הילקוט מוכן אבל הילד עוד בפיג'מה: התארגנות עצמאית לקראת כיתה אלף",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "gifted-children-perfectionism-tears",
+      "title": "פרפקציוניזם אצל ילדים מחוננים: כשהפחד לטעות גורם לילד להיתקע",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "gifted-adhd-executive-functions-struggle",
+      "title": "הוא מחונן אבל שוכח את התיק: כשפוטנציאל גבוה פוגש קושי בתפקודים ניהוליים",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "relocation-relationship-adjustments-2026",
+      "title": "החלום על רילוקיישן מול המציאות הזוגית: איך מגשרים על פערי ההסתגלות?",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "dating-fatigue-resilience",
+      "title": "איך ממשיכים כשנגמר הכוח? התמודדות עם שחיקה בעולם ההיכרויות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "marriage-preparation-money-fights",
+      "title": "הוא חסכן ואת פזרנית? למה אתם רבים על כל חשבון מים (ואיך להפסיק)",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "gifted-children-first-days-adjustment",
+      "title": "התקבלנו למסגרת מחוננים, אז למה הילד כל כך חושש ללכת?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "dating-exclusivity-conversation",
+      "title": "מתי מוחקים את האפליקציות? על המעבר מהיכרות לקשר מחייב",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "couples-communication-distance",
+      "title": "איך לדבר כשהלב סגור: תקשורת זוגית בזמן ריחוק רגשי",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "single-hood-family-dinners-pressure",
+      "title": "\"בקרוב אצלך\": איך לעבור את ארוחת שישי בלי להרגיש בפינת חקירות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "couples-communication-life-transitions",
+      "title": "איך שומרים על הזוגיות כשכל החיים משתנים? תקשורת בתקופות מעבר",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "relocation-career-loss-and-dependence",
+      "title": "כשבן הזוג מאבד את הקריירה ברילוקיישן",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "managing-personal-boundaries-marriage",
+      "title": "המחנק של השנה הראשונה: איך שומרים על מרחב אישי בלי להעליב את בן הזוג",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "dating-second-chance-criteria",
+      "title": "רשימת הדרישות והמציאות: איך לדעת מתי כדאי לתת צ'אנס לדייט שני?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "late-singleness-friends-moving-forward",
+      "title": "כולם מתקדמים: ההתמודדות עם מעגל החברים המשתנה ברווקות מאוחרת",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "dating-communication-early-stages",
+      "title": "הוא הפסיק לסמס כמו פעם? למה זה קורה ואיך להגיב בלי להרוס את הקשר",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "relocation-couple-conversations-before-moving",
+      "title": "רילוקיישן זוגי: 7 שיחות שחייבים לעשות לפני שאורזים",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "late-singleness-intrusive-family-questions",
+      "title": "רווקות מאוחרת והשאלות של המשפחה: איך לענות בלי להתגונן",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "aliyah-partners-different-adjustment-pace",
+      "title": "אחד כבר בבית והשני עדיין אורח: מה עושים כשבני זוג מסתגלים לישראל בקצב שונה?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "premarital-questions-before-wedding",
+      "title": "לפני שאומרים כן: 12 שאלות שחייבים לשאול לפני החתונה",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "newlywed-first-year-conflicts",
+      "title": "משברים בשנה הראשונה לנישואים: שמונה מריבות נפוצות ואיך לפתור אותן ברוגע",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "child-after-school-restraint-collapse",
+      "title": "התפרצויות זעם אחרי הגן או בית הספר: למה הילד מתפרק דווקא בבית ואיך לעזור לו",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "toddler-independence-morning-struggles",
+      "title": "מאבקי בוקר עם פעוטות: איך להתמודד עם ״אני לבד!״ ולצאת מהבית בזמן בלי לצעוק",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "invisible-mental-load-couples",
+      "title": "למה הוא אף פעם לא זוכר? על העומס המנטלי השקוף שהורס לנו את הזוגיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "asking-for-help-without-yelling",
+      "title": "\"למה את ישר צועקת?\" איך לבקש עזרה בבית בלי להפוך למפקדת",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "children-lying-fear-disappointment",
+      "title": "הוא שוב שיקר לך בפרצוף? למה ילדים מסתירים את האמת ואיך להפוך למקום בטוח עבורם",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "listening-vs-fixing-relationship-communication",
+      "title": "אתה לא מקשיב, אתה רק מנסה לתקן! למה פתרונות פרקטיים מכבים את הקרבה בזוגיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "mental-load-relationship-invisible-labor",
+      "title": "תגידי לי מה לעשות: איך העומס המנטלי הופך את בן הזוג שלך לעוזר במקום לשותף",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "i-told-you-so-criticism-in-relationships",
+      "title": "אמרתי לך! למה הביקורת ברגע של טעות רומסת את הזוגיות שלכם",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "screens-relationship-intimacy",
+      "title": "המסכים הורסים את הזוגיות? איך לעצור את הבריחה לטלפון ולהחזיר את האינטימיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "separation-anxiety-morning-dropoff",
+      "title": "הוא בוכה בשער הגן ואתם נשברים? הדרך הנכונה להתמודד עם חרדת פרידה בבוקר",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "child-perfectionism-fear-of-failure",
+      "title": "הוא קורע את הציור כי יצא לו קו עקום: איך לעזור לילד פרפקציוניסט להתמודד עם כישלון",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "surviving-the-after-work-transition",
+      "title": "הוריקן של חמש אחר הצהריים: איך לחזור מהעבודה הביתה בלי לריב",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "bedtime-battles-emotional-regulation",
+      "title": "מאבקי השכבה והרדמה: איך להפסיק את מלחמות הערב ולהרדים את הילדים ברוגע",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "unspoken-expectations-in-relationships",
+      "title": "הוא לא קורא מחשבות: למה הציפייה שבן הזוג 'יבין לבד' הורסת לכם את הזוגיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "breaking-silent-treatment-relationship",
+      "title": "שתיקה מענישה בזוגיות: איך לשבור את חומת הנתק והשתיקה אחרי מריבה",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "connecting-with-withdrawn-teenager",
+      "title": "המתבגר מסתגר בחדר? איך לדובב אותו מבלי לחפור",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "boundaries-extended-family",
+      "title": "הצבת גבולות למשפחה המורחבת: איך להתמודד עם התערבות ההורים בלי לפגוע בזוגיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "defensiveness-in-relationships",
+      "title": "התגוננות והאשמות הדדיות בזוגיות: איך להפסיק לתקוף ולהתגונן בכל שיחה",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "mental-load-couples",
+      "title": "למה אני צריכה לבקש עזרה בבית שלי? איך לצאת ממלכודת העומס המנטלי",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "parenting-style-differences",
+      "title": "פערים בחינוך הילדים בין בני הזוג: איך לגשר על חילוקי דעות בלי לפגוע בזוגיות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "sibling-rivalry-parent-intervention",
+      "title": "הוא התחיל! למה הניסיון שלנו לעשות צדק במריבות אחים רק מחמיר את המצב",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "repairing-relationship-after-resentment",
+      "title": "צבירת טינה ומשקעים בזוגיות: איך לשחרר כעסים ישנים ולפתוח את הלב מחדש",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "exhausted-couple-communication",
+      "title": "אנחנו לא רבים, אנחנו פשוט עייפים מדי לדבר: איך מחזירים את הקרבה מול שחיקת היומיום",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "adhd-first-grade-preparation",
+      "title": "כיתה א' מתחילה בבית: תוכנית הכנה לילדים עם ADHD",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "premarital-counseling-divorced-parents",
+      "title": "מתחתנים כשההורים נפרדו: איך בונים זוגיות בלי לפחד לחזור על הסיפור שלהם",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "couples-adhd-partner",
+      "title": "מתחתנים עם ADHD: איך מתחילים את החיים המשותפים כשותפים",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "communication-breakdown",
+      "title": "חוסר תקשורת בזוגיות: איך להתגבר על ריחוק ושתיקה ולהחזיר את הקרבה",
+      "flags": [
+        "slug_shape_or_opaque",
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "public-tantrums-emotional-regulation",
+      "title": "התפרצויות זעם אצל ילדים במקומות ציבוריים: איך להגיב כשהילד משתטח וצורח בלי לאבד עשתונות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "money-fights-communication",
+      "title": "מריבות על כסף בזוגיות: איך מדברים על הוצאות בלי להיכנס לאותו ריב",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "adhd-morning-routine",
+      "title": "התארגנות בוקר עם ילד עם הפרעת קשב וריכוז (ADHD): צעדים מעשיים לשגרה רגועה ללא צעקות",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "boundaries-without-punishments",
+      "title": "הצבת גבולות לילדים ללא עונשים ואיומים: איך לבסס סמכות הורית רגועה ויציבה",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "healing-after-infidelity",
+      "title": "היום שאחרי הגילוי: האם אפשר באמת לחזור לאהוב אחרי בגידה?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "relationship-after-childbirth",
+      "title": "משבר זוגיות אחרי לידה: איך מתמודדים עם ריחוק, עומס וריבים",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "breaking-the-yelling-cycle",
+      "title": "צועקים לילד מהמטבח והוא לא מקשיב? כלל הקרבה שעוזר בלי לצעוק",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "when-children-say-i-hate-you",
+      "title": "\"אני שונא אותך!\" - למה ילדים אומרים מילים קשות ואיך להגיב בלי לאבד שליטה",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "fights-before-wedding",
+      "title": "ריבים לפני החתונה: איך שומרים על הזוגיות בדרך לחופה?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "teens-and-artificial-intelligence",
+      "title": "מתבגרים ובינה מלאכותית: מה עושים כשהילד סומך על הצ'אט?",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "empty-threats-parenting",
+      "title": "הילד לא מקשיב? איך להציב גבולות בלי לאיים בדברים שלא תקיימו",
+      "flags": [
+        "primary_keyword_missing",
+        "directAnswer_missing"
+      ]
+    },
+    {
+      "slug": "adhd-waiting-mode",
+      "title": "יש לילד חוג בארבע? למה כל היום נתקע כשיש הפרעת קשב — ומה עוזר לצאת מ״מצב המתנה״",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "marriage-hack-7-minutes",
+      "title": "האק הנישואין של 7 דקות: התרגיל המחקרי שעוזר לעצור את השחיקה אחרי ריבים",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "sleep-needs-10-year-old",
+      "title": "כמה שעות שינה צריך ילד בן 10? 7 טעויות שגורמות לו להירדם מאוחר ולקום עייף",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "relocation-loneliness-accompanying-partner",
+      "title": "בדידות ברילוקיישן: למה בן הזוג המצטרף מרגיש שקוף – ומה אפשר לעשות",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    },
+    {
+      "slug": "when-everyone-around-you-gets-married",
+      "title": "כשכולם סביבכם מתחתנים: למה החתונות של החברים כל כך מכאיבות – ומה עושים עם הלבד",
+      "flags": [
+        "primary_keyword_missing"
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "left": "guidance-75a5ccf5-190",
+      "right": "guidance-75a5ccf5-189",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-190",
+      "right": "guidance-75a5ccf5-188",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-190",
+      "right": "guidance-75a5ccf5-186",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-190",
+      "right": "guidance-75a5ccf5",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-190",
+      "right": "child-not-listening-without-yelling",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "guidance-75a5ccf5-190",
+      "right": "exam-anxiety-children-coping-tools",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "guidance-75a5ccf5-189",
+      "right": "guidance-75a5ccf5-188",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-189",
+      "right": "guidance-75a5ccf5-186",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-189",
+      "right": "guidance-75a5ccf5",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-189",
+      "right": "child-not-listening-without-yelling",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "guidance-75a5ccf5-189",
+      "right": "exam-anxiety-children-coping-tools",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "guidance-75a5ccf5-188",
+      "right": "guidance-75a5ccf5-186",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-188",
+      "right": "guidance-75a5ccf5",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-188",
+      "right": "child-not-listening-without-yelling",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "guidance-75a5ccf5-188",
+      "right": "exam-anxiety-children-coping-tools",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "guidance-75a5ccf5-186",
+      "right": "guidance-75a5ccf5",
+      "reason": "opening_duplicate",
+      "score": 1.0
+    },
+    {
+      "left": "guidance-75a5ccf5-186",
+      "right": "child-not-listening-without-yelling",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "guidance-75a5ccf5-186",
+      "right": "exam-anxiety-children-coping-tools",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "guidance-75a5ccf5",
+      "right": "child-not-listening-without-yelling",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "guidance-75a5ccf5",
+      "right": "exam-anxiety-children-coping-tools",
+      "reason": "body_near_duplicate",
+      "score": 0.9059
+    },
+    {
+      "left": "child-not-listening-without-yelling",
+      "right": "exam-anxiety-children-coping-tools",
+      "reason": "body_near_duplicate",
+      "score": 0.9011
+    }
+  ],
+  "policy": "Read-only review signals; do not rename, delete, redirect or alter media identity automatically.",
+  "catalog_commit": "983b694f869bda51626aea3b492c5a268480885d",
+  "audit_date": "2026-11-28",
+  "next_action": "Prioritize duplicated prose, then opaque/generic titles, then keyword/opening review. For each old URL keep canonical slug, verify search intent and exact media identity before changing article text. Existing missing fields are review flags, not proof of SEO defects.",
+  "priority_repair_inventory": [
+    {
+      "slug": "child-not-listening-without-yelling",
+      "date": "2026-11-23",
+      "title": "איך להתמודד עם הילד לא מקשיב בלי צעקות? מדריך מעשי לחיזוק הקשר",
+      "category": "הדרכת הורים",
+      "primaryKeyword": "הילד לא מקשיב בלי צעקות",
+      "media": {
+        "youtubeId": "0pTbLAvKS5E",
+        "youtubeShortId": "cb2s0MqEV9U",
+        "shortYoutubeId": "cb2s0MqEV9U"
+      },
+      "embedded": {
+        "youtubeVideoId": "0pTbLAvKS5E",
+        "youtubeShortId": "cb2s0MqEV9U"
+      }
+    },
+    {
+      "slug": "exam-anxiety-children-coping-tools",
+      "date": "2026-11-23",
+      "title": "איך להתמודד עם חרדת מבחנים אצל ילדים? מדריך מעשי לחיזוק הקשר",
+      "category": "הדרכת הורים",
+      "primaryKeyword": "חרדת מבחנים אצל ילדים",
+      "media": {
+        "youtubeId": "T7eI5enaIOA",
+        "youtubeShortId": "nXlAVpZhfXA",
+        "shortYoutubeId": "nXlAVpZhfXA"
+      },
+      "embedded": {
+        "youtubeVideoId": "T7eI5enaIOA",
+        "youtubeShortId": "nXlAVpZhfXA"
+      }
+    },
+    {
+      "slug": "guidance-75a5ccf5",
+      "date": "2026-11-24",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר",
+      "category": "הדרכת הורים",
+      "primaryKeyword": "שיתוף פעולה ותקשורת",
+      "media": {
+        "youtubeId": "CH5E6LgL8G0",
+        "youtubeShortId": "cMAAUz-ZVTw",
+        "shortYoutubeId": "cMAAUz-ZVTw"
+      },
+      "embedded": {
+        "youtubeVideoId": "CH5E6LgL8G0",
+        "youtubeShortId": "cMAAUz-ZVTw"
+      }
+    },
+    {
+      "slug": "guidance-75a5ccf5-186",
+      "date": "2026-11-25",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 2)",
+      "category": "הדרכת הורים",
+      "primaryKeyword": "שיתוף פעולה ותקשורת",
+      "media": null,
+      "embedded": {}
+    },
+    {
+      "slug": "guidance-75a5ccf5-188",
+      "date": "2026-11-26",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 3)",
+      "category": "הדרכת הורים",
+      "primaryKeyword": "שיתוף פעולה ותקשורת",
+      "media": {
+        "youtubeId": "Xip8gNjN2Yc",
+        "youtubeShortId": "J0SbGgdU-R8",
+        "shortYoutubeId": "J0SbGgdU-R8"
+      },
+      "embedded": {
+        "youtubeVideoId": "Xip8gNjN2Yc",
+        "youtubeShortId": "J0SbGgdU-R8"
+      }
+    },
+    {
+      "slug": "guidance-75a5ccf5-189",
+      "date": "2026-11-27",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 4)",
+      "category": "הדרכת הורים",
+      "primaryKeyword": "שיתוף פעולה ותקשורת",
+      "media": {
+        "youtubeId": "b7KJZV4x50k",
+        "youtubeShortId": "S7c5gkcVSHM",
+        "shortYoutubeId": "S7c5gkcVSHM"
+      },
+      "embedded": {
+        "youtubeVideoId": "b7KJZV4x50k",
+        "youtubeShortId": "S7c5gkcVSHM"
+      }
+    },
+    {
+      "slug": "guidance-75a5ccf5-190",
+      "date": "2026-11-28",
+      "title": "איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 5)",
+      "category": "הדרכת הורים",
+      "primaryKeyword": "שיתוף פעולה ותקשורת",
+      "media": {
+        "youtubeId": "mkHGQdueYrU",
+        "youtubeShortId": "cnCdiTEx8oQ",
+        "shortYoutubeId": "cnCdiTEx8oQ"
+      },
+      "embedded": {
+        "youtubeVideoId": "mkHGQdueYrU",
+        "youtubeShortId": "cnCdiTEx8oQ"
+      }
+    }
+  ],
+  "repair_batches": [
+    {
+      "priority": "P0",
+      "slugs": [
+        "child-not-listening-without-yelling",
+        "exam-anxiety-children-coping-tools",
+        "guidance-75a5ccf5",
+        "guidance-75a5ccf5-186",
+        "guidance-75a5ccf5-188",
+        "guidance-75a5ccf5-189",
+        "guidance-75a5ccf5-190"
+      ],
+      "action": "For five opaque guidance pages reconstruct original approved brief/intent from publication request, source and receipts. Do not assign invented topics. Two descriptive URLs have known distinct topics: rewrite specifically for non-yelling listening and exam anxiety; cross-check existing canonical pages and actual research. For each source change verify historical identity and produce approved source-bound replacement media before retiring superseded bindings. Preserve all URLs. If truly redundant intent, record a reviewed consolidation proposal, not automatic deletion or redirect."
+    },
+    {
+      "priority": "P1",
+      "action": "Review remaining 16 slug-shape flags and 7 generic titles individually; historic URLs remain unchanged. Use natural unique title and opening only where search intent and source migration permit."
+    },
+    {
+      "priority": "P2",
+      "action": "Review missing primaryKeyword and directAnswer by existing search queries/intent; do not bulk inject keywords or fabricate metrics. Add metadata-only fields when appropriate; preserve publication dates and verify exact fingerprint and media binding."
+    }
+  ]
+}

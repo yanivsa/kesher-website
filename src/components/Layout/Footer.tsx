@@ -1,10 +1,13 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { SITE_CONFIG } from '../../constants/siteConfig';
+import { isParentingCoordinationPath, PARENTING_COORDINATION_CONTACT_URL } from '../../lib/parentingCoordination';
 import SignatureMark from '../Signature/SignatureMark';
 import styles from './Footer.module.css';
 
 const Footer: React.FC = () => {
+  const { pathname, search } = useLocation();
+  const coordinationInquiry = isParentingCoordinationPath(pathname, search);
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.signatureRow}`}>
@@ -27,8 +30,11 @@ const Footer: React.FC = () => {
           <Link to="/couples-mediation-ashdod">גישור זוגי באשדוד</Link>
           <Link to="/lectures">הרצאות וסדנאות</Link>
           <Link to="/services/couples">ייעוץ זוגי</Link>
+          <Link to="/services/family-financial-guidance">ליווי כלכלי לזוגות ומשפחות</Link>
+          <Link to="/blog/category/family-finances">מאמרים על כלכלת המשפחה</Link>
           <Link to="/services/parenting">הדרכת הורים</Link>
           <Link to="/services/mediation">גישור</Link>
+          <Link to="/services/parenting-coordination">תיאום הורי</Link>
           <Link to="/services/premarital-first-year">הכנה לנישואים והשנה הראשונה</Link>
           <Link to="/services/couples-aliyah-relocation">זוגיות בעלייה וברילוקיישן</Link>
           <Link to="/services/late-singleness">ייעוץ ברווקות מאוחרת</Link>
@@ -36,7 +42,7 @@ const Footer: React.FC = () => {
           <Link to="/services/gifted-parenting">הורים לילדים מחוננים</Link>
           <Link to="/services/aliyah-families">עולים ותושבים חוזרים</Link>
           <Link to="/faq">שאלות נפוצות</Link>
-          <Link to={SITE_CONFIG.links.appointment}>קביעת פגישה</Link>
+          <Link to={coordinationInquiry ? PARENTING_COORDINATION_CONTACT_URL : SITE_CONFIG.links.appointment}>{coordinationInquiry ? "בירור התאמה לתיאום הורי" : "קביעת פגישה"}</Link>
           <Link to="/contact">צור קשר</Link>
         </div>
         <div className={styles.contact}>

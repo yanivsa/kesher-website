@@ -29,7 +29,7 @@ class MediaRunResult:
     reason: str
 
 
-def require_owner_media_quality(item: dict, kind: str, *, approval_root: Path | None = None) -> None:
+def require_owner_media_quality(item: dict, kind: str, *, approval_root: Path | None = None) -> dict:
     """Fail closed before FIRST upload unless OWNER reviewed these exact media bytes.
 
     GitHub-reviewed approval JSON is an immutable media/source-bound receipt, not
@@ -108,6 +108,22 @@ def require_owner_media_quality(item: dict, kind: str, *, approval_root: Path | 
            or len(rights[key]) > 2048
            for key in ("voice_license_url", "visual_license_url")):
         reject("EDITORIAL_QA_LICENSE_EVIDENCE_MISSING")
+    # The canonical worker must enforce the exact full-audio narration decision
+    # before ANY first upload, not just rely on the legacy upload helper.
+    narration = approval.get("narration")
+    if (
+        not isinstance(narration, dict)
+        or narration.get("status") != "approved"
+        or narration.get("female_only") is not True
+        or narration.get("language") != "he-IL"
+        or narration.get("full_audio_reviewed") is not True
+        or not str(item.get("task_id") or "").strip()
+        or narration.get("task_id") != item.get("task_id")
+        or item.get("final_attempt_fallback") is True
+        or item.get("voice_gate_waived_after_attempt")
+    ):
+        reject("FEMALE_NARRATION_QA_PENDING: reviewed full-audio female Hebrew evidence required")
+    return approval
 
 
 
@@ -224,10 +240,14 @@ def run_media(context: WorkerContext, *, encryption_key: str = '', phase: str = 
         engine.validate_and_manifest(state, item, raw)
     if item.get('technical_verified') is not True or item.get('status') == 'rejected':
         final = _file(core.STATE_DIR, item.get('final_mp4'))
-        if final and final.is_file() and not core.validate_female_voice(final, item)[0]:
-            item['generation_rejection'] = {'reason': 'voice', 'attempt': attempt,
-                                           'raw_sha256': item['raw_sha256'], 'artifact_id': item['artifact_id']}
-            state.persist()
+        if final and final.is_file():
+            female_ok, pitch_hz, _ = core.validate_female_voice(final, item)
+            # Inconclusive pitch is not a confirmed wrong-voice rejection.
+            # Do not convert another technical defect into a fresh voice attempt.
+            if not female_ok and pitch_hz is not None:
+                item['generation_rejection'] = {'reason': 'voice', 'attempt': attempt,
+                                               'raw_sha256': item['raw_sha256'], 'artifact_id': item['artifact_id']}
+                state.persist()
         raise StateInvalid('TECHNICAL_REJECTION: output did not satisfy the publication gate')
 
     if target.kind == 'short':

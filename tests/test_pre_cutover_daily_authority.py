@@ -73,9 +73,11 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
                     legacy_retirement.retired_entrypoint(state_v5)
                 with mock.patch.dict(os.environ, env, clear=True), \
                      mock.patch.object(bridge_admission, "GitHub"), \
-                     mock.patch.object(bridge_admission, "GitHubHandover") as handover:
+                     mock.patch.object(bridge_admission, "GitHubHandover") as handover, \
+                     mock.patch("scripts.kesher_runtime.github_only_legacy_exclusion.require_legacy_bridge_not_superseded") as exclusion:
                     handover.return_value.read_snapshot.return_value.state = state_v5
                     self.assertEqual(bridge_admission.main(["--controller"]), 0)
+                    exclusion.assert_called_once()
 
     def test_other_workflows_or_non_main_refs_fail_closed_under_pre_cutover_flag(self) -> None:
         state_v5 = {"schema_version": 5, "cycle": "2026-10-11"}
@@ -153,7 +155,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
         self.assertEqual(
             events["schedule"],
             [{"cron": "4,9,14,19,24,29,34,39,44,49,54,59 * * * *"},
-             {"cron": "35 21,22 * * *"}],
+             {"cron": "0 1 * * *", "timezone": "Asia/Jerusalem"}],
         )
         self.assertEqual(
             controller_data["concurrency"],
@@ -161,6 +163,11 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
         )
         self.assertNotIn("KESHER_MANUAL_EMERGENCY_BRIDGE", controller_text)
         self.assertIn('KESHER_PRE_CUTOVER_DAILY_AUTHORITY: "true"', controller_text)
+        self.assertIn("nightly_daily:", controller_text)
+        self.assertIn("needs: [canonical_tick, control]", controller_text)
+        self.assertIn("steps.guard.outputs.allow == 'true'", controller_text)
+        self.assertIn("gh workflow run kesher-publish-request.yml --ref main", controller_text)
+
 
         for wf_path in sorted(WORKFLOWS_DIR.glob("kesher-*.yml")):
             if wf_path.name in {"kesher-content-controller.yml", "kesher-controller-liveness.yml"}:

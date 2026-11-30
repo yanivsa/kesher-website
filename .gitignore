@@ -37,6 +37,7 @@ scripts/token*.pickle
 scripts/*oauth*.json
 notebooklm-output/cloud/
 .kesher-video-state/
+.kesher_supervisor_cache/
 .cache/huggingface/
 src/**/*.js
 src/**/*.js.map
@@ -66,8 +67,9 @@ scripts/test_*.py
 scripts/inspect_*.mjs
 public/videos/*_broll.mp4
 videos_raw/
-data/
+/data/
 reports/
 output/
 .agents/skills/take-one/
 
+.scratch/
