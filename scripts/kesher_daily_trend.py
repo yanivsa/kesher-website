@@ -177,9 +177,13 @@ def parse_issue(issue, slot, posts):
     ) or not any(PUBMED_RE.fullmatch(e["url"]) for e in evidence):
         raise ValueError("TREND_ACADEMIC_EVIDENCE")
     service = article["serviceUrl"]
-    if not re.fullmatch(r"/services/[a-z0-9-]+", service) or not any(
-        p.get("serviceUrl") == service and p.get("category") == article["category"] for p in posts
-    ):
+    # The reviewed mediation service exists independently of the article catalog.
+    # A first article in this category must not depend on a previous article.
+    # Keep all other service checks unchanged and deny cross-category aliases.
+    mediation = article["category"] in {"גישור", "גישור משפחתי"}
+    service_matches = (service == "/services/mediation" if mediation else
+        any(p.get("serviceUrl") == service and p.get("category") == article["category"] for p in posts))
+    if not re.fullmatch(r"/services/[a-z0-9-]+", service) or not service_matches:
         raise ValueError("TREND_SERVICE")
     internal = {f"/blog/{s}" for s in existing if s}
     source_links = news_urls | {e["url"] for e in evidence}
