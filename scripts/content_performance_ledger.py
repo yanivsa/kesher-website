@@ -11,6 +11,10 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 import json
+import math
+import os
+import tempfile
+import fcntl
 from pathlib import Path
 from typing import Any
 
@@ -114,7 +118,7 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
             continue
         if not isinstance(value, (int, float)) or isinstance(value, bool):
             raise ValueError(f"metric {name} must be numeric or null")
-        if value < 0:
+        if not math.isfinite(value) or value < 0:
             raise ValueError(f"metric {name} must be non-negative")
         if name == "search_ctr" and value > 1:
             raise ValueError("search_ctr must be expressed as a ratio from 0 to 1")
@@ -145,15 +149,35 @@ def read_ledger(path: Path) -> list[dict[str, Any]]:
 
 
 def upsert(path: Path, record: dict[str, Any]) -> None:
-    validated = validate_record(record)
-    rows = read_ledger(path)
-    key = observation_key(validated)
-    rows = [row for row in rows if observation_key(row) != key]
-    rows.append(validated)
-    rows.sort(key=observation_key)
+    upsert_many(path, [record])
+
+
+def upsert_many(path: Path, records: list[dict[str, Any]]) -> None:
+    validated = [validate_record(record) for record in records]
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" for row in rows)
-    path.write_text(payload, encoding="utf-8")
+    with path.with_name(path.name + '.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        rows = {observation_key(row): row for row in read_ledger(path)}
+        for row in validated:
+            key = observation_key(row)
+            previous = rows.get(key)
+            if previous and {k:v for k,v in previous.items() if k != 'observed_at'} == {k:v for k,v in row.items() if k != 'observed_at'}:
+                continue
+            rows[key] = row
+        payload = "".join(json.dumps(rows[key], ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n" for key in sorted(rows))
+        if path.exists() and path.read_text(encoding='utf-8') == payload:
+            return
+        tmp = None
+        try:
+            with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as f:
+                tmp = Path(f.name)
+                f.write(payload)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, path)
+        finally:
+            if tmp is not None:
+                tmp.unlink(missing_ok=True)
 
 
 def main() -> int:
