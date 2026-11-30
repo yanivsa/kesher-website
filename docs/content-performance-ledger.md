@@ -49,8 +49,7 @@ The collector requires Node.js (the existing site publication catalog loader),
 `GA4_PROPERTY_ID`, `GSC_SITE_URL`, and an existing
 `GOOGLE_APPLICATION_CREDENTIALS` file plus the already used Google auth client
 (`google-auth` and `requests`). It does not create credentials or grant access.
-Use an approved private location for observations and reports; do not commit
-private analytics results to the public repository.
+Both CLI paths must be explicit absolute paths outside Git, in existing owner-only directories (0700); files are written atomically with mode 0600. No default repository output is permitted. Query text is not persisted by the direct collector or printed in reports, including legacy query rows; only per-article ordinal and measured metrics are retained.
 
 The `24h` key is a compatibility label for the publication calendar date, and
 `7d` means that date through the sixth following date, inclusive. Date-only
@@ -76,3 +75,5 @@ The report ranks only available comparable observations, labels missing metrics,
 and avoids unsupported conversion or topic-performance claims. It is a partial
 report until enough genuine measurements exist. This collector does not itself
 schedule or authorize production execution.
+
+On a successful partial refresh, prior observations from a missing source remain historical and receive an unavailable timestamp. They are excluded from rankings until a newer successful observation. A wholly failed or empty collection leaves the ledger untouched; reports label observations as historical, with no claim of full current coverage.

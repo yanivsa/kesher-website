@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import Mock
 from scripts.ingest_content_performance import collect_article, IngestionError, generate_weekly_report
-from scripts.content_performance_ledger import upsert_many, read_ledger
+from scripts.content_performance_ledger import upsert_many, read_ledger, private_path
 
 
 class CollectorTests(unittest.TestCase):
@@ -66,7 +66,9 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(len(read_ledger(path)),2)
         report=generate_weekly_report(path)
         self.assertIn('לא נמדד',report)
-        self.assertIn('actual query fixture',report)
+        self.assertNotIn('actual query fixture',report)
+        self.assertNotIn('actual query fixture',path.read_text())
+        self.assertIn('שאילתה 1',report)
 
     def test_one_source_missing_does_not_create_zero(self):
         records,_=self.collect([self.prop,self.ga,self.click_missing,self.gsc_missing],window='24h')
@@ -109,3 +111,49 @@ class CollectorTests(unittest.TestCase):
             collect_article('test', '7d', root=self.root, session=session, property_id='123',
                             site='sc-domain:saharoni.com', now=datetime(2026,11,30,tzinfo=timezone.utc))
         session.request.assert_not_called()
+
+    def test_private_storage_and_report(self):
+        path = self.root / "ledger.jsonl"
+        self.assertEqual(private_path(path), path.resolve())
+        with self.assertRaises(ValueError):
+            private_path(Path("analytics/ledger.jsonl"))
+        repo = self.root / "repo"
+        repo.mkdir(mode=0o700)
+        (repo / ".git").mkdir()
+        with self.assertRaises(ValueError):
+            private_path(repo / "ledger.jsonl")
+        public = self.root / "public"
+        public.mkdir(mode=0o755)
+        public.chmod(0o755)
+        with self.assertRaises(ValueError):
+            private_path(public / "ledger.jsonl")
+        link = self.root / "link.jsonl"
+        link.symlink_to(path)
+        with self.assertRaises(ValueError):
+            private_path(link)
+        records, _ = self.collect([self.prop,self.ga,self.click_missing,self.gsc,self.queries])
+        upsert_many(path, records)
+        report_path = self.root / "report.md"
+        generate_weekly_report(path, report_path)
+        self.assertEqual(report_path.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+        self.assertNotIn("actual query fixture", report_path.read_text())
+        with self.assertRaises(ValueError):
+            generate_weekly_report(path, path)
+
+    def test_unavailable_source_excluded_until_successful_refresh(self):
+        records, _ = self.collect([self.prop,self.ga,self.click_missing,self.gsc,self.queries])
+        path = self.root / "ledger.jsonl"
+        upsert_many(path, records)
+        newer = "2026-12-01T00:00:00+00:00"
+        upsert_many(path, [dict(records[1], observed_at=newer)],
+                    unavailable_keys=[("article:test","7d","ga4")], checked_at=newer)
+        rows = read_ledger(path)
+        ga = next(r for r in rows if r["source"] == "ga4")
+        self.assertEqual(ga["last_unavailable_at"], newer)
+        self.assertEqual(ga["metrics"]["pageviews"], 0)
+        self.assertIn("אין מדידות צפיות בנות השוואה", generate_weekly_report(path))
+        upsert_many(path, [records[0]])
+        self.assertEqual(next(r for r in read_ledger(path) if r["source"] == "ga4")["last_unavailable_at"], newer)
+        upsert_many(path, [dict(records[0], observed_at="2026-12-02T00:00:00+00:00")])
+        self.assertNotIn("last_unavailable_at",next(r for r in read_ledger(path) if r["source"] == "ga4"))
