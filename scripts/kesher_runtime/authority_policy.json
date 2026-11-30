@@ -2001,7 +2001,7 @@
           "scripts/kesher_runtime/master_intent.py": "29512e574a0eaf7351a13eb5bc1d671bcedf8dd832b5b5ac0052707fbf4a038c",
           "scripts/kesher_runtime/master_intent_entry.py": "273677856a48df9ea22155176528f586ed6458e0a47d6c3f3a555bddee3ec577",
           "scripts/kesher_publish_recovery.py": "dfc6cb218860a3ab5bc992785c53edad87eec893ee8ecfd776200d0a0319f256",
-          "scripts/kesher_cloud_publisher.py": "bd6ff7da08485085483296ce4a3acc79ba261da179729153b30ece1523d998be",
+          "scripts/kesher_cloud_publisher.py": "2e83e0f8c54b5ed541a8295d3237217a14907ac1b0c1eb554209dd10353db203",
           "scripts/content-policy.cjs": "c9802ef5eb368006e27aa7664b5761aab91c5f100f54a02bb52c91f9f4f9064b",
           "scripts/kesher_cloud_article_generator.py": "00d8839767584452a376b4feba608584884d6d855048563de4f605ee4d09815c",
           "scripts/kesher_daily_trend.py": "df192a86ed162000614062dd5b00b939160304676ed62b158cbc716d8c1f03fd",
@@ -4477,7 +4477,7 @@
       "registration_id": 426278061,
       "review": {
         "call_chain": {
-          "scripts/kesher_cloud_publisher.py": "bd6ff7da08485085483296ce4a3acc79ba261da179729153b30ece1523d998be",
+          "scripts/kesher_cloud_publisher.py": "2e83e0f8c54b5ed541a8295d3237217a14907ac1b0c1eb554209dd10353db203",
           "scripts/kesher_cloud_article_generator.py": "00d8839767584452a376b4feba608584884d6d855048563de4f605ee4d09815c",
           "scripts/kesher_cloud_supervisor.py": "21734fa87067edd4c780c89bacee38e3bd6779146b25c046d69438f9e4b1ddff",
           "scripts/kesher_controller_repair.py": "cca61d88287112c3274053784a57816340a264a0b2c793afd5491319bad712df",

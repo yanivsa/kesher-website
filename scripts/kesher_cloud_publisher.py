@@ -777,8 +777,27 @@ def handle_resume(
     candidate_post=None,
 ) -> dict[str, Any]:
     print(f"🔄 Resuming publishing pipeline for {slot} (target_slug={target_slug})...")
-    posts = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
-    candidates = [p for p in posts if p.get("date") == slot and
+    # Use both canonical catalogs, as the supervisor does. A missing or
+    # ambiguous catalog is not proof that a source is unpublished.
+    from scripts.kesher_daily_pipeline import combine_post_catalogs, source_metadata
+    posts = combine_post_catalogs(
+        json.loads(POSTS_FILE.read_text(encoding="utf-8")),
+        json.loads(RECENT_POSTS_FILE.read_text(encoding="utf-8")),
+    )
+    for post in posts:
+        identity = post.get("slug") or post.get("id")
+        try:
+            if (not isinstance(identity, str) or identity != identity.strip()
+                    or (post.get("slug") and post.get("id") and post["slug"] != post["id"])
+                    or not isinstance(post.get("date"), str)
+                    or date.fromisoformat(post["date"]).isoformat() != post["date"]):
+                raise ValueError("Invalid catalog identity or date")
+        except (TypeError, ValueError) as exc:
+            raise RuntimeError("RESUME_CATALOG_INVALID") from exc
+    if target_slug and any((p.get("slug") or p.get("id")) == target_slug
+                           and p["date"] != slot for p in posts):
+        raise RuntimeError("RESUME_TARGET_SLOT_MISMATCH")
+    candidates = [p for p in posts if p["date"] == slot and
                   (not target_slug or (p.get("slug") or p.get("id")) == target_slug)]
     if len(candidates) > 1:
         raise RuntimeError("AMBIGUOUS_RESUME_REQUIRES_EXACT_TARGET")
@@ -788,7 +807,6 @@ def handle_resume(
         return {"action": "resume", "slot": slot, "status": "no_candidate_found_to_resume", "contract_complete": False}
     candidate = candidates[0]
     slug = candidate.get("slug") or candidate["id"]
-    from scripts.kesher_daily_pipeline import source_metadata
     source_sha = source_metadata(candidate)["content_sha256"]
     if expected_source_sha and source_sha != expected_source_sha:
         raise RuntimeError("RECOVERY_PUBLISHED_SOURCE_CHANGED")

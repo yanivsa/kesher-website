@@ -30,6 +30,53 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         self.assertNotIn("schedule", on_block)
         self.assertNotIn("push", on_block)
 
+    def test_resume_resolves_existing_recent_article_without_recovery_or_effects(self):
+        from unittest.mock import Mock, patch
+        from scripts.kesher_daily_pipeline import source_metadata
+
+        post = {"id": "recent-exact", "title": "מאמר חדש", "date": "2026-11-30",
+                "category": "הדרכת הורים", "excerpt": "תקציר בעברית", "content": "<p>תוכן בעברית</p>"}
+        sha = source_metadata(post)["content_sha256"]
+        client = Mock()
+        with patch.object(publisher, "POSTS_FILE", Mock(read_text=Mock(return_value="[]"))), \
+             patch.object(publisher, "RECENT_POSTS_FILE", Mock(read_text=Mock(return_value=json.dumps([post])))), \
+             patch.object(publisher, "recover_candidate") as recover, \
+             patch.object(publisher, "run_supervisor_audit", return_value={"complete": False}) as audit:
+            result = publisher.handle_resume(post["date"], client, target_slug=post["id"], expected_source_sha=sha)
+        self.assertEqual(result["status"], "published_article_pending_protected_authority")
+        self.assertEqual(result["source_sha256"], sha)
+        self.assertFalse(result["contract_complete"])
+        audit.assert_called_once_with(post["date"], target_slug=post["id"])
+        recover.assert_not_called()
+        self.assertEqual(client.mock_calls, [])
+
+    def test_resume_blocks_duplicate_wrong_slot_or_unreadable_catalog_before_recovery(self):
+        from unittest.mock import Mock, patch
+        from scripts.kesher_daily_pipeline import PipelineError
+
+        post = {"id": "recent-exact", "date": "2026-11-30"}
+        cases = [
+            ([post], [post], PipelineError, "Duplicate article identity"),
+            ([], [dict(post, date="2026-11-29")], RuntimeError, "RESUME_TARGET_SLOT_MISMATCH"),
+            ([], [dict(post, date=None)], RuntimeError, "RESUME_CATALOG_INVALID"),
+            ([], [dict(post, date="2026-11-31")], RuntimeError, "RESUME_CATALOG_INVALID"),
+            ([], [dict(post, id=" recent-exact ")], RuntimeError, "RESUME_CATALOG_INVALID"),
+            ([], [dict(post, slug="different")], RuntimeError, "RESUME_CATALOG_INVALID"),
+            ([], {}, PipelineError, "Article catalogs must contain lists"),
+        ]
+        for historical, recent, error, message in cases:
+            with self.subTest(message=message), \
+                 patch.object(publisher, "POSTS_FILE", Mock(read_text=Mock(return_value=json.dumps(historical)))), \
+                 patch.object(publisher, "RECENT_POSTS_FILE", Mock(read_text=Mock(return_value=json.dumps(recent)))), \
+                 patch.object(publisher, "recover_candidate") as recover, \
+                 patch.object(publisher, "run_supervisor_audit") as audit:
+                client = Mock()
+                with self.assertRaisesRegex(error, message):
+                    publisher.handle_resume("2026-11-30", client, target_slug="recent-exact", expected_source_sha="a"*64)
+                recover.assert_not_called()
+                audit.assert_not_called()
+                self.assertEqual(client.mock_calls, [])
+
     def test_client_headers(self):
         client = publisher.GitHubActionsClient("dummy_token", "yanivsa/kesher-website")
         headers = client._headers()
