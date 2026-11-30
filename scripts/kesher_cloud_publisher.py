@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -780,15 +781,44 @@ def handle_resume(
     # Use both canonical catalogs, as the supervisor does. A missing or
     # ambiguous catalog is not proof that a source is unpublished.
     from scripts.kesher_daily_pipeline import combine_post_catalogs, source_metadata
-    posts = combine_post_catalogs(
-        json.loads(POSTS_FILE.read_text(encoding="utf-8")),
-        json.loads(RECENT_POSTS_FILE.read_text(encoding="utf-8")),
-    )
-    for post in posts:
-        identity = post.get("slug") or post.get("id")
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate catalog JSON key")
+            result[key] = value
+        return result
+
+    def invalid_constant(_):
+        raise ValueError("Nonfinite catalog JSON number")
+
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError("Nonfinite catalog JSON number")
+        return number
+
+    def read_catalog(path):
         try:
-            if (not isinstance(identity, str) or identity != identity.strip()
-                    or (post.get("slug") and post.get("id") and post["slug"] != post["id"])
+            return json.loads(path.read_text(encoding="utf-8"),
+                              object_pairs_hook=unique_object,
+                              parse_constant=invalid_constant,
+                              parse_float=finite_float)
+        except (OSError, UnicodeError, ValueError) as exc:
+            raise RuntimeError("RESUME_CATALOG_INVALID") from exc
+
+    posts = combine_post_catalogs(read_catalog(POSTS_FILE), read_catalog(RECENT_POSTS_FILE))
+    for post in posts:
+        try:
+            # Historic Hebrew identities are valid; path syntax and falsey
+            # secondary identity fields are not.
+            for field in ("id", "slug"):
+                if field == "slug" and field not in post:
+                    continue
+                value = post.get(field)
+                if not isinstance(value, str) or not all(part.isalnum() for part in value.split("-")):
+                    raise ValueError("Invalid catalog identity")
+            if (("slug" in post and post["slug"] != post["id"])
                     or not isinstance(post.get("date"), str)
                     or date.fromisoformat(post["date"]).isoformat() != post["date"]):
                 raise ValueError("Invalid catalog identity or date")
