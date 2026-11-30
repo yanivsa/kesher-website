@@ -1,6 +1,6 @@
 {
   "review_only": true,
-  "status": "CONTENT_CORRECTION_CANDIDATE_REQUIRES_EDITORIAL_AND_PROTECTED_RELEASE",
+  "status": "ACTUAL_CATALOG_CANDIDATE_PENDING_PROTECTED_RELEASE_AND_EDITORIAL_IMAGE_QA",
   "canonical_url": "https://kesher.saharoni.com/blog/guidance-75a5ccf5-186",
   "original_git": {
     "commit_sha": "79696ce0f4c4ec43c703ae2cdfc748536005697f",
@@ -114,7 +114,7 @@
     "imageSourceUrl": "curated://public/images/fallback/הדרכת הורים.jpg",
     "imageIsFallback": false,
     "image": "/images/generated/blog/guidance-75a5ccf5-186.jpg",
-    "imageAlt": "צילום מציאותי ועריכתי של אינטראקציה תומכת וטבעית עבור איך להתמודד עם שיתוף פעולה ותקשורת? מדריך מעשי לחיזוק הקשר (חלק 2)",
+    "imageAlt": "אם וילד יושבים יחד על הספה וקוראים בספר",
     "primaryKeyword": "ישיבת משפחה עם ילדים"
   },
   "word_count": 1040,
@@ -147,5 +147,38 @@
   "image_review_pending": true,
   "editorial_approval": false,
   "media_generation_started": false,
-  "publication_authorized": false
+  "publication_authorized": false,
+  "image_review": {
+    "existing_file": "/images/generated/blog/guidance-75a5ccf5-186.jpg",
+    "sha256": "081dbe27467feb55901deef673caf02f3cd9b80c8591a9b1a326869b16c6974b",
+    "visual_observation": "Mother and child reading on sofa, not family meeting; replacement or specific human editorial acceptance needed. Existing file retained; alt accurately describes image. Rights not independently confirmed for new topic."
+  },
+  "native_media_briefs": {
+    "source_sha256": "5a89252117496e1bf1276c4aeeea41c8da198b1ae1d30694af2a99ec3ea91159",
+    "overview": "הציגי ארוחה משפחתית שבה צלחות נותרות על השולחן, ומפגש רגוע בהמשך. המחישי בחירה בבעיה אחת, הקשבה לילדים לפי גיל, שתי הצעות, ניסיון לשבוע ומעקב. ההורה קובע גבולות בטיחות. ההמלצה לשיחה משפחתית אינה טיפול קליני; המחקרים עסקו בילדים שאובחנו בהפרעת התנגדות ובטיפול מובנה. לא להבטיח יעילות.",
+    "short": "התחילי בסצנה מקורית של ויכוח סביב פינוי השולחן. הראי איך חוזרים אליו ברוגע: מה הצורך, מה מקשה, מה ננסה השבוע. הילדים מציעים דרך, ההורים אחראים לבטיחות. ללא נתון כמותי או הבטחת תוצאה.",
+    "constraints": "NotebookLM native separate Overview 16:9 and original independent Short 9:16; female Israeli Hebrew narration throughout; no TTS, no cut from long, no static slides/charts, actual full final audio/visual/source/rights QA and protected authority required. No generation started."
+  },
+  "historic_url_exception_authorized": false,
+  "source_change_approved": false,
+  "rendered_candidate": {
+    "route": "dist/blog/guidance-75a5ccf5-186.html",
+    "html_sha256": "aa3cd296faa390bddaaef700fafe764a7fe167ec73f0852b7db86424823c9bb0",
+    "canonical": "https://kesher.saharoni.com/blog/guidance-75a5ccf5-186",
+    "h1_count": 1,
+    "content_test_passed": true,
+    "build_passed": true,
+    "verified_routes": 283,
+    "old_reference_absent": true,
+    "new_references_present": true,
+    "catalog_changed_rows": [
+      [
+        "guidance-75a5ccf5-186",
+        "guidance-75a5ccf5-186"
+      ]
+    ],
+    "source_sha256": "5a89252117496e1bf1276c4aeeea41c8da198b1ae1d30694af2a99ec3ea91159",
+    "video_embeds": 0,
+    "production_verified": false
+  }
 }
