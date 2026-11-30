@@ -964,15 +964,16 @@
         "answer": "כשמגיעה בשורה טובה, עצרו לרגע, הגיבו בכנות ושאלו שתי שאלות המשך. זו דרך פשוטה להפוך עדכון יומיומי לרגע של חיבור."
       }
     ],
-    "imageProvider": "AI Generated",
-    "imageSourceUrl": "local://public/images/generated/blog/good-news-response-relationship-editorial-20261106.jpg",
+    "imageProvider": "Pexels",
+    "imageSourceUrl": "https://www.pexels.com/photo/happy-couple-looking-at-a-laptop-together-5711038/",
     "imageIsFallback": false,
     "controllerManaged": true,
     "slug": "good-news-response-relationship",
     "author": "שירה סהרוני",
-    "image": "/images/generated/blog/good-news-response-relationship-editorial-16x9-20261130.jpg",
-    "imageAlt": "צילום עריכתי מציאותי של אישה המשתפת את בן זוגה בבשורה משמחת ליד שולחן המטבח, והוא מקשיב לה בחיוך ובתשומת לב.",
-    "imageCredit": "צילום עריכתי מקורי שנוצר עבור KESHER באמצעות Adobe Firefly, נובמבר 2026"
+    "image": "/images/generated/blog/good-news-response-relationship-pexels-5711038-20261130.jpg",
+    "imageAlt": "צילום המחשה של בני זוג המחייכים ומביטים יחד במחשב נייד ליד שולחן המטבח.",
+    "imageCredit": "צילום: Diva Plavalaguna / Pexels",
+    "imageCreditUrl": "https://www.pexels.com/photo/happy-couple-looking-at-a-laptop-together-5711038/"
   },
   {
     "id": "gifted-children-asynchronous-development",

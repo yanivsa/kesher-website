@@ -35,5 +35,36 @@
     "checked_on": "2026-11-30",
     "assessment": "Adobe general commercial-use allowance reviewed; historic origin evidence remains, original task ID and asset-specific feature status unavailable. No new attach receipt or owner approval."
   },
-  "publication_authorized": false
+  "publication_authorized": false,
+  "candidate_status": "superseded_by_verified_stock_photo; original Firefly retained in main and crop in prior PR commit",
+  "replacement": {
+    "provider": "Pexels",
+    "photo_id": 5711038,
+    "photographer": "Diva Plavalaguna",
+    "source_url": "https://www.pexels.com/photo/happy-couple-looking-at-a-laptop-together-5711038/",
+    "download_url": "https://images.pexels.com/photos/5711038/pexels-photo-5711038.jpeg",
+    "license_url": "https://www.pexels.com/license/",
+    "checked_on": "2026-11-30",
+    "source_page_license_label": "Free",
+    "original_dimensions": [
+      6000,
+      4000
+    ],
+    "original_sha256": "67300587fc272b5debef4a17033604efadeb8d4c3bb12d525295e56fb3b1736c",
+    "crop_box": [
+      0,
+      260,
+      6000,
+      3635
+    ],
+    "dimensions": [
+      1600,
+      900
+    ],
+    "path": "/images/generated/blog/good-news-response-relationship-pexels-5711038-20261130.jpg",
+    "sha256": "b333a91b84666d62bd46d71e864fb4d6d4d32ecbee61cbd7ed30bb0859c21f2a",
+    "processing": "EXIF transpose, crop, Lanczos resize, JPEG quality93",
+    "visual_review": "Original and exact final crop inspected. Smiling couple looking at laptop at kitchen table; neutral positive illustrative context. No claim they are clients, no endorsement, no assertion of real news or diagnosis.",
+    "rights_review": "Exact public source page and Pexels license retrieved and checked; free use and modification allowed subject to restrictions. No owner attach receipt or release approval claimed."
+  }
 }
