@@ -1,0 +1,737 @@
+{
+  "review_only": true,
+  "publication_authorized": false,
+  "contract_complete": false,
+  "base": "79696ce0f4c4ec43c703ae2cdfc748536005697f",
+  "prior_integrated_head": "db5b45ca9be47a087e1d665abc2cf2be11f042f6",
+  "candidate_refs": {
+    "1253": "e57c0bc33f784259b7a29b4f85274e5cd1720ec7",
+    "1282": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+    "1543": "540bc824712903563d8cda0cf2a4f8acbd542e1e",
+    "1150": "e294edca1a7d2b79d854deb043381557df1f5bcc"
+  },
+  "records": [
+    {
+      "slug": "good-news-response-relationship",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "e57c0bc33f784259b7a29b4f85274e5cd1720ec7",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+      "source_after": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+      "rendered_before": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+      "rendered_after": "0b2187efb154c1faeb005b853f91edaccdb3e30430ae3de560a3d3846b08150b",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "first-grade-adjustment",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e",
+      "source_after": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e",
+      "rendered_before": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e",
+      "rendered_after": "e78209a3fe03a49f569731fad39c6764235a1c5df7b893c2aaa1a6ebc3b00f8e",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "toilet-fear-children",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb",
+      "source_after": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb",
+      "rendered_before": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb",
+      "rendered_after": "7326680648dbcde73a035e6e45f7526c92fa90c0b521649c91a2eb92817fb0bb",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "first-grade-maturity",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7",
+      "source_after": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7",
+      "rendered_before": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7",
+      "rendered_after": "de086b0499c367bf11ec273ef74d159a055a1636330a88ef920780c005be32a7",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "kindergarten-adjustment-difficulties",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "7292321e866ac4950243bf75a6c8fac028ea7f3119efbd468cec6f26eea2bb5a",
+      "source_after": "7292321e866ac4950243bf75a6c8fac028ea7f3119efbd468cec6f26eea2bb5a",
+      "rendered_before": "7292321e866ac4950243bf75a6c8fac028ea7f3119efbd468cec6f26eea2bb5a",
+      "rendered_after": "7292321e866ac4950243bf75a6c8fac028ea7f3119efbd468cec6f26eea2bb5a",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "municipal-kindergarten-adjustment",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "d4ece4f847e979ca900a5c98f65bc5b4eecbe994f000d277a353753581f2d836",
+      "source_after": "d4ece4f847e979ca900a5c98f65bc5b4eecbe994f000d277a353753581f2d836",
+      "rendered_before": "d4ece4f847e979ca900a5c98f65bc5b4eecbe994f000d277a353753581f2d836",
+      "rendered_after": "d4ece4f847e979ca900a5c98f65bc5b4eecbe994f000d277a353753581f2d836",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "daycare-adjustment-difficulties",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8",
+      "source_after": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8",
+      "rendered_before": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8",
+      "rendered_after": "4e09877ab37313dcf33c95b5686ad90eab5de50f25adb357a9f387289d8e56f8",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "transition-to-municipal-kindergarten",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "d171a906611f14d768eff5040334146bc3c220e109c3ee9a5f7b16b2f9214f9b",
+      "source_after": "d171a906611f14d768eff5040334146bc3c220e109c3ee9a5f7b16b2f9214f9b",
+      "rendered_before": "d171a906611f14d768eff5040334146bc3c220e109c3ee9a5f7b16b2f9214f9b",
+      "rendered_after": "d171a906611f14d768eff5040334146bc3c220e109c3ee9a5f7b16b2f9214f9b",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "child-poops-in-pants",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce",
+      "source_after": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce",
+      "rendered_before": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce",
+      "rendered_after": "c8700c124e3988caf5843cc3e1b695a7ce693d64d10c54d129ea8191d15db1ce",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "potty-training-constipation",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a",
+      "source_after": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a",
+      "rendered_before": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a",
+      "rendered_after": "7ef7e1056067f070f8beb91388d3a9e3bdf3de2c3899f6665ae6e4b7e257244a",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "how-to-stop-repeating-arguments",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "1a51acdfc37b0519150bbd3e60d4c7a06cfd60ddf9737c43ae97e65e019db794",
+      "source_after": "1a51acdfc37b0519150bbd3e60d4c7a06cfd60ddf9737c43ae97e65e019db794",
+      "rendered_before": "c97dd1b5b094ba0b4ab4ec9d0b6bc5d2524f82191313a17a0963d524ac7af6a1",
+      "rendered_after": "c97dd1b5b094ba0b4ab4ec9d0b6bc5d2524f82191313a17a0963d524ac7af6a1",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "child-refuses-homework",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "56cfeeb02176cfe4fddfb7cc7ddd336c5d85758a5f2d577f93331ce525a8c77b",
+      "source_after": "56cfeeb02176cfe4fddfb7cc7ddd336c5d85758a5f2d577f93331ce525a8c77b",
+      "rendered_before": "ad6f5d05405950144222821b43e35fcef0feda431c33ea834b70231a9057107a",
+      "rendered_after": "ad6f5d05405950144222821b43e35fcef0feda431c33ea834b70231a9057107a",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "stop-keeping-score-relationship",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "5b06a2fb2fa4cf575366d906ca2e920621b0f72da04b6131b6d12494d92ebcf0",
+      "source_after": "5b06a2fb2fa4cf575366d906ca2e920621b0f72da04b6131b6d12494d92ebcf0",
+      "rendered_before": "5b06a2fb2fa4cf575366d906ca2e920621b0f72da04b6131b6d12494d92ebcf0",
+      "rendered_after": "5b06a2fb2fa4cf575366d906ca2e920621b0f72da04b6131b6d12494d92ebcf0",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "returning-to-israel-after-relocation-relationship",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "3ca2ce643ca610e89465259704eeb106919bfa0f7b4eec3416d011ef9cb58758",
+      "source_after": "3ca2ce643ca610e89465259704eeb106919bfa0f7b4eec3416d011ef9cb58758",
+      "rendered_before": "7fed3aa5d89421b80c4851be80048a998a80798104d51dec4486a5dff063792d",
+      "rendered_after": "7fed3aa5d89421b80c4851be80048a998a80798104d51dec4486a5dff063792d",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "child-starting-school-high-cognition",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "761ddbece9a09fa643aacba9e52f140585d15ec0a5f7cd4cdc5a10bb78f3a7ff",
+      "source_after": "761ddbece9a09fa643aacba9e52f140585d15ec0a5f7cd4cdc5a10bb78f3a7ff",
+      "rendered_before": "761ddbece9a09fa643aacba9e52f140585d15ec0a5f7cd4cdc5a10bb78f3a7ff",
+      "rendered_after": "761ddbece9a09fa643aacba9e52f140585d15ec0a5f7cd4cdc5a10bb78f3a7ff",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "school-entry-readiness-emotional-regulation-skills",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "c7c08a664e4f0fa1f2bfbd046da0b03fb2b9c043b583061ae3d2f2cf06fff435",
+      "source_after": "c7c08a664e4f0fa1f2bfbd046da0b03fb2b9c043b583061ae3d2f2cf06fff435",
+      "rendered_before": "c7c08a664e4f0fa1f2bfbd046da0b03fb2b9c043b583061ae3d2f2cf06fff435",
+      "rendered_after": "c7c08a664e4f0fa1f2bfbd046da0b03fb2b9c043b583061ae3d2f2cf06fff435",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "gifted-children-social-difficulties",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "28f9af746d4e19a0a452de708dc20e96506bdfe4056635ffec0d349f1862c876",
+      "source_after": "28f9af746d4e19a0a452de708dc20e96506bdfe4056635ffec0d349f1862c876",
+      "rendered_before": "314381db5991fec3b7048f2382d5453aff748467f43bb51ef818d59fce57612b",
+      "rendered_after": "314381db5991fec3b7048f2382d5453aff748467f43bb51ef818d59fce57612b",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "older-singles-friendship-changes-loneliness",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "824a8b4ff855e791711e077fbc85e1f525e394c3051da3821dbdf1464f333661",
+      "source_after": "824a8b4ff855e791711e077fbc85e1f525e394c3051da3821dbdf1464f333661",
+      "rendered_before": "824a8b4ff855e791711e077fbc85e1f525e394c3051da3821dbdf1464f333661",
+      "rendered_after": "824a8b4ff855e791711e077fbc85e1f525e394c3051da3821dbdf1464f333661",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "first-year-boundaries-origin-families",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "00fb087f45c99ab1e4e61d5e4a7d61cdd97233641bfad3a21da00585b02b2868",
+      "source_after": "00fb087f45c99ab1e4e61d5e4a7d61cdd97233641bfad3a21da00585b02b2868",
+      "rendered_before": "78b55a2668d820e3da4b580024e245a899c79efae7b07f8f85a5d952a6f02063",
+      "rendered_after": "78b55a2668d820e3da4b580024e245a899c79efae7b07f8f85a5d952a6f02063",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "navigating-new-relationships-dating-balance",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "79946b7f1665d53db17b0150c3346af9f5c8fe6c1dd645a468582e97775c0c45",
+      "source_after": "79946b7f1665d53db17b0150c3346af9f5c8fe6c1dd645a468582e97775c0c45",
+      "rendered_before": "79946b7f1665d53db17b0150c3346af9f5c8fe6c1dd645a468582e97775c0c45",
+      "rendered_after": "79946b7f1665d53db17b0150c3346af9f5c8fe6c1dd645a468582e97775c0c45",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "unattached-adults-missed-chances-regrets",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "14edfb8a97ab97e4dda3aa6afea38fb39d0a32a008ff78e4ebcb693733988a92",
+      "source_after": "14edfb8a97ab97e4dda3aa6afea38fb39d0a32a008ff78e4ebcb693733988a92",
+      "rendered_before": "14edfb8a97ab97e4dda3aa6afea38fb39d0a32a008ff78e4ebcb693733988a92",
+      "rendered_after": "14edfb8a97ab97e4dda3aa6afea38fb39d0a32a008ff78e4ebcb693733988a92",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "premarital-counseling-divorced-parents",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "020004f3d835f26811b2434db6f38c0ad76f0a17b89b76f6ace079dbf60a5432",
+      "source_after": "020004f3d835f26811b2434db6f38c0ad76f0a17b89b76f6ace079dbf60a5432",
+      "rendered_before": "020004f3d835f26811b2434db6f38c0ad76f0a17b89b76f6ace079dbf60a5432",
+      "rendered_after": "020004f3d835f26811b2434db6f38c0ad76f0a17b89b76f6ace079dbf60a5432",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "child-argues-every-request-boundaries",
+      "catalog": "src/data/postsRecent.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "e0594f772f3f11baacc0ae5c53b7ef9ce9f88f871ee3b6e8c8f67b024b8b8bbc",
+      "source_after": "e0594f772f3f11baacc0ae5c53b7ef9ce9f88f871ee3b6e8c8f67b024b8b8bbc",
+      "rendered_before": "315ec678a8f0311e90bc2bfd6c7e3c07b91f61898b6955111e1c97857ec8fd71",
+      "rendered_after": "315ec678a8f0311e90bc2bfd6c7e3c07b91f61898b6955111e1c97857ec8fd71",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "child-meltdown-after-school",
+      "catalog": "src/data/postsRecent.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "4f5b0dfa23a56b7088fd332cc3f538a6d0bca9b1e7c09b601d43ec6e8d464e9a",
+      "source_after": "4f5b0dfa23a56b7088fd332cc3f538a6d0bca9b1e7c09b601d43ec6e8d464e9a",
+      "rendered_before": "72664589378a20d45dc8b137b7961018c0413064bc122d261398016096cabe00",
+      "rendered_after": "72664589378a20d45dc8b137b7961018c0413064bc122d261398016096cabe00",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "prepare-for-first-grade",
+      "catalog": "src/data/postsRecent.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "5f6a80273b7a2ed9a45eadcf6dd62a63223e9a5664c3e3c25e226003d8874b15",
+      "source_after": "5f6a80273b7a2ed9a45eadcf6dd62a63223e9a5664c3e3c25e226003d8874b15",
+      "rendered_before": "1b886e9cc28f2688bb96ac194c5042b11b798133af3d651bba56bd6837e3e5dd",
+      "rendered_after": "1b886e9cc28f2688bb96ac194c5042b11b798133af3d651bba56bd6837e3e5dd",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "first-grade-readiness",
+      "catalog": "src/data/postsRecent.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "c203bdb566673aac345fbaba35b83092c1b8d49632b395f617807f0120443d23",
+      "source_after": "c203bdb566673aac345fbaba35b83092c1b8d49632b395f617807f0120443d23",
+      "rendered_before": "c203bdb566673aac345fbaba35b83092c1b8d49632b395f617807f0120443d23",
+      "rendered_after": "c203bdb566673aac345fbaba35b83092c1b8d49632b395f617807f0120443d23",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "potty-training-age-3-problems",
+      "catalog": "src/data/postsRecent.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "351a792a471ac19444347be7c181d979504d5029022200454306254d835419d8",
+      "source_after": "351a792a471ac19444347be7c181d979504d5029022200454306254d835419d8",
+      "rendered_before": "351a792a471ac19444347be7c181d979504d5029022200454306254d835419d8",
+      "rendered_after": "351a792a471ac19444347be7c181d979504d5029022200454306254d835419d8",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "nighttime-potty-training",
+      "catalog": "src/data/postsRecent.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "054104dca2be9dfa58abbc409db1b5cdac4737dabf54808947aa58560b9b3436",
+      "source_after": "054104dca2be9dfa58abbc409db1b5cdac4737dabf54808947aa58560b9b3436",
+      "rendered_before": "054104dca2be9dfa58abbc409db1b5cdac4737dabf54808947aa58560b9b3436",
+      "rendered_after": "054104dca2be9dfa58abbc409db1b5cdac4737dabf54808947aa58560b9b3436",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "potty-training-regression",
+      "catalog": "src/data/postsRecent.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "35471a03917d2df87147536e7d891295ab85fae7177753f064a3fa46b4b725e9",
+      "source_after": "35471a03917d2df87147536e7d891295ab85fae7177753f064a3fa46b4b725e9",
+      "rendered_before": "35471a03917d2df87147536e7d891295ab85fae7177753f064a3fa46b4b725e9",
+      "rendered_after": "35471a03917d2df87147536e7d891295ab85fae7177753f064a3fa46b4b725e9",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "gifted-test-first-emotional-preparation-parents",
+      "catalog": "src/data/giftedParentPosts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "846448fba6c0f718beb4eb48e2ec635f37f5eb6fc7b1c4e6994acfd6b1fee75b",
+      "source_after": "846448fba6c0f718beb4eb48e2ec635f37f5eb6fc7b1c4e6994acfd6b1fee75b",
+      "rendered_before": "846448fba6c0f718beb4eb48e2ec635f37f5eb6fc7b1c4e6994acfd6b1fee75b",
+      "rendered_after": "846448fba6c0f718beb4eb48e2ec635f37f5eb6fc7b1c4e6994acfd6b1fee75b",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "child-not-selected-gifted-program-parent-response",
+      "catalog": "src/data/giftedParentPosts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "6044663cfb1d5a3f18db881856dd36430fbb90ec89b624abfce2052d6fa8f276",
+      "source_after": "6044663cfb1d5a3f18db881856dd36430fbb90ec89b624abfce2052d6fa8f276",
+      "rendered_before": "6044663cfb1d5a3f18db881856dd36430fbb90ec89b624abfce2052d6fa8f276",
+      "rendered_after": "6044663cfb1d5a3f18db881856dd36430fbb90ec89b624abfce2052d6fa8f276",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "after-gifted-identification-next-steps-family",
+      "catalog": "src/data/giftedParentPosts.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "98b25394694d19f04129c137f6afadfe4e5b148d973eed286f1858ca7b2b0c9f",
+      "source_after": "98b25394694d19f04129c137f6afadfe4e5b148d973eed286f1858ca7b2b0c9f",
+      "rendered_before": "98b25394694d19f04129c137f6afadfe4e5b148d973eed286f1858ca7b2b0c9f",
+      "rendered_after": "98b25394694d19f04129c137f6afadfe4e5b148d973eed286f1858ca7b2b0c9f",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "how-to-talk-to-child-about-being-gifted",
+      "catalog": "src/data/giftedParentPostsWave2.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "f1871623399430e11a038d8833dbac188fead2b3e7d26e9a9d9ed9baa5622fb5",
+      "source_after": "f1871623399430e11a038d8833dbac188fead2b3e7d26e9a9d9ed9baa5622fb5",
+      "rendered_before": "f1871623399430e11a038d8833dbac188fead2b3e7d26e9a9d9ed9baa5622fb5",
+      "rendered_after": "f1871623399430e11a038d8833dbac188fead2b3e7d26e9a9d9ed9baa5622fb5",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "gifted-child-pressure-to-achieve-parent-guide",
+      "catalog": "src/data/giftedParentPostsWave2.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "daeb9cb8c508d6dc2f7136b356ea313457c5bb5d1ef3f7ea54ff225fe6f20808",
+      "source_after": "daeb9cb8c508d6dc2f7136b356ea313457c5bb5d1ef3f7ea54ff225fe6f20808",
+      "rendered_before": "daeb9cb8c508d6dc2f7136b356ea313457c5bb5d1ef3f7ea54ff225fe6f20808",
+      "rendered_after": "daeb9cb8c508d6dc2f7136b356ea313457c5bb5d1ef3f7ea54ff225fe6f20808",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "gifted-child-emotional-sensitivity-myths",
+      "catalog": "src/data/giftedParentPostsWave2.json",
+      "candidate_ref": "861dcc2f8901e4ec0b13c5b4a8a5f1f61d27004a",
+      "changed_fields": [
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl"
+      ],
+      "source_before": "5b23f1c9c4aa029c1be21df010d5d71dbf0275f48a20b1025e834ac08d6b6f18",
+      "source_after": "5b23f1c9c4aa029c1be21df010d5d71dbf0275f48a20b1025e834ac08d6b6f18",
+      "rendered_before": "5b23f1c9c4aa029c1be21df010d5d71dbf0275f48a20b1025e834ac08d6b6f18",
+      "rendered_after": "5b23f1c9c4aa029c1be21df010d5d71dbf0275f48a20b1025e834ac08d6b6f18",
+      "requires_source_change_approval": false
+    },
+    {
+      "slug": "guidance-75a5ccf5-186",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "540bc824712903563d8cda0cf2a4f8acbd542e1e",
+      "changed_fields": [
+        "content",
+        "directAnswer",
+        "evidence",
+        "excerpt",
+        "image",
+        "imageAlt",
+        "imageCredit",
+        "imageCreditUrl",
+        "imageProvider",
+        "imageSourceUrl",
+        "primaryKeyword",
+        "subcategory",
+        "tags",
+        "title",
+        "updatedAt"
+      ],
+      "source_before": "4bdf4f2e9722979bcd7d63de2b728d4355c151d8c46ad77939af14a408a2a9a9",
+      "source_after": "5a89252117496e1bf1276c4aeeea41c8da198b1ae1d30694af2a99ec3ea91159",
+      "rendered_before": "4bdf4f2e9722979bcd7d63de2b728d4355c151d8c46ad77939af14a408a2a9a9",
+      "rendered_after": "5a89252117496e1bf1276c4aeeea41c8da198b1ae1d30694af2a99ec3ea91159",
+      "requires_source_change_approval": true
+    },
+    {
+      "slug": "separation-anxiety-morning-dropoff",
+      "catalog": "src/data/posts.json",
+      "candidate_ref": "e294edca1a7d2b79d854deb043381557df1f5bcc",
+      "changed_fields": [
+        "content",
+        "directAnswer",
+        "updatedAt"
+      ],
+      "source_before": "24a079c5d87f1ff47aa9c166378b6ab6f901d3a434e66ec6f57c3ea4d808e6fe",
+      "source_after": "05cfaf1aaeaa016e566b509ef11deaf49fed2740d558d74389371f371630a662",
+      "rendered_before": "24a079c5d87f1ff47aa9c166378b6ab6f901d3a434e66ec6f57c3ea4d808e6fe",
+      "rendered_after": "05cfaf1aaeaa016e566b509ef11deaf49fed2740d558d74389371f371630a662",
+      "requires_source_change_approval": true
+    }
+  ],
+  "assets": {
+    "public/images/generated/blog/good-news-response-relationship-pexels-5711038-20261130.jpg": "b333a91b84666d62bd46d71e864fb4d6d4d32ecbee61cbd7ed30bb0859c21f2a",
+    "public/images/generated/blog/gifted-test-first-emotional-preparation-parents-photo-20261130.jpg": "22d1261da0cd9a644e1b563c4dd240a8ed63a7c71e082d334fd5a11c144fa867",
+    "public/images/generated/blog/child-not-selected-gifted-program-parent-response-photo-20261130.jpg": "bbd303e4ef1aa1a37d5b02dd0c4dd413623013fd945309a96b5774b83cc66fd5",
+    "public/images/generated/blog/after-gifted-identification-next-steps-family-photo-20261130.jpg": "c0ff641b837971f4c35f324b0ee82d6f4747bcef572c507f9d15a77a7baf740a",
+    "public/images/generated/blog/how-to-talk-to-child-about-being-gifted-photo-20261130.jpg": "b194800627317dbc9b80866c9a7b0fd9226f03dc3178fefc5540f40add1dbd05",
+    "public/images/generated/blog/gifted-child-pressure-to-achieve-parent-guide-photo-20261130.jpg": "8181d318f441800f1f2a92abe22cc06547580106908538eb5f5391bb4cdfd952",
+    "public/images/generated/blog/gifted-child-emotional-sensitivity-myths-photo-20261130.jpg": "6d7ed90544e347e314e6f42bb98055a61a85e79db177ef01eba1d9ab49b713b3",
+    "public/images/generated/blog/child-refuses-homework-photo-20261130.jpg": "ba909fe8dc0f7726e77d30d9fab8d40d06190d609c25ef72dc940f8392eddee4",
+    "public/images/generated/blog/child-argues-every-request-boundaries-photo-20261130.jpg": "67526097b70a28bceccd3cf997a3720814ae63cbebbc3fcad53d133d866c84cc",
+    "public/images/generated/blog/child-meltdown-after-school-photo-20261130.jpg": "5b5db81b8cce09409986ccd4b64cb06c38c326305397de7563e19708c6619553",
+    "public/images/generated/blog/prepare-for-first-grade-photo-20261130.jpg": "d6f99a3d288573c575ef7ee5f046110dc855df03dbc11e5ad7dfa13db6f971cf",
+    "public/images/generated/blog/first-grade-readiness-photo-20261130.jpg": "2d274bde673088c15482a053b122b4af0004d597b14902c8cb765b62dd1ba0b5",
+    "public/images/generated/blog/potty-training-age-3-problems-photo-20261130.jpg": "84e59473dd109049039472a8684bc027c09632ca92ccdd949e4e0be917c79dd2",
+    "public/images/generated/blog/nighttime-potty-training-photo-20261130.jpg": "12097911c93ec67b8333eea5493a8d1d515dce8f775a4ed096b8dc63b66b33e5",
+    "public/images/generated/blog/potty-training-regression-photo-20261130.jpg": "e65d749f615a8a3a9bf42be98837f7e56bda0b79d0680de97fb31cedc6c14eda",
+    "public/images/generated/blog/first-grade-adjustment-photo-20261130.jpg": "1e43bd1d8796201fcedd1c30d9727615bb0ad651aae2b9816ecc332ca911b728",
+    "public/images/generated/blog/toilet-fear-children-photo-20261130.jpg": "d14698327a47fdb5cdf05a4c294f5fc71b66e6fb7dfd634fc1995b5180264a8b",
+    "public/images/generated/blog/first-grade-maturity-photo-20261130.jpg": "1586076bfea11b3e1a837b63c65b7f1935375dddc117a1c54f215959d3985d41",
+    "public/images/generated/blog/kindergarten-adjustment-difficulties-photo-20261130.jpg": "3331aa7bcb51babd2022bd4db2299b8a38928e08821bf829e3369ea892ca43cd",
+    "public/images/generated/blog/municipal-kindergarten-adjustment-photo-20261130.jpg": "2dd846efb26bd4f75bdfa38d72c9c087b63f12051170b9fdd88024c2b6639fec",
+    "public/images/generated/blog/daycare-adjustment-difficulties-photo-20261130.jpg": "83d4a9fb38e056cee10d62299feecb25e33967984e61e1f616eb24d606fc3e60",
+    "public/images/generated/blog/transition-to-municipal-kindergarten-photo-20261130.jpg": "fe4d6e1805d2fe204f1878f6196798f7d44c32ef0ca3938d67541e55906b0924",
+    "public/images/generated/blog/child-poops-in-pants-photo-20261130.jpg": "8d99559b0d9a055cb3b4709e54c5c7583e9a6bb995328b6400c1dff36e32c59e",
+    "public/images/generated/blog/potty-training-constipation-photo-20261130.jpg": "0db51696668b7556a3bf945dc0b2d28612c805406135753ee4607b4c6a17f022",
+    "public/images/generated/blog/how-to-stop-repeating-arguments-photo-20261130.jpg": "080584ae0b9759ac1ebb62b799b6b1104bc351231cd6686542aa4466e9742812",
+    "public/images/generated/blog/stop-keeping-score-relationship-photo-20261130.jpg": "bfaf097885ee7fc0fdc4f5f9a7f57cdfbb443a65d051fe07484f8146d17893f6",
+    "public/images/generated/blog/returning-to-israel-after-relocation-relationship-photo-20261130.jpg": "0b8dd7221c81df043436869d57eb2c37aec8a286b1ef0e9a329ad3137d2b2f1a",
+    "public/images/generated/blog/child-starting-school-high-cognition-photo-20261130.jpg": "28dd50af01d4acc7f0683162d9c73f682d3c24145e36f566eb73631f1faf7f51",
+    "public/images/generated/blog/school-entry-readiness-emotional-regulation-skills-photo-20261130.jpg": "54f6b90afdc2ff66f8b691af6120067d2ec16536a4497050223d7c399036bbc6",
+    "public/images/generated/blog/gifted-children-social-difficulties-photo-20261130.jpg": "82e0193692a4de9b27919ca47302d68b4dfdde7e07b004f5c4f7f6f98fc6f1ed",
+    "public/images/generated/blog/older-singles-friendship-changes-loneliness-photo-20261130.jpg": "0b114d6b4872fa5293e2419940c35847fe5e2b9573e9693a1ba74e941bc917ad",
+    "public/images/generated/blog/first-year-boundaries-origin-families-photo-20261130.jpg": "77665ec85902d58b84f88ba0e50e43dac0bafbe2e46e2a9ccaad0d753f8289ec",
+    "public/images/generated/blog/navigating-new-relationships-dating-balance-photo-20261130.jpg": "31128765f1145033bf5944482b3f9144605e6aa2c8e94bdcfeb21a58d8b58155",
+    "public/images/generated/blog/unattached-adults-missed-chances-regrets-photo-20261130.jpg": "e84b4fbeed7fd3a21772f85ae7042d380078acde5020be38ae9c555c918d4451",
+    "public/images/generated/blog/premarital-counseling-divorced-parents-photo-20261130.jpg": "f15494c8bc3ea61ade199dd60c0539f904868d14028cf932ce759fb2e32c035d",
+    "public/images/generated/blog/guidance-75a5ccf5-186-pexels-8763031-20261130.jpg": "ccced76d0cc41040b22c919468d311bc88605b72c96e9a6c02bb51fbf8fc43e2"
+  },
+  "existing_media_bindings_unchanged": true,
+  "source_changes_held": [
+    "guidance-75a5ccf5-186",
+    "separation-anxiety-morning-dropoff"
+  ],
+  "release_sequence": [
+    "1253",
+    "1282",
+    "1543",
+    "1150"
+  ],
+  "notes": "Combined review tree only. Individual PRs remain separate; no source approval, attach receipt, or deployment implied. No original photo prepared again. No media generation. October source refreshes deliberately excluded pending exact history reconciliation."
+}
