@@ -1,6 +1,7 @@
 """Rehearsal-only acceptance: no network or production credentials."""
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 from pathlib import Path
 from scripts.kesher_runtime import article_only_release_review as r
 from scripts.kesher_runtime.identity import digest
@@ -8,7 +9,7 @@ from scripts.kesher_runtime.identity import digest
 BASE='a'*40; CODE=BASE; HEAD='c'*40; TREE='d'*40; SOURCE='e'*64; HERO='f'*64; POLICY='1'*64; BUILD='2'*64
 
 def proposal():
-    return {'schema':'kesher-article-only-review-v1','repo':r.REPO,'policy_sha256':POLICY,'base_sha':BASE,'reviewed_code_sha':CODE,'pr':1545,'head_sha':HEAD,'tree_sha':TREE,'pr_body_sha256':'3'*64,'source':{'type':'source','slot':'2026-11-30','slug':'family-gathering-conflict-children','content_sha256':SOURCE},'hero_sha256':HERO,'build_sha256':BUILD,'cloudflare_project_id':'fixture-project','cloudflare_account_id':'fixture-account'}
+    return {'schema':'kesher-article-only-review-v2','repo':r.REPO,'policy_sha256':POLICY,'base_sha':BASE,'reviewed_code_sha':CODE,'pr':1545,'head_sha':HEAD,'tree_sha':TREE,'pr_body_sha256':'3'*64,'source':{'type':'source','slot':'2026-11-30','slug':'family-gathering-conflict-children','content_sha256':SOURCE},'hero_sha256':HERO,'build_sha256':BUILD,'firefly_evidence_sha256':'4'*64,'cloudflare_project_id':'fixture-project','cloudflare_account_id':'fixture-account'}
 
 def approval(p):
     run={'id':123,'run_attempt':1,'event':'workflow_dispatch','head_branch':'main','head_sha':CODE,'path':r.WORKFLOW,'display_title':'kesher-article-only:'+digest(p),'status':'in_progress'}
@@ -61,19 +62,52 @@ class ProtectedNativeMergeTests(unittest.TestCase):
         p=proposal(); p['cloudflare_project_id']=r.PROJECT_ID; p['cloudflare_account_id']='7'*32
         p['pr_body_sha256']=digest('exact approved body')
         pr={'number':1545,'state':'open','draft':False,'merged':False,'mergeable':True,'mergeable_state':'clean','body':'exact approved body','base':{'ref':'main','sha':BASE,'repo':{'full_name':r.REPO}},'head':{'ref':'content/kesher-family-gathering-conflict-children','sha':HEAD,'repo':{'full_name':r.REPO}}}
+        evidence={'pr':p['pr'],'base_sha':BASE,'head_sha':HEAD,'tree_sha':TREE,'source':p['source'],'slug':p['source']['slug'],'source_sha256':SOURCE,'proposed_hero_sha256':HERO,'verification_method':'fresh_normalized_head','review_only':True,'production_image_receipt':False,'publication_authorized':False,'screening':{'eligible_for_independent_review':True},**{k:'4'*64 for k in ('fresh_report_sha256','original_sha256','normalized_post_sha256','trust_anchors_sha256','verifier_sha256','previous_review_sha256')}}
+        p['firefly_evidence_sha256']=digest(evidence);self.evidence=evidence
         check={'name':r.CHECK,'app':{'id':42},'head_sha':HEAD,'status':'completed','conclusion':'success','external_id':digest(p)}
         checks={'total_count':1,'check_runs':[check]}
         return p,pr,checks
 
     def test_request_binds_exact_native_pr_head_and_trusted_check(self):
         p,pr,checks=self.fixture()
-        self.assertEqual(r.prepare_native_merge(p,pr=pr,checks=checks,main_sha=BASE,check_app_id=42),{'method':'PUT','path':'/repos/'+r.REPO+'/pulls/1545/merge','body':{'sha':HEAD,'merge_method':'merge'}})
+        self.assertEqual(r.prepare_native_merge(p,pr=pr,checks=checks,main_sha=BASE,check_app_id=42,firefly_evidence=self.evidence),{'method':'PUT','path':'/repos/'+r.REPO+'/pulls/1545/merge','body':{'sha':HEAD,'merge_method':'merge'}})
         for changed in ({'draft':True},{'body':'changed'},{'mergeable_state':'blocked'},{'head':{**pr['head'],'sha':'9'*40}},{'base':{**pr['base'],'sha':'9'*40}}):
-            with self.assertRaises(ValueError):r.prepare_native_merge(p,pr={**pr,**changed},checks=checks,main_sha=BASE,check_app_id=42)
-        with self.assertRaises(ValueError):r.prepare_native_merge(p,pr=pr,checks=checks,main_sha='9'*40,check_app_id=42)
+            with self.assertRaises(ValueError):r.prepare_native_merge(p,pr={**pr,**changed},checks=checks,main_sha=BASE,check_app_id=42,firefly_evidence=self.evidence)
+        with self.assertRaises(ValueError):r.prepare_native_merge(p,pr=pr,checks=checks,main_sha='9'*40,check_app_id=42,firefly_evidence=self.evidence)
         for changed in ({'app':{'id':7}},{'external_id':'wrong'},{'conclusion':'neutral'},{'head_sha':BASE}):
-            with self.assertRaises(ValueError):r.prepare_native_merge(p,pr=pr,checks={'total_count':1,'check_runs':[{**checks['check_runs'][0],**changed}]},main_sha=BASE,check_app_id=42)
-        with self.assertRaises(ValueError):r.prepare_native_merge(p,pr=pr,checks={'total_count':2,'check_runs':checks['check_runs']},main_sha=BASE,check_app_id=42)
+            with self.assertRaises(ValueError):r.prepare_native_merge(p,pr=pr,checks={'total_count':1,'check_runs':[{**checks['check_runs'][0],**changed}]},main_sha=BASE,check_app_id=42,firefly_evidence=self.evidence)
+        with self.assertRaises(ValueError):r.prepare_native_merge(p,pr=pr,checks={'total_count':2,'check_runs':checks['check_runs']},main_sha=BASE,check_app_id=42,firefly_evidence=self.evidence)
+
+    def test_native_admission_observes_actual_ports_and_refuses_stale_protection(self):
+        p,pr,checks=self.fixture();checks['check_runs'][0]['id']=100
+        run,reviews,env=approval(p)
+        branch={'name':'main','protected':True,'commit':{'sha':BASE}}
+        protection={'enforce_admins':{'enabled':True},'required_status_checks':{'strict':True,'checks':[{'context':r.CHECK,'app_id':42}]},'required_pull_request_reviews':{'required_approving_review_count':1,'dismiss_stale_reviews':True,'bypass_pull_request_allowances':{'users':[],'teams':[],'apps':[]}},'allow_force_pushes':{'enabled':False},'allow_deletions':{'enabled':False}}
+        from scripts.kesher_runtime.deployment_artifact import COMPATIBILITY
+        pages=Mock(account_id=p['cloudflare_account_id']);pages.project.return_value={'id':r.PROJECT_ID,'name':r.PROJECT,'production_branch':'main','compatibility':COMPATIBILITY}
+        prefix='/repos/'+r.REPO
+        responses={prefix+'/branches/main':branch,prefix+'/branches/main/protection':protection,prefix+'/pulls/'+str(p['pr']):pr,prefix+'/actions/runs/123':run,prefix+'/actions/runs/123/approvals':reviews,prefix+'/environments/'+r.ENVIRONMENT:env,prefix+'/commits/'+HEAD+'/check-runs?filter=all&per_page=100&page=1':checks,prefix+'/git/ref/heads/main':{'object':{'sha':BASE}}}
+        gh=Mock()
+        def read(method,path):
+            self.assertEqual(method,'GET');return responses[path]
+        gh.request.side_effect=read
+        def inspect():return r.observe_native_admission(p,github=gh,pages=pages,root=Path('.'),verifier=Path('v'),anchors=Path('a'),check_app_id=42,expected_run_id=123)
+        with patch('scripts.kesher_backlog_hero_review.verify_normalized_candidate',return_value=self.evidence) as verify:
+            result=inspect();self.assertFalse(result['publication_authorized']);self.assertFalse(result['contract_complete']);self.assertEqual(result['request']['body']['sha'],HEAD)
+            verify.assert_called_once()
+            responses[prefix+'/git/ref/heads/main']={'object':{'sha':'9'*40}}
+            with self.assertRaises(ValueError):inspect()
+            responses[prefix+'/git/ref/heads/main']={'object':{'sha':BASE}}
+            responses[prefix+'/branches/main/protection']={**protection,'required_status_checks':{'strict':False,'checks':[]}}
+            with self.assertRaisesRegex(ValueError,'ARTICLE_TRUSTED_STRICT_CHECK_MISSING'):inspect()
+
+    def test_fresh_normalized_firefly_binding_is_not_reusable_for_changed_head(self):
+        p,pr,checks=self.fixture()
+        r.verify_firefly_binding(p,self.evidence)
+        for change in ({'head_sha':'9'*40},{'proposed_hero_sha256':'8'*64},{'publication_authorized':True},{'verification_method':'reused_exact_prior_review'}):
+            bad={**self.evidence,**change}
+            with self.assertRaises(ValueError):r.verify_firefly_binding(p,bad)
+            with self.assertRaises(ValueError):r.verify_firefly_binding({**p,'firefly_evidence_sha256':digest(bad)},bad)
 
     def test_observer_never_accepts_merged_flag_without_exact_parents_tree_and_main(self):
         p,pr,checks=self.fixture(); merged='8'*40

@@ -14,8 +14,10 @@ from pathlib import Path
 import subprocess
 import tempfile
 from PIL import Image, __version__ as pillow_version
-from scripts.kesher_article_contract import article_sha256
-from scripts.kesher_article_only_sandbox import BASE, BRIEFS, CATALOG, git, load_json, trusted_data, validate_scope
+from scripts.kesher_article_contract import ARTICLE_PUBLICATION_PATHS, article_sha256
+from scripts.kesher_article_only_sandbox import (BASE, BRIEFS, CATALOG, PREPARED_REVISION, PREPARED_FOLDER,
+    append_reviewed_post, git, load_json, reviewed_candidate, trusted_data, validate_scope)
+from scripts.kesher_runtime.identity import digest, require_sha
 from scripts.kesher_daily_pipeline import source_metadata
 from scripts.kesher_firefly_provenance_review import screen
 
@@ -125,6 +127,57 @@ def run(root,verifier,anchors, *, prior_review=None):
         print('HERO_REVIEW',b['pr'],result.get('eligible_for_independent_review'),method,flush=True)
     require(len({r['proposed_hero_sha256'] for r in rows})==11,'REVIEW_DUPLICATE_HERO')
     return {'review_only':True,'publication_authorized':False,'trust_policy':'CAI interim list; not production approved','base_sha':BASE,'rows':rows}
+
+def verify_normalized_candidate(root, *, pr, base_sha, head_sha, verifier, anchors):
+    """Rebind the immutable reviewed article and Firefly original to a fresh head.
+
+    Read Git objects as data, not candidate code. This is an independent byte
+    check, not a production receipt or permission to merge. The trusted build
+    must separately regenerate and compare derived site files, and the native
+    protection/approval gate must independently observe the same base and head.
+    """
+    require(type(pr) is int, 'REVIEW_SCOPE_INVALID')
+    require_sha(base_sha,40); require_sha(head_sha,40)
+    require(base_sha != head_sha,'REVIEW_NORMALIZED_HEAD_INVALID')
+    prepared=load_json(trusted_data(root,PREPARED_REVISION,PREPARED_FOLDER+'prepared-backlog-candidates.json'))
+    proof=load_json(trusted_data(root,PREPARED_REVISION,PREPARED_FOLDER+'prepared-backlog-hero-review.json'))
+    rows=[r for r in prepared['rows'] if r['pr']==pr]; proofs=[r for r in proof['rows'] if r['pr']==pr]
+    require(len(rows)==len(proofs)==1,'REVIEW_SCOPE_INVALID')
+    row,evidence=rows[0],proofs[0]
+    post,path,hero=reviewed_candidate(root,row,evidence)
+    old_head=row['prepared_head']
+    parents=git(root,'rev-list','--parents','-n','1',head_sha).decode().split()
+    require(parents==[head_sha,base_sha,old_head],'REVIEW_NORMALIZED_PARENT_CHANGED')
+    paths=set(git(root,'diff','--name-only','--no-renames','-z',base_sha,head_sha).decode().rstrip('\0').split('\0'))
+    require({CATALOG,path}<=paths<=ARTICLE_PUBLICATION_PATHS|{path},'REVIEW_NORMALIZED_SCOPE_CHANGED')
+    for changed in paths:
+        trusted_data(root,head_sha,changed)  # rejects deletion/symlink/executable
+    require(not git(root,'ls-tree',base_sha,'--',path),'REVIEW_EXISTING_HERO_OVERWRITE')
+    base_posts=load_json(trusted_data(root,base_sha,CATALOG));new_posts=load_json(trusted_data(root,head_sha,CATALOG))
+    expected=append_reviewed_post(base_posts,post,{p['id'] for p in base_posts})
+    require(new_posts==expected,'REVIEW_NORMALIZED_CATALOG_CHANGED')
+    require(trusted_data(root,head_sha,path)==hero,'REVIEW_NORMALIZED_HERO_CHANGED')
+    crop=None
+    if pr in ORIGINALS:
+        ref,folder,expected_original,expected_hero=ORIGINALS[pr]
+        original=trusted_data(root,ref,folder+'/original.jpg')
+        require(sha(original)==expected_original and sha(hero)==expected_hero,'REVIEW_RETAINED_BYTES_CHANGED')
+        crop=exact_crop(original,hero)
+    else:
+        original=hero
+    require(sha(original)==row['original_sha256']==evidence['original_sha256'],'REVIEW_ORIGINAL_CHANGED')
+    result,report_sha=verify_bytes(original,verifier=verifier,anchors=anchors)
+    require(result.get('eligible_for_independent_review') is True,'REVIEW_SIGNATURE_NOT_VERIFIED')
+    require_sha(report_sha)
+    b={'pr':pr,'head':head_sha,'slug':row['slug'],'slot':row['slot'],'content_sha256':row['source_sha256']}
+    bound=bind(b,post,original,hero,result=result,report_sha=report_sha,derivation=crop)
+    tree=git(root,'rev-parse',head_sha+'^{tree}').decode().strip();require_sha(tree,40)
+    bound.update(base_sha=base_sha,tree_sha=tree,previous_head_sha=old_head,
+        previous_review_sha256=digest(evidence),normalized_post_sha256=digest(post),
+        source={'type':'source','slot':row['slot'],'slug':row['slug'],'content_sha256':row['source_sha256']},
+        derived_artifacts_revalidation_required=True,verification_method='fresh_normalized_head')
+    return bound
+
 
 if __name__=='__main__':
     import argparse

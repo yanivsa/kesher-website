@@ -33,7 +33,7 @@ SCOPE = {
 }
 FIELDS = {'schema','repo','policy_sha256','base_sha','reviewed_code_sha','pr',
           'head_sha','tree_sha','pr_body_sha256','source','hero_sha256',
-          'build_sha256','cloudflare_project_id','cloudflare_account_id'}
+          'build_sha256','cloudflare_project_id','cloudflare_account_id','firefly_evidence_sha256'}
 
 
 def require(ok, code):
@@ -42,10 +42,10 @@ def require(ok, code):
 
 
 def proposal_id(p):
-    require(isinstance(p,dict) and set(p)==FIELDS and p['schema']=='kesher-article-only-review-v1' and p['repo']==REPO,'ARTICLE_SCOPE_INVALID')
+    require(isinstance(p,dict) and set(p)==FIELDS and p['schema']=='kesher-article-only-review-v2' and p['repo']==REPO,'ARTICLE_SCOPE_INVALID')
     for k in ('base_sha','reviewed_code_sha','head_sha','tree_sha'):
         require_sha(p[k],40)
-    for k in ('policy_sha256','pr_body_sha256','hero_sha256','build_sha256'):
+    for k in ('policy_sha256','pr_body_sha256','hero_sha256','build_sha256','firefly_evidence_sha256'):
         require_sha(p[k])
     require(p['base_sha']==p['reviewed_code_sha'],'ARTICLE_TRUSTED_BASE_CHANGED')
     source=identity_from_dict(p['source'])
@@ -94,7 +94,23 @@ def _bound_pr(p, pr):
     require((head.get('repo') or {}).get('full_name')==REPO and (base.get('repo') or {}).get('full_name')==REPO and base.get('ref')=='main' and head.get('sha')==p['head_sha'] and isinstance(head.get('ref'),str) and head['ref'].startswith('content/kesher-') and digest(pr.get('body') or '')==p['pr_body_sha256'],'ARTICLE_PR_IDENTITY_MISMATCH')
 
 
-def prepare_native_merge(p, *, pr, checks, main_sha, check_app_id):
+def verify_firefly_binding(p, evidence):
+    """A proposed native review cannot be replayed with a different image proof.
+
+    This checks the binding only; it never promotes review-only evidence to
+    an approved trust policy or receipt. The gateway must compute it afresh
+    from the immutable originals before any production effect.
+    """
+    proposal_id(p)
+    require(isinstance(evidence,dict) and digest(evidence)==p['firefly_evidence_sha256'], 'ARTICLE_FIREFLY_EVIDENCE_CHANGED')
+    for key in ('pr','base_sha','head_sha','tree_sha','source'):
+        require(evidence.get(key)==p[key], 'ARTICLE_FIREFLY_EVIDENCE_CHANGED')
+    require(evidence.get('proposed_hero_sha256')==p['hero_sha256'] and evidence.get('source_sha256')==p['source']['content_sha256'] and evidence.get('slug')==p['source']['slug'] and evidence.get('verification_method')=='fresh_normalized_head' and evidence.get('review_only') is True and evidence.get('production_image_receipt') is False and evidence.get('publication_authorized') is False and (evidence.get('screening') or {}).get('eligible_for_independent_review') is True,'ARTICLE_FIREFLY_EVIDENCE_CHANGED')
+    for key in ('fresh_report_sha256','original_sha256','normalized_post_sha256','trust_anchors_sha256','verifier_sha256','previous_review_sha256'):
+        require_sha(evidence.get(key))
+
+
+def prepare_native_merge(p, *, pr, checks, main_sha, check_app_id, firefly_evidence):
     """Construct a review-only native API request. Does NOT send it.
 
     Caller must separately establish policy, fresh environment approval,
@@ -103,12 +119,53 @@ def prepare_native_merge(p, *, pr, checks, main_sha, check_app_id):
     the trusted check producer must enforce base freshness. A response alone
     is not evidence that the actual resulting tree is the approved tree.
     """
+    verify_firefly_binding(p,firefly_evidence)
     _bound_pr(p,pr)
     require(main_sha==p['base_sha'] and pr['base'].get('sha')==main_sha and pr.get('state')=='open' and pr.get('draft') is False and pr.get('merged') is False and pr.get('mergeable') is True and pr.get('mergeable_state')=='clean','ARTICLE_PR_NOT_READY')
     require(type(check_app_id) is int and check_app_id>0 and isinstance(checks,dict) and type(checks.get('total_count')) is int and isinstance(checks.get('check_runs'),list) and checks['total_count']==len(checks['check_runs']) and all(isinstance(c,dict) for c in checks['check_runs']),'ARTICLE_CHECK_INVENTORY_INCOMPLETE')
     match=[c for c in checks['check_runs'] if c.get('name')==CHECK]
     require(len(match)==1 and (match[0].get('app') or {}).get('id')==check_app_id and match[0].get('head_sha')==p['head_sha'] and match[0].get('external_id')==proposal_id(p) and match[0].get('status')=='completed' and match[0].get('conclusion')=='success','ARTICLE_TRUSTED_CHECK_NOT_PROVEN')
     return {'method':'PUT','path':f'/repos/{REPO}/pulls/{p["pr"]}/merge','body':{'sha':p['head_sha'],'merge_method':'merge'}}
+
+
+def observe_native_admission(p, *, github, pages, root, verifier, anchors, check_app_id, expected_run_id):
+    """Obtain real GitHub/Pages observations, never accept caller-made receipts.
+
+    No mutation. This is the native admission portion of the proposed gateway,
+    NOT an activated authority: durable claims, trusted build, policy approval
+    and installed independent fencing remain mandatory before any effect.
+    """
+    from scripts.kesher_backlog_hero_review import verify_normalized_candidate
+    from .deployment_artifact import COMPATIBILITY
+    proposal_id(p)
+    api='/repos/'+REPO
+    branch=github.request('GET',api+'/branches/main')
+    protection=github.request('GET',api+'/branches/main/protection')
+    verify_protection(branch,protection,expected_base=p['base_sha'],check_app_id=check_app_id)
+    pr=github.request('GET',api+'/pulls/'+str(p['pr']))
+    _bound_pr(p,pr)
+    proof=verify_normalized_candidate(root,pr=p['pr'],base_sha=p['base_sha'],head_sha=p['head_sha'],verifier=verifier,anchors=anchors)
+    verify_firefly_binding(p,proof)
+    project=pages.project()
+    require(pages.account_id==p['cloudflare_account_id'] and p['cloudflare_project_id']==PROJECT_ID and project.get('id')==PROJECT_ID and project.get('name')==PROJECT and project.get('production_branch')=='main' and project.get('compatibility')==COMPATIBILITY,'ARTICLE_PAGES_SCOPE_MISMATCH')
+    require(type(expected_run_id) is int and expected_run_id>0,'ARTICLE_NATIVE_RUN_MISMATCH')
+    run_path=api+'/actions/runs/'+str(expected_run_id)
+    approval=verify_approval(p,run=github.request('GET',run_path),reviews=github.request('GET',run_path+'/approvals'),environment=github.request('GET',api+'/environments/'+ENVIRONMENT),expected_run_id=expected_run_id)
+    # Read every check page; a partial inventory cannot prove uniqueness.
+    checks=[];total=None
+    for page in range(1,101):
+        row=github.request('GET',api+'/commits/'+p['head_sha']+f'/check-runs?filter=all&per_page=100&page={page}')
+        count=row.get('total_count');items=row.get('check_runs')
+        require(type(count) is int and count>=0 and isinstance(items,list) and len(items)<=100 and (total is None or total==count),'ARTICLE_CHECK_INVENTORY_INCOMPLETE')
+        total=count;checks.extend(items)
+        if len(checks)>=total:break
+        require(bool(items),'ARTICLE_CHECK_INVENTORY_INCOMPLETE')
+    require(len(checks)==total and all(isinstance(c,dict) and type(c.get('id')) is int for c in checks) and len({c['id'] for c in checks})==len(checks),'ARTICLE_CHECK_INVENTORY_INCOMPLETE')
+    # Fresh ref, protection and PR reads after the verifier and remote calls.
+    main=github.request('GET',api+'/git/ref/heads/main')['object']['sha']
+    verify_protection(github.request('GET',api+'/branches/main'),github.request('GET',api+'/branches/main/protection'),expected_base=main,check_app_id=check_app_id)
+    request=prepare_native_merge(p,pr=github.request('GET',api+'/pulls/'+str(p['pr'])),checks={'total_count':total,'check_runs':checks},main_sha=main,check_app_id=check_app_id,firefly_evidence=proof)
+    return {'proposal_sha256':proposal_id(p),'approval':approval,'request':request,'firefly_evidence_sha256':digest(proof),'review_only':True,'publication_authorized':False,'contract_complete':False}
 
 
 def observe_native_merge(p, *, pr, commit, main_sha):

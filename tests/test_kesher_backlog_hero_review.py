@@ -34,6 +34,27 @@ class HeroReviewTests(unittest.TestCase):
         with patch.object(r,'pillow_version','12.3.0'):
             with self.assertRaisesRegex(ValueError,'REVIEW_DERIVATIVE_BYTES_MISMATCH'):r.exact_crop(raw,raw+b'x')
 
+    def test_normalized_rebind_refuses_parent_or_changed_catalog_before_verifier(self):
+        _,post,raw=self.fixture();base='a'*40;head='b'*40;old='c'*40;path='public'+post['image']
+        row={'pr':1532,'prepared_head':old};proof={'pr':1532}
+        def read(root,revision,file):
+            if file.endswith('prepared-backlog-candidates.json'):return json.dumps({'rows':[row]}).encode()
+            if file.endswith('prepared-backlog-hero-review.json'):return json.dumps({'rows':[proof]}).encode()
+            if file==r.CATALOG:return json.dumps([] if revision==base else [{**post,'date':'2026-11-29','content':'tampered'}]).encode()
+            return raw
+        post['date']='2026-11-29'
+        def git(root,*args):
+            if args[0]=='rev-list':return f'{head} {base} {old}'.encode()
+            if args[0]=='diff':return (r.CATALOG+'\0'+path+'\0').encode()
+            if args[0]=='ls-tree':return b''
+            raise AssertionError(args)
+        with patch.object(r,'trusted_data',side_effect=read),patch.object(r,'reviewed_candidate',return_value=(post,path,raw)),patch.object(r,'verify_bytes') as verify:
+            with patch.object(r,'git',return_value=f'{head} {old} {base}'.encode()):
+                with self.assertRaisesRegex(ValueError,'REVIEW_NORMALIZED_PARENT_CHANGED'):r.verify_normalized_candidate(Path('.'),pr=1532,base_sha=base,head_sha=head,verifier=Path('v'),anchors=Path('a'))
+            with patch.object(r,'git',side_effect=git):
+                with self.assertRaisesRegex(ValueError,'REVIEW_NORMALIZED_CATALOG_CHANGED'):r.verify_normalized_candidate(Path('.'),pr=1532,base_sha=base,head_sha=head,verifier=Path('v'),anchors=Path('a'))
+            verify.assert_not_called()
+
     def test_verifier_and_anchor_hashes_checked_before_execution(self):
         with tempfile.TemporaryDirectory() as d:
             v=Path(d)/'v';a=Path(d)/'a';v.write_bytes(b'verifier');a.write_bytes(b'anchors')
