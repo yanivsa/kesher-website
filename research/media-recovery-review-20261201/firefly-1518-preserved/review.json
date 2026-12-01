@@ -1,0 +1,28 @@
+{
+  "pr": 1518,
+  "request_id": "a98affee-8b8f-46c7-b702-52f5c7d23e93",
+  "original_sha256": "0b90488c7721607b3cda90e824662076eb242b5c5681e16cf08bf6205234eb2e",
+  "hero_sha256": "fd93aeea7499bc04391ab5af5c81e6d5b7fe8c11c603e68d8a9099bd103e303e",
+  "original_dimensions": [
+    2688,
+    1536
+  ],
+  "crop": [
+    0,
+    12,
+    2688,
+    1524
+  ],
+  "screening": {
+    "review_only": true,
+    "publication_authorized": false,
+    "provider_receipt": false,
+    "eligible_for_independent_review": true,
+    "active_manifest": "urn:c2pa:98654771-5f02-4d10-b7e0-889a90410c12",
+    "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+  },
+  "report_sha256": "bdc7656baf4ad257cd70ce2ad90ddafbb9b3240fbfaf54de4a26d2da214f01e3",
+  "review_only": true,
+  "publication_authorized": false,
+  "visual_approved": false
+}
