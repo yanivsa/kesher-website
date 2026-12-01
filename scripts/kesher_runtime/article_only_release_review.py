@@ -1,0 +1,129 @@
+"""Review-only contract for an article-scoped cooperative release route.
+
+NOT a live authority or native exclusion proof. The existing Schema-6 gate is
+unchanged. No provider POST/PUT, production command, workflow, or credential is
+created by this module. Native observations must be obtained independently.
+The SQLite journal is exclusively a sandbox acceptance fixture, not a distributed
+fence. Production requires a separately approved policy and durable CAS port.
+"""
+from __future__ import annotations
+
+import sqlite3
+from pathlib import Path
+from .identity import SourceIdentity, canonical_json, digest, identity_from_dict, require_sha
+
+REPO = 'yanivsa/kesher-website'
+ENVIRONMENT = 'kesher-article-release'
+WORKFLOW = '.github/workflows/kesher-article-release.yml'
+CHECK = 'article-only-trusted'
+SCOPE = {
+    1474: 'child-photo-consent-sharenting-family-privacy',
+    1501: 'parents-phone-distraction-child-connection',
+    1503: 'parenting-perfectionism-social-media-pressure',
+    1506: 'adhd-homework-after-divorce',
+    1509: 'returning-to-routine-after-infidelity',
+    1515: 'children-curiosity-learning-through-discovery',
+    1518: 'gta-6-parental-boundaries',
+    1524: 'parenting-clothing-boundaries-by-age',
+    1532: 'marital-satisfaction-choosing-your-partner',
+    1537: 'black-friday-kids-shopping-boundaries',
+    1545: 'family-gathering-conflict-children',
+}
+FIELDS = {'schema','repo','policy_sha256','base_sha','reviewed_code_sha','pr',
+          'head_sha','tree_sha','pr_body_sha256','source','hero_sha256',
+          'build_sha256','cloudflare_project_id','cloudflare_account_id'}
+
+
+def require(ok, code):
+    if not ok:
+        raise ValueError(code)
+
+
+def proposal_id(p):
+    require(isinstance(p,dict) and set(p)==FIELDS and p['schema']=='kesher-article-only-review-v1' and p['repo']==REPO,'ARTICLE_SCOPE_INVALID')
+    for k in ('base_sha','reviewed_code_sha','head_sha','tree_sha'):
+        require_sha(p[k],40)
+    for k in ('policy_sha256','pr_body_sha256','hero_sha256','build_sha256'):
+        require_sha(p[k])
+    require(p['base_sha']==p['reviewed_code_sha'],'ARTICLE_TRUSTED_BASE_CHANGED')
+    source=identity_from_dict(p['source'])
+    require(isinstance(source,SourceIdentity) and type(p['pr']) is int and SCOPE.get(p['pr'])==source.slug,'ARTICLE_SOURCE_OUTSIDE_SCOPE')
+    for k in ('cloudflare_project_id','cloudflare_account_id'):
+        require(isinstance(p[k],str) and p[k].strip()==p[k] and 0<len(p[k])<=128,'ARTICLE_RESOURCE_ID_INVALID')
+    return digest(p)
+
+
+def verify_approval(p, *, run, reviews, environment, expected_run_id):
+    """Validate shape and binding of native protected review facts, not activate."""
+    pid=proposal_id(p)
+    require(type(expected_run_id) is int and expected_run_id>0 and isinstance(run,dict) and type(run.get('id')) is int and run['id']==expected_run_id and type(run.get('run_attempt')) is int and run['run_attempt']==1 and run.get('event')=='workflow_dispatch' and run.get('head_branch')=='main' and run.get('head_sha')==p['reviewed_code_sha'] and run.get('path')==WORKFLOW and run.get('display_title')=='kesher-article-only:'+pid and run.get('status')=='in_progress','ARTICLE_NATIVE_RUN_MISMATCH')
+    require(isinstance(environment,dict) and environment.get('name')==ENVIRONMENT and environment.get('deployment_branch_policy')=={'protected_branches':True,'custom_branch_policies':False},'ARTICLE_ENVIRONMENT_NOT_PROTECTED')
+    rules=environment.get('protection_rules')
+    require(isinstance(rules,list) and len(rules)==2 and all(isinstance(x,dict) for x in rules) and {x.get('type') for x in rules}=={'required_reviewers','branch_policy'},'ARTICLE_ENVIRONMENT_RULES_INVALID')
+    rule=next(x for x in rules if x['type']=='required_reviewers')
+    require(rule.get('prevent_self_review') is True and isinstance(rule.get('reviewers'),list) and len(rule['reviewers'])==1 and rule['reviewers'][0].get('type')=='User' and (rule['reviewers'][0].get('reviewer') or {}).get('login')=='yanivsa','ARTICLE_OWNER_REVIEWER_MISSING')
+    require(isinstance(reviews,list) and all(isinstance(x,dict) and isinstance(x.get('environments'),list) and all(isinstance(y,dict) for y in x['environments']) for x in reviews),'ARTICLE_REVIEW_RESPONSE_INVALID')
+    matching=[x for x in reviews if any(y.get('name')==ENVIRONMENT for y in x['environments'])]
+    require(len(matching)==1 and matching[0].get('state','').lower()=='approved' and (matching[0].get('user') or {}).get('login')=='yanivsa','ARTICLE_NATIVE_OWNER_APPROVAL_MISSING')
+    return {'proposal_sha256':pid,'run_id':expected_run_id,'run_attempt':1,'environment':ENVIRONMENT,'review_only':True}
+
+
+def verify_protection(branch,protection,*,expected_base,check_app_id):
+    """Required native safeguards, before the later reviewed merge adapter."""
+    require_sha(expected_base,40)
+    require(isinstance(branch,dict) and branch.get('name')=='main' and branch.get('protected') is True and (branch.get('commit') or {}).get('sha')==expected_base,'ARTICLE_PROTECTED_BASE_CHANGED')
+    require(isinstance(protection,dict) and (protection.get('enforce_admins') or {}).get('enabled') is True,'ARTICLE_ADMIN_BYPASS_NOT_EXCLUDED')
+    checks=protection.get('required_status_checks') or {}
+    require(type(check_app_id) is int and check_app_id>0 and checks.get('strict') is True and isinstance(checks.get('checks'),list) and checks['checks'].count({'context':CHECK,'app_id':check_app_id})==1 and sum(isinstance(x,dict) and x.get('context')==CHECK for x in checks['checks'])==1,'ARTICLE_TRUSTED_STRICT_CHECK_MISSING')
+    reviews=protection.get('required_pull_request_reviews') or {}
+    count=reviews.get('required_approving_review_count')
+    require(type(count) is int and count>=1 and reviews.get('dismiss_stale_reviews') is True and reviews.get('bypass_pull_request_allowances')=={'users':[],'teams':[],'apps':[]},'ARTICLE_NATIVE_PR_REVIEW_MISSING')
+    require(all((protection.get(k) or {}).get('enabled') is False for k in ('allow_force_pushes','allow_deletions')),'ARTICLE_REF_PROTECTION_MISSING')
+
+
+class ReviewJournal:
+    """Local fixture: persist one-shot intent; only observe an uncertain effect."""
+    def __init__(self,path:Path):
+        self.db=sqlite3.connect(str(path),isolation_level=None,timeout=5)
+        self.db.execute('PRAGMA synchronous=FULL')
+        self.db.execute('CREATE TABLE IF NOT EXISTS effects(proposal TEXT, operation TEXT, request TEXT NOT NULL, receipt TEXT, PRIMARY KEY(proposal,operation))')
+
+    def close(self): self.db.close()
+
+    def _validate(self,pid,operation,request):
+        require_sha(pid)
+        require(operation in ('merge','deploy') and isinstance(request,dict) and bool(request),'ARTICLE_EFFECT_INVALID')
+        return canonical_json(request)
+
+    def begin(self,pid,operation,request):
+        encoded=self._validate(pid,operation,request)
+        self.db.execute('BEGIN IMMEDIATE')
+        try:
+            row=self.db.execute('SELECT request FROM effects WHERE proposal=? AND operation=?',(pid,operation)).fetchone()
+            if row:
+                require(row[0]==encoded,'ARTICLE_EFFECT_REQUEST_CHANGED')
+                decision='OBSERVE_ONLY'
+            else:
+                if operation=='deploy':
+                    prior=self.db.execute("SELECT receipt FROM effects WHERE proposal=? AND operation='merge'",(pid,)).fetchone()
+                    require(prior and prior[0],'ARTICLE_MERGE_NOT_OBSERVED')
+                self.db.execute('INSERT INTO effects(proposal,operation,request) VALUES(?,?,?)',(pid,operation,encoded))
+                decision='SEND_ONCE'
+            self.db.execute('COMMIT');return decision
+        except BaseException:
+            self.db.execute('ROLLBACK');raise
+
+    def observe(self,pid,operation,request,receipt):
+        encoded=self._validate(pid,operation,request)
+        self.db.execute('BEGIN IMMEDIATE')
+        try:
+            row=self.db.execute('SELECT request,receipt FROM effects WHERE proposal=? AND operation=?',(pid,operation)).fetchone()
+            require(row and row[0]==encoded,'ARTICLE_OBSERVATION_NO_EXACT_INTENT')
+            if receipt is not None:
+                require(isinstance(receipt,dict) and receipt.get('verified') is True and receipt.get('request_sha256')==digest(request),'ARTICLE_OBSERVATION_MISMATCH')
+                value=canonical_json(receipt)
+                require(row[1] is None or row[1]==value,'ARTICLE_OBSERVATION_CONFLICT')
+                self.db.execute('UPDATE effects SET receipt=? WHERE proposal=? AND operation=?',(value,pid,operation))
+            self.db.execute('COMMIT')
+        except BaseException:
+            self.db.execute('ROLLBACK');raise

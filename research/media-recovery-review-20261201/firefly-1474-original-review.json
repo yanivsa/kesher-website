@@ -1,0 +1,48 @@
+{
+  "review_only": true,
+  "publication_authorized": false,
+  "provider_receipt": false,
+  "target_pr": 1474,
+  "target_pr_head": "910f76f8ecf03bfecfa29b06060818dd9a1c45be",
+  "source_slug": "child-photo-consent-sharenting-family-privacy",
+  "source_sha256": "343a11f3ae8b35092e3c8399f9d4c7dd119ac9213958f49af76cc401790f4165",
+  "provider": "Adobe Firefly",
+  "provider_request_id": "0dcba3e6-ecf4-4dbb-97ae-8675bea46552",
+  "original_sha256": "21c31b07ccfe362d3e85d612760b0f1a38b1b9262839bd8b78638b9b6b7d19f9",
+  "original_path": "firefly-1474-preserved/original.jpg",
+  "bytes": 685149,
+  "dimensions": [
+    2016,
+    1152
+  ],
+  "exact_16_9": false,
+  "verifier_version": "c2patool 0.29.0",
+  "verifier_sha256": "d6979d6035d8e2ae76e70da5447cd744a6e5949e2e1a6df9e5c616071c3eec81",
+  "trust_policy": "CAI interim anchors, not approved production policy",
+  "trust_anchors_sha256": "db57e50b9bd4e4c786cbb91f38fd85e2af6a9d5412438a8cddcc42688df07ae5",
+  "validation_state": "Trusted",
+  "active_manifest": "urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1",
+  "signature_info": {
+    "alg": "Ps256",
+    "cert_serial_number": "66526903033657871118958679079750705322082740819",
+    "common_name": "Adobe Firefly C2PA",
+    "issuer": "Adobe Inc.",
+    "time": "2026-12-01T08:06:04+00:00"
+  },
+  "verifier_report_sha256": "631c74cca1a23cabd12620963d420e053b8916a17a08e4c25b91fb182372005b",
+  "screening": {
+    "review_only": true,
+    "publication_authorized": false,
+    "provider_receipt": false,
+    "eligible_for_independent_review": true,
+    "active_manifest": "urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1",
+    "hold": "INDEPENDENT_POLICY_AND_EXACT_RECEIPT_REQUIRED"
+  },
+  "release_hold": [
+    "INDEPENDENT_VISUAL_REVIEW_REQUIRED",
+    "FIREFLY_TRUST_POLICY_NOT_PRODUCTION_APPROVED",
+    "EXACT_16_9_DERIVATION_REQUIRED",
+    "EXACT_IMAGE_ATTACHMENT_RECEIPT_REQUIRED"
+  ],
+  "existing_1545_original_reference": "df28e088106537f2edd6add2079e6bfac3a6badb:research/media-recovery-review-20261130/firefly-1545-preserved/original.jpg"
+}
