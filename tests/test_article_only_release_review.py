@@ -397,4 +397,64 @@ class NativeGatewayIntegrationTests(unittest.TestCase):
         self.assertEqual(len(g.writes),4)
 
 
+class ArticleDeploySeparationTests(unittest.TestCase):
+    def test_article_deploy_admission_does_not_depend_on_media(self):
+        from scripts.kesher_runtime import article_release_gateway_review as g
+        from scripts.kesher_runtime.deployment_artifact import COMPATIBILITY
+        p=proposal()
+        p.update(cloudflare_account_id='a'*32,cloudflare_project_id=r.PROJECT_ID)
+        main='8'*40
+        merge={'proposal_sha256':digest(p),'merge_sha':main,'tree_sha':TREE,
+            'public_article_verified':False,'contract_complete':False,'review_only':True}
+        archive={'code_sha':main,'tree_sha':TREE,'source':p['source'],'artifact_id':52,
+                 'build_sha256':'6'*64,'publication_manifest_sha256':'5'*64}
+        dp=r.deployment_proposal(p,merge=merge,archive=archive,main_sha=main)
+        run,reviews,env=approval(p)
+        run.update(head_sha=main,display_title='kesher-article-deploy:'+digest(dp))
+        github=Mock()
+        def read(method,path):
+            self.assertEqual(method,'GET')
+            return reviews if path.endswith('/approvals') else env if '/environments/' in path else run
+        github.request.side_effect=read
+        pages=Mock(account_id='a'*32)
+        pages.project.return_value={'id':r.PROJECT_ID,'name':r.PROJECT,
+                                    'production_branch':'main','compatibility':COMPATIBILITY}
+        gateway=g.ArticleReleaseAdmission(github,pages,access_guard=lambda **kw:None,
+            policy_sha=POLICY,epoch='review-epoch',root=Path('.'),verifier=Path('v'),
+            anchors=Path('a'),check_app_id=42)
+        observed={'status':'MERGE_OBSERVED_REVIEW_ONLY','merge':merge,'state_sha':'9'*40,
+                  'publication_authorized':False,'contract_complete':False,'review_only':True}
+        with patch.object(gateway,'reconcile_merge',return_value=observed), \
+             patch.object(g,'verify_native_build_archive',return_value=archive) as verify:
+            result=gateway.prepare_deployment_review(p,artifact_id=52,run_id=123,download=Mock())
+            self.assertEqual(result['status'],'DEPLOY_ADMISSION_REVIEW_ONLY')
+            self.assertFalse(result['media_required'])
+            self.assertFalse(result['publication_authorized'])
+            self.assertFalse(result['contract_complete'])
+            self.assertEqual(result['request']['marker'],'kesher-article-only:'+digest(dp))
+            verify.assert_called_once()
+            pages.create.assert_not_called()
+            pages.upload_assets.assert_not_called()
+            with patch.object(gateway,'reconcile_merge',side_effect=[observed,{**observed,'state_sha':'0'*40}]):
+                with self.assertRaisesRegex(Exception,'ARTICLE_DEPLOY_ADMISSION_DRIFT'):
+                    gateway.prepare_deployment_review(p,artifact_id=52,run_id=123,download=Mock())
+            with patch.object(gateway,'reconcile_merge',return_value={'status':'OBSERVE_ONLY'}):
+                with self.assertRaisesRegex(ValueError,'ARTICLE_DEPLOY_REQUIRES_OBSERVED_MERGE'):
+                    gateway.prepare_deployment_review(p,artifact_id=52,run_id=123,download=Mock())
+        pages.create.assert_not_called()
+
+    def test_native_archive_rejects_wrong_repository_before_download(self):
+        from scripts.kesher_runtime.article_release_gateway_review import verify_native_build_archive
+        p=proposal(); github=Mock(); download=Mock()
+        github.request.side_effect=[{'full_name':r.REPO,'id':100},
+            {'id':52,'name':'kesher-article-build-'+digest(p),'expired':False,
+             'size_in_bytes':123,'digest':'sha256:'+'1'*64,
+             'workflow_run':{'id':777,'repository_id':101,'head_repository_id':101,
+                             'head_sha':'8'*40,'head_branch':'main'}}]
+        with self.assertRaisesRegex(ValueError,'ARTICLE_BUILD_ARTIFACT_IDENTITY_INVALID'):
+            verify_native_build_archive(p,github=github,merged_sha='8'*40,
+                                        artifact_id=52,download=download)
+        download.assert_not_called()
+
+
 if __name__=='__main__':unittest.main()
