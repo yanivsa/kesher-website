@@ -139,4 +139,61 @@ class ProtectedNativeMergeTests(unittest.TestCase):
         with self.assertRaises(ValueError):r.verify_deployment_approval(dp,run={**run,'head_sha':BASE},reviews=reviews,environment=env,expected_run_id=123)
         with self.assertRaises(ValueError):r.prepare_pages_request(p,merge=evidence,main_sha=merged,archive=archive,deployment_review=None)
 
+
+class NativeCasJournalReviewTests(unittest.TestCase):
+    def fixture(self):
+        from scripts.kesher_runtime import article_release_cas_review as c
+        p=proposal()
+        doc={'schema':c.SCHEMA,'repo':c.REPO,'policy_sha256':p['policy_sha256'],
+             'epoch':'review-epoch','entries':{}}
+        req={'method':'PUT','path':'/repos/'+c.REPO+'/pulls/1545/merge',
+             'body':{'sha':HEAD,'merge_method':'merge'}}
+        args={'epoch':'review-epoch','main_sha':BASE,'run':'123:1'}
+        return c,p,doc,req,args
+
+    def test_claim_cannot_be_reopened_by_changed_proposal_or_run(self):
+        c,p,doc,req,args=self.fixture()
+        decision,planned=c.reserve_review_claim(doc,p,'merge',req,**args)
+        self.assertEqual(decision,'CLAIM_REQUIRED')
+        self.assertEqual(doc['entries'],{})
+        self.assertEqual(c.reserve_review_claim(planned,p,'merge',req,**{**args,'run':'124:1'}),
+                         ('OBSERVE_ONLY',planned))
+        with self.assertRaisesRegex(ValueError,'ARTICLE_PRIOR_INTENT_UNRESOLVED'):
+            c.reserve_review_claim(planned,{**p,'hero_sha256':'9'*64},'merge',req,**args)
+        with self.assertRaisesRegex(ValueError,'ARTICLE_DEPLOY_ADAPTER_NOT_ADMITTED'):
+            c.reserve_review_claim(planned,p,'deploy',req,**args)
+        with self.assertRaisesRegex(ValueError,'ARTICLE_JOURNAL_REQUEST_INVALID'):
+            c.reserve_review_claim(doc,p,'merge',{**req,'path':'/repos/other/repo/pulls/1/merge'},**args)
+
+    def test_cas_is_atomic_and_rejects_other_tree_changes(self):
+        c,p,doc,req,args=self.fixture()
+        _,planned=c.reserve_review_claim(doc,p,'merge',req,**args)
+        from scripts.kesher_runtime.identity import canonical_json
+        def tree(value,sha):
+            return {'sha':sha,'truncated':False,'tree':[
+                {'path':c.PATH,'type':'blob','mode':'100644',
+                 'sha':c._git_blob((canonical_json(value)+'\n').encode())},
+                {'path':'other.json','type':'blob','mode':'100644','sha':'7'*40}]}
+        state='5'*40; old=tree(doc,'6'*40); new=tree(planned,'8'*40)
+        commit={'sha':'9'*40,'parents':[{'sha':state}],'tree':{'sha':new['sha']}}
+        params=dict(document=doc,proposed=planned,proposal=p,request=req,repo_id='fixture',
+                    state_sha=state,new_commit=commit,old_tree=old,new_tree=new,**args)
+        result=c.prepare_ref_cas(**params)
+        self.assertEqual(result['query'],c.UPDATE_REFS)
+        updates=result['variables']['input']['refUpdates']
+        self.assertEqual(updates,[{'name':'refs/heads/main','beforeOid':BASE,'afterOid':BASE,'force':False},
+                                   {'name':'refs/heads/'+c.REF,'beforeOid':state,'afterOid':commit['sha'],'force':False}])
+        bad={**new,'tree':[new['tree'][0],{**new['tree'][1],'sha':'0'*40}]}
+        with self.assertRaisesRegex(ValueError,'ARTICLE_STATE_OTHER_PATH_CHANGED'):
+            c.prepare_ref_cas(**{**params,'new_tree':bad})
+        with self.assertRaisesRegex(ValueError,'ARTICLE_STATE_TREE_INCOMPLETE'):
+            c.prepare_ref_cas(**{**params,'new_tree':{**new,'truncated':True}})
+        with self.assertRaisesRegex(ValueError,'ARTICLE_STATE_COMMIT_PARENT_CHANGED'):
+            c.prepare_ref_cas(**{**params,'new_commit':{**commit,'parents':[{'sha':BASE}]}})
+        with self.assertRaisesRegex(ValueError,'ARTICLE_JOURNAL_RUN_OR_BASE_INVALID'):
+            c.prepare_ref_cas(**{**params,'main_sha':HEAD})
+        with self.assertRaisesRegex(ValueError,'ARTICLE_JOURNAL_TRANSITION_INVALID'):
+            c.prepare_ref_cas(**{**params,'proposed':doc})
+
+
 if __name__=='__main__':unittest.main()
