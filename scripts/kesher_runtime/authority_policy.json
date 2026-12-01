@@ -747,7 +747,7 @@
         "read",
         "status_write"
       ],
-      "definition_sha256": "04ab0df7b1a08b086f550322cc7813255f3dcda02014bb2ab8176fbfb45cb4f9",
+      "definition_sha256": "d5e312b9b88cd601efeb800b406abfa9232ef31e20494bb81721c93c09896ae7",
       "resources": [
         "github.statuses"
       ],

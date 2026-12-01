@@ -44,6 +44,26 @@ class ArticleOnlySandboxTests(unittest.TestCase):
                 s.plan(self.root,self.briefs,[],{self.briefs[0]['slug']})
             read.assert_not_called()
 
+    def test_sequential_same_date_preserves_every_prior_record(self):
+        base=[{'id':'newer','date':'2026-11-30','content':'x'},{'id':'same','date':'2026-11-29','content':'y'},{'id':'older','date':'2026-11-28','content':'z'}]
+        post={'id':'new','date':'2026-11-29','content':'preserved'}
+        out=s.append_reviewed_post(base,post,{x['id'] for x in base})
+        self.assertEqual(out,base[:2]+[post]+base[2:])
+        for existing in ({'new'},set()):
+            with self.assertRaisesRegex(ValueError,'SOURCE_ALREADY_IN_CATALOG'):
+                s.append_reviewed_post(out if not existing else base,post,existing)
+
+    def test_sequential_scope_and_evidence_mismatch_fail_before_git(self):
+        row={'pr':1552,'review_only':True,'publication_authorized':False}
+        with patch.object(s,'trusted_data') as read:
+            with self.assertRaisesRegex(ValueError,'SCOPE_CHANGED'):s.reviewed_candidate(self.root,row,{})
+            read.assert_not_called()
+        row={'pr':1532,'review_only':True,'publication_authorized':False,'slot':'2026-11-29','slug':'fixture','source_sha256':'a'*64,'prepared_head':'b'*40}
+        evidence={'pr':1532,'head_sha':'c'*40}
+        with patch.object(s,'trusted_data') as read:
+            with self.assertRaisesRegex(ValueError,'REVIEW_EVIDENCE_CHANGED'):s.reviewed_candidate(self.root,row,evidence)
+            read.assert_not_called()
+
     def test_strict_json_rejects_ambiguous_keys_and_nonfinite_values(self):
         for raw in ('{"a":1,"a":2}', '{"a":NaN}', '{"a":1e400}'):
             with self.assertRaises(ValueError): s.load_json(raw)
