@@ -1,0 +1,274 @@
+{
+  "review_only": true,
+  "publication_authorized": false,
+  "contract_complete": false,
+  "review_method": "Exact saved final files, full local ASR; ASR is not proof of speech quality or speaker gender. Findings are ASR-based review flags requiring playback. Duration targets are editorial preparation targets, not platform limits.",
+  "rows": [
+    {
+      "slug": "adhd-homework-after-divorce",
+      "source_sha256": "e905444116d072b3d52f877a7970bc5f6c925c10992f4d36a7b41b7097b05230",
+      "kind": "short",
+      "file_sha256": "0f75b2b4271f386a7ebe0d998bb8bf250af264482eb5df594fa77e4fb5b46cb1",
+      "asr_sha256": "9d37d2059d40b327bbeb780fea973a8a9fcd0cb5aca526089935b0a9d6645feb",
+      "asr_segments": 17,
+      "duration_seconds": 70.263583,
+      "width": 720,
+      "height": 1280,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 65,
+          "finding": "ASR indicates an example ending without any argument; avoid implying guaranteed calm."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "marital-satisfaction-choosing-your-partner",
+      "source_sha256": "20b362cc045b2908cc292251fbacb7f3f50d5734477eac1ca5e005465254f539",
+      "kind": "overview",
+      "file_sha256": "25c2c9634c6e6f59d6abe6ad7b1fd1280530d4d8b8045c36b6648bed11626cd1",
+      "asr_sha256": "8d81f0ccb04bd2da34965f502fe565e01db1c0d49980c0a891a0859c00e1bf1d",
+      "asr_segments": 110,
+      "duration_seconds": 291.85161,
+      "width": 1280,
+      "height": 720,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 174,
+          "finding": "ASR describes five-minute exercise as inspired by study; distinguish editorial exercise from tested intervention."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "parenting-clothing-boundaries-by-age",
+      "source_sha256": "6b76ea995981a0f761952b8401a5a3b31f72b636e5bebb7e2cb0d0e9433ff98b",
+      "kind": "short",
+      "file_sha256": "4505aaffeca4f82182897f177db895bbf01ea7ef4d8362ff71ad73e3d76988a3",
+      "asr_sha256": "6c0dfd4986f29018119a43224aa8d5ae77e9f4fb3773487ff8c9123e84d85eb4",
+      "asr_segments": 18,
+      "duration_seconds": 70.635102,
+      "width": 720,
+      "height": 1280,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 0,
+          "finding": "Three-zone method aligned in outline; no final voice or visual approval."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "returning-to-routine-after-infidelity",
+      "source_sha256": "819e2e9860a09c124e5d8b636909d1eef17214a68dbf3bda604be5ee80c57b2f",
+      "kind": "overview",
+      "file_sha256": "464a33f987a55d0f1d2048e4295e5700f91a578e335f73882ee7c31869a31c22",
+      "asr_sha256": "8549fa330add65cfaa7e1375cfd0cf2c2dfbd1afdacd743e47b3c52a7ca6550a",
+      "asr_segments": 93,
+      "duration_seconds": 261.22449,
+      "width": 1280,
+      "height": 720,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 101,
+          "finding": "ASR appropriately states models do not guarantee success or universal timetable; verify named studies and all figures."
+        },
+        {
+          "second": 136,
+          "finding": "ASR uses exclusively/only phrasing about trust recovery; review for overstatement."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "family-gathering-conflict-children",
+      "source_sha256": "d32dc4ff9228c6ce1c9e3c8d1293bc6cb0778fb2011edc90c8b7cbb0507f5c56",
+      "kind": "overview",
+      "file_sha256": "656485162a3deaee945d1e67d665db5c2dbb4bdf8cc172dd0db2b3992473010c",
+      "asr_sha256": "f7b3c8bd69812c8cb2b2b04a18f2d086ec630990aaa76d15abdf468c9ca13836",
+      "asr_segments": 67,
+      "duration_seconds": 254.815782,
+      "width": 1280,
+      "height": 720,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 68,
+          "finding": "ASR indicates no evidence a polite argument harms a child; avoid universal negative inference; verify source and wording."
+        },
+        {
+          "second": 171,
+          "finding": "Almost always hear shouting and always miss reconciliation is overly categorical."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "black-friday-kids-shopping-boundaries",
+      "source_sha256": "259de36a46a2edfad3594e822275cea221b9e8581ed9a061d9b7024d067825d3",
+      "kind": "short",
+      "file_sha256": "6d9d7fab78de15f1d95d4bf98ae5b50017586b300c86a46282e5e9b2b728549e",
+      "asr_sha256": "0b71e68be9913425ca7283e7948d2894e5585007154ebdf0a7aaac865954b907",
+      "asr_segments": 25,
+      "duration_seconds": 70.913741,
+      "width": 720,
+      "height": 1280,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 50,
+          "finding": "ASR uses categorical phrasing about false promises and expected learning; review wording against source."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "family-gathering-conflict-children",
+      "source_sha256": "d32dc4ff9228c6ce1c9e3c8d1293bc6cb0778fb2011edc90c8b7cbb0507f5c56",
+      "kind": "short",
+      "file_sha256": "817916d18e3b1d5a2d7508767cf84eb3b876429c74143a2a2a4abbb4ff14f9cb",
+      "asr_sha256": "44fd963abf1c2c8ef6e552ce244148fdde6ad7957e003bb61c98ee32916fd08e",
+      "asr_segments": 23,
+      "duration_seconds": 75.348753,
+      "width": 720,
+      "height": 1280,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 65,
+          "finding": "ASR indicates a confident prediction of child feeling safe; present as possible outcome, not guaranteed."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "black-friday-kids-shopping-boundaries",
+      "source_sha256": "259de36a46a2edfad3594e822275cea221b9e8581ed9a061d9b7024d067825d3",
+      "kind": "overview",
+      "file_sha256": "a0a3e5dc7dbb05d8b60a4b717331a62002a2b928dff164070f0e107a9154bee1",
+      "asr_sha256": "efd7a4cbacf86e2cded06d81800aa0925aafdf1a23742c56ae28f7afd6b50169",
+      "asr_segments": 106,
+      "duration_seconds": 273.925805,
+      "width": 1280,
+      "height": 720,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 102,
+          "finding": "ASR includes explicit association/causation caveat; preserve it; check study figures and pronunciation against source."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "marital-satisfaction-choosing-your-partner",
+      "source_sha256": "20b362cc045b2908cc292251fbacb7f3f50d5734477eac1ca5e005465254f539",
+      "kind": "short",
+      "file_sha256": "b2432e2998f5e751d9e7cba77b5cb6b93c92961ea3b2d3624ec56993d63971d1",
+      "asr_sha256": "9d7d154652f01a49bfc5795070385e8db33a18366b3acdd55b5b3df1c2b57352",
+      "asr_segments": 26,
+      "duration_seconds": 76.99737,
+      "width": 720,
+      "height": 1280,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 0,
+          "finding": "Opening implies five-minute exercise bridges distance; use tentative framing."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "parenting-clothing-boundaries-by-age",
+      "source_sha256": "6b76ea995981a0f761952b8401a5a3b31f72b636e5bebb7e2cb0d0e9433ff98b",
+      "kind": "overview",
+      "file_sha256": "e2727030b9b6f42a9db67cd0d7e0bc5691c6e92f819f79da0cafb3ae98e06960",
+      "asr_sha256": "2f65ef20c9999a596b266969efc2e499c0852786cf744a08f49f8e8157c92a04",
+      "asr_segments": 84,
+      "duration_seconds": 265.775601,
+      "width": 1280,
+      "height": 720,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 236,
+          "finding": "ASR predicts reduced tension generally; distinguish trial suggestion from demonstrated efficacy."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    },
+    {
+      "slug": "adhd-homework-after-divorce",
+      "source_sha256": "e905444116d072b3d52f877a7970bc5f6c925c10992f4d36a7b41b7097b05230",
+      "kind": "overview",
+      "file_sha256": "e9d7068897bbe2d01b140b498b0d5379f0f4f70db4f133e25e8440706ae49853",
+      "asr_sha256": "5e965fff07f5208725e203ccb50cbafde6f1969ddb02de3cc49d71d2b3922e1c",
+      "asr_segments": 107,
+      "duration_seconds": 223.236644,
+      "width": 1280,
+      "height": 720,
+      "duration_target_met": false,
+      "asr_findings": [
+        {
+          "second": 160,
+          "finding": "ASR indicates only a conflict-free environment protects children; overstates evidence, needs audio confirmation and correction."
+        }
+      ],
+      "voice_verified": false,
+      "visual_full_playback_verified": false,
+      "source_factual_review_complete": false,
+      "publication_authorized": false,
+      "quality_status": "HOLD_PENDING_ACTUAL_PLAYBACK_AND_SOURCE_REVIEW"
+    }
+  ],
+  "unresolved_other_cases": [
+    "#1484 known exact artifact retained; quality correction and short not completed",
+    "#1535 editorial repair remains held; do not adopt mismatched prior media",
+    "12th private task has uncertain acknowledgement; last provider inventory had 11 exact completed rows and no unbound rows; do not resend"
+  ]
+}
