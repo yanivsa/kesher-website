@@ -41,8 +41,31 @@
   "release_hold": [
     "INDEPENDENT_VISUAL_REVIEW_REQUIRED",
     "FIREFLY_TRUST_POLICY_NOT_PRODUCTION_APPROVED",
-    "EXACT_16_9_DERIVATION_REQUIRED",
-    "EXACT_IMAGE_ATTACHMENT_RECEIPT_REQUIRED"
+    "EXACT_IMAGE_ATTACHMENT_RECEIPT_REQUIRED",
+    "EXACT_16_9_DERIVATION_REVIEW_REQUIRED"
   ],
-  "existing_1545_original_reference": "df28e088106537f2edd6add2079e6bfac3a6badb:research/media-recovery-review-20261130/firefly-1545-preserved/original.jpg"
+  "existing_1545_original_reference": "df28e088106537f2edd6add2079e6bfac3a6badb:research/media-recovery-review-20261130/firefly-1545-preserved/original.jpg",
+  "derivation_review_only": {
+    "original_path": "firefly-1474-preserved/original.jpg",
+    "original_sha256": "21c31b07ccfe362d3e85d612760b0f1a38b1b9262839bd8b78638b9b6b7d19f9",
+    "validation_report_path": "firefly-1474-preserved/c2pa-interim.json",
+    "validation_report_sha256": "631c74cca1a23cabd12620963d420e053b8916a17a08e4c25b91fb182372005b",
+    "derivative_path": "firefly-1474-preserved/review-16x9.jpg",
+    "derivative_sha256": "1570da8de09d755e29b4900d2d981493999b5076aa3b8418b4e29bb82d0147e8",
+    "dimensions": [
+      2016,
+      1134
+    ],
+    "exact_16_9": true,
+    "crop_box": [
+      0,
+      9,
+      2016,
+      1143
+    ],
+    "encoder": "Pillow 12.3.0; RGB JPEG quality=95 subsampling=0 optimize=False progressive=False",
+    "independently_signed": false,
+    "production_approved": false,
+    "note": "Deterministic center crop of retained original. No provider receipt, approval or signed derivative claimed."
+  }
 }
