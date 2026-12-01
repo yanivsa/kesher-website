@@ -57,8 +57,12 @@ def proposal_id(p):
 
 def verify_approval(p, *, run, reviews, environment, expected_run_id):
     """Validate shape and binding of native protected review facts, not activate."""
-    pid=proposal_id(p)
-    require(type(expected_run_id) is int and expected_run_id>0 and isinstance(run,dict) and type(run.get('id')) is int and run['id']==expected_run_id and type(run.get('run_attempt')) is int and run['run_attempt']==1 and run.get('event')=='workflow_dispatch' and run.get('head_branch')=='main' and run.get('head_sha')==p['reviewed_code_sha'] and run.get('path')==WORKFLOW and run.get('display_title')=='kesher-article-only:'+pid and run.get('status')=='in_progress','ARTICLE_NATIVE_RUN_MISMATCH')
+    return _verify_native_review(proposal_id(p),p['reviewed_code_sha'],'kesher-article-only:',run=run,reviews=reviews,environment=environment,expected_run_id=expected_run_id)
+
+
+def _verify_native_review(pid, revision, prefix, *, run, reviews, environment, expected_run_id):
+    require_sha(pid); require_sha(revision,40)
+    require(type(expected_run_id) is int and expected_run_id>0 and isinstance(run,dict) and type(run.get('id')) is int and run['id']==expected_run_id and type(run.get('run_attempt')) is int and run['run_attempt']==1 and run.get('event')=='workflow_dispatch' and run.get('head_branch')=='main' and run.get('head_sha')==revision and run.get('path')==WORKFLOW and run.get('display_title')==prefix+pid and run.get('status')=='in_progress','ARTICLE_NATIVE_RUN_MISMATCH')
     require(isinstance(environment,dict) and environment.get('name')==ENVIRONMENT and environment.get('deployment_branch_policy')=={'protected_branches':True,'custom_branch_policies':False},'ARTICLE_ENVIRONMENT_NOT_PROTECTED')
     rules=environment.get('protection_rules')
     require(isinstance(rules,list) and len(rules)==2 and all(isinstance(x,dict) for x in rules) and {x.get('type') for x in rules}=={'required_reviewers','branch_policy'},'ARTICLE_ENVIRONMENT_RULES_INVALID')
@@ -118,18 +122,35 @@ def observe_native_merge(p, *, pr, commit, main_sha):
     return {'proposal_sha256':proposal_id(p),'merge_sha':sha,'tree_sha':p['tree_sha'],'public_article_verified':False,'contract_complete':False,'review_only':True}
 
 
-def prepare_pages_request(p, *, merge, main_sha, build_sha256):
-    """Prepare exact Pages observation/intent data, without deploying anything.
+def deployment_proposal(p, *, merge, archive, main_sha):
+    """Bind a *post-merge* build observation to the previously reviewed tree.
 
-    Rebuild and validate the approved tree with the native merge revision.
-    The archive digest must be the exact approved build digest, not just the
-    commit tree hash. No stale-main deployment and no provider retry here.
+    Existing archive descriptors include the commit SHA, so the pre-merge
+    preview digest cannot authorize the eventual archive. The archive facts
+    must come from independently verified artifact bytes and native run data.
+    This review-only function does not obtain or certify those facts itself.
     """
-    pid=proposal_id(p);require_sha(main_sha,40);require_sha(build_sha256)
+    pid=proposal_id(p);require_sha(main_sha,40)
     expected={'proposal_sha256':pid,'merge_sha':main_sha,'tree_sha':p['tree_sha'],'public_article_verified':False,'contract_complete':False,'review_only':True}
-    require(isinstance(merge,dict) and merge==expected and main_sha not in {p['base_sha'],p['head_sha']} and build_sha256==p['build_sha256'],'ARTICLE_PAGES_MERGE_OR_BUILD_MISMATCH')
+    require(isinstance(merge,dict) and merge==expected and main_sha not in {p['base_sha'],p['head_sha']},'ARTICLE_PAGES_MERGE_MISMATCH')
+    require(isinstance(archive,dict) and set(archive)=={'code_sha','build_sha256','source','tree_sha','artifact_id','publication_manifest_sha256'} and archive['code_sha']==main_sha and archive['tree_sha']==p['tree_sha'] and archive['source']==p['source'] and type(archive['artifact_id']) is int and archive['artifact_id']>0,'ARTICLE_PAGES_ARCHIVE_MISMATCH')
+    require_sha(archive['build_sha256']);require_sha(archive['publication_manifest_sha256'])
     require(p['cloudflare_project_id']==PROJECT_ID and re.fullmatch(r'[0-9a-f]{32}',p['cloudflare_account_id']),'ARTICLE_PAGES_SCOPE_MISMATCH')
-    return {'account_id':p['cloudflare_account_id'],'project_id':PROJECT_ID,'project_name':PROJECT,'code_sha':main_sha,'build_sha256':build_sha256,'marker':'kesher-article-only:'+pid}
+    return {'schema':'kesher-article-deploy-review-v1','repo':REPO,'merge_proposal_sha256':pid,'policy_sha256':p['policy_sha256'],'account_id':p['cloudflare_account_id'],'project_id':PROJECT_ID,'archive':dict(archive)}
+
+
+def verify_deployment_approval(dp, *, run, reviews, environment, expected_run_id):
+    """Review-only binding to a fresh protected run on the post-merge main."""
+    require(isinstance(dp,dict) and dp.get('schema')=='kesher-article-deploy-review-v1' and dp.get('repo')==REPO and isinstance(dp.get('archive'),dict),'ARTICLE_DEPLOY_PROPOSAL_INVALID')
+    return _verify_native_review(digest(dp),dp['archive']['code_sha'],'kesher-article-deploy:',run=run,reviews=reviews,environment=environment,expected_run_id=expected_run_id)
+
+
+def prepare_pages_request(p, *, merge, main_sha, archive, deployment_review):
+    """Construct review-only Pages intent after exact post-merge archive review."""
+    dp=deployment_proposal(p,merge=merge,archive=archive,main_sha=main_sha)
+    pid=digest(dp)
+    require(isinstance(deployment_review,dict) and set(deployment_review)=={'proposal_sha256','run_id','run_attempt','environment','review_only'} and deployment_review['proposal_sha256']==pid and type(deployment_review['run_id']) is int and deployment_review['run_id']>0 and type(deployment_review['run_attempt']) is int and deployment_review['run_attempt']==1 and deployment_review['environment']==ENVIRONMENT and deployment_review['review_only'] is True,'ARTICLE_POSTMERGE_REVIEW_MISMATCH')
+    return {'account_id':dp['account_id'],'project_id':PROJECT_ID,'project_name':PROJECT,'code_sha':main_sha,'build_sha256':archive['build_sha256'],'marker':'kesher-article-only:'+pid}
 
 
 class ReviewJournal:

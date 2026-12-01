@@ -90,12 +90,19 @@ class ProtectedNativeMergeTests(unittest.TestCase):
         p,pr,checks=self.fixture(); merged='8'*40;pr.update(state='closed',merged=True,merge_commit_sha=merged)
         commit={'sha':merged,'tree':{'sha':TREE},'parents':[{'sha':BASE},{'sha':HEAD}]}
         evidence=r.observe_native_merge(p,pr=pr,commit=commit,main_sha=merged)
-        request=r.prepare_pages_request(p,merge=evidence,main_sha=merged,build_sha256=BUILD)
+        deployed_build='6'*64
+        archive={'code_sha':merged,'build_sha256':deployed_build,'source':p['source'],'tree_sha':TREE,'artifact_id':1234,'publication_manifest_sha256':'5'*64}
+        dp=r.deployment_proposal(p,merge=evidence,archive=archive,main_sha=merged)
+        run,reviews,env=approval(p);run.update(head_sha=merged,display_title='kesher-article-deploy:'+digest(dp))
+        receipt=r.verify_deployment_approval(dp,run=run,reviews=reviews,environment=env,expected_run_id=123)
+        request=r.prepare_pages_request(p,merge=evidence,main_sha=merged,archive=archive,deployment_review=receipt)
         self.assertEqual(request['code_sha'],merged);self.assertEqual(request['project_id'],r.PROJECT_ID)
-        self.assertEqual(request['marker'],'kesher-article-only:'+digest(p));self.assertEqual(request['build_sha256'],BUILD)
+        self.assertEqual(request['marker'],'kesher-article-only:'+digest(dp));self.assertEqual(request['build_sha256'],deployed_build)
         for changed in ({'merge_sha':BASE},{'proposal_sha256':'9'*64},{'contract_complete':True}):
-            with self.assertRaises(ValueError):r.prepare_pages_request(p,merge={**evidence,**changed},main_sha=merged,build_sha256=BUILD)
-        with self.assertRaises(ValueError):r.prepare_pages_request(p,merge=evidence,main_sha=merged,build_sha256='9'*64)
-        with self.assertRaises(ValueError):r.prepare_pages_request({**p,'cloudflare_project_id':'other'},merge=evidence,main_sha=merged,build_sha256=BUILD)
+            with self.assertRaises(ValueError):r.prepare_pages_request(p,merge={**evidence,**changed},main_sha=merged,archive=archive,deployment_review=receipt)
+        with self.assertRaises(ValueError):r.prepare_pages_request(p,merge=evidence,main_sha=merged,archive={**archive,'build_sha256':'9'*64},deployment_review=receipt)
+        with self.assertRaises(ValueError):r.prepare_pages_request({**p,'cloudflare_project_id':'other'},merge=evidence,main_sha=merged,archive=archive,deployment_review=receipt)
+        with self.assertRaises(ValueError):r.verify_deployment_approval(dp,run={**run,'head_sha':BASE},reviews=reviews,environment=env,expected_run_id=123)
+        with self.assertRaises(ValueError):r.prepare_pages_request(p,merge=evidence,main_sha=merged,archive=archive,deployment_review=None)
 
 if __name__=='__main__':unittest.main()
