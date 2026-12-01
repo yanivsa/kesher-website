@@ -204,4 +204,123 @@ class NativeCasJournalReviewTests(unittest.TestCase):
             c.prepare_ref_cas(**{**params,'proposed':doc})
 
 
+class NativeJournalPersistenceTests(unittest.TestCase):
+    def fixture(self):
+        import base64
+        from scripts.kesher_runtime import article_release_cas_review as c
+        from scripts.kesher_runtime.article_release_journal_review import NativeReviewJournal
+        from scripts.kesher_runtime.identity import canonical_json
+        p=proposal()
+        doc={'schema':c.SCHEMA,'repo':c.REPO,'policy_sha256':POLICY,'epoch':'review-epoch','entries':{}}
+        request={'method':'PUT','path':'/repos/'+c.REPO+'/pulls/1545/merge',
+                 'body':{'sha':HEAD,'merge_method':'merge'}}
+        class FakeGit:
+            def __init__(self):
+                self.api='/repos/'+c.REPO
+                self.refs={'main':BASE,c.REF:'5'*40}
+                self.blobs={};self.trees={};self.commits={};self.writes=[]
+                self.mode='ok';self.fail_readback=False
+                raw=(canonical_json(doc)+'\n').encode()
+                b=c._git_blob(raw);self.blobs[b]=raw
+                self.trees['6'*40]={'sha':'6'*40,'truncated':False,'tree':[
+                    {'path':c.PATH,'mode':'100644','type':'blob','sha':b},
+                    {'path':'other.json','mode':'100644','type':'blob','sha':'7'*40}]}
+                self.commits['5'*40]={'sha':'5'*40,'tree':{'sha':'6'*40},'parents':[]}
+            def request(self,method,path,body=None):
+                from copy import deepcopy
+                if method=='GET':
+                    if path==self.api:return {'full_name':c.REPO,'node_id':'fixture'}
+                    if '/git/ref/heads/' in path:
+                        name=path.split('/git/ref/heads/')[1]
+                        return {'ref':'refs/heads/'+name,'object':{'type':'commit','sha':self.refs[name]}}
+                    if '/git/commits/' in path:return deepcopy(self.commits[path.rsplit('/',1)[1]])
+                    if '/git/trees/' in path:return deepcopy(self.trees[path.rsplit('/',1)[1].split('?')[0]])
+                    if '/git/blobs/' in path:
+                        b=path.rsplit('/',1)[1];raw=self.blobs[b]
+                        return {'sha':b,'size':len(raw),'encoding':'base64','content':base64.b64encode(raw).decode()}
+                    raise AssertionError(path)
+                self.writes.append((method,path,body))
+                if path.endswith('/git/blobs'):
+                    raw=base64.b64decode(body['content']);b=c._git_blob(raw);self.blobs[b]=raw;return {'sha':b}
+                if path.endswith('/git/trees'):
+                    tree=deepcopy(self.trees[body['base_tree']]);tree['sha']='8'*40
+                    tree['tree'][0]=deepcopy(body['tree'][0]);self.trees[tree['sha']]=tree
+                    if self.mode=='other-tree':tree['tree'][1]['sha']='0'*40
+                    return {'sha':tree['sha']}
+                if path.endswith('/git/commits'):
+                    sha='9'*40
+                    self.commits[sha]={'sha':sha,'tree':{'sha':body['tree']},'parents':[{'sha':x} for x in body['parents']]}
+                    if self.mode=='pre-cas-drift':self.refs['main']=HEAD
+                    return {'sha':sha}
+                if path=='/graphql':
+                    from scripts.kesher_runtime.github import GitHubError
+                    args=body['variables']['input']
+                    assert body['query']==c.UPDATE_REFS
+                    for x in args['refUpdates']:
+                        if self.refs[x['name'].removeprefix('refs/heads/')]!=x['beforeOid']:
+                            return {'errors':[{'message':'stale'}]}
+                    if self.mode=='reject':return {'errors':[{'message':'conflict'}]}
+                    for x in args['refUpdates']:self.refs[x['name'].removeprefix('refs/heads/')]=x['afterOid']
+                    if self.mode=='lost':raise GitHubError(None,'lost',uncertain=True)
+                    if self.mode=='bad-ack':return {'data':{'updateRefs':{'clientMutationId':'wrong'}}}
+                    if self.mode=='readback-drift':self.refs[c.REF]='5'*40
+                    return {'data':{'updateRefs':{'clientMutationId':args['clientMutationId']}}}
+                raise AssertionError(path)
+        g=FakeGit();guard=Mock(return_value=None)
+        store=NativeReviewJournal(g,access_guard=guard,policy_sha=POLICY,epoch='review-epoch')
+        return c,p,request,g,guard,store
+
+    def test_native_commit_cas_and_observe_only_after_restart(self):
+        c,p,request,g,guard,store=self.fixture()
+        loaded=store.load(main_sha=BASE)
+        self.assertEqual(g.writes,[])
+        outcome,saved=store.claim(loaded,p,request,run='123:1')
+        self.assertEqual(outcome,'CLAIMED_REVIEW_ONLY')
+        self.assertEqual(saved.state_sha,'9'*40)
+        self.assertEqual([x[1].rsplit('/',1)[1] for x in g.writes],['blobs','trees','commits','graphql'])
+        self.assertEqual(saved.document['entries'][p['source']['slug']]['merge']['run'],'123:1')
+        from scripts.kesher_runtime.article_release_journal_review import NativeReviewJournal
+        restarted=NativeReviewJournal(g,access_guard=guard,policy_sha=POLICY,epoch='review-epoch')
+        observed=restarted.load(main_sha=BASE)
+        self.assertEqual(restarted.claim(observed,p,request,run='124:1'),('OBSERVE_ONLY',saved))
+        self.assertEqual(len(g.writes),4)
+
+    def test_missing_bootstrap_guard_and_noncanonical_bytes_refuse_without_writes(self):
+        c,p,request,g,guard,store=self.fixture()
+        guard.side_effect=ValueError('access refused')
+        with self.assertRaisesRegex(ValueError,'access refused'):store.load(main_sha=BASE)
+        self.assertEqual(g.writes,[])
+        guard.side_effect=None
+        tree=g.trees['6'*40]
+        item=tree['tree'].pop(0)
+        with self.assertRaisesRegex(ValueError,'NOT_BOOTSTRAPPED'):store.load(main_sha=BASE)
+        tree['tree'].insert(0,item)
+        raw=g.blobs[item['sha']]+b' '
+        item['sha']=c._git_blob(raw);g.blobs[item['sha']]=raw
+        with self.assertRaisesRegex(ValueError,'NONCANONICAL'):store.load(main_sha=BASE)
+        self.assertEqual(g.writes,[])
+
+    def test_lost_acknowledgement_never_resends_claim(self):
+        from scripts.kesher_runtime.github import GitHubError
+        for mode in ('lost','bad-ack'):
+            c,p,request,g,guard,store=self.fixture()
+            g.mode=mode
+            with self.assertRaises(GitHubError) as caught:store.claim(store.load(main_sha=BASE),p,request,run='123:1')
+            self.assertTrue(caught.exception.uncertain)
+            observed=store.load(main_sha=BASE)
+            self.assertEqual(store.claim(observed,p,request,run='124:1')[0],'OBSERVE_ONLY')
+            self.assertEqual(sum(x[1]=='/graphql' for x in g.writes),1)
+
+    def test_stale_or_altered_claim_never_produces_success(self):
+        from scripts.kesher_runtime.state import StateConflict
+        for mode,exception,expected,cas in (
+            ('pre-cas-drift',StateConflict,'PRE_CAS_DRIFT',0),
+            ('other-tree',ValueError,'OTHER_PATH_CHANGED',0),
+            ('reject',StateConflict,'CAS_REJECTED',1),
+            ('readback-drift',StateConflict,'READBACK_CHANGED',1)):
+            c,p,request,g,guard,store=self.fixture();g.mode=mode
+            with self.assertRaisesRegex(exception,expected):store.claim(store.load(main_sha=BASE),p,request,run='123:1')
+            self.assertEqual(sum(x[1]=='/graphql' for x in g.writes),cas)
+
+
 if __name__=='__main__':unittest.main()
