@@ -129,6 +129,65 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         self.assertEqual(res["status"], "already_complete")
         self.assertTrue(res["contract_complete"])
 
+    def test_daily_holds_new_article_while_existing_candidates_wait(self):
+        from unittest.mock import Mock, patch
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "posts.json"
+            catalog.write_text("[]")
+            client = Mock()
+            client.pending_cloud_candidate_numbers.return_value = [1474, 1545]
+            checkpoint = Mock()
+            with patch.object(publisher, "POSTS_FILE", catalog), patch.object(publisher, "RECENT_POSTS_FILE", catalog), patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 0}), patch.object(publisher, "handle_run_now") as create:
+                result = publisher.handle_daily("2026-12-01", client, checkpoint=checkpoint)
+                self.assertEqual(result["status"], "backlog_hold_existing_candidates")
+                self.assertFalse(result["contract_complete"])
+                self.assertTrue(result["stage_only"])
+                self.assertEqual(result["pending_candidate_prs"], [1474, 1545])
+                checkpoint.assert_called_once_with(stage_only=True, phase="backlog_hold", pending_candidate_prs=[1474, 1545])
+                create.assert_not_called()
+                client.pending_cloud_candidate_numbers.side_effect = RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INCOMPLETE")
+                with self.assertRaisesRegex(RuntimeError, "SEARCH_INCOMPLETE"):
+                    publisher.handle_daily("2026-12-01", client)
+                create.assert_not_called()
+
+    def test_daily_can_stage_when_backlog_is_empty(self):
+        from unittest.mock import Mock, patch
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "posts.json"
+            catalog.write_text("[]")
+            client = Mock()
+            client.pending_cloud_candidate_numbers.return_value = []
+            with patch.object(publisher, "POSTS_FILE", catalog), patch.object(publisher, "RECENT_POSTS_FILE", catalog), patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 0}), patch.dict(publisher.os.environ, {"GITHUB_ACTIONS": "false"}), patch.object(publisher, "handle_run_now") as create:
+                result = publisher.handle_daily("2026-12-01", client)
+                self.assertEqual(result["status"], "validated_editorial_input_required")
+                self.assertFalse(result["contract_complete"])
+                create.assert_not_called()
+
+    def test_daily_existing_slot_recovery_is_not_blocked_by_other_candidates(self):
+        from unittest.mock import Mock, patch
+        client = Mock()
+        with patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 1, "triad_slugs": ["existing-article"]}), patch.object(publisher, "handle_resume", return_value={"contract_complete": False}) as resume:
+            publisher.handle_daily("2026-12-01", client)
+        resume.assert_called_once_with("2026-12-01", client, target_slug="existing-article", dry_run=False, checkpoint=None)
+        client.pending_cloud_candidate_numbers.assert_not_called()
+
+    def test_pending_candidate_inventory_distinguishes_article_and_dependency_prs(self):
+        from unittest.mock import Mock, MagicMock, patch
+        def row(number, ref, repo="yanivsa/kesher-website"):
+            return {"number": number, "state": "open", "base": {"ref": "main", "repo": {"full_name": "yanivsa/kesher-website"}}, "head": {"ref": ref, "repo": {"full_name": repo} if repo else None}}
+        def response(rows):
+            return MagicMock(__enter__=Mock(return_value=Mock(read=Mock(return_value=json.dumps(rows).encode()))), __exit__=Mock(return_value=False))
+        client = publisher.GitHubActionsClient("dummy")
+        rows = [row(1545, "content/kesher-family-gathering-conflict-children-d32dc4ff9228"), row(1482, "dependabot/npm"), row(1474, "content/kesher-child-photo-consent-sharenting-family-privacy-275bf4c338ff"), row(1559, "content/kesher-external", "other/fork"), row(1560, "content/kesher-deleted", None)]
+        with patch.object(publisher.urllib.request, "urlopen", return_value=response(rows)) as read:
+            self.assertEqual(client.pending_cloud_candidate_numbers(), [1474, 1545])
+            self.assertIn("state=open&base=main", read.call_args.args[0].full_url)
+        for malformed in ([None], [row(1, "content/kesher-test")]*100, [row(2, "content/kesher-test")]*2):
+            with patch.object(publisher.urllib.request, "urlopen", return_value=response(malformed)), self.assertRaises(RuntimeError):
+                client.pending_cloud_candidate_numbers()
+
     def test_handle_audit_does_not_claim_success_on_missing_evidence(self):
         from unittest.mock import patch
 

@@ -92,6 +92,40 @@ class GitHubActionsClient:
             print(f"ERROR: dispatch to {workflow_name} failed ({exc.code}): {err_msg}", file=sys.stderr)
             raise
 
+    def pending_cloud_candidate_numbers(self) -> list[int]:
+        """Conservatively identify the existing main-bound cloud article backlog."""
+        url = f"{self.base_url}/pulls?state=open&base=main&per_page=100"
+        request = urllib.request.Request(url, headers=self._headers(), method="GET")
+        with urllib.request.urlopen(request, timeout=30) as resp:
+            rows = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(rows, list) or len(rows) >= 100:
+            raise RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INCOMPLETE")
+        pending, seen = [], set()
+        for row in rows:
+            if not isinstance(row, dict):
+                raise RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INVALID")
+            head, base = row.get("head"), row.get("base")
+            if (not isinstance(head, dict) or not isinstance(base, dict)
+                    or not isinstance(head.get("ref"), str) or base.get("ref") != "main"
+                    or row.get("state") != "open" or type(row.get("number")) is not int
+                    or row["number"] <= 0 or row["number"] in seen
+                    or not isinstance(base.get("repo"), dict)
+                    or not isinstance(base["repo"].get("full_name"), str)
+                    or base["repo"]["full_name"].casefold() != self.repo.casefold()
+                    or "repo" not in head):
+                raise RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INVALID")
+            seen.add(row["number"])
+            # Deleted forks and external contributors are not our staging queue.
+            if head["repo"] is None:
+                continue
+            if (not isinstance(head["repo"], dict)
+                    or not isinstance(head["repo"].get("full_name"), str)):
+                raise RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INVALID")
+            if (head["repo"]["full_name"].casefold() == self.repo.casefold()
+                    and head["ref"].startswith("content/kesher-")):
+                pending.append(row["number"])
+        return sorted(pending)
+
     def lookup_cloud_candidate(self, slug: str, expected_branch: str, *, allow_stale_branch: bool = False) -> dict[str, Any] | None:
         """Read back exact open candidates before creating another PR."""
         url = f"{self.base_url}/pulls?state=open&per_page=100"
@@ -478,6 +512,16 @@ def handle_daily(
             raise RuntimeError("DAILY_CATALOG_INVALID")
         if any(p["date"] == slot for p in posts):
             raise RuntimeError("DAILY_CATALOG_OCCUPIED_BUT_AUDIT_UNVERIFIED")
+    # Drain open article candidates before staging another scheduled article.
+    # Preserve exact existing-slot reconciliation above and explicit owner run_now.
+    if client and not dry_run:
+        pending = client.pending_cloud_candidate_numbers()
+        if pending:
+            if checkpoint:
+                checkpoint(stage_only=True, phase="backlog_hold", pending_candidate_prs=pending)
+            return {"action": "daily", "slot": slot, "status": "backlog_hold_existing_candidates",
+                    "stage_only": True, "contract_complete": False,
+                    "pending_candidate_prs": pending}
     print(f"Daily triad for {slot} is not yet complete. Initiating publishing cycle...")
     # Research is prepared upstream by the existing Master, not by a second publisher.
     # A complete researched article must first be staged and reviewed, never silently

@@ -173,7 +173,7 @@ class RecoveryTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             catalog=Path(d)/"posts.json"; catalog.write_text("[]")
             with patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.dict(os.environ,{"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"github-actions[bot]"}), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch.object(p,"handle_run_now") as create:
-                result=p.handle_daily(SLOT,Mock(),stage_only=True)
+                result=p.handle_daily(SLOT,Mock(pending_cloud_candidate_numbers=Mock(return_value=[])),stage_only=True)
                 self.assertEqual(result["status"],"validated_editorial_input_required")
                 self.assertFalse(result["contract_complete"])
                 create.assert_not_called()
@@ -188,6 +188,8 @@ class RecoveryTest(unittest.TestCase):
                 ({}, Mock(), False, False), ({}, None, False, False), ({}, None, True, False),
             ):
                 with self.subTest(env=env,dry_run=dry_run,stage_only=stage_only), patch.dict(os.environ,env,clear=True), patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch.object(p,"handle_run_now") as create:
+                    if client is not None:
+                        client.pending_cloud_candidate_numbers.return_value=[]
                     result=p.handle_daily(SLOT,client,dry_run=dry_run,stage_only=stage_only)
                     self.assertEqual(result["status"],"validated_editorial_input_required")
                     self.assertFalse(result["contract_complete"])
@@ -196,7 +198,7 @@ class RecoveryTest(unittest.TestCase):
     def test_daily_validated_research_only_stages_exact_article(self):
         with tempfile.TemporaryDirectory() as d:
             catalog=Path(d)/"posts.json"; catalog.write_text("[]")
-            client=Mock(); post={"slug":"reviewed-topic"}; checkpoint=Mock()
+            client=Mock(pending_cloud_candidate_numbers=Mock(return_value=[])); post={"slug":"reviewed-topic"}; checkpoint=Mock()
             with patch.dict(os.environ,{"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"owner"},clear=True), patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=(1546,post)), patch.object(p,"handle_run_now",return_value={"contract_complete":False}) as create:
                 result=p.handle_daily(SLOT,client,checkpoint=checkpoint)
                 self.assertFalse(result["contract_complete"])
@@ -216,7 +218,7 @@ class RecoveryTest(unittest.TestCase):
             catalog=Path(d)/"posts.json"; catalog.write_text("[]")
             with patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.dict(os.environ,{"GITHUB_ACTIONS":"true"}), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",side_effect=ValueError("TREND_PACKET_AMBIGUOUS")), patch.object(p,"handle_run_now") as create:
                 with self.assertRaisesRegex(ValueError,"DAILY_EDITORIAL_INPUT_REQUIRED"):
-                    p.handle_daily(SLOT,Mock())
+                    p.handle_daily(SLOT,Mock(pending_cloud_candidate_numbers=Mock(return_value=[])))
                 create.assert_not_called()
 
     def test_daily_accepts_verified_triad_without_touching_unrelated_pending_article(self):
