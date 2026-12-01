@@ -43,6 +43,25 @@ ARTICLE_VIDEOS_FILE = ROOT / "src" / "data" / "articleVideos.json"
 RESULT_FILE = ROOT / "kesher-publish-result.json"
 
 DEFAULT_REPO = "yanivsa/kesher-website"
+# The owner held this extra candidate out of the original release scope.
+# It may cease to block the daily scheduler only after all eleven exact triads
+# are publicly verified; a changed or ready PR must fail closed.
+HELD_EXTRA_PR = 1552
+HELD_EXTRA_HEAD = "bfc42f6f0c12ea19fa4a0216d8b3d56666808221"
+HELD_EXTRA_BRANCH = "content/kesher-ai-homework-independent-learning-61e071c473c5"
+ORIGINAL_BACKLOG_SOURCES = (
+    ('2026-11-29', 'marital-satisfaction-choosing-your-partner', '20b362cc045b2908cc292251fbacb7f3f50d5734477eac1ca5e005465254f539'),
+    ('2026-11-29', 'parenting-clothing-boundaries-by-age', '6b76ea995981a0f761952b8401a5a3b31f72b636e5bebb7e2cb0d0e9433ff98b'),
+    ('2026-11-28', 'gta-6-parental-boundaries', 'b3ace818c70baf041f6416ada949b8eb429cda0fdb6178c1446d1158b1f06577'),
+    ('2026-11-28', 'children-curiosity-learning-through-discovery', 'b752ef07a547d805a2d56ffee772e54f17eaaf74b396563de4ad1b96ea161472'),
+    ('2026-11-26', 'returning-to-routine-after-infidelity', '819e2e9860a09c124e5d8b636909d1eef17214a68dbf3bda604be5ee80c57b2f'),
+    ('2026-11-26', 'adhd-homework-after-divorce', 'e905444116d072b3d52f877a7970bc5f6c925c10992f4d36a7b41b7097b05230'),
+    ('2026-11-26', 'parenting-perfectionism-social-media-pressure', 'e5aa077fdc8f03cb5069b46c246881363155304f7d8c23a965c499ab3c6c0c5e'),
+    ('2026-11-26', 'parents-phone-distraction-child-connection', '4a04bf10b84868cac315937e4c863a35b0faca069af18947c0e8a535fc85e7f6'),
+    ('2026-11-29', 'black-friday-kids-shopping-boundaries', '259de36a46a2edfad3594e822275cea221b9e8581ed9a061d9b7024d067825d3'),
+    ('2026-11-23', 'child-photo-consent-sharenting-family-privacy', 'e2319dabc2c2616b5febecf0143525afc9372dce31381dc1038f301d6e84c792'),
+    ('2026-11-30', 'family-gathering-conflict-children', 'd32dc4ff9228c6ce1c9e3c8d1293bc6cb0778fb2011edc90c8b7cbb0507f5c56'),
+)
 
 
 def israel_date_now() -> str:
@@ -125,6 +144,21 @@ class GitHubActionsClient:
                     and head["ref"].startswith("content/kesher-")):
                 pending.append(row["number"])
         return sorted(pending)
+
+    def held_extra_candidate_is_exact(self) -> bool:
+        """Observe the preserved draft; never change or adopt it."""
+        req = urllib.request.Request(f"{self.base_url}/pulls/{HELD_EXTRA_PR}", headers=self._headers(), method="GET")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            row = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(row, dict) or not isinstance(row.get("head"), dict) or not isinstance(row.get("base"), dict):
+            return False
+        head, base = row["head"], row["base"]
+        return (self.repo == DEFAULT_REPO and row.get("number") == HELD_EXTRA_PR
+                and row.get("state") == "open" and row.get("draft") is True
+                and row.get("merged") is False and head.get("sha") == HELD_EXTRA_HEAD
+                and head.get("ref") == HELD_EXTRA_BRANCH and base.get("ref") == "main"
+                and (head.get("repo") or {}).get("full_name") == DEFAULT_REPO
+                and (base.get("repo") or {}).get("full_name") == DEFAULT_REPO)
 
     def lookup_cloud_candidate(self, slug: str, expected_branch: str, *, allow_stale_branch: bool = False) -> dict[str, Any] | None:
         """Read back exact open candidates before creating another PR."""
@@ -455,6 +489,21 @@ def audited_links(audit: dict[str, Any], slug: str | None = None) -> dict[str, A
     }
 
 
+def original_backlog_publicly_complete() -> bool:
+    """Use the existing strict independent triad audit, never PR/CI status."""
+    for slot, slug, source_sha in ORIGINAL_BACKLOG_SOURCES:
+        report = run_supervisor_audit(slot, target_slug=slug)
+        rows = report.get("triads")
+        if report.get("error") or report.get("complete") is not True or not isinstance(rows, list) or len(rows) != 1:
+            return False
+        row = rows[0]
+        if (not isinstance(row, dict) or row.get("slug") != slug or row.get("date") != slot
+                or row.get("expected_source_sha256") != source_sha or row.get("complete") is not True
+                or row.get("quality_verified") is not True or row.get("cross_links_verified") is not True):
+            return False
+    return True
+
+
 def handle_daily(
     slot: str,
     client: GitHubActionsClient | None,
@@ -516,6 +565,10 @@ def handle_daily(
     # Preserve exact existing-slot reconciliation above and explicit owner run_now.
     if client and not dry_run:
         pending = client.pending_cloud_candidate_numbers()
+        if (pending == [HELD_EXTRA_PR] and client.held_extra_candidate_is_exact() is True
+                and original_backlog_publicly_complete()):
+            # The extra PR stays open/draft. It is not part of the verified 11.
+            pending = []
         if pending:
             if checkpoint:
                 checkpoint(stage_only=True, phase="backlog_hold", pending_candidate_prs=pending)

@@ -151,6 +151,37 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                     publisher.handle_daily("2026-12-01", client)
                 create.assert_not_called()
 
+    def test_held_extra_draft_cannot_block_after_exact_backlog_completion(self):
+        from unittest.mock import Mock, patch
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "posts.json"
+            catalog.write_text("[]")
+            client = Mock()
+            client.pending_cloud_candidate_numbers.return_value = [1552]
+            client.held_extra_candidate_is_exact.return_value = True
+            with patch.object(publisher, "POSTS_FILE", catalog), patch.object(publisher, "RECENT_POSTS_FILE", catalog), patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 0}), patch.object(publisher, "original_backlog_publicly_complete", return_value=False) as complete, patch.dict(publisher.os.environ, {"GITHUB_ACTIONS": "false"}):
+                self.assertEqual(publisher.handle_daily("2026-12-01", client)["status"], "backlog_hold_existing_candidates")
+                complete.return_value=True
+                self.assertEqual(publisher.handle_daily("2026-12-01", client)["status"], "validated_editorial_input_required")
+                client.held_extra_candidate_is_exact.return_value=False
+                self.assertEqual(publisher.handle_daily("2026-12-01", client)["status"], "backlog_hold_existing_candidates")
+
+    def test_backlog_completion_requires_all_exact_public_source_hashes(self):
+        from unittest.mock import patch
+        self.assertEqual(len(publisher.ORIGINAL_BACKLOG_SOURCES),11)
+        expected={slug:(slot,sha) for slot,slug,sha in publisher.ORIGINAL_BACKLOG_SOURCES}
+        def audit(slot,target_slug=None):
+            date,sha=expected[target_slug]
+            return {"complete":True,"triads":[{"date":date,"slug":target_slug,"expected_source_sha256":sha,"complete":True,"quality_verified":True,"cross_links_verified":True}]}
+        with patch.object(publisher,"run_supervisor_audit",side_effect=audit) as read:
+            self.assertTrue(publisher.original_backlog_publicly_complete())
+            self.assertEqual(read.call_count,11)
+        def changed(slot,target_slug=None):
+            row=audit(slot,target_slug);row["triads"][0]["expected_source_sha256"]="0"*64;return row
+        with patch.object(publisher,"run_supervisor_audit",side_effect=changed):
+            self.assertFalse(publisher.original_backlog_publicly_complete())
+
     def test_daily_can_stage_when_backlog_is_empty(self):
         from unittest.mock import Mock, patch
         import tempfile
