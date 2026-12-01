@@ -1,0 +1,81 @@
+"""Exact backlog image evidence, review only. No authority, receipt or provider write.
+
+Re-run the pinned verifier on the exact retained bytes under the explicitly
+unapproved interim trust list. Existing article/image admission stays unchanged.
+A crop inherits only a reproducible pixel relation, not the original signature.
+"""
+from __future__ import annotations
+import hashlib
+import io
+import json
+import re
+from pathlib import Path
+import subprocess
+import tempfile
+from PIL import Image, __version__ as pillow_version
+from scripts.kesher_article_contract import article_sha256
+from scripts.kesher_article_only_sandbox import BASE, BRIEFS, CATALOG, git, load_json, trusted_data, validate_scope
+from scripts.kesher_daily_pipeline import source_metadata
+from scripts.kesher_firefly_provenance_review import screen
+
+VERIFIER_SHA='d6979d6035d8e2ae76e70da5447cd744a6e5949e2e1a6df9e5c616071c3eec81'
+ANCHORS_SHA='db57e50b9bd4e4c786cbb91f38fd85e2af6a9d5412438a8cddcc42688df07ae5'
+ORIGINALS={1474:('f22984bb20bc572b3ee5c6b88c21718aaed498db','research/media-recovery-review-20261201/firefly-1474-preserved','21c31b07ccfe362d3e85d612760b0f1a38b1b9262839bd8b78638b9b6b7d19f9','1570da8de09d755e29b4900d2d981493999b5076aa3b8418b4e29bb82d0147e8'),1545:('df28e088106537f2edd6add2079e6bfac3a6badb','research/media-recovery-review-20261130/firefly-1545-preserved','87e3c55c80825890a2276b8803f20bf4575af9ab09ff5c35d474b7830d3ad0bf','37924756dc350bf18310775d8e2564a7aecf9b10a1d54b323245da49f72f1505')}
+
+def sha(x): return hashlib.sha256(x).hexdigest()
+def require(ok, code):
+    if not ok: raise ValueError(code)
+
+def exact_crop(original, derivative):
+    require(pillow_version=='12.3.0','REVIEW_ENCODER_NOT_PINNED')
+    with Image.open(io.BytesIO(original)) as im:
+        w,h=im.size; require(w%16==0,'REVIEW_NONEXACT_CROP_WIDTH'); target_h=w*9//16
+        require(h>=target_h and (h-target_h)%2==0,'REVIEW_NONEXACT_CROP_HEIGHT')
+        top=(h-target_h)//2; box=(0,top,w,top+target_h)
+        buffer=io.BytesIO(); im.convert('RGB').crop(box).save(buffer,format='JPEG',quality=95,subsampling=0,optimize=False,progressive=False)
+    require(buffer.getvalue()==derivative,'REVIEW_DERIVATIVE_BYTES_MISMATCH')
+    return list(box)
+
+def verify_bytes(original, *, verifier, anchors):
+    # Caller chooses reviewed local tool paths, not candidate-controlled code.
+    require(sha(verifier.read_bytes())==VERIFIER_SHA,'REVIEW_VERIFIER_DIGEST_MISMATCH')
+    anchor_bytes=anchors.read_bytes(); require(sha(anchor_bytes)==ANCHORS_SHA,'REVIEW_ANCHORS_DIGEST_MISMATCH')
+    with tempfile.TemporaryDirectory(prefix='kesher-hero-review-') as d:
+        root=Path(d); image=root/'image.jpg'; image.write_bytes(original)
+        settings=root/'settings.json'; settings.write_text(json.dumps({'trust':{'trust_anchors':anchor_bytes.decode()},'verify':{'verify_trust':True}}))
+        proc=subprocess.run([str(verifier.resolve()),str(image),'--settings',str(settings)],capture_output=True,timeout=60)
+        try: report=load_json(proc.stdout); result=screen(report)
+        except (ValueError,TypeError,AttributeError,KeyError): return {'eligible_for_independent_review':False,'hold':'NO_VALID_C2PA_REPORT'},None
+        if proc.returncode: return {'eligible_for_independent_review':False,'hold':'VERIFIER_NONZERO'},None
+        return result,sha(proc.stdout)
+
+def bind(brief,post,original,hero,*,result,report_sha,derivation):
+    require(re.fullmatch(r'[0-9a-f]{40}',brief['head']) and post.get('id')==brief['slug'],'REVIEW_ARTICLE_IDENTITY_MISMATCH')
+    source=source_metadata(post)
+    require(source['slug']==brief['slug'] and source['date']==brief['slot'] and source['content_sha256']==brief['content_sha256'],'REVIEW_SOURCE_MISMATCH')
+    with Image.open(io.BytesIO(hero)) as im: w,h=im.size; im.load()
+    require(w*9==h*16 and w>=640,'REVIEW_HERO_GEOMETRY_INVALID')
+    require((sha(original)==sha(hero) and derivation is None) or (derivation is not None and exact_crop(original,hero)==derivation),'REVIEW_LINEAGE_MISMATCH')
+    return {'pr':brief['pr'],'head_sha':brief['head'],'source_sha256':brief['content_sha256'],'article_record_sha256':article_sha256(post),'slug':brief['slug'],'article_id':post['id'],'hero_path':'public'+post['image'],'original_sha256':sha(original),'proposed_hero_sha256':sha(hero),'dimensions':[w,h],'derivation_crop':derivation,'verifier_sha256':VERIFIER_SHA,'trust_anchors_sha256':ANCHORS_SHA,'fresh_report_sha256':report_sha,'screening':result,'visual_approval':False,'production_image_receipt':False,'publication_authorized':False,'review_only':True}
+
+def run(root,verifier,anchors):
+    briefs=load_json(git(root,'show',BRIEFS))['candidates'];validate_scope(briefs); rows=[]
+    for b in briefs:
+        posts=load_json(trusted_data(root,b['head'],CATALOG));matches=[p for p in posts if p.get('id')==b['slug']];require(len(matches)==1,'REVIEW_ARTICLE_ID_AMBIGUOUS');post=matches[0]
+        path=post.get('image','');require(re.fullmatch(r'/images/generated/blog/[a-zA-Z0-9_.-]+',path) and '..' not in path,'REVIEW_UNSAFE_HERO_PATH');candidate=trusted_data(root,b['head'],'public'+path);crop=None
+        if b['pr'] in ORIGINALS:
+            ref,folder,expected_original,expected_hero=ORIGINALS[b['pr']];require(re.fullmatch(r'[0-9a-f]{40}',ref),'REVIEW_UNPINNED_ORIGINAL_REF')
+            original=trusted_data(root,ref,folder+'/original.jpg');hero=trusted_data(root,ref,folder+'/review-16x9.jpg')
+            require(sha(original)==expected_original and sha(hero)==expected_hero,'REVIEW_RETAINED_BYTES_CHANGED');crop=exact_crop(original,hero)
+        else: original=hero=candidate
+        result,report_sha=verify_bytes(original,verifier=verifier,anchors=anchors)
+        row=bind(b,post,original,hero,result=result,report_sha=report_sha,derivation=crop);row['current_pr_hero_sha256']=sha(candidate);rows.append(row)
+        print('HERO_REVIEW',b['pr'],result.get('eligible_for_independent_review'),result.get('hold'),flush=True)
+    require(len({r['proposed_hero_sha256'] for r in rows})==11,'REVIEW_DUPLICATE_HERO')
+    return {'review_only':True,'publication_authorized':False,'trust_policy':'CAI interim list; not production approved','base_sha':BASE,'rows':rows}
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser();p.add_argument('--verifier',type=Path,required=True);p.add_argument('--anchors',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    require(not a.output.exists(),'REVIEW_OUTPUT_EXISTS')
+    r=run(Path.cwd(),a.verifier,a.anchors);a.output.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')

@@ -45,7 +45,7 @@ class ArticleOnlySandboxTests(unittest.TestCase):
             read.assert_not_called()
 
     def test_strict_json_rejects_ambiguous_keys_and_nonfinite_values(self):
-        for raw in ('{"a":1,"a":2}', '{"a":NaN}'):
+        for raw in ('{"a":1,"a":2}', '{"a":NaN}', '{"a":1e400}'):
             with self.assertRaises(ValueError): s.load_json(raw)
 
     def test_untrusted_executable_or_symlink_not_read_as_candidate(self):

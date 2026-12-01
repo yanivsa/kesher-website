@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -41,7 +42,11 @@ def load_json(raw):
             result[key]=value
         return result
     def reject(value): raise ValueError('NONFINITE_JSON')
-    return json.loads(raw,object_pairs_hook=unique,parse_constant=reject)
+    def finite(value):
+        number=float(value)
+        require(math.isfinite(number),'NONFINITE_JSON')
+        return number
+    return json.loads(raw,object_pairs_hook=unique,parse_constant=reject,parse_float=finite)
 
 
 def validate_scope(briefs):
