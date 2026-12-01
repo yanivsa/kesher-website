@@ -443,6 +443,75 @@ class ArticleDeploySeparationTests(unittest.TestCase):
                     gateway.prepare_deployment_review(p,artifact_id=52,run_id=123,download=Mock())
         pages.create.assert_not_called()
 
+    def test_archive_bytes_and_both_canonical_route_layouts(self):
+        import hashlib
+        import json
+        import zipfile
+        from scripts.kesher_runtime import deployment_artifact as a
+        from scripts.kesher_runtime.article_release_gateway_review import verify_native_build_archive
+        from scripts.kesher_runtime.identity import canonical_json
+        def sha(data):
+            return hashlib.sha256(data).hexdigest()
+        p=proposal()
+        main='8'*40
+        hero=b'fixture hero bytes'
+        p['hero_sha256']=sha(hero)
+        slug=p['source']['slug']
+        hero_path='/images/generated/blog/'+slug+'.jpg'
+        routes=['dist/blog/'+slug+'/index.html','dist/blog/'+slug+'.html']
+        manifest_path='dist/.well-known/kesher-publication.json'
+        for layout in ([routes[0]], [routes[1]], routes, []):
+            with self.subTest(layout=layout), tempfile.TemporaryDirectory() as td:
+                root=Path(td)
+                zipped=root/'artifact.zip'
+                html=b'<html>article fixture</html>'
+                files={name:b'fixture' for name in a.REQUIRED}
+                files.update({name:html for name in layout})
+                files['dist'+hero_path]=hero
+                files[manifest_path]=json.dumps({'schema_version':1,'deploy_sha':main,
+                    'articles':{slug:{'identity':p['source'],'hero':{'path':hero_path,
+                    'sha256':sha(hero)},'html_sha256':sha(html)}}}).encode()
+                desc={'schema_version':1,'repository':r.REPO,'code_sha':main,
+                      'source':p['source'],'compatibility':a.COMPATIBILITY,
+                      'files':{name:{'size':len(data),'sha256':sha(data)}
+                               for name,data in files.items()}}
+                with zipfile.ZipFile(zipped,'w') as z:
+                    z.writestr('deployment.json',canonical_json(desc))
+                    for name,data in files.items():z.writestr(name,data)
+                raw=zipped.read_bytes()
+                metadata={'id':52,'name':'kesher-article-build-'+digest(p),'expired':False,
+                    'size_in_bytes':len(raw),'digest':'sha256:'+sha(raw),
+                    'workflow_run':{'id':777,'repository_id':100,'head_repository_id':100,
+                                    'head_sha':main,'head_branch':'main'}}
+                run={'id':777,'run_attempt':1,'head_sha':main,'head_branch':'main',
+                    'event':'workflow_dispatch','path':r.WORKFLOW,
+                    'display_title':'kesher-article-build:'+digest(p),
+                    'status':'completed','conclusion':'success',
+                    'repository':{'id':100},'head_repository':{'id':100}}
+                github=Mock()
+                def read(method,path):
+                    self.assertEqual(method,'GET')
+                    if path=='/repos/'+r.REPO:return {'full_name':r.REPO,'id':100}
+                    if path.endswith('/artifacts/52'):return metadata
+                    if path.endswith('/runs/777/attempts/1'):return run
+                    raise AssertionError(path)
+                github.request.side_effect=read
+                def download(artifact_id,target):
+                    self.assertEqual(artifact_id,52)
+                    target.write_bytes(raw)
+                args=dict(github=github,merged_sha=main,artifact_id=52,download=download)
+                if len(layout)==1:
+                    result=verify_native_build_archive(p,**args)
+                    self.assertEqual(result['build_sha256'],digest(desc))
+                    self.assertEqual(result['publication_manifest_sha256'],sha(files[manifest_path]))
+                    self.assertEqual(result['source'],p['source'])
+                    metadata['digest']='sha256:'+'0'*64
+                    with self.assertRaisesRegex(ValueError,'ARTICLE_BUILD_SERVICE_DIGEST_MISMATCH'):
+                        verify_native_build_archive(p,**args)
+                else:
+                    with self.assertRaisesRegex(ValueError,'ARTICLE_BUILD_RENDER_OR_HERO_MISMATCH'):
+                        verify_native_build_archive(p,**args)
+
     def test_native_archive_rejects_wrong_repository_before_download(self):
         from scripts.kesher_runtime.article_release_gateway_review import verify_native_build_archive
         p=proposal(); github=Mock(); download=Mock()

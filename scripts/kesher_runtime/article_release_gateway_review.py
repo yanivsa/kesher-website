@@ -278,10 +278,15 @@ def verify_native_build_archive(proposal, *, github, merged_sha, artifact_id, do
                 and (row.get('hero') or {}).get('sha256') == proposal['hero_sha256'],
                 'ARTICLE_BUILD_PUBLICATION_MANIFEST_MISMATCH')
         hero_path = row['hero']['path']
-        require(isinstance(hero_path,str) and hero_path.startswith('/images/generated/blog/')
-                and files.get('dist'+hero_path,{}).get('sha256') == proposal['hero_sha256']
-                and files.get('dist/blog/'+slug+'.html',{}).get('sha256') == row.get('html_sha256')
-                and isinstance(row.get('html_sha256'), str),
+        # Match the production manifest builder's two supported route layouts.
+        # Even identical bytes at both aliases are an ambiguous canonical build.
+        rendered = [path for path in ('dist/blog/'+slug+'/index.html',
+                                     'dist/blog/'+slug+'.html') if path in files]
+        require(len(rendered) == 1 and isinstance(row.get('html_sha256'), str)
+                and files[rendered[0]]['sha256'] == row['html_sha256']
+                and isinstance(hero_path, str)
+                and hero_path.startswith('/images/generated/blog/')
+                and files.get('dist'+hero_path,{}).get('sha256') == proposal['hero_sha256'],
                 'ARTICLE_BUILD_RENDER_OR_HERO_MISMATCH')
     require(github.request('GET',path) == metadata
             and github.request('GET',run_path) == run,
