@@ -162,6 +162,8 @@ class NativeCasJournalReviewTests(unittest.TestCase):
             c.reserve_review_claim(planned,{**p,'hero_sha256':'9'*64},'merge',req,**args)
         with self.assertRaisesRegex(ValueError,'ARTICLE_DEPLOY_ADAPTER_NOT_ADMITTED'):
             c.reserve_review_claim(planned,p,'deploy',req,**args)
+        with self.assertRaisesRegex(ValueError,'ARTICLE_JOURNAL_RUN_OR_BASE_INVALID'):
+            c.reserve_review_claim(doc,p,'merge',req,**{**args,'run':'123:2'})
         with self.assertRaisesRegex(ValueError,'ARTICLE_JOURNAL_REQUEST_INVALID'):
             c.reserve_review_claim(doc,p,'merge',{**req,'path':'/repos/other/repo/pulls/1/merge'},**args)
 
@@ -176,8 +178,9 @@ class NativeCasJournalReviewTests(unittest.TestCase):
                 {'path':'other.json','type':'blob','mode':'100644','sha':'7'*40}]}
         state='5'*40; old=tree(doc,'6'*40); new=tree(planned,'8'*40)
         commit={'sha':'9'*40,'parents':[{'sha':state}],'tree':{'sha':new['sha']}}
+        old_commit={'sha':state,'tree':{'sha':old['sha']}}
         params=dict(document=doc,proposed=planned,proposal=p,request=req,repo_id='fixture',
-                    state_sha=state,new_commit=commit,old_tree=old,new_tree=new,**args)
+                    state_sha=state,old_commit=old_commit,new_commit=commit,old_tree=old,new_tree=new,**args)
         result=c.prepare_ref_cas(**params)
         self.assertEqual(result['query'],c.UPDATE_REFS)
         updates=result['variables']['input']['refUpdates']
@@ -186,6 +189,11 @@ class NativeCasJournalReviewTests(unittest.TestCase):
         bad={**new,'tree':[new['tree'][0],{**new['tree'][1],'sha':'0'*40}]}
         with self.assertRaisesRegex(ValueError,'ARTICLE_STATE_OTHER_PATH_CHANGED'):
             c.prepare_ref_cas(**{**params,'new_tree':bad})
+        with self.assertRaisesRegex(ValueError,'ARTICLE_STATE_OLD_COMMIT_MISMATCH'):
+            c.prepare_ref_cas(**{**params,'old_commit':{**old_commit,'tree':{'sha':'0'*40}}})
+        empty={**new,'tree':new['tree']+[{'path':'unexpected-empty','type':'tree','mode':'040000','sha':'1'*40}]}
+        with self.assertRaisesRegex(ValueError,'ARTICLE_STATE_OTHER_PATH_CHANGED'):
+            c.prepare_ref_cas(**{**params,'new_tree':empty})
         with self.assertRaisesRegex(ValueError,'ARTICLE_STATE_TREE_INCOMPLETE'):
             c.prepare_ref_cas(**{**params,'new_tree':{**new,'truncated':True}})
         with self.assertRaisesRegex(ValueError,'ARTICLE_STATE_COMMIT_PARENT_CHANGED'):
