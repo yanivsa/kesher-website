@@ -323,4 +323,78 @@ class NativeJournalPersistenceTests(unittest.TestCase):
             self.assertEqual(sum(x[1]=='/graphql' for x in g.writes),cas)
 
 
+class NativeGatewayIntegrationTests(unittest.TestCase):
+    def fixture(self):
+        from scripts.kesher_runtime import article_release_gateway_review as a
+        c,p,request,g,guard,store=NativeJournalPersistenceTests().fixture()
+        gateway=a.ArticleReleaseAdmission(g, Mock(), access_guard=guard,
+            policy_sha=POLICY, epoch='review-epoch',root=Path('.'),
+            verifier=Path('v'),anchors=Path('a'),check_app_id=42)
+        pid=digest(p)
+        def report(run=123):
+            return {'proposal_sha256':pid,'approval':{'proposal_sha256':pid,
+                'run_id':run,'run_attempt':1,'environment':r.ENVIRONMENT,'review_only':True},
+                'request':request,'firefly_evidence_sha256':p['firefly_evidence_sha256'],
+                'publication_authorized':False,'contract_complete':False,'review_only':True}
+        return a,c,p,request,g,guard,gateway,report
+
+    def test_real_journal_claim_after_native_admission_then_observe_only(self):
+        a,c,p,request,g,guard,gateway,report=self.fixture()
+        with patch.object(a,'observe_native_admission',side_effect=lambda *x,**kw:report(kw['expected_run_id'])) as observer:
+            result=gateway.prepare_merge_claim(p,run_id=123)
+            self.assertEqual(result['status'],'CLAIMED_REVIEW_ONLY')
+            self.assertFalse(result['publication_authorized'])
+            self.assertEqual(result['state_sha'],'9'*40)
+            self.assertEqual(observer.call_count,2)
+            self.assertEqual(gateway.prepare_merge_claim(p,run_id=124)['status'],'OBSERVE_ONLY')
+            self.assertEqual(observer.call_count,3)
+        self.assertEqual(len(g.writes),4)
+        self.assertFalse(any(x[0]=='PUT' or '/deployments' in x[1] for x in g.writes))
+
+    def test_native_denial_or_changed_receipt_cannot_claim(self):
+        a,c,p,request,g,guard,gateway,report=self.fixture()
+        with patch.object(a,'observe_native_admission',side_effect=ValueError('native refusal')):
+            with self.assertRaisesRegex(ValueError,'native refusal'):gateway.prepare_merge_claim(p,run_id=123)
+        with patch.object(a,'observe_native_admission',return_value=report(124)):
+            with self.assertRaisesRegex(ValueError,'ADMISSION_BINDING_CHANGED'):gateway.prepare_merge_claim(p,run_id=123)
+        self.assertEqual(g.writes,[])
+
+    def test_postclaim_denial_preserves_claim_no_replay(self):
+        a,c,p,request,g,guard,gateway,report=self.fixture()
+        with patch.object(a,'observe_native_admission',side_effect=[report(),ValueError('review revoked')]):
+            with self.assertRaisesRegex(ValueError,'review revoked'):gateway.prepare_merge_claim(p,run_id=123)
+        self.assertEqual(g.refs[c.REF],'9'*40)
+        with patch.object(a,'observe_native_admission',return_value=report(124)):
+            self.assertEqual(gateway.prepare_merge_claim(p,run_id=124)['status'],'OBSERVE_ONLY')
+        self.assertEqual(sum(x[1]=='/graphql' for x in g.writes),1)
+
+    def test_reconcile_reads_actual_merge_and_never_sends(self):
+        a,c,p,request,g,guard,gateway,report=self.fixture()
+        p['pr_body_sha256']=digest('exact')
+        with self.assertRaisesRegex(ValueError,'NO_EXACT_INTENT'):gateway.reconcile_merge(p)
+        with patch.object(a,'observe_native_admission',side_effect=lambda *x,**kw:{**report(kw['expected_run_id']),
+            'proposal_sha256':digest(p),'approval':{**report(kw['expected_run_id'])['approval'],'proposal_sha256':digest(p)}}):
+            gateway.prepare_merge_claim(p,run_id=123)
+        original=g.request
+        pr={'number':1545,'state':'open','merged':False,'body':'exact',
+            'base':{'ref':'main','sha':BASE,'repo':{'full_name':r.REPO}},
+            'head':{'ref':'content/kesher-family','sha':HEAD,'repo':{'full_name':r.REPO}}}
+        def read(method,path,body=None):
+            if method=='GET' and path.endswith('/pulls/1545'):return pr
+            return original(method,path,body)
+        g.request=read
+        self.assertEqual(gateway.reconcile_merge(p)['status'],'OBSERVE_ONLY')
+        merged='4'*40
+        pr.update(state='closed',merged=True,merge_commit_sha=merged)
+        g.refs['main']=merged
+        g.commits[merged]={'sha':merged,'tree':{'sha':TREE},'parents':[{'sha':BASE},{'sha':HEAD}]}
+        proof=gateway.reconcile_merge(p)
+        self.assertEqual(proof['status'],'MERGE_OBSERVED_REVIEW_ONLY')
+        self.assertFalse(proof['publication_authorized'])
+        self.assertFalse(proof['contract_complete'])
+        g.commits[merged]['tree']['sha']='0'*40
+        with self.assertRaisesRegex(ValueError,'MERGED_TREE_OR_MAIN_CHANGED'):gateway.reconcile_merge(p)
+        self.assertEqual(len(g.writes),4)
+
+
 if __name__=='__main__':unittest.main()
