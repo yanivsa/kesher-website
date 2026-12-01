@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import re
+import platform
 from pathlib import Path
 import subprocess
 import tempfile
@@ -19,6 +20,8 @@ from scripts.kesher_daily_pipeline import source_metadata
 from scripts.kesher_firefly_provenance_review import screen
 
 VERIFIER_SHA='d6979d6035d8e2ae76e70da5447cd744a6e5949e2e1a6df9e5c616071c3eec81'
+LINUX_VERIFIER_SHA='bb51c17777d8a4c4ea458f65016e239da906ae8d28a7331a8c53b2dc2e01c62d'
+LINUX_ARCHIVE_SHA='af5494722fc8c3f239980f36ceb3acf496d1481850d356a4bb34777b33b08043'
 ANCHORS_SHA='db57e50b9bd4e4c786cbb91f38fd85e2af6a9d5412438a8cddcc42688df07ae5'
 # Fixed, review-only candidate revisions. No data from a candidate may change
 # the reviewed scope, original image hash or source revision.
@@ -49,14 +52,23 @@ def exact_crop(original, derivative):
     require(buffer.getvalue()==derivative,'REVIEW_DERIVATIVE_BYTES_MISMATCH')
     return list(box)
 
+def verifier_pin():
+    if platform.system() == "Darwin":
+        return VERIFIER_SHA
+    if platform.system() == "Linux" and platform.machine() == "x86_64":
+        return LINUX_VERIFIER_SHA
+    raise ValueError("REVIEW_VERIFIER_PLATFORM_UNSUPPORTED")
+
 def verify_bytes(original, *, verifier, anchors):
     # Caller chooses reviewed local tool paths, not candidate-controlled code.
-    require(sha(verifier.read_bytes())==VERIFIER_SHA,'REVIEW_VERIFIER_DIGEST_MISMATCH')
+    executable=verifier.read_bytes(); require(sha(executable)==verifier_pin(),'REVIEW_VERIFIER_DIGEST_MISMATCH')
     anchor_bytes=anchors.read_bytes(); require(sha(anchor_bytes)==ANCHORS_SHA,'REVIEW_ANCHORS_DIGEST_MISMATCH')
     with tempfile.TemporaryDirectory(prefix='kesher-hero-review-') as d:
         root=Path(d); image=root/'image.jpg'; image.write_bytes(original)
+        # Execute the exact bytes that were hashed, not a mutable source path.
+        binary=root/'c2patool'; binary.write_bytes(executable); binary.chmod(0o500)
         settings=root/'settings.json'; settings.write_text(json.dumps({'trust':{'trust_anchors':anchor_bytes.decode()},'verify':{'verify_trust':True}}))
-        proc=subprocess.run([str(verifier.resolve()),str(image),'--settings',str(settings)],capture_output=True,timeout=60)
+        proc=subprocess.run([str(binary),str(image),'--settings',str(settings)],capture_output=True,timeout=60)
         try: report=load_json(proc.stdout); result=screen(report)
         except (ValueError,TypeError,AttributeError,KeyError): return {'eligible_for_independent_review':False,'hold':'NO_VALID_C2PA_REPORT'},None
         if proc.returncode: return {'eligible_for_independent_review':False,'hold':'VERIFIER_NONZERO'},None
@@ -69,7 +81,7 @@ def bind(brief,post,original,hero,*,result,report_sha,derivation):
     with Image.open(io.BytesIO(hero)) as im: w,h=im.size; im.load()
     require(w*9==h*16 and w>=640,'REVIEW_HERO_GEOMETRY_INVALID')
     require((sha(original)==sha(hero) and derivation is None) or (derivation is not None and exact_crop(original,hero)==derivation),'REVIEW_LINEAGE_MISMATCH')
-    return {'pr':brief['pr'],'head_sha':brief['head'],'source_sha256':brief['content_sha256'],'article_record_sha256':article_sha256(post),'slug':brief['slug'],'article_id':post['id'],'hero_path':'public'+post['image'],'original_sha256':sha(original),'proposed_hero_sha256':sha(hero),'dimensions':[w,h],'derivation_crop':derivation,'verifier_sha256':VERIFIER_SHA,'trust_anchors_sha256':ANCHORS_SHA,'fresh_report_sha256':report_sha,'screening':result,'visual_approval':False,'production_image_receipt':False,'publication_authorized':False,'review_only':True}
+    return {'pr':brief['pr'],'head_sha':brief['head'],'source_sha256':brief['content_sha256'],'article_record_sha256':article_sha256(post),'slug':brief['slug'],'article_id':post['id'],'hero_path':'public'+post['image'],'original_sha256':sha(original),'proposed_hero_sha256':sha(hero),'dimensions':[w,h],'derivation_crop':derivation,'verifier_sha256':verifier_pin(),'trust_anchors_sha256':ANCHORS_SHA,'fresh_report_sha256':report_sha,'screening':result,'visual_approval':False,'production_image_receipt':False,'publication_authorized':False,'review_only':True}
 
 def candidate_revision(root, brief):
     """Admit only an explicitly pinned one-parent review revision."""
@@ -105,7 +117,7 @@ def run(root,verifier,anchors, *, prior_review=None):
         else: original=hero=candidate
         cached=earlier.get(b['pr']) if b['pr'] not in REVISIONS else None
         if cached is not None:
-            require(cached.get('head_sha')==b['head'] and cached.get('source_sha256')==b['content_sha256'] and cached.get('article_record_sha256')==article_sha256(post) and cached.get('original_sha256')==sha(original) and cached.get('proposed_hero_sha256')==sha(hero) and cached.get('verifier_sha256')==VERIFIER_SHA and cached.get('trust_anchors_sha256')==ANCHORS_SHA and cached.get('publication_authorized') is False and cached.get('production_image_receipt') is False,'REVIEW_CACHED_BINDING_CHANGED')
+            require(cached.get('head_sha')==b['head'] and cached.get('source_sha256')==b['content_sha256'] and cached.get('article_record_sha256')==article_sha256(post) and cached.get('original_sha256')==sha(original) and cached.get('proposed_hero_sha256')==sha(hero) and cached.get('verifier_sha256')==verifier_pin() and cached.get('trust_anchors_sha256')==ANCHORS_SHA and cached.get('publication_authorized') is False and cached.get('production_image_receipt') is False,'REVIEW_CACHED_BINDING_CHANGED')
             result,report_sha=cached['screening'],cached['fresh_report_sha256'];method='reused_exact_prior_review'
         else:
             result,report_sha=verify_bytes(original,verifier=verifier,anchors=anchors);method='fresh_pinned_verifier'

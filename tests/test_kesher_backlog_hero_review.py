@@ -39,14 +39,29 @@ class HeroReviewTests(unittest.TestCase):
             v=Path(d)/'v';a=Path(d)/'a';v.write_bytes(b'verifier');a.write_bytes(b'anchors')
             with patch.object(r.subprocess,'run') as run:
                 with self.assertRaisesRegex(ValueError,'REVIEW_VERIFIER_DIGEST_MISMATCH'):r.verify_bytes(b'img',verifier=v,anchors=a)
-                with patch.object(r,'VERIFIER_SHA',r.sha(v.read_bytes())):
+                with patch.object(r,'verifier_pin',return_value=r.sha(v.read_bytes())):
                     with self.assertRaisesRegex(ValueError,'REVIEW_ANCHORS_DIGEST_MISMATCH'):r.verify_bytes(b'img',verifier=v,anchors=a)
                 run.assert_not_called()
+
+    def test_platform_pins_and_exact_executed_bytes(self):
+        with patch.object(r.platform,'system',return_value='Linux'),patch.object(r.platform,'machine',return_value='x86_64'):
+            self.assertEqual(r.verifier_pin(),r.LINUX_VERIFIER_SHA)
+        with patch.object(r.platform,'system',return_value='Linux'),patch.object(r.platform,'machine',return_value='aarch64'):
+            with self.assertRaisesRegex(ValueError,'REVIEW_VERIFIER_PLATFORM_UNSUPPORTED'):r.verifier_pin()
+        with tempfile.TemporaryDirectory() as d:
+            v=Path(d)/'v';a=Path(d)/'a';v.write_bytes(b'verifier');a.write_bytes(b'anchors')
+            def inspect(args,**kw):
+                self.assertNotEqual(Path(args[0]),v)
+                self.assertEqual(Path(args[0]).read_bytes(),b'verifier')
+                v.write_bytes(b'changed')
+                return Mock(stdout=b'{}',returncode=0)
+            with patch.object(r,'verifier_pin',return_value=r.sha(v.read_bytes())),patch.object(r,'ANCHORS_SHA',r.sha(a.read_bytes())),patch.object(r.subprocess,'run',side_effect=inspect):
+                r.verify_bytes(b'image',verifier=v,anchors=a)
 
     def test_forged_trusted_json_and_nonzero_process_fail_closed(self):
         with tempfile.TemporaryDirectory() as d:
             v=Path(d)/'v';a=Path(d)/'a';v.write_bytes(b'verifier');a.write_bytes(b'anchors')
-            with patch.object(r,'VERIFIER_SHA',r.sha(v.read_bytes())),patch.object(r,'ANCHORS_SHA',r.sha(a.read_bytes())),patch.object(r.subprocess,'run') as run:
+            with patch.object(r,'verifier_pin',return_value=r.sha(v.read_bytes())),patch.object(r,'ANCHORS_SHA',r.sha(a.read_bytes())),patch.object(r.subprocess,'run') as run:
                 run.return_value=Mock(stdout=b'{"validation_state":"Trusted"}',returncode=0)
                 result,_=r.verify_bytes(b'img',verifier=v,anchors=a);self.assertFalse(result['eligible_for_independent_review'])
                 run.return_value=Mock(stdout=b'{"validation_state":"Trusted"}',returncode=1)

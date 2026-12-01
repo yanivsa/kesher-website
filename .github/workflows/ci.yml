@@ -116,6 +116,48 @@ jobs:
             tests.test_kesher_content_controller \
             -v
 
+      - name: Verify exact backlog Firefly evidence on Linux (review only)
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 1557 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'review/kesher-backlog-integrated-20261201' }}
+        run: |
+          set -euo pipefail
+          python -m unittest tests.test_kesher_backlog_hero_review tests.test_article_only_release_review -v
+          # Fetch immutable data revisions, never check out or execute candidate code.
+          python - <<'PYTHON'
+          import json, subprocess
+          from pathlib import Path
+          from scripts.kesher_backlog_hero_review import ORIGINALS, REVISIONS
+          from scripts.kesher_article_only_sandbox import BRIEFS
+          def fetch(sha):
+              if subprocess.run(['git','cat-file','-e',sha+'^{commit}'],capture_output=True).returncode:
+                  subprocess.run(['git','fetch','--no-tags','origin',sha],check=True,timeout=90)
+          fetch(BRIEFS.split(':',1)[0])
+          briefs=json.loads(subprocess.check_output(['git','show',BRIEFS]))['candidates']
+          for sha in sorted({b['head'] for b in briefs}|{r[0] for r in ORIGINALS.values()}|{r[0] for r in REVISIONS.values()}):
+              fetch(sha)
+          PYTHON
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 -o "$RUNNER_TEMP/c2patool.tar.gz" 'https://github.com/contentauth/c2patool/releases/download/v0.29.0/v0.29.0-x86_64-unknown-linux-gnu.tar.gz'
+          python - "$RUNNER_TEMP" <<'PYTHON'
+          import hashlib,sys,tarfile
+          from pathlib import Path
+          from scripts.kesher_backlog_hero_review import LINUX_ARCHIVE_SHA, LINUX_VERIFIER_SHA
+          root=Path(sys.argv[1]); archive=root/'c2patool.tar.gz'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()==LINUX_ARCHIVE_SHA
+          with tarfile.open(archive) as t:
+              member=t.getmember('c2patool/c2patool'); assert member.isfile() and member.size==37255048
+              raw=t.extractfile(member).read()
+          assert hashlib.sha256(raw).hexdigest()==LINUX_VERIFIER_SHA
+          target=root/'c2patool'; target.write_bytes(raw);target.chmod(0o500)
+          PYTHON
+          python -m scripts.kesher_backlog_hero_review --verifier "$RUNNER_TEMP/c2patool" --anchors research/media-recovery-review-20261201/interim-ca-review.pem --output "$RUNNER_TEMP/backlog-firefly-linux-review.json"
+          python - "$RUNNER_TEMP/backlog-firefly-linux-review.json" <<'PYTHON'
+          import json,sys
+          from scripts.kesher_backlog_hero_review import LINUX_VERIFIER_SHA
+          report=json.load(open(sys.argv[1]))
+          assert report['publication_authorized'] is False and len(report['rows'])==11
+          assert all(r['screening']['eligible_for_independent_review'] is True and r['verifier_sha256']==LINUX_VERIFIER_SHA and r['production_image_receipt'] is False and r['publication_authorized'] is False for r in report['rows'])
+          print('LINUX_FIREFLY_REVIEW_11_OF_11_NO_PUBLICATION_AUTHORITY')
+          PYTHON
+
       - name: Select CI profile
         id: profile
         env:

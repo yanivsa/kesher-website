@@ -70,7 +70,9 @@ class ArticlePublicTests(unittest.TestCase):
         self.deployment.update(provider='cloudflare_pages', project_id='41773648-4870-407a-b868-5f05f2a2da57',
             deployment_id='12345678-1234-4234-8234-123456789abc', build_sha256='e'*64, artifact_id=71,
             publication_manifest_sha256=hashlib.sha256(json.dumps(self.manifest).encode()).hexdigest())
+        sitemap = ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + self.source['canonical_url'] + '</loc><lastmod>' + self.post['date'] + '</lastmod></url></urlset>').encode()
         self.responses = {
+            SITE + '/sitemap.xml': av.FetchResult(200, SITE + '/sitemap.xml', sitemap),
             SITE + '/.well-known/kesher-publication.json': av.FetchResult(200, SITE + '/.well-known/kesher-publication.json', json.dumps(self.manifest).encode()),
             self.url: av.FetchResult(200, self.url + '/', self.html, (self.url, self.url + '/')),
             SITE + self.post['image']: av.FetchResult(200, SITE + self.post['image'], HERO),
@@ -80,6 +82,7 @@ class ArticlePublicTests(unittest.TestCase):
         args = {'source': self.snapshot, 'deployment': self.deployment,
                 'manifest': self.responses[SITE + '/.well-known/kesher-publication.json'],
                 'article': self.responses[self.url], 'hero': self.responses[SITE + self.post['image']],
+                'sitemap': self.responses[SITE + '/sitemap.xml'],
                 'verified_at': '2026-09-20T10:00:00+00:00'}
         args.update(kwargs)
         return self.av.verify_article_publication(self.identity, SHA, **args)
@@ -97,6 +100,27 @@ class ArticlePublicTests(unittest.TestCase):
         self.assertEqual(receipt['verified_at'], '2026-09-20T10:00:00+00:00')
         self.assertEqual(receipt['verifier_version'], 2)
         self.assertEqual(receipt['hero_sha256'], hashlib.sha256(HERO).hexdigest())
+
+    def test_public_sitemap_exact_route_date_and_no_alias_duplicates(self):
+        sitemap = self.responses[SITE+'/sitemap.xml']
+        for bad in (sitemap.body.replace(self.post['date'].encode(), b'2026-09-18'),
+                    sitemap.body.replace(self.source['canonical_url'].encode(), b'https://other.invalid/blog/x'),
+                    sitemap.body.replace(b'</urlset>', b'<url><loc>'+self.source['canonical_url'].encode()+b'/</loc></url></urlset>'),
+                    b'<!DOCTYPE urlset [<!ENTITY x "bad">]>'+sitemap.body):
+            self.assert_rejected('ARTICLE_SITEMAP_MISMATCH', sitemap=replace(sitemap,body=bad))
+        self.assert_rejected('ARTICLE_PUBLIC_HTTP', sitemap=replace(sitemap,status=404))
+        self.assertEqual(self.verify()['sitemap_sha256'],hashlib.sha256(sitemap.body).hexdigest())
+
+    def test_sitemap_and_internal_link_exact_source_binding(self):
+        post={**self.post,'content':'<p><a href="/blog/target">מקור</a></p>'}
+        article=self.av.FetchResult(200,self.url,b'<div data-kesher-article-body><a href="/blog/target">source</a></div>')
+        sitemap=self.responses[SITE+'/sitemap.xml']
+        with self.assertRaisesRegex(self.av.ArticleVerificationError,'Internal blog link target absent'):
+            self.av.verify_public_sitemap(post,article,sitemap)
+        sitemap=replace(sitemap,body=sitemap.body.replace(b'</urlset>',b'<url><loc>https://kesher.saharoni.com/blog/target</loc></url></urlset>'))
+        self.av.verify_public_sitemap(post,article,sitemap)
+        with self.assertRaisesRegex(self.av.ArticleVerificationError,'Visible internal article links differ'):
+            self.av.verify_public_sitemap(post,replace(article,body=article.body.replace(b'/blog/target',b'/blog/different')),sitemap)
 
     def test_green_deploy_with_404_cannot_complete(self):
         self.assert_rejected('ARTICLE_PUBLIC_HTTP', article=self.av.FetchResult(404, self.url, b'not found'))
@@ -177,7 +201,7 @@ class ArticlePublicTests(unittest.TestCase):
             lambda sha: self.deployment, transport=fetch)
         result = verifier.verify(self.identity, SHA, verified_at='2026-09-20T10:00:00+00:00')
         self.assertEqual(result['identity'], self.identity.to_dict())
-        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(calls), 4)
         self.assertIn(self.url, calls)
 
     def test_transport_timeout_is_classified_and_not_product_completion(self):
