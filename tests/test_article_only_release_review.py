@@ -56,4 +56,46 @@ class ArticleOnlyReleaseReviewTests(unittest.TestCase):
             self.assertEqual(j.begin(pid,'deploy',{'build':BUILD}), 'SEND_ONCE')
             j.close()
 
+class ProtectedNativeMergeTests(unittest.TestCase):
+    def fixture(self):
+        p=proposal(); p['cloudflare_project_id']=r.PROJECT_ID; p['cloudflare_account_id']='7'*32
+        p['pr_body_sha256']=digest('exact approved body')
+        pr={'number':1545,'state':'open','draft':False,'merged':False,'mergeable':True,'mergeable_state':'clean','body':'exact approved body','base':{'ref':'main','sha':BASE,'repo':{'full_name':r.REPO}},'head':{'ref':'content/kesher-family-gathering-conflict-children','sha':HEAD,'repo':{'full_name':r.REPO}}}
+        check={'name':r.CHECK,'app':{'id':42},'head_sha':HEAD,'status':'completed','conclusion':'success','external_id':digest(p)}
+        checks={'total_count':1,'check_runs':[check]}
+        return p,pr,checks
+
+    def test_request_binds_exact_native_pr_head_and_trusted_check(self):
+        p,pr,checks=self.fixture()
+        self.assertEqual(r.prepare_native_merge(p,pr=pr,checks=checks,main_sha=BASE,check_app_id=42),{'method':'PUT','path':'/repos/'+r.REPO+'/pulls/1545/merge','body':{'sha':HEAD,'merge_method':'merge'}})
+        for changed in ({'draft':True},{'body':'changed'},{'mergeable_state':'blocked'},{'head':{**pr['head'],'sha':'9'*40}},{'base':{**pr['base'],'sha':'9'*40}}):
+            with self.assertRaises(ValueError):r.prepare_native_merge(p,pr={**pr,**changed},checks=checks,main_sha=BASE,check_app_id=42)
+        with self.assertRaises(ValueError):r.prepare_native_merge(p,pr=pr,checks=checks,main_sha='9'*40,check_app_id=42)
+        for changed in ({'app':{'id':7}},{'external_id':'wrong'},{'conclusion':'neutral'},{'head_sha':BASE}):
+            with self.assertRaises(ValueError):r.prepare_native_merge(p,pr=pr,checks={'total_count':1,'check_runs':[{**checks['check_runs'][0],**changed}]},main_sha=BASE,check_app_id=42)
+        with self.assertRaises(ValueError):r.prepare_native_merge(p,pr=pr,checks={'total_count':2,'check_runs':checks['check_runs']},main_sha=BASE,check_app_id=42)
+
+    def test_observer_never_accepts_merged_flag_without_exact_parents_tree_and_main(self):
+        p,pr,checks=self.fixture(); merged='8'*40
+        pr.update(state='closed',merged=True,merge_commit_sha=merged)
+        commit={'sha':merged,'tree':{'sha':TREE},'parents':[{'sha':BASE},{'sha':HEAD}]}
+        out=r.observe_native_merge(p,pr=pr,commit=commit,main_sha=merged)
+        self.assertEqual(out['merge_sha'],merged);self.assertFalse(out['public_article_verified']);self.assertFalse(out['contract_complete'])
+        for bad in ({'tree':{'sha':'9'*40}},{'parents':[{'sha':'9'*40},{'sha':HEAD}]},{'sha':HEAD}):
+            with self.assertRaises(ValueError):r.observe_native_merge(p,pr=pr,commit={**commit,**bad},main_sha=merged)
+        with self.assertRaises(ValueError):r.observe_native_merge(p,pr=pr,commit=commit,main_sha=BASE)
+        with self.assertRaises(ValueError):r.observe_native_merge(p,pr={**pr,'merged':False},commit=commit,main_sha=merged)
+
+    def test_no_deploy_request_for_unverified_merge_or_other_pages_project(self):
+        p,pr,checks=self.fixture(); merged='8'*40;pr.update(state='closed',merged=True,merge_commit_sha=merged)
+        commit={'sha':merged,'tree':{'sha':TREE},'parents':[{'sha':BASE},{'sha':HEAD}]}
+        evidence=r.observe_native_merge(p,pr=pr,commit=commit,main_sha=merged)
+        request=r.prepare_pages_request(p,merge=evidence,main_sha=merged,build_sha256=BUILD)
+        self.assertEqual(request['code_sha'],merged);self.assertEqual(request['project_id'],r.PROJECT_ID)
+        self.assertEqual(request['marker'],'kesher-article-only:'+digest(p));self.assertEqual(request['build_sha256'],BUILD)
+        for changed in ({'merge_sha':BASE},{'proposal_sha256':'9'*64},{'contract_complete':True}):
+            with self.assertRaises(ValueError):r.prepare_pages_request(p,merge={**evidence,**changed},main_sha=merged,build_sha256=BUILD)
+        with self.assertRaises(ValueError):r.prepare_pages_request(p,merge=evidence,main_sha=merged,build_sha256='9'*64)
+        with self.assertRaises(ValueError):r.prepare_pages_request({**p,'cloudflare_project_id':'other'},merge=evidence,main_sha=merged,build_sha256=BUILD)
+
 if __name__=='__main__':unittest.main()

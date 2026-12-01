@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import sqlite3
 from pathlib import Path
+import re
+from .cloudflare_pages import PROJECT, PROJECT_ID
 from .identity import SourceIdentity, canonical_json, digest, identity_from_dict, require_sha
 
 REPO = 'yanivsa/kesher-website'
@@ -79,6 +81,55 @@ def verify_protection(branch,protection,*,expected_base,check_app_id):
     count=reviews.get('required_approving_review_count')
     require(type(count) is int and count>=1 and reviews.get('dismiss_stale_reviews') is True and reviews.get('bypass_pull_request_allowances')=={'users':[],'teams':[],'apps':[]},'ARTICLE_NATIVE_PR_REVIEW_MISSING')
     require(all((protection.get(k) or {}).get('enabled') is False for k in ('allow_force_pushes','allow_deletions')),'ARTICLE_REF_PROTECTION_MISSING')
+
+
+def _bound_pr(p, pr):
+    proposal_id(p)
+    require(isinstance(pr,dict) and type(pr.get('number')) is int and pr['number']==p['pr'] and isinstance(pr.get('head'),dict) and isinstance(pr.get('base'),dict),'ARTICLE_PR_IDENTITY_MISMATCH')
+    head,base=pr['head'],pr['base']
+    require((head.get('repo') or {}).get('full_name')==REPO and (base.get('repo') or {}).get('full_name')==REPO and base.get('ref')=='main' and head.get('sha')==p['head_sha'] and isinstance(head.get('ref'),str) and head['ref'].startswith('content/kesher-') and digest(pr.get('body') or '')==p['pr_body_sha256'],'ARTICLE_PR_IDENTITY_MISMATCH')
+
+
+def prepare_native_merge(p, *, pr, checks, main_sha, check_app_id):
+    """Construct a review-only native API request. Does NOT send it.
+
+    Caller must separately establish policy, fresh environment approval,
+    native protection, exact trusted candidate validation and a durable claim.
+    The protected PR API checks the head SHA; strict native status checks and
+    the trusted check producer must enforce base freshness. A response alone
+    is not evidence that the actual resulting tree is the approved tree.
+    """
+    _bound_pr(p,pr)
+    require(main_sha==p['base_sha'] and pr['base'].get('sha')==main_sha and pr.get('state')=='open' and pr.get('draft') is False and pr.get('merged') is False and pr.get('mergeable') is True and pr.get('mergeable_state')=='clean','ARTICLE_PR_NOT_READY')
+    require(type(check_app_id) is int and check_app_id>0 and isinstance(checks,dict) and type(checks.get('total_count')) is int and isinstance(checks.get('check_runs'),list) and checks['total_count']==len(checks['check_runs']) and all(isinstance(c,dict) for c in checks['check_runs']),'ARTICLE_CHECK_INVENTORY_INCOMPLETE')
+    match=[c for c in checks['check_runs'] if c.get('name')==CHECK]
+    require(len(match)==1 and (match[0].get('app') or {}).get('id')==check_app_id and match[0].get('head_sha')==p['head_sha'] and match[0].get('external_id')==proposal_id(p) and match[0].get('status')=='completed' and match[0].get('conclusion')=='success','ARTICLE_TRUSTED_CHECK_NOT_PROVEN')
+    return {'method':'PUT','path':f'/repos/{REPO}/pulls/{p["pr"]}/merge','body':{'sha':p['head_sha'],'merge_method':'merge'}}
+
+
+def observe_native_merge(p, *, pr, commit, main_sha):
+    """Check actual GitHub PR and commit observations, not a merge API ACK."""
+    _bound_pr(p,pr)
+    require(pr.get('state')=='closed' and pr.get('merged') is True,'ARTICLE_NATIVE_MERGE_NOT_OBSERVED')
+    sha=pr.get('merge_commit_sha');require_sha(sha,40)
+    require(sha==main_sha and sha not in {p['base_sha'],p['head_sha']} and isinstance(commit,dict) and commit.get('sha')==sha and (commit.get('tree') or {}).get('sha')==p['tree_sha'],'ARTICLE_MERGED_TREE_OR_MAIN_CHANGED')
+    parents=commit.get('parents')
+    require(isinstance(parents,list) and len(parents)==2 and all(isinstance(x,dict) for x in parents) and [x.get('sha') for x in parents]==[p['base_sha'],p['head_sha']],'ARTICLE_MERGE_PARENTS_CHANGED')
+    return {'proposal_sha256':proposal_id(p),'merge_sha':sha,'tree_sha':p['tree_sha'],'public_article_verified':False,'contract_complete':False,'review_only':True}
+
+
+def prepare_pages_request(p, *, merge, main_sha, build_sha256):
+    """Prepare exact Pages observation/intent data, without deploying anything.
+
+    Rebuild and validate the approved tree with the native merge revision.
+    The archive digest must be the exact approved build digest, not just the
+    commit tree hash. No stale-main deployment and no provider retry here.
+    """
+    pid=proposal_id(p);require_sha(main_sha,40);require_sha(build_sha256)
+    expected={'proposal_sha256':pid,'merge_sha':main_sha,'tree_sha':p['tree_sha'],'public_article_verified':False,'contract_complete':False,'review_only':True}
+    require(isinstance(merge,dict) and merge==expected and main_sha not in {p['base_sha'],p['head_sha']} and build_sha256==p['build_sha256'],'ARTICLE_PAGES_MERGE_OR_BUILD_MISMATCH')
+    require(p['cloudflare_project_id']==PROJECT_ID and re.fullmatch(r'[0-9a-f]{32}',p['cloudflare_account_id']),'ARTICLE_PAGES_SCOPE_MISMATCH')
+    return {'account_id':p['cloudflare_account_id'],'project_id':PROJECT_ID,'project_name':PROJECT,'code_sha':main_sha,'build_sha256':build_sha256,'marker':'kesher-article-only:'+pid}
 
 
 class ReviewJournal:
