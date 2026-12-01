@@ -427,6 +427,19 @@ def _reconcile(state: dict, observed: Observation, *, now: str, plan_actions: bo
     if not plan_actions:
         validate_transition(state, proposed)
         return Decision(proposed, None, 'facts_only')
+    # Existing article delivery is independent of its media completion. Drain
+    # actionable exact article revisions before spending a tick on media or
+    # expanding the candidate queue. A held/ambiguous/pending article has no
+    # eligible action and therefore cannot prevent independent media recovery.
+    # Do not cancel or rewrite any already persisted commands/receipts.
+    if prs:
+        eligible = [action for action in eligible if action[1] != 'create_article']
+    article_release = [action for action in eligible
+                       if action[1] in {'merge_article', 'deploy_article'}]
+    article_preparation = [action for action in eligible
+                           if isinstance(action[0], SlotIdentity)
+                           and action[1] != 'create_article']
+    eligible = article_release or article_preparation or eligible
     current = [action for action in eligible if action[0].slot == data['current_slot']]
     backlog = sorted((action for action in eligible if action[0].slot != data['current_slot']), key=lambda action: action[0].slot)
     scheduler = proposed.setdefault('scheduler', {})
