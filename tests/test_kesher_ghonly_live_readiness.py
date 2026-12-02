@@ -146,5 +146,65 @@ class LiveReadinessTest(unittest.TestCase):
         self.assertEqual(self.gh.calls, [])
 
 
+class CloudAuthProbeTests(unittest.TestCase):
+    def test_read_only_exact_two_notebooks(self):
+        from scripts.kesher_runtime.github_only_live_inventory import inspect_auth_probe, NOTEBOOK
+        from unittest.mock import Mock
+        command = Mock(side_effect=[{"status": "ok", "checks": {"token_fetch": True}}, {"sources": [{}]}, {"artifacts": [{}]}, {"sources": []}, {"artifacts": []}])
+        result = inspect_auth_probe(command=command)
+        self.assertEqual(result["notebooks"], {"legacy": {"sources": 1, "videos": 1}, "new_source": {"sources": 0, "videos": 0}})
+        self.assertFalse(result["provider_mutations"])
+        self.assertFalse(result["video_publication_authorized"])
+        self.assertFalse(result["exclusive_ownership_verified"])
+        ids = [NOTEBOOK, "cb535ed5-e750-4a24-841d-4d225d1be9f3"]
+        self.assertEqual([x.args[0] for x in command.call_args_list], [["auth", "check", "--test"], *[args for n in ids for args in (["source", "list", "--notebook", n], ["artifact", "list", "--type", "video", "--notebook", n])]])
+
+    def test_bad_auth_stops_before_inventory(self):
+        from scripts.kesher_runtime.github_only_live_inventory import inspect_auth_probe
+        from unittest.mock import Mock
+        for bad in ({"status": "ok", "checks": {"token_fetch": False}}, {"status": "ok", "checks": []}, []):
+            command = Mock(return_value=bad)
+            with self.assertRaises(ValueError):
+                inspect_auth_probe(command=command)
+            command.assert_called_once_with(["auth", "check", "--test"])
+
+    def test_distinguishes_failed_inventory_after_successful_auth(self):
+        from scripts.kesher_runtime.github_only_live_inventory import inspect_auth_probe
+        from unittest.mock import Mock
+        command = Mock(side_effect=[{"status": "ok", "checks": {"token_fetch": True}}, RuntimeError("private sentinel")])
+        with self.assertRaisesRegex(ValueError, "INVENTORY_UNVERIFIED_AFTER_AUTH"):
+            inspect_auth_probe(command=command)
+        self.assertEqual(command.call_count, 2)
+
+    def test_exact_invocation_and_sanitized_failure(self):
+        from scripts.kesher_runtime.github_only_live_inventory import auth_probe_main
+        from unittest.mock import Mock, patch
+        env = {"GITHUB_REPOSITORY": "yanivsa/kesher-website", "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_WORKFLOW_REF": "yanivsa/kesher-website/.github/workflows/kesher-controller-liveness.yml@refs/heads/main", "GITHUB_JOB": "github_owner_live_inventory", "GITHUB_SHA": "a"*40, "REVIEWED_REVISION": "a"*40}
+        command = Mock(side_effect=RuntimeError("private sentinel"))
+        with patch("builtins.print") as emit:
+            self.assertEqual(auth_probe_main(environ={**env, "REVIEWED_REVISION": "b"*40}, command=command), 2)
+            command.assert_not_called()
+            self.assertEqual(auth_probe_main(environ=env, command=command), 2)
+            self.assertNotIn("private sentinel", str(emit.call_args_list))
+
+    def test_workflow_route_does_not_activate_or_wake(self):
+        import yaml
+        from pathlib import Path
+        wf = yaml.safe_load((Path(__file__).resolve().parents[1]/".github/workflows/kesher-controller-liveness.yml").read_text())
+        jobs = wf["jobs"]
+        self.assertIn("inputs.route != 'github_only_auth_probe'", jobs["watchdog"]["if"])
+        probe = jobs["github_owner_live_inventory"]
+        self.assertEqual(probe["permissions"], {"contents": "read", "actions": "read"})
+        self.assertNotIn("environment", probe)
+        self.assertIn("inputs.reviewed_revision == github.sha", probe["if"])
+        steps = {x["name"]: x for x in probe["steps"]}
+        self.assertEqual(steps["Diagnose cloud NotebookLM authentication without production effects"]["if"], "${{ inputs.route == 'github_only_auth_probe' }}")
+        self.assertEqual(steps["Read-only full external task inventory and existing owner"]["if"], "${{ inputs.route == 'github_only_live' }}")
+        self.assertIn("inputs.route == 'github_only_live'", jobs["github_owner_live"]["if"])
+        for name, job in jobs.items():
+            if name not in ("watchdog", "github_owner_live_inventory"):
+                self.assertNotIn("github_only_auth_probe", job["if"])
+
+
 if __name__ == "__main__":
     unittest.main()

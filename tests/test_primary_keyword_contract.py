@@ -44,6 +44,23 @@ class TestPrimaryKeywordContract(unittest.TestCase):
         self.assertEqual(slug_represents_keyword("child-not-playing-kindergarten", "ילד לא משחק בגן"), (True, ""))
         self.assertEqual(slug_represents_keyword("good-news-response-relationship", "תגובה לבשורות טובות בזוגיות"), (True, ""))
 
+    def test_exact_backlog_mappings_and_unrelated_slug_rejection(self):
+        from scripts.kesher_primary_keyword_contract import BACKLOG_KEYWORD_SLUGS
+        self.assertEqual(len(BACKLOG_KEYWORD_SLUGS), 9)
+        for keyword, slug in BACKLOG_KEYWORD_SLUGS.items():
+            with self.subTest(keyword=keyword):
+                self.assertTrue(slug_represents_keyword(slug, keyword)[0])
+                self.assertFalse(slug_represents_keyword(slug+"-extra", keyword)[0])
+                self.assertFalse(slug_represents_keyword("stock-market-investments", keyword)[0])
+
+    def test_gta_title_alias_is_exact_scoped_and_not_opening_exception(self):
+        p={"id":"gta-6-parental-boundaries","slug":"gta-6-parental-boundaries","title":"GTA 6 לילדים: איך מדברים?","primaryKeyword":"ג׳י טי איי 6 לילדים","content":"<p>ג׳י טי איי 6 לילדים הוא נושא לשיחה.</p>"}
+        self.assertEqual(validate_primary_keyword_contract(p),[])
+        p["content"]="<p>GTA 6 לילדים הוא נושא לשיחה.</p>"
+        self.assertTrue(any("first paragraph" in e for e in validate_primary_keyword_contract(p)))
+        p["id"]=p["slug"]="different-parenting-topic"
+        self.assertTrue(any("title / H1" in e for e in validate_primary_keyword_contract(p)))
+
     def setUp(self):
         self.posts_file = Path(__file__).resolve().parent.parent / "src" / "data" / "posts.json"
 
