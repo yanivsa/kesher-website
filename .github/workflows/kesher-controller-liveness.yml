@@ -20,6 +20,7 @@ on:
           - github_only_probe
           - github_only_prepare
           - github_only_live_probe
+          - github_only_auth_probe
           - github_only_live
           - github_only_rebind
           - github_only_media_canary
@@ -98,7 +99,7 @@ jobs:
             --epoch "$OWNER_EPOCH"
 
   watchdog:
-    if: ${{ github.repository == 'yanivsa/kesher-website' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request') && (github.event_name != 'workflow_dispatch' || inputs.route != 'github_only_probe' && inputs.route != 'github_only_prepare' && inputs.route != 'github_only_live_probe' && inputs.route != 'github_only_live' && inputs.route != 'github_only_rebind' && inputs.route != 'github_only_media_canary') }}
+    if: ${{ github.repository == 'yanivsa/kesher-website' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request') && (github.event_name != 'workflow_dispatch' || inputs.route != 'github_only_probe' && inputs.route != 'github_only_prepare' && inputs.route != 'github_only_live_probe' && inputs.route != 'github_only_auth_probe' && inputs.route != 'github_only_live' && inputs.route != 'github_only_rebind' && inputs.route != 'github_only_media_canary') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -152,7 +153,7 @@ jobs:
   github_owner_live_inventory:
     # Read-only independent GitHub+NotebookLM+YouTube reconciliation BEFORE
     # requesting an approval of existing protected environment kesher-cutover.
-    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && inputs.route == 'github_only_live' && inputs.reviewed_revision == github.sha }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && (inputs.route == 'github_only_live' || inputs.route == 'github_only_auth_probe') && inputs.reviewed_revision == github.sha }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -203,7 +204,13 @@ jobs:
               path.write_text(json.dumps(value,separators=(",",":")),encoding="utf-8")
               path.chmod(0o600)
           PY
+      - name: Diagnose cloud NotebookLM authentication without production effects
+        if: ${{ inputs.route == 'github_only_auth_probe' }}
+        env:
+          REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
+        run: python -c 'from scripts.kesher_runtime.github_only_live_inventory import auth_probe_main; raise SystemExit(auth_probe_main())'
       - name: Read-only full external task inventory and existing owner
+        if: ${{ inputs.route == 'github_only_live' }}
         id: readiness
         env:
           GH_TOKEN: ${{ github.token }}

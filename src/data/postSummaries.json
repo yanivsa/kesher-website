@@ -7,6 +7,40 @@
     "subcategory": "למידה ועצמאות",
     "excerpt": "כלי בינה מלאכותית יכול להפיק תשובה נכונה בלי שהילד למד. כך קובעים כללי עזרה, מבקשים רמזים ובודקים הבנה עצמאית לפי גיל.",
     "image": "/images/generated/blog/ai-homework-independent-learning.jpg"
+    "id": "family-gathering-conflict-children",
+    "title": "ריבים ליד הילדים בארוחה משפחתית: איך שומרים עליהם בלי להשתיק את כולם?",
+    "date": "2026-11-30",
+    "category": "הדרכת הורים",
+    "subcategory": "תקשורת ויחסים במשפחה",
+    "excerpt": "איך מתכוננים למפגש משפחתי טעון, עוצרים ויכוח ליד הילדים ומחזירים להם תחושת ביטחון אחרי השיחה? מדריך מעשי לפי גיל.",
+    "image": "/images/generated/blog/family-gathering-conflict-children.jpg"
+  },
+  {
+    "id": "marital-satisfaction-choosing-your-partner",
+    "title": "שביעות רצון בזוגיות: האם הייתם בוחרים שוב בבן או בת הזוג שלכם היום?",
+    "date": "2026-11-29",
+    "category": "ייעוץ זוגי",
+    "subcategory": "תקשורת ופתרון קונפליקטים",
+    "excerpt": "האם הייתם בוחרים שוב בבן או בת הזוג היום? מחקרי אורך על שביעות רצון בזוגיות, השפעת השינוי והעומס, ותרגיל מעשי של חמש דקות לחיבור מחדש.",
+    "image": "/images/generated/blog/marital-satisfaction-choosing-your-partner.jpg"
+  },
+  {
+    "id": "parenting-clothing-boundaries-by-age",
+    "title": "הורות ולבוש: מתי להציב גבולות ומתי לשחרר? מדריך לפי גיל הילד",
+    "date": "2026-11-29",
+    "category": "הדרכת הורים",
+    "subcategory": "הצבת גבולות וסמכות הורית",
+    "excerpt": "בחירת בגדים משתנה עם הגיל. איך נותנים לילדים עצמאות בלבוש ושומרים על גבולות בטיחות, תקציב וערכים בלי בושה ומאבקים?",
+    "image": "/images/generated/blog/parenting-clothing-boundaries-by-age.jpg"
+  },
+  {
+    "id": "black-friday-kids-shopping-boundaries",
+    "title": "בלאק פריידי עם ילדים: ״אבל כולם קונים!״ איך מציבים גבול בלי מריבה?",
+    "date": "2026-11-29",
+    "category": "הדרכת הורים",
+    "subcategory": "גבולות וצרכנות",
+    "excerpt": "בלאק פריידי עם ילדים מציב הורים מול לחץ לקנות ואכזבות. כך מכינים הסכמות, מדברים על פרסום, אומרים לא בביטחון ומאפשרים לילד ללמוד בחירה בלי מלחמה.",
+    "image": "/images/generated/blog/black-friday-kids-shopping-boundaries.jpg"
   },
   {
     "id": "guidance-75a5ccf5-190",
@@ -16,6 +50,24 @@
     "subcategory": "הצבת גבולות וסמכות הורית",
     "excerpt": "מדריך מקצועי ומעשי מאת שירה סהרוני: כלים להתמודדות עם שיתוף פעולה ותקשורת, הבנת שורש הקושי ובניית תקשורת בטוחה ומקרבת בבית.",
     "image": "/images/generated/blog/guidance-75a5ccf5-190.jpg"
+  },
+  {
+    "id": "children-curiosity-learning-through-discovery",
+    "title": "סקרנות אצל ילדים: למה כדאי לתת להם לשבור ביצה?",
+    "date": "2026-11-28",
+    "category": "הדרכת הורים",
+    "subcategory": "הצבת גבולות וסמכות הורית",
+    "excerpt": "איך מטפחים סקרנות אצל ילדים באמצעות ניסוי בטוח, שאלות פתוחות ועזרה מדורגת, בלי לוותר על גבולות ועל שגרת הבית.",
+    "image": "/images/generated/blog/children-curiosity-learning-through-discovery.jpg"
+  },
+  {
+    "id": "gta-6-parental-boundaries",
+    "title": "GTA 6 לילדים: ״לכולם יש, אז למה דווקא לי אסור?״",
+    "date": "2026-11-28",
+    "category": "הדרכת הורים",
+    "subcategory": "הצבת גבולות וסמכות הורית",
+    "excerpt": "הילד מבקש לשחק בג׳י טי איי 6 כי החברים כבר משחקים? כך מציבים גבולות מותאמי גיל, מבינים את הלחץ החברתי ובוחרים חלופה בלי מלחמות.",
+    "image": "/images/generated/blog/gta-6-parental-boundaries.jpg"
   },
   {
     "id": "guidance-75a5ccf5-189",
@@ -34,6 +86,42 @@
     "subcategory": "הצבת גבולות וסמכות הורית",
     "excerpt": "מדריך מקצועי ומעשי מאת שירה סהרוני: כלים להתמודדות עם שיתוף פעולה ותקשורת, הבנת שורש הקושי ובניית תקשורת בטוחה ומקרבת בבית.",
     "image": "/images/generated/blog/guidance-75a5ccf5-188.jpg"
+  },
+  {
+    "id": "adhd-homework-after-divorce",
+    "title": "הפרעת קשב ושיעורי בית אחרי גירושין: איך יוצרים שגרה יציבה בשני בתים?",
+    "date": "2026-11-26",
+    "category": "הדרכת הורים",
+    "subcategory": "הצבת גבולות וסמכות הורית",
+    "excerpt": "שיעורי בית אחרי גירושין עם ילד עם הפרעת קשב: ארבעה עוגנים לשגרה בשני בתים, הודעת מעבר קצרה ותרגיל שבועי להפחתת מאבקים.",
+    "image": "/images/generated/blog/adhd-homework-after-divorce.jpg"
+  },
+  {
+    "id": "returning-to-routine-after-infidelity",
+    "title": "חזרה לשגרה אחרי בגידה: האם האמון באמת חזר?",
+    "date": "2026-11-26",
+    "category": "ייעוץ זוגי",
+    "subcategory": "תקשורת ופתרון קונפליקטים",
+    "excerpt": "חזרה לשגרה אחרי בגידה אינה בהכרח שיקום אמון. איך לזהות שינוי אמיתי, להתמודד עם חשד חוזר ולבחור צעדים מעשיים ובטוחים להמשך?",
+    "image": "/images/generated/blog/returning-to-routine-after-infidelity.jpg"
+  },
+  {
+    "id": "parenting-perfectionism-social-media-pressure",
+    "title": "הורות מושלמת: למה ההשוואה ברשת מכבידה עלינו ואיך משתחררים ממנה?",
+    "date": "2026-11-26",
+    "category": "הדרכת הורים",
+    "subcategory": "הצבת גבולות וסמכות הורית",
+    "excerpt": "מרגישים שהורים אחרים מצליחים יותר? כך אפשר להפחית את לחץ ההורות המושלמת, להתאים ציפיות לילדים ולבנות הרגלים משפחתיים מציאותיים.",
+    "image": "/images/generated/blog/parenting-perfectionism-social-media-pressure.jpg"
+  },
+  {
+    "id": "parents-phone-distraction-child-connection",
+    "title": "הורים בטלפון ליד הילדים: איך מחזירים הקשבה וקשר בלי אשמה?",
+    "date": "2026-11-26",
+    "category": "הדרכת הורים",
+    "subcategory": "קשר ותקשורת",
+    "excerpt": "הילד מבקש לספר משהו ואתם בדיוק עונים להודעה? מה מחקרים על הסחת דעת הורית מגלים, ומה אפשר לשנות בשיחה, במשחק ובזמן המשפחתי – בלי להאשים הורים.",
+    "image": "/images/generated/blog/parents-phone-distraction-child-connection.jpg"
   },
   {
     "id": "guidance-75a5ccf5-186",
@@ -115,6 +203,15 @@
     "subcategory": "יחסי אחים במשפחה",
     "excerpt": "לידת אח חדש מערערת את מקומו הבטוח של הבכור בבית. למה מופיעות נסיגות התנהגותיות ותוקפנות, ואיך מייצרים מרחב בטוח לכל ילד בלי כעס ואשמה?",
     "image": "/images/generated/blog/sibling-rivalry-jealousy-newborn-cooperation.jpg"
+  },
+  {
+    "id": "child-photo-consent-sharenting-family-privacy",
+    "title": "פרטיות ילדים ברשת: מה עושים כשהילד מבקש שלא נפרסם תמונה שלו?",
+    "date": "2026-11-23",
+    "category": "הדרכת הורים",
+    "subcategory": "הצבת גבולות וסמכות הורית",
+    "excerpt": "הילד ביקש שלא תעלו תמונה שלו לאינסטגרם או לקבוצה משפחתית? מדריך להקשבה לסירוב, בקשת רשות, הסרת תמונות, הגנה על פרטים מזהים והסכמות עם סבים וחברים.",
+    "image": "/images/generated/blog/child-photo-consent-sharenting-family-privacy.jpg"
   },
   {
     "id": "bedtime-delay-tactics-parenting-boundaries",

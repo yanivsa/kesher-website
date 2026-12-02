@@ -228,6 +228,34 @@ class AutonomousControllerTests(unittest.TestCase):
         self.assertNotEqual(result.command_id, pending)
         self.assertEqual(result.state['commands'][result.command_id]['target'], MediaIdentity(old, 'overview').to_dict())
 
+    def test_unpublished_article_deploy_precedes_existing_media_work(self):
+        older = SourceIdentity('2026-09-16', 'unpublished', 'b'*64)
+        result = reconcile(new_state(), observed(publication(), publication(older, article='ARTICLE_NOT_PUBLIC')), now=NOW)
+        command = result.state['commands'][result.command_id]
+        self.assertEqual(command['operation'], 'deploy_article')
+        self.assertEqual(command['target'], older.to_dict())
+        self.assertFalse(result.state['slots'][older.slot]['complete'])
+        self.assertFalse(result.state['slots'][SOURCE.slot]['complete'])
+
+    def test_existing_pr_precedes_new_article_and_media(self):
+        old = '2026-09-16'
+        pr = {'slot': old, 'number': 854, 'head_sha': CODE, 'status': 'ready_to_merge', 'body_sha256': '1'*64}
+        for entries in ([], [publication()]):
+            result = reconcile(new_state(), observed(*entries, prs=[pr]), now=NOW)
+            command = result.state['commands'][result.command_id]
+            self.assertEqual(command['operation'], 'settle_article')
+            self.assertEqual(command['target'], SlotIdentity(old).to_dict())
+            self.assertFalse(any(row['operation']=='create_article' for row in result.state['commands'].values()))
+
+    def test_held_article_does_not_block_media_recovery_or_create_new_article(self):
+        old = '2026-09-16'
+        pr = {'slot': old, 'number': 854, 'head_sha': CODE, 'status': 'ci_pending'}
+        result = reconcile(new_state(), observed(publication(), prs=[pr]), now=NOW)
+        self.assertEqual(result.state['commands'][result.command_id]['target'], MediaIdentity(SOURCE, 'overview').to_dict())
+        empty = reconcile(new_state(), observed(prs=[pr]), now=NOW)
+        self.assertIsNone(empty.command_id)
+        self.assertFalse(empty.state['slots'][old].get('complete', False))
+
     def test_alternating_fairness_preserves_current_priority_without_starving_backlog(self):
         old = SourceIdentity('2026-09-16', 'older', 'b' * 64)
         first = reconcile(new_state(), observed(publication(old), publication()), now=NOW)

@@ -91,6 +91,21 @@ SEMANTIC_KEYWORD_DICTIONARY: dict[str, set[str]] = {
     "זוגיות ברילוקיישן": {"relocation", "couples", "relationship"},
 }
 
+# Exact reviewed backlog mappings. Do not generalize to unrelated slugs or
+# accept article-provided translations as trusted stems.
+BACKLOG_KEYWORD_SLUGS = {
+    "הורות ולבוש": "parenting-clothing-boundaries-by-age",
+    "ג'י טי איי 6 לילדים": "gta-6-parental-boundaries",
+    "סקרנות אצל ילדים": "children-curiosity-learning-through-discovery",
+    "שיעורי בית אחרי גירושין": "adhd-homework-after-divorce",
+    "הורות מושלמת": "parenting-perfectionism-social-media-pressure",
+    "הורים בטלפון ליד הילדים": "parents-phone-distraction-child-connection",
+    "בלאק פריידי עם ילדים": "black-friday-kids-shopping-boundaries",
+    "פרטיות ילדים ברשת": "child-photo-consent-sharenting-family-privacy",
+    "ריבים ליד הילדים": "family-gathering-conflict-children",
+}
+
+
 HEBREW_PREFIXES = (
     "", "ו", "ה", "ב", "כ", "ל", "מ", "ש",
     "וה", "וב", "ול", "וכ", "ומ",
@@ -143,6 +158,18 @@ def matches_keyword(text: str, keyword: str) -> bool:
             return True
 
     return False
+
+
+def keyword_in_title(post: dict[str, Any], keyword: str) -> bool:
+    title = str(post.get("title") or "")
+    if matches_keyword(title, keyword):
+        return True
+    # Preserve the exact owner-approved GTA title spelling; media/prose must
+    # continue to use natural Hebrew. No global transliteration exception.
+    return (post.get("id") == "gta-6-parental-boundaries"
+            and (post.get("slug") or post.get("id")) == post.get("id")
+            and normalize_hebrew_text(keyword).lower() == "ג'י טי איי 6 לילדים"
+            and title.startswith("GTA 6 לילדים:"))
 
 
 def extract_first_paragraph(content: str) -> str:
@@ -241,6 +268,12 @@ def slug_represents_keyword(slug: str, keyword: str, *, trusted_stems: set[str] 
             f"for '{keyword}' (expected one of: {sorted(trusted_stems)})"
         )
 
+    # Exact reviewed backlog mappings do not weaken unknown-topic admission.
+    if norm_kw in BACKLOG_KEYWORD_SLUGS:
+        if clean_slug == BACKLOG_KEYWORD_SLUGS[norm_kw]:
+            return True, ""
+        return False, f"Slug '{clean_slug}' differs from exact reviewed mapping for '{keyword}'"
+
     # 2. Direct dictionary match
     expected_stems = SEMANTIC_KEYWORD_DICTIONARY.get(norm_kw)
     if expected_stems:
@@ -336,7 +369,7 @@ def validate_primary_keyword_contract(
     title = str(post.get("title") or "").strip()
     if not title:
         errors.append("Article title is missing")
-    elif not matches_keyword(title, keyword):
+    elif not keyword_in_title(post, keyword):
         errors.append(f"Primary Keyword '{keyword}' is missing from article title / H1: '{title}'")
 
     # 4. First paragraph opening check
