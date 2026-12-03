@@ -2080,8 +2080,8 @@
           "scripts/kesher_runtime/github_only_media_canary.py": "1793c4ca3dcceca3342d529928ca69f065bdc69e6f8b6ef8e87c359cf224c1a3",
           "scripts/kesher_runtime/ghonly_youtube_gap_audit.py": "7530f422a4b67a3524d2ffb012cbd1aed525d5e3cd684ae1b202401fd5ee76ab",
           "scripts/kesher_owner_vantage_short.py": "016b0f73870d71be542c52f9e703b16e4d7331306c11cb085e66ed2d6267c252",
-          "tests/test_kesher_ghonly_live_readiness.py": "a39dc7b38bdc53443da6675d0115cba1cf7ff723d14ebb2869a67437ddb956ea",
-          "scripts/kesher_runtime/private_backlog_cloud_readback.py": "e55863bc31a3fe506fb08bd3ef5ef94d08233e33f94f05563a8544c7a6ce6ed4",
+          "tests/test_kesher_ghonly_live_readiness.py": "1fb3e6601df48119cf8ca00d5f82d65ec71d49aac81ebfc12437b22a2bd0a016",
+          "scripts/kesher_runtime/private_backlog_cloud_readback.py": "ed5811d3b3c617226a79209e608a3e3295850b59994ed59707b82af84ca88920",
           "scripts/kesher_runtime/github_only_owner_prepare.py": "8cd27f21a5116a7644430e127e571a26ad26ac4eea5e687e5ab6798f1c0756ed",
           "scripts/kesher_runtime/delivery_preflight.py": "b1eead6da79194fdbf7012ff4e55934e13bc53ca2ef71a1690e45d00f7b2435b"
         },
