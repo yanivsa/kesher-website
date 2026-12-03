@@ -190,7 +190,28 @@ jobs:
         if: ${{ inputs.route == 'github_only_auth_probe' }}
         run: |
           npm ci --ignore-scripts --include=dev --no-audit --no-fund
-          node -e 'for (const name of ["@ffmpeg-installer/ffmpeg", "@ffprobe-installer/ffprobe"]) { const path = require(name).path; require("fs").accessSync(path, require("fs").constants.X_OK); require("fs").appendFileSync(process.env.GITHUB_PATH, require("path").dirname(path) + "\n"); }'
+          # npm lifecycle scripts are disabled. Restore execute permission only
+          # for the two expected lockfile-installed Linux binaries.
+          node <<'JS'
+          const fs = require("fs");
+          const path = require("path");
+          const root = fs.realpathSync("node_modules");
+          for (const [name, binary] of [
+            ["@ffmpeg-installer/ffmpeg", "ffmpeg"],
+            ["@ffprobe-installer/ffprobe", "ffprobe"]
+          ]) {
+            const expected = path.join(root, name.split("/")[0], "linux-x64", binary);
+            const actual = fs.realpathSync(require(name).path);
+            if (process.platform !== "linux" || process.arch !== "x64" ||
+                actual !== expected || !fs.lstatSync(expected).isFile()) {
+              throw new Error("Unexpected locked media binary location");
+            }
+            const mode = fs.statSync(actual).mode & 0o777;
+            fs.chmodSync(actual, mode | 0o100);
+            fs.accessSync(actual, fs.constants.X_OK);
+            fs.appendFileSync(process.env.GITHUB_PATH, path.dirname(actual) + "\n");
+          }
+          JS
       - name: Check hosted media inspection tools
         if: ${{ inputs.route == 'github_only_auth_probe' }}
         run: |
