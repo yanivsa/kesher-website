@@ -44,6 +44,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  media_tools_smoke:
+    if: ${{ github.event_name == 'pull_request' && github.repository == 'yanivsa/kesher-website' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - name: Checkout candidate without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js for locked media inspection tools
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 22
+      - name: Exercise exact locked binary preparation without provider credentials
+        run: |
+          npm ci --ignore-scripts --include=dev --no-audit --no-fund
+          node -e 'for (const name of ["@ffmpeg-installer/ffmpeg", "@ffprobe-installer/ffprobe"]) { const path = require(name).path; const fs = require("fs"); if (!fs.lstatSync(path).isFile()) throw new Error("Expected regular media binary: " + path); fs.chmodSync(path, fs.statSync(path).mode | 0o100); fs.accessSync(path, fs.constants.X_OK); require("child_process").execFileSync(path, ["-version"], {stdio:"inherit"}); fs.appendFileSync(process.env.GITHUB_PATH, require("path").dirname(path) + "\n"); }'
+      - name: Verify both tools on PATH
+        run: |
+          ffmpeg -version
+          ffprobe -version
+
   github_owner_probe:
     if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && (inputs.route == 'github_only_probe' || inputs.route == 'github_only_prepare') }}
     runs-on: ubuntu-latest
@@ -190,7 +214,7 @@ jobs:
         if: ${{ inputs.route == 'github_only_auth_probe' }}
         run: |
           npm ci --ignore-scripts --include=dev --no-audit --no-fund
-          node -e 'for (const name of ["@ffmpeg-installer/ffmpeg", "@ffprobe-installer/ffprobe"]) { const path = require(name).path; require("fs").accessSync(path, require("fs").constants.X_OK); require("fs").appendFileSync(process.env.GITHUB_PATH, require("path").dirname(path) + "\n"); }'
+          node -e 'for (const name of ["@ffmpeg-installer/ffmpeg", "@ffprobe-installer/ffprobe"]) { const path = require(name).path; const fs = require("fs"); if (!fs.lstatSync(path).isFile()) throw new Error("Expected regular media binary: " + path); fs.chmodSync(path, fs.statSync(path).mode | 0o100); fs.accessSync(path, fs.constants.X_OK); require("child_process").execFileSync(path, ["-version"], {stdio:"inherit"}); fs.appendFileSync(process.env.GITHUB_PATH, require("path").dirname(path) + "\n"); }'
       - name: Check hosted media inspection tools
         if: ${{ inputs.route == 'github_only_auth_probe' }}
         run: |
