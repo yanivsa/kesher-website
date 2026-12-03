@@ -603,4 +603,77 @@ class PrePrSnapshotReviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'ARTICLE_QUALITY_VIOLATIONS'):
                 r.verify_pre_pr_snapshot(receipt,**args)
 
+
+class AutomatedQaReviewOnlyTests(unittest.TestCase):
+    def inventory(self, p):
+        return {'total_count': 1, 'check_runs': [
+            {'id': 71, 'name': r.CHECK, 'head_sha': p['head_sha'],
+             'app': {'id': 42}, 'external_id': digest(p),
+             'status': 'completed', 'conclusion': 'success'}]}
+
+    def test_machine_review_needs_no_per_article_human_approval_but_grants_no_authority(self):
+        p = proposal()
+        evidence = r.verify_automated_merge_qa(
+            p, checks=self.inventory(p), check_app_id=42,
+            approved_policy_sha256=POLICY)
+        self.assertEqual(evidence['proposal_sha256'], digest(p))
+        self.assertEqual(evidence['status'], 'AUTOMATED_QA_EVIDENCE_REVIEW_ONLY')
+        self.assertIs(evidence['publication_authorized'], False)
+        self.assertIs(evidence['contract_complete'], False)
+        run, _, env = approval(p)
+        with self.assertRaises(ValueError):
+            r.verify_approval(p, run=run, reviews=[], environment=env, expected_run_id=123)
+
+    def test_wrong_app_sha_proposal_or_status_is_rejected(self):
+        p = proposal()
+        for change in ({'app': {'id': 43}}, {'head_sha': BASE},
+                       {'external_id': SOURCE}, {'conclusion': 'neutral'},
+                       {'status': 'in_progress'}, {'app': {'id': True}}):
+            inv = self.inventory(p)
+            inv['check_runs'][0].update(change)
+            with self.assertRaisesRegex(ValueError, 'ARTICLE_AUTOMATED_CHECK_NOT_PROVEN'):
+                r.verify_automated_merge_qa(p, checks=inv, check_app_id=42,
+                                            approved_policy_sha256=POLICY)
+
+    def test_incomplete_or_duplicate_inventory_and_policy_drift_are_rejected(self):
+        p = proposal()
+        inv = self.inventory(p)
+        for bad in ({'total_count': 2, 'check_runs': inv['check_runs']},
+                    {'total_count': 2, 'check_runs': inv['check_runs'] * 2},
+                    {'total_count': 2, 'check_runs': inv['check_runs'] +
+                     [{**inv['check_runs'][0], 'id': 72}]}):
+            with self.assertRaises(ValueError):
+                r.verify_automated_merge_qa(p, checks=bad, check_app_id=42,
+                                            approved_policy_sha256=POLICY)
+        with self.assertRaisesRegex(ValueError, 'ARTICLE_AUTOMATED_POLICY_CHANGED'):
+            r.verify_automated_merge_qa(p, checks=inv, check_app_id=42,
+                                        approved_policy_sha256=SOURCE)
+
+    def test_deploy_needs_separate_exact_postmerge_build_check(self):
+        p = proposal()
+        p['cloudflare_project_id'] = r.PROJECT_ID
+        p['cloudflare_account_id'] = '7' * 32
+        main = '8' * 40
+        merge = {'proposal_sha256': digest(p), 'merge_sha': main,
+                 'tree_sha': p['tree_sha'], 'public_article_verified': False,
+                 'contract_complete': False, 'review_only': True}
+        archive = {'code_sha': main, 'build_sha256': BUILD, 'source': p['source'],
+                   'tree_sha': TREE, 'artifact_id': 123,
+                   'publication_manifest_sha256': SOURCE}
+        dp = r.deployment_proposal(p, merge=merge, archive=archive, main_sha=main)
+        inv = {'total_count': 1, 'check_runs': [
+            {'id': 72, 'name': 'article-only-deploy-trusted', 'head_sha': main,
+             'app': {'id': 42}, 'external_id': digest(dp),
+             'status': 'completed', 'conclusion': 'success'}]}
+        args = dict(merge=merge, archive=archive, main_sha=main, checks=inv,
+                    check_app_id=42, approved_policy_sha256=POLICY)
+        result = r.verify_automated_deploy_qa(p, **args)
+        self.assertIs(result['publication_authorized'], False)
+        with self.assertRaises(ValueError):
+            r.verify_automated_deploy_qa(p, **{**args, 'checks': self.inventory(p)})
+        with self.assertRaises(ValueError):
+            r.verify_automated_deploy_qa(p, **{**args, 'archive': {
+                **archive, 'build_sha256': HERO}})
+
+
 if __name__=='__main__':unittest.main()

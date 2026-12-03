@@ -145,6 +145,69 @@ def verify_pre_pr_snapshot(receipt, *, run, source, snapshot_sha256, reviewed_ru
             'contract_complete': False, 'hero_status': 'pre_pr_image_verification_required'}
 
 
+
+def _automated_check_evidence(*, proposal_sha, revision, context, checks, check_app_id):
+    """Validate authenticated native check observations; never mint authority.
+
+    The future trusted gateway must obtain the complete inventory directly
+    from GitHub and pin the app identity in independently approved policy.
+    A GitHub Actions green run, caller-supplied receipt, or manual approval
+    alone is not this check. No human-review or environment guard is removed.
+    """
+    require_sha(proposal_sha)
+    require_sha(revision, 40)
+    require(type(check_app_id) is int and check_app_id > 0
+            and isinstance(checks, dict)
+            and type(checks.get('total_count')) is int
+            and isinstance(checks.get('check_runs'), list)
+            and checks['total_count'] == len(checks['check_runs'])
+            and all(isinstance(c, dict) and type(c.get('id')) is int
+                    and c['id'] > 0 for c in checks['check_runs'])
+            and len({c['id'] for c in checks['check_runs']}) == len(checks['check_runs']),
+            'ARTICLE_AUTOMATED_CHECK_INVENTORY_INVALID')
+    matching = [c for c in checks['check_runs'] if c.get('name') == context]
+    require(len(matching) == 1, 'ARTICLE_AUTOMATED_CHECK_AMBIGUOUS')
+    check = matching[0]
+    app = check.get('app')
+    require(isinstance(app, dict) and type(app.get('id')) is int
+            and app['id'] == check_app_id
+            and check.get('head_sha') == revision
+            and check.get('external_id') == proposal_sha
+            and check.get('status') == 'completed'
+            and check.get('conclusion') == 'success',
+            'ARTICLE_AUTOMATED_CHECK_NOT_PROVEN')
+    return {'status': 'AUTOMATED_QA_EVIDENCE_REVIEW_ONLY',
+            'proposal_sha256': proposal_sha, 'revision': revision,
+            'check_id': check['id'], 'check_app_id': check_app_id,
+            'check_context': context, 'review_only': True,
+            'publication_authorized': False, 'contract_complete': False}
+
+
+def verify_automated_merge_qa(p, *, checks, check_app_id, approved_policy_sha256):
+    """Rehearse per-source machine QA separately from native human approval."""
+    pid = proposal_id(p)
+    require_sha(approved_policy_sha256)
+    require(p['policy_sha256'] == approved_policy_sha256,
+            'ARTICLE_AUTOMATED_POLICY_CHANGED')
+    return _automated_check_evidence(
+        proposal_sha=pid, revision=p['head_sha'], context=CHECK,
+        checks=checks, check_app_id=check_app_id)
+
+
+def verify_automated_deploy_qa(p, *, merge, archive, main_sha, checks,
+                               check_app_id, approved_policy_sha256):
+    """Rehearse fresh machine QA of exact post-merge build, not pre-merge CI."""
+    dp = deployment_proposal(p, merge=merge, archive=archive, main_sha=main_sha)
+    require_sha(approved_policy_sha256)
+    require(dp['policy_sha256'] == approved_policy_sha256,
+            'ARTICLE_AUTOMATED_POLICY_CHANGED')
+    return _automated_check_evidence(
+        proposal_sha=digest(dp), revision=main_sha,
+        context='article-only-deploy-trusted',
+        checks=checks, check_app_id=check_app_id)
+
+
+
 def verify_protection(branch,protection,*,expected_base,check_app_id):
     """Required native safeguards, before the later reviewed merge adapter."""
     require_sha(expected_base,40)
