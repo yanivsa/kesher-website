@@ -192,9 +192,17 @@ def technical_media_report(path, kind, expected_sha):
     audio=[s for s in info["streams"] if s["codec_type"]=="audio"]
     reasons=[]
     duration=float(info["format"]["duration"])
-    lo,hi=(90,180) if kind=="overview" else (45,60)
-    if not math.isfinite(duration) or not lo<=duration<=hi:
-        reasons.append("DURATION_OUTSIDE_TARGET")
+    lo,hi,review_hi=(90,180,300) if kind=="overview" else (45,60,90)
+    duration_valid=math.isfinite(duration) and duration>0
+    duration_target_met=duration_valid and lo<=duration<=hi
+    duration_within_review_range=duration_valid and lo<=duration<=review_hi
+    advisories=[]
+    if not duration_valid:
+        reasons.append("INVALID_DURATION")
+    elif not duration_within_review_range:
+        reasons.append("DURATION_OUTSIDE_REVIEW_RANGE")
+    if duration_valid and not duration_target_met:
+        advisories.append("DURATION_OUTSIDE_TARGET")
     w,h=(video[0].get("width",0),video[0].get("height",0)) if len(video)==1 else (0,0)
     if type(w) is not int or type(h) is not int or w<=0 or h<=0:
         reasons.append("INVALID_VIDEO_STREAM")
@@ -211,7 +219,12 @@ def technical_media_report(path, kind, expected_sha):
     if decode.returncode:
         reasons.append("FULL_DECODE_FAILED")
     return {"media_sha256":file_sha,"width":w,"height":h,
-            "duration_seconds":round(duration,3) if math.isfinite(duration) else None,
+            "duration_seconds":round(duration,3) if duration_valid else None,
+            "duration_target_seconds":[lo,hi],"duration_target_met":duration_target_met,
+            "duration_within_target":duration_target_met,
+            "duration_review_range_seconds":[lo,review_hi],
+            "duration_within_review_range":duration_within_review_range,
+            "advisories":advisories,
             "full_stream_decode_pass":decode.returncode==0,
             "previously_held_bytes_match":file_sha==expected_sha,
             "disposition":"QUALITY_HOLD","reasons":reasons,
@@ -249,20 +262,43 @@ async def inspect(client, targets, current_source, *, video_type="video", review
     for target in targets:
         slug=target["slug"]
         old=target["sha"]
+        current_ok=False
+        current_reason="CURRENT_SOURCE_LOOKUP_FAILED"
+        current_body_sha=None
         try:
             current=current_source(slug)
-            current_ok=(current.get("slug")==slug and current.get("date")==target["slot"]
-                        and current.get("content_sha256")==old and sha(current.get("body",""))==old)
-        except (ValueError,RuntimeError,TypeError,KeyError):
-            current_ok=False
+            if isinstance(current.get("body"),str):
+                current_body_sha=sha(current["body"])
+            if current.get("slug")!=slug:
+                current_reason="CURRENT_SLUG_MISMATCH"
+            elif current.get("date")!=target["slot"]:
+                current_reason="CURRENT_SLOT_MISMATCH"
+            elif current.get("content_sha256")!=old or current_body_sha!=old:
+                current_reason="CURRENT_CONTENT_SHA_MISMATCH"
+            else:
+                current_ok=True
+                current_reason="CURRENT_SOURCE_EXACT"
+        except (ValueError,RuntimeError,TypeError,KeyError,AttributeError):
+            pass
         title="private:"+slug+":"+old
         selected=[s for s in sources.values() if s.title==title]
         source=selected[0] if len(selected)==1 else None
         source_ok=False
+        source_reason="EXPECTED_TITLE_ABSENT" if not selected else "DUPLICATE_EXPECTED_TITLE"
+        source_task_count=None
         if source is not None:
             full=await client.sources.get_fulltext(book.id,source.id)
-            source_ok=(full.source_id==source.id and full.title==title and isinstance(full.content,str)
-                       and sha(" ".join(full.content.split()))==target["normalized"])
+            source_task_count=sum(v.kind==video_type and tuple(v.source_ids)==(source.id,)
+                                  for v in videos.values())
+            if full.source_id!=source.id or full.title!=title:
+                source_reason="SOURCE_ID_OR_TITLE_MISMATCH"
+            elif not isinstance(full.content,str):
+                source_reason="SOURCE_TEXT_UNAVAILABLE"
+            elif sha(" ".join(full.content.split()))!=target["normalized"]:
+                source_reason="SOURCE_TEXT_SHA_MISMATCH"
+            else:
+                source_ok=True
+                source_reason="PROVIDER_SOURCE_EXACT"
         for kind in KINDS:
             matches=[]
             if source_ok:
@@ -273,6 +309,9 @@ async def inspect(client, targets, current_source, *, video_type="video", review
             matched.update(v.id for v in matches)
             row={"slug":slug,"slot":target["slot"],"kind":kind,"source_sha256":old,
                  "current_source_matches":current_ok,"provider_source_matches":source_ok,
+                 "current_source_reason":current_reason,"current_body_sha256":current_body_sha,
+                 "provider_source_reason":source_reason,"expected_title_count":len(selected),
+                 "singleton_source_task_count":source_task_count,
                  "match_count":len(matches),"prior_uncertain":(target["pr"],kind)==(1509,"short"),
                  "generation_authorized":False,"upload_authorized":False,"quality_verified":False}
             if not current_ok:

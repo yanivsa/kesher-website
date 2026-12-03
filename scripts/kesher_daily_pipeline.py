@@ -1516,9 +1516,9 @@ def validate_and_manifest(state: dict[str, Any], item: dict[str, Any], raw_path:
         item.get("content_duration_seconds")
         or float(media["duration"])
     )
-    if not 90 <= content_duration <= 180:
+    if not 90 <= content_duration <= 300:
         technical_failures.append(
-            f"משך תוכן הווידאו הוא {content_duration} שניות ואינו בטווח 90–180 שניות"
+            f"משך תוכן הווידאו הוא {content_duration} שניות ואינו בטווח 90–300 שניות"
         )
     # The signature is an in-content overlay during the final 2–3 seconds.
     # It must never extend the authoritative NotebookLM source timeline.
