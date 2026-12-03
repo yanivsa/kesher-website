@@ -11,6 +11,10 @@ import hashlib
 import json
 import os
 import re
+import math
+import subprocess
+import tempfile
+from pathlib import Path
 
 from .state import StateInvalid
 
@@ -159,7 +163,76 @@ def by_id(rows):
     return dict(zip(ids,rows))
 
 
-async def inspect(client, targets, current_source, *, video_type="video"):
+# Exact hashes of previously rejected originals; no automatic approval.
+HELD_BYTES = {
+    "adhd-homework-after-divorce:short": "0f75b2b4271f386a7ebe0d998bb8bf250af264482eb5df594fa77e4fb5b46cb1",
+    "marital-satisfaction-choosing-your-partner:overview": "25c2c9634c6e6f59d6abe6ad7b1fd1280530d4d8b8045c36b6648bed11626cd1",
+    "parenting-clothing-boundaries-by-age:short": "4505aaffeca4f82182897f177db895bbf01ea7ef4d8362ff71ad73e3d76988a3",
+    "returning-to-routine-after-infidelity:overview": "464a33f987a55d0f1d2048e4295e5700f91a578e335f73882ee7c31869a31c22",
+    "family-gathering-conflict-children:overview": "656485162a3deaee945d1e67d665db5c2dbb4bdf8cc172dd0db2b3992473010c",
+    "black-friday-kids-shopping-boundaries:short": "6d9d7fab78de15f1d95d4bf98ae5b50017586b300c86a46282e5e9b2b728549e",
+    "family-gathering-conflict-children:short": "817916d18e3b1d5a2d7508767cf84eb3b876429c74143a2a2a4abbb4ff14f9cb",
+    "black-friday-kids-shopping-boundaries:overview": "a0a3e5dc7dbb05d8b60a4b717331a62002a2b928dff164070f0e107a9154bee1",
+    "marital-satisfaction-choosing-your-partner:short": "b2432e2998f5e751d9e7cba77b5cb6b93c92961ea3b2d3624ec56993d63971d1",
+    "parenting-clothing-boundaries-by-age:overview": "e2727030b9b6f42a9db67cd0d7e0bc5691c6e92f819f79da0cafb3ae98e06960",
+    "adhd-homework-after-divorce:overview": "e9d7068897bbe2d01b140b498b0d5379f0f4f70db4f133e25e8440706ae49853"
+}
+
+
+def technical_media_report(path, kind, expected_sha):
+    require(path.is_file() and not path.is_symlink() and 1024 < path.stat().st_size <= 256*1024*1024,
+            "BACKLOG_MEDIA_FILE_INVALID")
+    with path.open("rb") as stream:
+        file_sha=hashlib.file_digest(stream,"sha256").hexdigest()
+    raw=subprocess.run(["ffprobe","-v","error","-show_entries",
+                        "stream=codec_type,codec_name,width,height:format=duration",
+                        "-of","json",str(path)],capture_output=True,text=True,check=True,timeout=30)
+    info=json.loads(raw.stdout)
+    video=[s for s in info["streams"] if s["codec_type"]=="video"]
+    audio=[s for s in info["streams"] if s["codec_type"]=="audio"]
+    reasons=[]
+    duration=float(info["format"]["duration"])
+    lo,hi=(90,180) if kind=="overview" else (45,60)
+    if not math.isfinite(duration) or not lo<=duration<=hi:
+        reasons.append("DURATION_OUTSIDE_TARGET")
+    w,h=(video[0].get("width",0),video[0].get("height",0)) if len(video)==1 else (0,0)
+    if type(w) is not int or type(h) is not int or w<=0 or h<=0:
+        reasons.append("INVALID_VIDEO_STREAM")
+    elif (w*9!=h*16 if kind=="overview" else w*16!=h*9):
+        reasons.append("ASPECT_RATIO_MISMATCH")
+    if len(video)!=1 or len(audio)!=1:
+        reasons.append("STREAM_COUNT_MISMATCH")
+    if video and video[0].get("codec_name")!="h264":
+        reasons.append("VIDEO_CODEC_MISMATCH")
+    reasons.append("PREVIOUS_EXACT_FILE_QUALITY_HOLD" if file_sha==expected_sha else "ORIGINAL_BYTES_NOT_CONFIRMED")
+    decode=subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(path),
+                           "-map","0:v:0","-map","0:a:0","-f","null","-"],
+                          capture_output=True,check=False,timeout=90)
+    if decode.returncode:
+        reasons.append("FULL_DECODE_FAILED")
+    return {"media_sha256":file_sha,"width":w,"height":h,
+            "duration_seconds":round(duration,3) if math.isfinite(duration) else None,
+            "full_stream_decode_pass":decode.returncode==0,
+            "previously_held_bytes_match":file_sha==expected_sha,
+            "disposition":"QUALITY_HOLD","reasons":reasons,
+            "full_audio_editorial_verified":False,"full_motion_editorial_verified":False,
+            "female_narration_verified":False,"publication_authorized":False}
+
+
+async def review_download(client, notebook_id, artifact_id, row):
+    with tempfile.TemporaryDirectory(prefix="kesher-cloud-existing-media-") as root:
+        path=Path(root)/"original.mp4"
+        try:
+            await asyncio.wait_for(client.artifacts.download_video(notebook_id,str(path),
+                                                                     artifact_id=artifact_id),timeout=90)
+            return await asyncio.to_thread(technical_media_report,path,row["kind"],
+                                          HELD_BYTES.get(row["slug"]+":"+row["kind"]))
+        except Exception:
+            return {"disposition":"DOWNLOAD_OR_TECHNICAL_QA_BLOCKED","publication_authorized":False,
+                    "female_narration_verified":False}
+
+
+async def inspect(client, targets, current_source, *, video_type="video", review=None):
     books = by_id(await client.notebooks.list())
     found = [b for b in books.values() if b.title == TITLE]
     require(len(found)==1, "BACKLOG_READBACK_NOTEBOOK_NOT_UNIQUE")
@@ -212,6 +285,9 @@ async def inspect(client, targets, current_source, *, video_type="video"):
                 task=matches[0]
                 row["task_fingerprint"]=sha(task.id)
                 row["status"]="EXACT_COMPLETED_QA_PENDING" if task.status_str=="completed" else "EXACT_PROVIDER_TASK_HOLD"
+                if task.status_str=="completed" and review is not None:
+                    row["technical_review"]=await review(client,book.id,task.id,row)
+                    row["status"]=row["technical_review"]["disposition"]
             results.append(row)
     return {"schema_version":1,"review_only":True,"video_count":len(videos),
             "unmatched_video_count":len(set(videos)-matched),
@@ -234,7 +310,7 @@ def main(environ=None):
         from notebooklm.types import ArtifactType
         from scripts.kesher_daily_pipeline import article_by_slug
         async with NotebookLMClient.from_storage(timeout=45,rate_limit_max_retries=2,server_error_max_retries=2) as client:
-            return await inspect(client,TARGETS,article_by_slug,video_type=ArtifactType.VIDEO)
+            return await inspect(client,TARGETS,article_by_slug,video_type=ArtifactType.VIDEO,review=review_download)
     try:
         print("KESHER_PRIVATE_BACKLOG_READBACK "+json.dumps(asyncio.run(read()),ensure_ascii=False,sort_keys=True))
         return 0

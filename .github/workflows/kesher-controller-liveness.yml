@@ -113,6 +113,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Test private backlog recovery and quality checks
+        if: ${{ github.event_name == 'pull_request' }}
+        run: python -m unittest tests.test_kesher_ghonly_live_readiness.PrivateBacklogCloudReadbackTests -v
+
       - name: Run Kesher Controller Liveness Watchdog
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -158,7 +162,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    timeout-minutes: 15
+    timeout-minutes: 45
     outputs:
       inventory_sha256: ${{ steps.readiness.outputs.inventory_sha256 }}
     env:
@@ -209,6 +213,11 @@ jobs:
         env:
           REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
         run: python -c 'from scripts.kesher_runtime.github_only_live_inventory import auth_probe_main; raise SystemExit(auth_probe_main())'
+      - name: Check hosted media inspection tools
+        if: ${{ inputs.route == 'github_only_auth_probe' }}
+        run: |
+          command -v ffmpeg
+          command -v ffprobe
       - name: Rediscover existing private backlog tasks without mutation
         if: ${{ inputs.route == 'github_only_auth_probe' }}
         env:
