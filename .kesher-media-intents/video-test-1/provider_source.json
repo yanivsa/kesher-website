@@ -1,0 +1,9 @@
+{
+  "status": "intent",
+  "request": {
+    "notebook_id": "nb-123",
+    "title": "Test Title",
+    "body_sha256": "abc"
+  },
+  "started_at": "2026-12-03T16:41:48.655453+00:00"
+}
