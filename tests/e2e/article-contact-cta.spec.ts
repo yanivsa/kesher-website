@@ -33,10 +33,10 @@ test.describe('Article contact CTA', () => {
 });
 
 
-test('search pilot preserves original visible title, canonical and source while adding relevant navigation', async ({ page }) => {
+test('search pilot renders approved candidate title and preserves canonical, body and navigation', async ({ page }) => {
   await page.goto('/blog/nighttime-potty-training');
-  await expect(page.locator('h1')).toHaveText('גמילה מחיתולים בלילה: מתי לנסות ואיך להגיב לתאונות?');
-  await expect(page).toHaveTitle('גמילה מחיתולים בלילה: מתי לנסות ואיך להגיב לתאונות? | שירה סהרוני');
+  await expect(page.locator('h1')).toHaveText('גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?');
+  await expect(page).toHaveTitle('גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול? | שירה סהרוני');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kesher.saharoni.com/blog/nighttime-potty-training');
   const links = page.getByRole('region', { name: 'מאמרים נוספים בנושא' });
   for (const slug of ['potty-training-toddlers', 'potty-training-regression', 'potty-training-age-4']) {
@@ -73,9 +73,14 @@ test('prerendered SEO metadata matches the authoritative source for all six prop
   try {
     const page = await context.newPage();
     const publishedPosts = loadPosts();
+    const pilotTitles: Record<string, string> = {
+      'nighttime-potty-training': 'גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?',
+      'potty-training-regression': 'רגרסיה בגמילה מחיתולים: הילד כבר נגמל וחזר לפספס?',
+    };
     for (const slug of ['nighttime-potty-training', 'potty-training-age-3-problems', 'potty-training-regression', 'first-grade-readiness', 'stop-keeping-score-relationship', 'pacifier-weaning']) {
       const source = publishedPosts.find((post) => post.id === slug);
       if (!source) throw new Error('Missing authoritative post: ' + slug);
+      if (pilotTitles[slug]) expect(source.title).toBe(pilotTitles[slug]);
       const response = await page.goto('/blog/' + slug);
       expect(response?.ok()).toBeTruthy();
       const title = source.title.includes('שירה סהרוני') ? source.title : source.title + ' | שירה סהרוני';
