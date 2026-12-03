@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-11-08",
-  "status": "article_live",
+  "status": "complete",
   "article": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 42519241414,
@@ -62,10 +62,10 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-11-21T17:05:48.122864+00:00",
-    "next_deploy_retry_at": "2026-12-03T23:17:00.540696+00:00",
+    "next_deploy_retry_at": null,
     "deploy_run_id": 47223980177,
     "deploy_status": "exhausted",
-    "live_verified_at": "2026-12-03T23:12:05.197334+00:00"
+    "live_verified_at": "2026-12-03T23:12:25.034474+00:00"
   },
   "backlog": [
     {
@@ -1778,24 +1778,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-03T15:06:04.213801+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T15:10:53.184095+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-03T15:16:01.023177+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2670,9 +2652,21 @@
       "from": "article_deploying",
       "to": "article_live",
       "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-03T23:12:25.946307+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2026-12-03T23:12:26.778901+00:00",
+      "from": "long_video_complete",
+      "to": "complete",
+      "reason": "article, long-form video and derivative Short verified public"
     }
   ],
-  "updated_at": "2026-12-03T23:12:05.197375+00:00",
+  "updated_at": "2026-12-03T23:12:26.778925+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -2688,7 +2682,7 @@
   },
   "long_video": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2718,15 +2712,136 @@
   },
   "short": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
     "processed_run_id": null,
-    "provider_id": null,
+    "provider_id": "d58bbb73-0203-475e-b32e-6e4f46e216b9",
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "source": {
+      "id": "stress-crossover-after-work",
+      "slug": "stress-crossover-after-work",
+      "title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
+      "date": "2026-11-08",
+      "category": "ייעוץ זוגי",
+      "subcategory": "תקשורת ופתרון קונפליקטים",
+      "excerpt": "גם כשהיום במשרד נגמר, העומס לא תמיד נעלם. מה מחקרי הקורטיזול בזוגות באמת מצאו, ואיך בונים מעבר רגוע והוגן מהעבודה לבית?",
+      "canonical_url": "https://kesher.saharoni.com/blog/stress-crossover-after-work",
+      "content_sha256": "244213e59bf25c3c4b6b240adc3e6bdc88a590a15b02413b394929ad8e78ad7c",
+      "video_title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
+      "short_title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
+      "short_hook": "",
+      "youtube_metadata": {
+        "title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
+        "description": "גם כשהיום במשרד נגמר, העומס לא תמיד נעלם. מה מחקרי הקורטיזול בזוגות באמת מצאו, ואיך בונים מעבר רגוע והוגן מהעבודה לבית?\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/stress-crossover-after-work\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
+        "tags": [
+          "ייעוץ זוגי",
+          "תקשורת ופתרון קונפליקטים"
+        ]
+      },
+      "short_youtube_metadata": {
+        "title": "בקצרה: חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
+        "description": "גם כשהיום במשרד נגמר, העומס לא תמיד נעלם. מה מחקרי הקורטיזול בזוגות באמת מצאו, ואיך בונים מעבר רגוע והוגן מהעבודה לבית?\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/stress-crossover-after-work\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
+        "tags": [
+          "ייעוץ זוגי",
+          "תקשורת ופתרון קונפליקטים"
+        ]
+      }
+    },
+    "notebook_id": "e101e7d7-5305-45b3-a611-21a5475ceb63",
+    "task_id": "d58bbb73-0203-475e-b32e-6e4f46e216b9",
+    "raw_sha256": "a8d6a0bba2169d25dc1198714e9f18c7e2fcf9bdc5eac5c543a11ef388b4ce4b",
+    "final_sha256": "22ae993b991e5933cd761fc0663796cfe8dc0ee6efc24e17c0ec19672ef01958",
+    "provider_raw_media": {
+      "codec": "h264",
+      "audio_codec": "aac",
+      "width": 720,
+      "height": 1280,
+      "duration": 74.333,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "media": {
+      "codec": "h264",
+      "audio_codec": "aac",
+      "width": 1080,
+      "height": 1920,
+      "duration": 74.333,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "provider_video_format": "short",
+    "provider_native_short": true,
+    "provider_native_short_verified": true,
+    "provider_short_fallback_used": false,
+    "fresh_generation_attempt": 1,
+    "overview_provider_identity": {
+      "notebook_id": "e101e7d7-5305-45b3-a611-21a5475ceb63",
+      "source_id": "3d239850-f482-41be-8c35-3d837b88032b",
+      "task_id": "3528b20d-27b8-47be-9840-3a7046ef7d99",
+      "artifact_id": "3528b20d-27b8-47be-9840-3a7046ef7d99",
+      "raw_sha256": "90e82534bb7f2c809c70b538924d58645b251f7ba8e7aa1667286cf64ce78111"
+    },
+    "shared_provider_identity": null,
+    "adopted_from_long_item_id": null,
+    "short_start_seconds": 0.0,
+    "short_duration_seconds": 74.333,
+    "audio_provenance": {
+      "schema_version": 1,
+      "mode": "stream_copy",
+      "raw_sha256": "a8d6a0bba2169d25dc1198714e9f18c7e2fcf9bdc5eac5c543a11ef388b4ce4b",
+      "final_sha256": "22ae993b991e5933cd761fc0663796cfe8dc0ee6efc24e17c0ec19672ef01958",
+      "raw_audio_sha256": "7e184a70d0fd62217258f2a0f0199aa4e7b41ae7167e853949944ca7411c3453",
+      "final_audio_sha256": "7e184a70d0fd62217258f2a0f0199aa4e7b41ae7167e853949944ca7411c3453",
+      "raw_timing": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 1,
+        "start_seconds": 0.0,
+        "duration_seconds": 74.396735
+      },
+      "final_timing": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 1,
+        "start_seconds": 0.0,
+        "duration_seconds": 74.396735
+      }
+    },
+    "signature_overlay": true,
+    "signature_provenance": {
+      "schema_version": 1,
+      "final_sha256": "22ae993b991e5933cd761fc0663796cfe8dc0ee6efc24e17c0ec19672ef01958",
+      "raw_sha256": "a8d6a0bba2169d25dc1198714e9f18c7e2fcf9bdc5eac5c543a11ef388b4ce4b",
+      "asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+      "segment_sha256": "e9610d1f55741b800d0a6319362ee9d17d8ef73071d9d4d35d438ded4999a120",
+      "source_duration_seconds": 74.333,
+      "final_duration_seconds": 74.333,
+      "start_seconds": 71.333,
+      "end_seconds": 74.333,
+      "audio_source_sha256": "a8d6a0bba2169d25dc1198714e9f18c7e2fcf9bdc5eac5c543a11ef388b4ce4b"
+    },
+    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+    "item_id": "video-20261109-073158-244213e59b",
+    "type": "article_short",
+    "youtube_id": "2heXTs0K9vI",
+    "youtube_url": "https://youtu.be/2heXTs0K9vI",
+    "verified": true,
+    "portrait_verified": true,
+    "signature_verified": true,
+    "signature_asset": "signature-mask.svg",
+    "signature_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+    "visual_pipeline": "remotion-v4-notebooklm-short-motion-plan-v1",
+    "technical_verified": true,
+    "signature_duration_seconds": 3.0,
+    "signature_fullscreen": true,
+    "signature_video_sha256": "e9610d1f55741b800d0a6319362ee9d17d8ef73071d9d4d35d438ded4999a120",
+    "source_mode": "direct-short",
+    "width": 1080,
+    "height": 1920,
+    "artifact_id": "d58bbb73-0203-475e-b32e-6e4f46e216b9",
+    "source_id": "2bdc5419-0d98-48e8-8621-3f0c7c2507e6"
   },
   "migration": {
     "v4_short_controller_state": null
