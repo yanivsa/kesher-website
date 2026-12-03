@@ -1,0 +1,8 @@
+{
+  "status": "intent",
+  "request": {
+    "notebook_id": "nb-999",
+    "title": "Title A"
+  },
+  "started_at": "2026-12-03T16:41:58.893748+00:00"
+}
