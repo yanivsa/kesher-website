@@ -14,7 +14,7 @@ def proposal():
 def approval(p):
     run={'id':123,'run_attempt':1,'event':'workflow_dispatch','head_branch':'main','head_sha':CODE,'path':r.WORKFLOW,'display_title':'kesher-article-only:'+digest(p),'status':'in_progress'}
     reviews=[{'state':'approved','user':{'login':'yanivsa'},'environments':[{'name':r.ENVIRONMENT}]}]
-    environment={'name':r.ENVIRONMENT,'deployment_branch_policy':{'protected_branches':True,'custom_branch_policies':False},'protection_rules':[{'type':'required_reviewers','prevent_self_review':True,'reviewers':[{'type':'User','reviewer':{'login':'yanivsa'}}]},{'type':'branch_policy'}]}
+    environment={'name':r.ENVIRONMENT,'can_admins_bypass':False,'deployment_branch_policy':{'protected_branches':True,'custom_branch_policies':False},'protection_rules':[{'type':'required_reviewers','prevent_self_review':True,'reviewers':[{'type':'User','reviewer':{'login':'yanivsa'}}]},{'type':'branch_policy'}]}
     return run,reviews,environment
 
 class ArticleOnlyReleaseReviewTests(unittest.TestCase):
@@ -32,6 +32,15 @@ class ArticleOnlyReleaseReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):r.verify_approval(p,run=run,reviews=[],environment=env,expected_run_id=123)
         with self.assertRaises(ValueError):r.verify_approval(p,run=run,reviews=reviews+[{'state':'rejected','user':{'login':'yanivsa'},'environments':[{'name':r.ENVIRONMENT}]}],environment=env,expected_run_id=123)
         with self.assertRaises(ValueError):r.verify_approval(p,run=run,reviews=reviews,environment={**env,'protection_rules':[]},expected_run_id=123)
+
+    def test_native_approval_rejects_admin_bypass_or_missing_setting(self):
+        p=proposal();run,reviews,env=approval(p)
+        for setting in (True,None,0,"false"):
+            with self.assertRaisesRegex(ValueError,'ARTICLE_ENVIRONMENT_ADMIN_BYPASS_NOT_EXCLUDED'):
+                r.verify_approval(p,run=run,reviews=reviews,environment={**env,'can_admins_bypass':setting},expected_run_id=123)
+        env.pop('can_admins_bypass')
+        with self.assertRaisesRegex(ValueError,'ARTICLE_ENVIRONMENT_ADMIN_BYPASS_NOT_EXCLUDED'):
+            r.verify_approval(p,run=run,reviews=reviews,environment=env,expected_run_id=123)
 
     def test_no_live_native_merge_when_required_check_not_strict(self):
         branch={'name':'main','protected':True,'commit':{'sha':BASE}}
@@ -525,5 +534,72 @@ class ArticleDeploySeparationTests(unittest.TestCase):
                                         artifact_id=52,download=download)
         download.assert_not_called()
 
+
+
+class PrePrSnapshotReviewTests(unittest.TestCase):
+    def fixture(self):
+        from scripts.kesher_cloud_article_generator import compute_article_sha256
+        from scripts.kesher_runtime.identity import SourceIdentity
+        post={'id':'pacifier-weaning-age-four','slug':'pacifier-weaning-age-four',
+              'title':'גמילה ממוצץ בגיל ארבע','date':'2026-12-03','excerpt':'תקציר',
+              'content':'<p>גמילה ממוצץ בגיל ארבע</p>','controllerManaged':True}
+        source=SourceIdentity(post['date'],post['slug'],compute_article_sha256(post))
+        run={'id':123,'run_attempt':1,'path':'.github/workflows/kesher-publish-request.yml',
+             'head_branch':'main','head_sha':BASE,'event':'workflow_dispatch',
+             'status':'completed','conclusion':'success','repository':{'full_name':r.REPO},
+             'head_repository':{'full_name':r.REPO}}
+        receipt={'request_root':'123','request_issue':'','recovery_attempt':0,'action':'run_now',
+                 'slot':source.slot,'slug':source.slug,'source_sha256':source.content_sha256,
+                 'article_url':'https://kesher.saharoni.com/blog/'+source.slug,
+                 'branch':'content/kesher-'+source.slug+'-'+source.content_sha256[:12],
+                 'phase':'pre_pr_image_hold','status':'editorial_candidate_ready_image_authority_required',
+                 'hero_status':'pre_pr_image_verification_required','stage_only':True,'dry_run':False,
+                 'snapshot_only':True,'requires_revalidation_before_consumption':True,
+                 'contract_complete':False,'publication_authorized':False,
+                 'title':post['title'],'candidate_post':post}
+        args=dict(run=run,source=source,snapshot_sha256=digest(post),reviewed_run_sha=BASE,
+                  expected_run_id=123,catalog=[])
+        return receipt,args
+
+    def test_exact_snapshot_only_and_quality_checks(self):
+        receipt,args=self.fixture()
+        with patch('scripts.kesher_cloud_article_generator.validate_article_candidate') as validate, patch('scripts.kesher_editorial_quality.candidate_errors',return_value=[]) as quality:
+            report=r.verify_pre_pr_snapshot(receipt,**args)
+            self.assertEqual(report['status'],'PRE_PR_SNAPSHOT_REVALIDATED_REVIEW_ONLY')
+            self.assertIs(report['publication_authorized'],False)
+            self.assertIs(report['contract_complete'],False)
+            self.assertNotIn(args['source'].slug,r.SCOPE.values())
+            validate.assert_called_once_with(receipt['candidate_post'])
+            quality.assert_called_once_with(receipt['candidate_post'],[])
+
+    def test_wrong_run_or_receipt_is_refused(self):
+        receipt,args=self.fixture()
+        for change in ({'run_attempt':2},{'head_sha':HEAD},{'repository':{'full_name':'other/repo'}},
+                       {'head_repository':{'full_name':'other/repo'}},{'status':'in_progress'}):
+            with self.assertRaisesRegex(ValueError,'ARTICLE_SNAPSHOT_RUN_MISMATCH'):
+                r.verify_pre_pr_snapshot(receipt,**{**args,'run':{**args['run'],**change}})
+        for change in ({'request_root':'124'},{'recovery_attempt':True},{'stage_only':False},
+                       {'contract_complete':True},{'publication_authorized':True},{'pr_number':1}):
+            with self.assertRaisesRegex(ValueError,'ARTICLE_SNAPSHOT_RECEIPT_MISMATCH'):
+                r.verify_pre_pr_snapshot({**receipt,**change},**args)
+
+    def test_non_source_metadata_drift_image_claim_and_source_change(self):
+        receipt,args=self.fixture()
+        original=receipt['candidate_post']
+        for change in ({'category':'ייעוץ זוגי'},{'imageAlt':'צילום'},{'date':'2026-12-04'}):
+            with self.assertRaisesRegex(ValueError,'ARTICLE_SNAPSHOT_POST_MISMATCH'):
+                r.verify_pre_pr_snapshot({**receipt,'candidate_post':{**original,**change}},**args)
+        altered={**original,'content':'<p>תוכן אחר</p>'}
+        with self.assertRaisesRegex(ValueError,'ARTICLE_SNAPSHOT_SOURCE_CHANGED'):
+            r.verify_pre_pr_snapshot({**receipt,'candidate_post':altered},**{**args,'snapshot_sha256':digest(altered)})
+
+    def test_catalog_collision_or_editorial_failure_is_refused(self):
+        receipt,args=self.fixture()
+        with patch('scripts.kesher_cloud_article_generator.validate_article_candidate'), patch('scripts.kesher_editorial_quality.candidate_errors',return_value=['slug_collision']):
+            with self.assertRaisesRegex(ValueError,'ARTICLE_SNAPSHOT_EDITORIAL_HOLD'):
+                r.verify_pre_pr_snapshot(receipt,**{**args,'catalog':[receipt['candidate_post']]})
+        with patch('scripts.kesher_cloud_article_generator.validate_article_candidate',side_effect=ValueError('ARTICLE_QUALITY_VIOLATIONS')):
+            with self.assertRaisesRegex(ValueError,'ARTICLE_QUALITY_VIOLATIONS'):
+                r.verify_pre_pr_snapshot(receipt,**args)
 
 if __name__=='__main__':unittest.main()
