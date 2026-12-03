@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "request": {
+    "session_uri": "https://upload.youtube.com/resumable/session-abc",
+    "offset": 0,
+    "size": 1000
+  },
+  "receipt": {
+    "video_id": "yt-video-12345"
+  },
+  "reconciled_at": "2026-12-03T16:41:46.621271+00:00"
+}
