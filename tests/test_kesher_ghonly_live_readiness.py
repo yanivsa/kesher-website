@@ -244,6 +244,30 @@ class PrivateBacklogCloudReadbackTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(ValueError,"INCOMPLETE_LIST"):
             await m.inspect(client,targets,current)
 
+    def test_full_decode_and_duration_reject_exact_held_bytes(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace as N
+        from unittest.mock import patch
+        from scripts.kesher_runtime import private_backlog_cloud_readback as m
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"video.mp4"
+            path.write_bytes(b"x"*2048)
+            expected=hashlib.sha256(path.read_bytes()).hexdigest()
+            probe={"streams":[{"codec_type":"video","codec_name":"h264","width":1080,"height":1920},
+                              {"codec_type":"audio","codec_name":"aac"}],"format":{"duration":"75"}}
+            with patch.object(m.subprocess,"run",side_effect=[N(stdout=json.dumps(probe)),N(returncode=0)]) as run:
+                report=m.technical_media_report(path,"short",expected)
+                self.assertIn("DURATION_OUTSIDE_TARGET",report["reasons"])
+                self.assertIn("PREVIOUS_EXACT_FILE_QUALITY_HOLD",report["reasons"])
+                self.assertTrue(report["full_stream_decode_pass"])
+                self.assertFalse(report["publication_authorized"])
+                self.assertFalse(report["female_narration_verified"])
+                self.assertIn("-xerror",run.call_args_list[1].args[0])
+        self.assertEqual(len(m.HELD_BYTES),11)
+
     def test_original_scope_and_uncertain_prompt(self):
         from scripts.kesher_runtime import private_backlog_cloud_readback as m
         self.assertEqual(len(m.TARGETS),11)
