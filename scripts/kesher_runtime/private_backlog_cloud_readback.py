@@ -192,9 +192,13 @@ def technical_media_report(path, kind, expected_sha):
     audio=[s for s in info["streams"] if s["codec_type"]=="audio"]
     reasons=[]
     duration=float(info["format"]["duration"])
-    lo,hi=(90,180) if kind=="overview" else (45,60)
-    if not math.isfinite(duration) or not lo<=duration<=hi:
-        reasons.append("DURATION_OUTSIDE_TARGET")
+    # Preferred editorial targets are not automatic regeneration triggers.
+    # Review-only tolerance; this diagnostic cannot authorize publication.
+    lo,target_hi,hi=(90,180,300) if kind=="overview" else (45,60,90)
+    duration_within_review_range=math.isfinite(duration) and lo<=duration<=hi
+    duration_within_target=math.isfinite(duration) and lo<=duration<=target_hi
+    if not duration_within_review_range:
+        reasons.append("DURATION_OUTSIDE_REVIEW_RANGE")
     w,h=(video[0].get("width",0),video[0].get("height",0)) if len(video)==1 else (0,0)
     if type(w) is not int or type(h) is not int or w<=0 or h<=0:
         reasons.append("INVALID_VIDEO_STREAM")
@@ -212,6 +216,8 @@ def technical_media_report(path, kind, expected_sha):
         reasons.append("FULL_DECODE_FAILED")
     return {"media_sha256":file_sha,"width":w,"height":h,
             "duration_seconds":round(duration,3) if math.isfinite(duration) else None,
+            "duration_within_target":duration_within_target,
+            "duration_within_review_range":duration_within_review_range,
             "full_stream_decode_pass":decode.returncode==0,
             "previously_held_bytes_match":file_sha==expected_sha,
             "disposition":"QUALITY_HOLD","reasons":reasons,
