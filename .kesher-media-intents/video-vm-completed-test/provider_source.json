@@ -1,8 +1,12 @@
 {
-  "status": "intent",
+  "status": "completed",
   "request": {
     "notebook_id": "nb-999",
     "title": "Title C"
   },
-  "started_at": "2026-12-03T16:41:55.466453+00:00"
+  "started_at": "2026-12-03T16:41:55.466453+00:00",
+  "receipt": {
+    "source_id": "source-authoritative-99"
+  },
+  "completed_at": "2026-12-03T16:41:57.178779+00:00"
 }
