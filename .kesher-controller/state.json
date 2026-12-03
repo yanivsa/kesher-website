@@ -1,71 +1,21 @@
 {
   "schema_version": 5,
-  "cycle": "2026-11-08",
-  "status": "complete",
+  "cycle": "2026-12-04",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 42519241414,
-    "processed_run_id": 42519241414,
+    "run_id": null,
+    "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {
-      "JULES_TIMEOUT_SESSION_ACTIVE": 2,
-      "COMPLETED_WITHOUT_PR": 1,
-      "ARTICLE_WORKFLOW_FAILED": 1
-    },
+    "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 5,
-    "last_run_conclusion": "cancelled",
-    "last_worker_result": {
-      "schema_version": 1,
-      "slot": "2026-11-08",
-      "outcome": "COMPLETED_WITHOUT_PR",
-      "retryable": true,
-      "message": "Jules completed without creating a pull request; Jules diagnostic: All plan steps completed — All plan steps have been successfully completed. Ready for submission.",
-      "session_id": "sessions/6279608980264196665",
-      "pr_url": "",
-      "github_run_id": "42516246292",
-      "completed_at": "2026-11-08T20:01:41.551461+00:00",
-      "diagnostic": {
-        "source": {
-          "name": "sources/github/yanivsa/kesher-website",
-          "owner": "yanivsa",
-          "repo": "kesher-website",
-          "default_branch": "main",
-          "main_available": true
-        },
-        "activity_count": 22,
-        "change_set_count": 19,
-        "change_set_fingerprints": [],
-        "last_agent_message": "",
-        "last_progress": "All plan steps completed — All plan steps have been successfully completed. Ready for submission.",
-        "last_description": "",
-        "session_failed_reason": ""
-      }
-    },
-    "last_jules_session_id": "sessions/6279608980264196665",
-    "last_failed_run_id": 42519241414,
-    "resume_dispatches": 2,
-    "last_dispatch_at": "2026-11-08T20:16:03.540734+00:00",
-    "slug": "stress-crossover-after-work",
-    "title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
-    "url": "https://kesher.saharoni.com/blog/stress-crossover-after-work",
-    "published_date": "2026-11-08",
-    "quality_content_sha256": "244213e59bf25c3c4b6b240adc3e6bdc88a590a15b02413b394929ad8e78ad7c",
-    "reconciled_existing_article": true,
-    "quality_status": "passed",
-    "quality_checked_at": "2026-12-03T23:12:04.067326+00:00",
-    "quality_violations": [],
-    "live": true,
-    "last_deploy_dispatch_at": "2026-11-21T17:05:48.122864+00:00",
-    "next_deploy_retry_at": null,
-    "deploy_run_id": 47223980177,
-    "deploy_status": "exhausted",
-    "live_verified_at": "2026-12-03T23:12:25.034474+00:00"
+    "deploy_attempts": 0,
+    "normalization_status": "pending"
   },
   "backlog": [
     {
@@ -1778,186 +1728,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-03T15:16:01.023177+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T15:20:48.666058+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T15:25:54.496568+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T15:31:13.766738+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T15:35:57.329568+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T15:40:56.852430+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T15:45:52.191215+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T15:50:50.301069+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T15:55:54.770116+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:01:03.148095+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:06:00.461654+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:11:12.684330+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:15:56.299032+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:20:53.345575+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:26:03.518261+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:30:58.576112+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:35:54.252095+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:40:48.317643+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:46:01.878388+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T16:50:48.331034+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-03T16:55:58.057759+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2664,12 +2434,30 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2026-12-03T23:15:42.817649+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-03T23:15:42.817653+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-03T23:15:42.818335+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-03T23:12:26.778925+00:00",
+  "updated_at": "2026-12-03T23:15:42.817625+00:00",
   "image": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2677,171 +2465,31 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "image_path": "/images/generated/blog/stress-crossover-after-work-hero.png"
+    "failure_count_by_type": {}
   },
   "long_video": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
     "processed_run_id": null,
-    "provider_id": "3528b20d-27b8-47be-9840-3a7046ef7d99",
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "overview_evidence_required": true,
-    "item_id": "video-20261108-231809-244213e59b",
-    "youtube_id": "dqMgXq1iYMQ",
-    "youtube_url": "https://youtu.be/dqMgXq1iYMQ",
-    "verified": true,
-    "technical_verified": true,
-    "visual_pipeline": "remotion-v1-notebooklm-audio",
-    "codec": "h264",
-    "width": 1280,
-    "height": 720,
-    "duration": 97.633,
-    "content_duration_seconds": 97.625,
-    "signature_duration_seconds": 3.0,
-    "signature_overlay": true,
-    "signature_fullscreen": true,
-    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "artifact_id": "3528b20d-27b8-47be-9840-3a7046ef7d99",
-    "source_id": "3d239850-f482-41be-8c35-3d837b88032b"
+    "failure_count_by_type": {}
   },
   "short": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
     "processed_run_id": null,
-    "provider_id": "d58bbb73-0203-475e-b32e-6e4f46e216b9",
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "source": {
-      "id": "stress-crossover-after-work",
-      "slug": "stress-crossover-after-work",
-      "title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
-      "date": "2026-11-08",
-      "category": "ייעוץ זוגי",
-      "subcategory": "תקשורת ופתרון קונפליקטים",
-      "excerpt": "גם כשהיום במשרד נגמר, העומס לא תמיד נעלם. מה מחקרי הקורטיזול בזוגות באמת מצאו, ואיך בונים מעבר רגוע והוגן מהעבודה לבית?",
-      "canonical_url": "https://kesher.saharoni.com/blog/stress-crossover-after-work",
-      "content_sha256": "244213e59bf25c3c4b6b240adc3e6bdc88a590a15b02413b394929ad8e78ad7c",
-      "video_title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
-      "short_title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
-      "short_hook": "",
-      "youtube_metadata": {
-        "title": "חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
-        "description": "גם כשהיום במשרד נגמר, העומס לא תמיד נעלם. מה מחקרי הקורטיזול בזוגות באמת מצאו, ואיך בונים מעבר רגוע והוגן מהעבודה לבית?\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/stress-crossover-after-work\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
-        "tags": [
-          "ייעוץ זוגי",
-          "תקשורת ופתרון קונפליקטים"
-        ]
-      },
-      "short_youtube_metadata": {
-        "title": "בקצרה: חזרתם מהעבודה וכל דבר קטן הופך לריב? כך סטרס עובר בין בני זוג",
-        "description": "גם כשהיום במשרד נגמר, העומס לא תמיד נעלם. מה מחקרי הקורטיזול בזוגות באמת מצאו, ואיך בונים מעבר רגוע והוגן מהעבודה לבית?\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/stress-crossover-after-work\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
-        "tags": [
-          "ייעוץ זוגי",
-          "תקשורת ופתרון קונפליקטים"
-        ]
-      }
-    },
-    "notebook_id": "e101e7d7-5305-45b3-a611-21a5475ceb63",
-    "task_id": "d58bbb73-0203-475e-b32e-6e4f46e216b9",
-    "raw_sha256": "a8d6a0bba2169d25dc1198714e9f18c7e2fcf9bdc5eac5c543a11ef388b4ce4b",
-    "final_sha256": "22ae993b991e5933cd761fc0663796cfe8dc0ee6efc24e17c0ec19672ef01958",
-    "provider_raw_media": {
-      "codec": "h264",
-      "audio_codec": "aac",
-      "width": 720,
-      "height": 1280,
-      "duration": 74.333,
-      "format": "mov,mp4,m4a,3gp,3g2,mj2"
-    },
-    "media": {
-      "codec": "h264",
-      "audio_codec": "aac",
-      "width": 1080,
-      "height": 1920,
-      "duration": 74.333,
-      "format": "mov,mp4,m4a,3gp,3g2,mj2"
-    },
-    "provider_video_format": "short",
-    "provider_native_short": true,
-    "provider_native_short_verified": true,
-    "provider_short_fallback_used": false,
-    "fresh_generation_attempt": 1,
-    "overview_provider_identity": {
-      "notebook_id": "e101e7d7-5305-45b3-a611-21a5475ceb63",
-      "source_id": "3d239850-f482-41be-8c35-3d837b88032b",
-      "task_id": "3528b20d-27b8-47be-9840-3a7046ef7d99",
-      "artifact_id": "3528b20d-27b8-47be-9840-3a7046ef7d99",
-      "raw_sha256": "90e82534bb7f2c809c70b538924d58645b251f7ba8e7aa1667286cf64ce78111"
-    },
-    "shared_provider_identity": null,
-    "adopted_from_long_item_id": null,
-    "short_start_seconds": 0.0,
-    "short_duration_seconds": 74.333,
-    "audio_provenance": {
-      "schema_version": 1,
-      "mode": "stream_copy",
-      "raw_sha256": "a8d6a0bba2169d25dc1198714e9f18c7e2fcf9bdc5eac5c543a11ef388b4ce4b",
-      "final_sha256": "22ae993b991e5933cd761fc0663796cfe8dc0ee6efc24e17c0ec19672ef01958",
-      "raw_audio_sha256": "7e184a70d0fd62217258f2a0f0199aa4e7b41ae7167e853949944ca7411c3453",
-      "final_audio_sha256": "7e184a70d0fd62217258f2a0f0199aa4e7b41ae7167e853949944ca7411c3453",
-      "raw_timing": {
-        "codec": "aac",
-        "sample_rate": 44100,
-        "channels": 1,
-        "start_seconds": 0.0,
-        "duration_seconds": 74.396735
-      },
-      "final_timing": {
-        "codec": "aac",
-        "sample_rate": 44100,
-        "channels": 1,
-        "start_seconds": 0.0,
-        "duration_seconds": 74.396735
-      }
-    },
-    "signature_overlay": true,
-    "signature_provenance": {
-      "schema_version": 1,
-      "final_sha256": "22ae993b991e5933cd761fc0663796cfe8dc0ee6efc24e17c0ec19672ef01958",
-      "raw_sha256": "a8d6a0bba2169d25dc1198714e9f18c7e2fcf9bdc5eac5c543a11ef388b4ce4b",
-      "asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-      "segment_sha256": "e9610d1f55741b800d0a6319362ee9d17d8ef73071d9d4d35d438ded4999a120",
-      "source_duration_seconds": 74.333,
-      "final_duration_seconds": 74.333,
-      "start_seconds": 71.333,
-      "end_seconds": 74.333,
-      "audio_source_sha256": "a8d6a0bba2169d25dc1198714e9f18c7e2fcf9bdc5eac5c543a11ef388b4ce4b"
-    },
-    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "item_id": "video-20261109-073158-244213e59b",
-    "type": "article_short",
-    "youtube_id": "2heXTs0K9vI",
-    "youtube_url": "https://youtu.be/2heXTs0K9vI",
-    "verified": true,
-    "portrait_verified": true,
-    "signature_verified": true,
-    "signature_asset": "signature-mask.svg",
-    "signature_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "visual_pipeline": "remotion-v4-notebooklm-short-motion-plan-v1",
-    "technical_verified": true,
-    "signature_duration_seconds": 3.0,
-    "signature_fullscreen": true,
-    "signature_video_sha256": "e9610d1f55741b800d0a6319362ee9d17d8ef73071d9d4d35d438ded4999a120",
-    "source_mode": "direct-short",
-    "width": 1080,
-    "height": 1920,
-    "artifact_id": "d58bbb73-0203-475e-b32e-6e4f46e216b9",
-    "source_id": "2bdc5419-0d98-48e8-8621-3f0c7c2507e6"
+    "failure_count_by_type": {}
   },
   "migration": {
     "v4_short_controller_state": null
@@ -3426,220 +3074,5 @@
       }
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/stress-crossover-after-work",
-    "overview_youtube_url": "https://youtu.be/dqMgXq1iYMQ",
-    "short_youtube_url": "https://youtu.be/2heXTs0K9vI",
-    "overview_edit_verified": true,
-    "short_portrait_verified": true,
-    "short_signature_verified": true,
-    "short_origin_verified": true
-  },
-  "pending_dispatches": {
-    "kesher-article-generation.yml": {
-      "workflow": "kesher-article-generation.yml",
-      "cycle": "2026-11-08",
-      "inputs": {
-        "slot": "2026-11-08",
-        "topic_brief": "OWNER REQUEST 2026-11-08: Produce and PUBLICLY DELIVER ONE new authoritative KESHER content identity: (1) Hebrew couples-counselling article on kesher.saharoni.com (2) public processed YouTube Video Overview (3) public processed 9:16 YouTube Short (technical and real Hebrew voice/source QA). Topic: \"כשהסטרס מהעבודה נכנס הביתה: למה בני זוג נדבקים במתח, ואיך עוצרים את המעגל?\" Primary keyword: סטרס מהעבודה בזוגיות. Prefer unique canonical slug stress-crossover-after-work (avoid collision). Hebrew natural supportive practical style as Shira Saharoni, counseling not diagnosis; SEO 900–1100 useful words, short direct answer, source-backed explanation, everyday Israeli homecoming/children/chores example, equal responsibilities not blame, respectful relationships with two-gender-neutral examples, a calm 15-minute transition practice: announce arrival and needs, agree ahead of time on 10–15 min decompression without abandoning kids/chores, drink water/wash face, optional consensual 1-minute hug, agree who covers urgent tasks and reconnect at agreed time; do NOT insist ritual/one-minute hug was tested or proven. Research independently checked (put accurate links and citations within article): Saxbe & Repetti (2010) For better or worse? Coregulation of couples' cortisol levels and mood states (30 married couples, salivary cortisol 4 times daily for 3 days, association between cortisol & affect, observational, NOT evidence of contagion/causality or gender stereotype): https://pubmed.ncbi.nlm.nih.gov/20053034/ ; Saxbe, Repetti & Graesch (2011) Time spent in housework and leisure: links with parents' physiological recovery from work (30 dual-earner couples, housework & evening cortisol associations; not RCT): https://pubmed.ncbi.nlm.nih.gov/21480706/ ; Slatcher et al. (2010) Momentary work worries, marital disclosure and salivary cortisol among parents: https://pubmed.ncbi.nlm.nih.gov/20841560/ (37 couples, gender-asymmetric correlations IN THIS STUDY only; no universal sexes); Repetti & Wang (2017) Effects of job stress on family relationships: https://pubmed.ncbi.nlm.nih.gov/28813286/ (spousal cross-over is complex, and supporting stressed partner can be protective). Never invent alpha-amylase findings, quote from researcher, 'unseen smoke', proof of exact 15 minute ritual, immediate hormone spikes, 'toxic until midnight', or guaranteed cure. Explicitly label 15-min routine as practitioner suggestion, not evaluated protocol. Include contraindication: if persistent conflict/violence seek tailored professional help, no blaming partner for hormone response. HOOK for Short: \"חזרתם מהעבודה, ותוך חמש דקות אתם רבים על הכביסה? אולי המתח מהיום נכנס איתכם הביתה.\" Overview 2-3min clear and warm; Short 40–65s accessible Hebrew native portrait 1080x1920. No synthetic claim citations in dialogue. Generate accurate attractive photographic hero, no fake people/reused blurry images; check CI, SEO, RTL, mobile/accessibility and duplicate prevention. Preserve source_slug/content_sha256 across article and both video assets. ORIGINAL OWNER DELIVERY CONTRACT: Do not return status/PR/artifact/ACK as DONE; return THREE VERIFIED LIVE URLS, article HTTP200/title/canonical/source SHA, YouTube overview public processing succeeded, Short public processing succeeded 9:16 Hebrew voice real QA + source fidelity and uniqueness, or exact exhausted external blocker. Existing other-topic articles/videos/PRs must not be regenerated or overwritten.\n\nIdea Request ID: couples-after-work-stress-crossover\nRequired Primary Keyword: סטרס מהעבודה בזוגיות"
-      },
-      "intent_at": "2026-11-08T20:15:45.961255+00:00",
-      "status": "dispatched",
-      "previous_run_id": 42516246292,
-      "observed_active_run_id": null,
-      "dispatched_at": "2026-11-08T20:15:45.961255+00:00"
-    }
-  },
-  "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 47223980177,
-    "conclusion": "success",
-    "source_slug": null,
-    "slot": "2026-11-08"
-  },
-  "processed_child_notifications": [
-    "Deploy to Cloudflare Pages:47223980177"
-  ],
-  "interventions": {
-    "v5|relationship-memory-reconstruction|eb4a3aaa9d541a8c2e98b370035ffa5bc7d69557b3db349bf6181a340ca8fa27|long_video": {
-      "pipeline_id": "v5",
-      "slug": "relationship-memory-reconstruction",
-      "content_sha256": "eb4a3aaa9d541a8c2e98b370035ffa5bc7d69557b3db349bf6181a340ca8fa27",
-      "stage": "long_video",
-      "strike_count": 1,
-      "last_check_token": "2026-11-06T12",
-      "last_fingerprint": "c333a44a0ac982d9c8a5cbc81a287004ed24152e6f95708e95e094505a9d4173",
-      "last_controller_action_token": null,
-      "controller_action_observed": false,
-      "last_observed_at": "2026-11-06T10:55:47.524753+00:00",
-      "last_action": "observe_controller",
-      "direct_takeover_required": false
-    }
-  },
-  "owner_cycle_archive": [
-    {
-      "cycle": "2026-11-06",
-      "status": "blocked",
-      "article": {
-        "attempt_count": 0,
-        "status": "pending",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 42171852912,
-        "processed_run_id": null,
-        "provider_id": null,
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "attempts": 0,
-        "deploy_attempts": 1,
-        "normalization_status": "complete",
-        "last_dispatch_at": "2026-11-06T06:01:33.445541+00:00",
-        "watchdog": {
-          "identity": "2026-11-06",
-          "session_id": null,
-          "last_progress_at": "2026-11-06T06:01:31+00:00",
-          "last_fingerprint": null,
-          "last_nudge_at": null,
-          "nudge_count": 0,
-          "worker_restart_count": 0,
-          "last_restart_at": null,
-          "last_restart_run_id": null
-        },
-        "pr_number": 1287,
-        "pr_url": "https://github.com/yanivsa/kesher-website/pull/1287",
-        "current_pr_head_sha": "16e10f549083e242bb32fca87f1a4aa24a13c155",
-        "jules_head_sha": "5d725847d581e256aea1c0c07e6b4a15a5d507d0",
-        "normalization_slot": "2026-11-06",
-        "normalization_dispatched_at": "2026-11-06T08:16:31.330064+00:00",
-        "normalization_run_id": 42186498998,
-        "normalization_drift_count": 1,
-        "last_normalization_drift_head_sha": "08e16dc7fd41601d22ca54d5903214e37907f2a1",
-        "merge_dispatch_count": 0,
-        "merge_dispatch_at": null,
-        "normalized_head_sha": "16e10f549083e242bb32fca87f1a4aa24a13c155",
-        "slug": "relationship-memory-reconstruction",
-        "title": "האם באמת תמיד היה רע? כך משבר בהווה משנה את זיכרונות הזוגיות",
-        "url": "https://kesher.saharoni.com/blog/relationship-memory-reconstruction",
-        "published_date": "2026-11-06",
-        "quality_content_sha256": "eb4a3aaa9d541a8c2e98b370035ffa5bc7d69557b3db349bf6181a340ca8fa27",
-        "reconciled_existing_article": true,
-        "quality_status": "passed",
-        "quality_checked_at": "2026-11-08T18:40:42.937874+00:00",
-        "quality_violations": [],
-        "live": true,
-        "last_deploy_dispatch_at": "2026-11-06T10:17:13.418292+00:00",
-        "next_deploy_retry_at": null,
-        "deploy_run_id": 42201489711,
-        "live_verified_at": "2026-11-08T18:40:43.739738+00:00"
-      },
-      "long_video": {
-        "attempt_count": 0,
-        "status": "complete",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 42477489481,
-        "processed_run_id": null,
-        "provider_id": "6261180f-c6fc-47f2-837d-3cbcb12e83c1",
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "overview_evidence_required": true,
-        "last_dispatch_at": null,
-        "attempts": 1,
-        "last_run_conclusion": null,
-        "item_id": "video-20261106-122551-eb4a3aaa9d",
-        "source_slug": "relationship-memory-reconstruction",
-        "source_content_sha256": "eb4a3aaa9d541a8c2e98b370035ffa5bc7d69557b3db349bf6181a340ca8fa27",
-        "content_sha256": "eb4a3aaa9d541a8c2e98b370035ffa5bc7d69557b3db349bf6181a340ca8fa27",
-        "source_id": "f48f461a-0227-4611-8067-e3e5b0eb66de",
-        "task_id": "6261180f-c6fc-47f2-837d-3cbcb12e83c1",
-        "artifact_id": "6261180f-c6fc-47f2-837d-3cbcb12e83c1",
-        "provider_status": "pending",
-        "verified": true,
-        "resume_dispatches": 0,
-        "last_failed_run_id": 42210906006,
-        "source_binding_exhaustion_recovery_applied": true,
-        "source_binding_recovery_previous": {
-          "attempt_count": 3,
-          "item_id": "video-20261106-122551-eb4a3aaa9d",
-          "provider_id": "6261180f-c6fc-47f2-837d-3cbcb12e83c1",
-          "artifact_id": "6261180f-c6fc-47f2-837d-3cbcb12e83c1",
-          "source_id": "f48f461a-0227-4611-8067-e3e5b0eb66de",
-          "watchdog": {
-            "identity": "long_video:relationship-memory-reconstruction:eb4a3aaa9d541a8c2e98b370035ffa5bc7d69557b3db349bf6181a340ca8fa27:video-20261106-122551-eb4a3aaa9d",
-            "hard_started_at": "2026-11-06T10:25:56.742344+00:00",
-            "last_progress_at": "2026-11-06T10:32:30.132642+00:00",
-            "last_fingerprint": "17325d355180425efc083a28daf0798669b3df7875708286010a5e74e04eec75",
-            "recovery_count": 0,
-            "last_recovery_at": null
-          }
-        },
-        "youtube_id": "VPUSEiBk2es",
-        "youtube_url": "https://youtu.be/VPUSEiBk2es",
-        "technical_verified": true,
-        "visual_pipeline": "remotion-v1-notebooklm-audio",
-        "codec": "h264",
-        "width": 1280,
-        "height": 720,
-        "duration": 101.167,
-        "content_duration_seconds": 101.167,
-        "signature_duration_seconds": 3.0,
-        "signature_overlay": true,
-        "signature_fullscreen": true,
-        "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642"
-      },
-      "short": {
-        "attempt_count": 3,
-        "status": "running",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 42480131675,
-        "processed_run_id": 42479845407,
-        "provider_id": "6261180f-c6fc-47f2-837d-3cbcb12e83c1",
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {
-          "SHORT_WORKFLOW_FAILED": 1
-        },
-        "last_run_conclusion": "success",
-        "last_dispatch_at": "2026-11-08T12:24:52.419094+00:00",
-        "artifact_id": "6261180f-c6fc-47f2-837d-3cbcb12e83c1",
-        "source_id": "f48f461a-0227-4611-8067-e3e5b0eb66de",
-        "adopted_from_long_item_id": "video-20261106-122551-eb4a3aaa9d",
-        "last_failed_run_id": 42477627205
-      },
-      "active_idea": {
-        "idea_id": "parenting-p2-child-not-playing-kindergarten",
-        "fingerprint": "9a501d9e42b839de05d79c5af1f2d5bf6df252fae4f54a2b40fcdda6fa04ab7c",
-        "topic_brief": "נושא הורות ומעבר למסגרת. ילד שיושב בצד, צופה ולא מצטרף למשחק בגן; הורה חושש מבדידות או דחייה. להבחין בין זמן הסתגלות, אופי שקט וקושי מתמשך, ולהציע שאלות לצוות וצעדים בבית בלי לאבחן. אות ביקוש: SERP ושאלות הורים חוזרות. Canonical ID נדרש: child-not-playing-kindergarten. כותרת עבודה: הילד לא משחק בגן ויושב בצד: לתת זמן או להתערב? כתוב בעברית ישראלית טבעית, חמה וישירה ובשפה של הורה מודאג. 800–900 מילים שימושיות. תשובה ישירה בתחילת המאמר, צעדים מעשיים, מה לא לעשות, מה לברר מול הצוות ומתי לפנות להתייעצות. אין להמציא סיפורי מטופלים, ניסיון אישי של שירה, נתונים או מחקרים. העדף מקורות רשמיים ואקדמיים. לפחות 3 קישורים פנימיים ו-CTA להדרכת הורים. שמור intent נפרד מעמודים סמוכים ואל תיצור URL מתחרה.",
-        "required_primary_keyword": "ילד לא משחק בגן",
-        "run_now": false,
-        "status": "claimed",
-        "requested_at": "2026-10-19T10:26:10.994184+00:00",
-        "publication_slot": "2026-11-06",
-        "claimed_at": "2026-11-06T06:01:29.104889+00:00"
-      },
-      "last_error": {
-        "stage": "controller",
-        "code": "SHORT_ATTEMPTS_EXHAUSTED",
-        "message": "SHORT_ATTEMPTS_EXHAUSTED: Short exhausted 3 fresh generation attempts",
-        "at": "2026-11-08T18:40:57.409357+00:00"
-      },
-      "archived_at": "2026-11-08T18:45:31.451774+00:00",
-      "reason": "owner_run_now_cycle_started"
-    }
-  ],
-  "deploy_history": [
-    {
-      "workflow": "deploy.yml",
-      "superseded_sha": "1d00c046d6ef7555f204b4870f4b0f9bc9bdef44",
-      "current_sha": "1eaf6f67b4271dd050c0801d8b95cf82e76020b9",
-      "superseded_at": "2026-11-21T16:50:01.989732+00:00",
-      "superseded_status": "completed_success",
-      "superseded_run_id": 44767710169,
-      "reason": "deploy for SHA 1d00c046d6ef7555f204b4870f4b0f9bc9bdef44 superseded by newer main SHA 1eaf6f67b4271dd050c0801d8b95cf82e76020b9"
-    }
-  ]
+  "active_idea": null
 }
