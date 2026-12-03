@@ -206,5 +206,51 @@ class CloudAuthProbeTests(unittest.TestCase):
                 self.assertNotIn("github_only_auth_probe", job["if"])
 
 
+
+class PrivateBacklogCloudReadbackTests(unittest.IsolatedAsyncioTestCase):
+    async def test_shared_prompt_source_binding_and_fail_closed(self):
+        from types import SimpleNamespace as N
+        from unittest.mock import AsyncMock
+        from scripts.kesher_runtime import private_backlog_cloud_readback as m
+        ids=["00000000-0000-0000-0000-%012d" % i for i in range(1,8)]
+        body="source body"
+        digest=m.sha(body)
+        targets=[{"pr":pr,"slug":slug,"slot":"2026-11-30","sha":digest,"normalized":digest,
+                  "prompts":{"overview":m.sha("same prompt"),"short":m.sha("short")}}
+                 for pr,slug in [(1545,"family"),(1509,"infidelity")]]
+        sources=[N(id=ids[i+1],title="private:"+t["slug"]+":"+digest) for i,t in enumerate(targets)]
+        async def full(_,sid):
+            return N(source_id=sid,title=next(s.title for s in sources if s.id==sid),content=body)
+        def video(i,sid,prompt="same prompt"):
+            return N(id=ids[i],kind="video",source_ids=(sid,),generation_prompt=prompt,status_str="completed")
+        records=[video(3,sources[0].id),video(4,sources[1].id),video(5,sources[0].id,"short")]
+        client=N(notebooks=N(list=AsyncMock(return_value=[N(id=ids[0],title=m.TITLE,role=1)])),
+                 sources=N(list=AsyncMock(return_value=sources),get_fulltext=AsyncMock(side_effect=full)),
+                 artifacts=N(list_with_status=AsyncMock(return_value=N(items=records,is_complete=True,failures=()))))
+        current=lambda slug:{"slug":slug,"date":"2026-11-30","content_sha256":digest,"body":body}
+        report=await m.inspect(client,targets,current)
+        self.assertEqual([x["status"] for x in report["rows"]],["EXACT_COMPLETED_QA_PENDING"]*3+["NO_MATCH_HOLD"])
+        self.assertTrue(report["rows"][-1]["prior_uncertain"])
+        self.assertEqual(report["rows"][0]["task_fingerprint"],m.sha(ids[3]))
+        self.assertEqual(report["rows"][2]["task_fingerprint"],m.sha(ids[4]))
+        self.assertFalse(any(x["generation_authorized"] or x["upload_authorized"] for x in report["rows"]))
+        self.assertNotIn(ids[0],str(report))
+        records.append(video(6,sources[0].id))
+        report=await m.inspect(client,targets,current)
+        self.assertEqual(report["rows"][0]["status"],"DUPLICATE_MATCH_HOLD")
+        report=await m.inspect(client,targets,lambda slug:{**current(slug),"body":"changed"})
+        self.assertTrue(all(x["status"]=="SOURCE_CHANGED_HOLD" for x in report["rows"]))
+        client.artifacts.list_with_status.return_value=N(items=records,is_complete=False,failures=())
+        with self.assertRaisesRegex(ValueError,"INCOMPLETE_LIST"):
+            await m.inspect(client,targets,current)
+
+    def test_original_scope_and_uncertain_prompt(self):
+        from scripts.kesher_runtime import private_backlog_cloud_readback as m
+        self.assertEqual(len(m.TARGETS),11)
+        self.assertEqual(len({t["slug"] for t in m.TARGETS}),11)
+        self.assertEqual(next(t for t in m.TARGETS if t["pr"]==1509)["prompts"]["short"],
+                         "c48f03f175ddd239351b5d1a26c5fc9b1a63448d309c60d38986b780016a5034")
+        self.assertEqual(m.main({}),2)
+
 if __name__ == "__main__":
     unittest.main()
