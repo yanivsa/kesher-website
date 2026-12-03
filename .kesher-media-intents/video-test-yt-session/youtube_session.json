@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "request": {
+    "metadata": {
+      "title": "Title"
+    }
+  },
+  "receipt": {
+    "location": "https://upload.youtube.com/resumable/session-abc"
+  },
+  "reconciled_at": "2026-12-03T16:41:51.834286+00:00"
+}
