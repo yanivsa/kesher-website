@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "request": {
+    "notebook_id": "nb-123",
+    "title": "Test Title"
+  },
+  "receipt": {
+    "source_id": "src-existing-99"
+  },
+  "reconciled_at": "2026-12-03T16:41:53.525971+00:00"
+}
