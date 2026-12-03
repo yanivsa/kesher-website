@@ -231,6 +231,9 @@ class PrivateBacklogCloudReadbackTests(unittest.IsolatedAsyncioTestCase):
         report=await m.inspect(client,targets,current)
         self.assertEqual([x["status"] for x in report["rows"]],["EXACT_COMPLETED_QA_PENDING"]*3+["NO_MATCH_HOLD"])
         self.assertTrue(report["rows"][-1]["prior_uncertain"])
+        self.assertEqual(report["rows"][-1]["provider_source_reason"],"PROVIDER_SOURCE_EXACT")
+        self.assertEqual(report["rows"][-1]["singleton_source_task_count"],1)
+        self.assertEqual(report["rows"][-1]["current_source_reason"],"CURRENT_SOURCE_EXACT")
         self.assertEqual(report["rows"][0]["task_fingerprint"],m.sha(ids[3]))
         self.assertEqual(report["rows"][2]["task_fingerprint"],m.sha(ids[4]))
         self.assertFalse(any(x["generation_authorized"] or x["upload_authorized"] for x in report["rows"]))
@@ -240,6 +243,13 @@ class PrivateBacklogCloudReadbackTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report["rows"][0]["status"],"DUPLICATE_MATCH_HOLD")
         report=await m.inspect(client,targets,lambda slug:{**current(slug),"body":"changed"})
         self.assertTrue(all(x["status"]=="SOURCE_CHANGED_HOLD" for x in report["rows"]))
+        self.assertTrue(all(x["current_source_reason"]=="CURRENT_CONTENT_SHA_MISMATCH" for x in report["rows"]))
+        client.sources.list.return_value=sources[:1]
+        report=await m.inspect(client,targets,current)
+        self.assertEqual(report["rows"][-1]["provider_source_reason"],"EXPECTED_TITLE_ABSENT")
+        self.assertEqual(report["rows"][-1]["expected_title_count"],0)
+        self.assertEqual(report["rows"][-1]["status"],"SOURCE_UNVERIFIED_HOLD")
+        client.sources.list.return_value=sources
         client.artifacts.list_with_status.return_value=N(items=records,is_complete=False,failures=())
         with self.assertRaisesRegex(ValueError,"INCOMPLETE_LIST"):
             await m.inspect(client,targets,current)
@@ -260,7 +270,11 @@ class PrivateBacklogCloudReadbackTests(unittest.IsolatedAsyncioTestCase):
                               {"codec_type":"audio","codec_name":"aac"}],"format":{"duration":"75"}}
             with patch.object(m.subprocess,"run",side_effect=[N(stdout=json.dumps(probe)),N(returncode=0)]) as run:
                 report=m.technical_media_report(path,"short",expected)
-                self.assertIn("DURATION_OUTSIDE_TARGET",report["reasons"])
+                self.assertNotIn("DURATION_OUTSIDE_TARGET",report["reasons"])
+                self.assertIn("DURATION_OUTSIDE_TARGET",report["advisories"])
+                self.assertEqual(report["duration_target_seconds"],[45,60])
+                self.assertFalse(report["duration_target_met"])
+                self.assertEqual(report["disposition"],"QUALITY_HOLD")
                 self.assertIn("PREVIOUS_EXACT_FILE_QUALITY_HOLD",report["reasons"])
                 self.assertTrue(report["full_stream_decode_pass"])
                 self.assertFalse(report["publication_authorized"])
