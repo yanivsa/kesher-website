@@ -209,6 +209,12 @@ jobs:
         env:
           REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
         run: python -c 'from scripts.kesher_runtime.github_only_live_inventory import auth_probe_main; raise SystemExit(auth_probe_main())'
+      - name: Rediscover existing private backlog tasks without mutation
+        if: ${{ inputs.route == 'github_only_auth_probe' }}
+        env:
+          REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
+          BACKLOG_READBACK_ROUTE: ${{ inputs.route }}
+        run: python -m scripts.kesher_runtime.private_backlog_cloud_readback
       - name: Read-only full external task inventory and existing owner
         if: ${{ inputs.route == 'github_only_live' }}
         id: readiness
