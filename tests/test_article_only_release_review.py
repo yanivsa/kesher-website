@@ -542,6 +542,7 @@ class PrePrSnapshotReviewTests(unittest.TestCase):
         from scripts.kesher_runtime.identity import SourceIdentity
         post={'id':'pacifier-weaning-age-four','slug':'pacifier-weaning-age-four',
               'title':'גמילה ממוצץ בגיל ארבע','date':'2026-12-03','excerpt':'תקציר',
+              'category':'הדרכת הורים',
               'content':'<p>גמילה ממוצץ בגיל ארבע</p>','controllerManaged':True}
         source=SourceIdentity(post['date'],post['slug'],compute_article_sha256(post))
         run={'id':123,'run_attempt':1,'path':'.github/workflows/kesher-publish-request.yml',
