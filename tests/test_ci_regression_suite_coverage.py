@@ -197,5 +197,25 @@ class IdeaQueueRequestSafetyTests(unittest.TestCase):
         save_state.assert_called_once_with(state)
 
 
+def load_tests(loader, standard_tests, pattern):
+    """Always execute review-only article admission regressions in CI and Stability.
+
+    Both workflows already explicitly invoke this governance module. The
+    historical Firefly evidence step remains PR-specific; these offline tests
+    must not depend on that step or on production credentials.
+    """
+    from tests.test_article_only_release_review import (
+        AutomatedQaReviewOnlyTests,
+        PrePrSnapshotReviewTests,
+    )
+
+    for case in (PrePrSnapshotReviewTests, AutomatedQaReviewOnlyTests):
+        suite = loader.loadTestsFromTestCase(case)
+        if suite.countTestCases() == 0:
+            raise RuntimeError(f"Mandatory release review suite empty: {case.__name__}")
+        standard_tests.addTests(suite)
+    return standard_tests
+
+
 if __name__ == "__main__":
     unittest.main()
