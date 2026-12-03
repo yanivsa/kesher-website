@@ -64,6 +64,7 @@ def _verify_native_review(pid, revision, prefix, *, run, reviews, environment, e
     require_sha(pid); require_sha(revision,40)
     require(type(expected_run_id) is int and expected_run_id>0 and isinstance(run,dict) and type(run.get('id')) is int and run['id']==expected_run_id and type(run.get('run_attempt')) is int and run['run_attempt']==1 and run.get('event')=='workflow_dispatch' and run.get('head_branch')=='main' and run.get('head_sha')==revision and run.get('path')==WORKFLOW and run.get('display_title')==prefix+pid and run.get('status')=='in_progress','ARTICLE_NATIVE_RUN_MISMATCH')
     require(isinstance(environment,dict) and environment.get('name')==ENVIRONMENT and environment.get('deployment_branch_policy')=={'protected_branches':True,'custom_branch_policies':False},'ARTICLE_ENVIRONMENT_NOT_PROTECTED')
+    require(environment.get('can_admins_bypass') is False,'ARTICLE_ENVIRONMENT_ADMIN_BYPASS_NOT_EXCLUDED')
     rules=environment.get('protection_rules')
     require(isinstance(rules,list) and len(rules)==2 and all(isinstance(x,dict) for x in rules) and {x.get('type') for x in rules}=={'required_reviewers','branch_policy'},'ARTICLE_ENVIRONMENT_RULES_INVALID')
     rule=next(x for x in rules if x['type']=='required_reviewers')
@@ -72,6 +73,76 @@ def _verify_native_review(pid, revision, prefix, *, run, reviews, environment, e
     matching=[x for x in reviews if any(y.get('name')==ENVIRONMENT for y in x['environments'])]
     require(len(matching)==1 and matching[0].get('state','').lower()=='approved' and (matching[0].get('user') or {}).get('login')=='yanivsa','ARTICLE_NATIVE_OWNER_APPROVAL_MISSING')
     return {'proposal_sha256':pid,'run_id':expected_run_id,'run_attempt':1,'environment':ENVIRONMENT,'review_only':True}
+
+
+
+def verify_pre_pr_snapshot(receipt, *, run, source, snapshot_sha256, reviewed_run_sha, expected_run_id, catalog):
+    """Revalidate exact text snapshot before a future trusted image admission.
+
+    The caller must obtain the run and receipt through the native repository
+    artifact transport, and independently approve the exact run revision and
+    complete post digest. These checks do not establish transport trust, photo
+    provenance, a native fence, provider authorization or permission to write.
+    A snapshot cannot expand the existing article-only release SCOPE.
+    """
+    require(isinstance(source, SourceIdentity), 'ARTICLE_SNAPSHOT_SOURCE_REQUIRED')
+    require_sha(snapshot_sha256)
+    require_sha(reviewed_run_sha, 40)
+    require(type(expected_run_id) is int and expected_run_id > 0
+            and isinstance(run, dict)
+            and type(run.get('id')) is int and run['id'] == expected_run_id
+            and type(run.get('run_attempt')) is int and run['run_attempt'] == 1
+            and run.get('path') == '.github/workflows/kesher-publish-request.yml'
+            and run.get('head_branch') == 'main'
+            and run.get('head_sha') == reviewed_run_sha
+            and run.get('event') == 'workflow_dispatch'
+            and run.get('status') == 'completed' and run.get('conclusion') == 'success'
+            and (run.get('repository') or {}).get('full_name') == REPO
+            and (run.get('head_repository') or {}).get('full_name') == REPO,
+            'ARTICLE_SNAPSHOT_RUN_MISMATCH')
+    require(isinstance(receipt, dict)
+            and receipt.get('request_root') == str(expected_run_id)
+            and receipt.get('request_issue') == ''
+            and type(receipt.get('recovery_attempt')) is int
+            and receipt['recovery_attempt'] == 0
+            and receipt.get('action') == 'run_now'
+            and receipt.get('slot') == source.slot
+            and receipt.get('slug') == source.slug
+            and receipt.get('source_sha256') == source.content_sha256
+            and receipt.get('article_url') == 'https://kesher.saharoni.com/blog/' + source.slug
+            and receipt.get('branch') == 'content/kesher-' + source.slug + '-' + source.content_sha256[:12]
+            and receipt.get('phase') == 'pre_pr_image_hold'
+            and receipt.get('status') == 'editorial_candidate_ready_image_authority_required'
+            and receipt.get('hero_status') == 'pre_pr_image_verification_required'
+            and receipt.get('stage_only') is True and receipt.get('dry_run') is False
+            and receipt.get('snapshot_only') is True
+            and receipt.get('requires_revalidation_before_consumption') is True
+            and receipt.get('contract_complete') is False
+            and receipt.get('publication_authorized') is False
+            and not any(key in receipt for key in ('pr_number', 'pr_url', 'preserved_remote_head')),
+            'ARTICLE_SNAPSHOT_RECEIPT_MISMATCH')
+    post = receipt.get('candidate_post')
+    require(isinstance(post, dict)
+            and post.get('id') == post.get('slug') == source.slug
+            and post.get('date') == source.slot
+            and post.get('title') == receipt.get('title')
+            and post.get('controllerManaged') is True
+            and not any(key.startswith('image') for key in post)
+            and digest(post) == snapshot_sha256,
+            'ARTICLE_SNAPSHOT_POST_MISMATCH')
+    from scripts.kesher_cloud_article_generator import compute_article_sha256, validate_article_candidate
+    from scripts.kesher_editorial_quality import candidate_errors
+    require(compute_article_sha256(post) == source.content_sha256,
+            'ARTICLE_SNAPSHOT_SOURCE_CHANGED')
+    require(isinstance(catalog, list) and all(isinstance(row, dict) for row in catalog),
+            'ARTICLE_SNAPSHOT_CATALOG_INVALID')
+    validate_article_candidate(post)
+    require(not candidate_errors(post, catalog), 'ARTICLE_SNAPSHOT_EDITORIAL_HOLD')
+    return {'status': 'PRE_PR_SNAPSHOT_REVALIDATED_REVIEW_ONLY',
+            'source': source.to_dict(), 'run_id': expected_run_id,
+            'reviewed_run_sha': reviewed_run_sha, 'snapshot_sha256': snapshot_sha256,
+            'review_only': True, 'publication_authorized': False,
+            'contract_complete': False, 'hero_status': 'pre_pr_image_verification_required'}
 
 
 def verify_protection(branch,protection,*,expected_base,check_app_id):
