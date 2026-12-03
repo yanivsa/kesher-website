@@ -1,9 +1,13 @@
 {
-  "status": "intent",
+  "status": "completed",
   "request": {
     "notebook_id": "nb-123",
     "title": "Test Title",
     "body_sha256": "abc"
   },
-  "started_at": "2026-12-03T16:41:48.655453+00:00"
+  "started_at": "2026-12-03T16:41:48.655453+00:00",
+  "receipt": {
+    "source_id": "src-accepted-1"
+  },
+  "completed_at": "2026-12-03T16:41:50.314832+00:00"
 }
