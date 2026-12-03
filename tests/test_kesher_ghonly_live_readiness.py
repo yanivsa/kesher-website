@@ -260,13 +260,29 @@ class PrivateBacklogCloudReadbackTests(unittest.IsolatedAsyncioTestCase):
                               {"codec_type":"audio","codec_name":"aac"}],"format":{"duration":"75"}}
             with patch.object(m.subprocess,"run",side_effect=[N(stdout=json.dumps(probe)),N(returncode=0)]) as run:
                 report=m.technical_media_report(path,"short",expected)
-                self.assertIn("DURATION_OUTSIDE_TARGET",report["reasons"])
+                self.assertFalse(report["duration_within_target"])
+                self.assertTrue(report["duration_within_review_range"])
+                self.assertNotIn("DURATION_OUTSIDE_REVIEW_RANGE",report["reasons"])
                 self.assertIn("PREVIOUS_EXACT_FILE_QUALITY_HOLD",report["reasons"])
                 self.assertTrue(report["full_stream_decode_pass"])
                 self.assertFalse(report["publication_authorized"])
                 self.assertFalse(report["female_narration_verified"])
                 self.assertIn("-xerror",run.call_args_list[1].args[0])
         self.assertEqual(len(m.HELD_BYTES),11)
+
+    def test_overview_duration_review_range_consistent_with_delivery_guard(self):
+        from scripts.kesher_e2e_delivery_guard import overview_edit_verified, CANONICAL_NATIVE_OVERVIEW_PIPELINE
+        stage={"overview_evidence_required":True,"technical_verified":True,
+               "visual_pipeline":CANONICAL_NATIVE_OVERVIEW_PIPELINE,"codec":"h264",
+               "width":1280,"height":720,"signature_duration_seconds":3.0,
+               "signature_overlay":True,"signature_asset_sha256":"a"*64}
+        for duration,expected in [(89.9,False),(90.0,True),(180.0,True),(254.816,True),(300.0,True),(300.1,False)]:
+            with self.subTest(duration=duration):
+                self.assertEqual(overview_edit_verified({**stage,"content_duration_seconds":duration,
+                                                        "duration":duration}),expected)
+        self.assertFalse(overview_edit_verified({**stage,"content_duration_seconds":254.816,"duration":250.0}))
+        self.assertFalse(overview_edit_verified({**stage,"content_duration_seconds":254.816,"duration":254.816,
+                                                 "signature_overlay":False}))
 
     def test_original_scope_and_uncertain_prompt(self):
         from scripts.kesher_runtime import private_backlog_cloud_readback as m
