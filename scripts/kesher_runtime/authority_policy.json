@@ -2060,7 +2060,7 @@
         "state_write",
         "workflow_dispatch"
       ],
-      "definition_sha256": "c2eadf61913f446cceb1be1bdf3a34099137bb04de1123c35dc187344cf38e40",
+      "definition_sha256": "b1d29ece55801d0b39ea3d7d42433911ff1b6b2073b4129317c49c5167d1b3d9",
       "resources": [
         "github.dispatch",
         "github.refs",
