@@ -39,8 +39,11 @@
     "image_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
     "merge_candidate_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
     "normalization_drift_count": 0,
-    "merge_dispatch_count": 1,
-    "merge_dispatch_at": "2026-12-04T11:16:22.880523+00:00"
+    "merge_dispatch_count": 0,
+    "merge_dispatch_at": "2026-12-04T11:16:22.880523+00:00",
+    "merge_run_id": 47323698170,
+    "last_refunded_auto_merge_run_id": 47323698170,
+    "deferred_auto_merge_refund_count": 1
   },
   "backlog": [
     {
@@ -1753,15 +1756,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-03T22:02:08.496106+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-03T22:06:48.951262+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2620,9 +2614,22 @@
       "from": "article_image_running",
       "to": "article_pr_open",
       "reason": "normalized article PR has required trusted image"
+    },
+    {
+      "at": "2026-12-04T11:18:35.227572+00:00",
+      "from": "article_pr_open",
+      "to": "article_pr_open",
+      "reason": "successful_deferred_auto_merge_refunded",
+      "details": {
+        "run_id": 47323698170,
+        "pr_number": 1580,
+        "head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
+        "merge_dispatch_count": 0,
+        "refund_count": 1
+      }
     }
   ],
-  "updated_at": "2026-12-04T11:16:18.114086+00:00",
+  "updated_at": "2026-12-04T11:18:47.036095+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3256,10 +3263,10 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Kesher Daily Article Short V4",
-    "run_id": 47293425201,
+    "workflow": "Auto-merge Kesher article PRs",
+    "run_id": 47323698170,
     "conclusion": "success",
-    "source_slug": "gta-6-parental-boundaries",
+    "source_slug": null,
     "slot": "2026-12-04"
   },
   "processed_child_notifications": [
@@ -3279,19 +3286,6 @@
       "previous_run_id": 47279715056,
       "observed_active_run_id": null,
       "dispatched_at": "2026-12-04T06:23:52.383670+00:00"
-    },
-    "auto-merge-article-prs.yml": {
-      "workflow": "auto-merge-article-prs.yml",
-      "cycle": "2026-12-04",
-      "inputs": {
-        "pr_number": "1580",
-        "slot": "2026-12-04"
-      },
-      "intent_at": "2026-12-04T11:15:54.801519+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 47323698170,
-      "dispatched_at": "2026-12-04T11:15:54.801519+00:00"
     }
   }
 }
