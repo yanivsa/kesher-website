@@ -678,9 +678,10 @@
       "failure_class": "JULES_API_ERROR",
       "fingerprint": "4425f131aef3714b2e9131aefa667c67d45c79f502a669da17f1ddfb6585be11",
       "last_reconcile_error_type": "ArticleRunnerError",
+      "reason": "uncertain_create_not_discoverable",
       "reconcile_failure_count": 1,
       "stage": "article",
-      "status": "uncertain"
+      "status": "human_blocker"
     },
     "e555dbbe10b0424cfe9c6bb41bd3d5cf6338dfaf84a53cc6e42fa7f61b4d3d6c": {
       "acquisition_started_at": "2026-11-08T12:27:43.998416+00:00",
