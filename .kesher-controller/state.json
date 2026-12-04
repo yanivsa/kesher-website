@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "long_video_running",
+  "status": "long_video_retry_wait",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -55,7 +55,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-04T11:45:55.016563+00:00"
+    "live_verified_at": "2026-12-04T11:46:15.400589+00:00"
   },
   "backlog": [
     {
@@ -1768,33 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-03T22:30:50.079357+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T22:35:47.476305+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T22:40:53.159893+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-03T22:45:48.279110+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2628,9 +2601,37 @@
       "from": "article_live",
       "to": "video_running",
       "reason": "video workflow already active"
+    },
+    {
+      "at": "2026-12-04T11:46:15.400621+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-04T11:46:17.108383+00:00",
+      "from": "article_live",
+      "to": "video_retry_wait",
+      "reason": "VIDEO_WORKFLOW_FAILED",
+      "details": {
+        "message": "video run 47325952528 completed with conclusion=failure",
+        "retry_at": "2026-12-04T11:51:17.108356+00:00",
+        "failure_streak": 1,
+        "run_id": 47325952528,
+        "session_id": null
+      }
+    },
+    {
+      "at": "2026-12-04T11:46:17.108415+00:00",
+      "from": "video_retry_wait",
+      "to": "video_retry_wait",
+      "reason": "video retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-04T11:51:17.108356+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-04T11:36:23.413539+00:00",
+  "updated_at": "2026-12-04T11:46:17.108419+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2650,14 +2651,18 @@
     "attempt_count": 0,
     "status": "pending",
     "last_error": null,
-    "next_retry_at": "2026-12-04T06:01:58.402284+00:00",
+    "next_retry_at": "2026-12-04T11:51:17.108356+00:00",
     "run_id": 47325952528,
-    "processed_run_id": null,
+    "processed_run_id": 47325952528,
     "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "overview_evidence_required": true
+    "failure_fingerprint": "VIDEO_WORKFLOW_FAILED",
+    "same_failure_streak": 1,
+    "failure_count_by_type": {
+      "VIDEO_WORKFLOW_FAILED": 1
+    },
+    "overview_evidence_required": true,
+    "last_run_conclusion": "failure",
+    "last_failed_run_id": 47325952528
   },
   "short": {
     "attempt_count": 0,
