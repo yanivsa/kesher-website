@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "article_pr_open",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 0,
+    "deploy_attempts": 1,
     "normalization_status": "complete",
     "last_dispatch_at": "2026-12-04T06:24:07.609192+00:00",
     "last_run_conclusion": "failure",
@@ -30,7 +30,7 @@
       "completed_at": "2026-12-04T06:28:04.282989+00:00"
     },
     "deploy_run_id": 47293419718,
-    "next_deploy_retry_at": "2026-12-04T06:18:46.950333+00:00",
+    "next_deploy_retry_at": "2026-12-04T11:25:54.136208+00:00",
     "pr_number": 1580,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1580",
     "current_pr_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
@@ -53,7 +53,8 @@
     "quality_status": "passed",
     "quality_checked_at": "2026-12-04T11:20:57.889865+00:00",
     "quality_violations": [],
-    "live": false
+    "live": false,
+    "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00"
   },
   "backlog": [
     {
@@ -1766,15 +1767,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-03T22:06:48.951262+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-03T22:10:52.473442+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2637,9 +2629,19 @@
         "merge_dispatch_count": 0,
         "refund_count": 1
       }
+    },
+    {
+      "at": "2026-12-04T11:21:03.799099+00:00",
+      "from": "article_pr_open",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 404,
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2026-12-04T11:18:47.036095+00:00",
+  "updated_at": "2026-12-04T11:21:03.799105+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3265,7 +3267,7 @@
     "claimed_at": "2026-12-04T06:04:28.364615+00:00"
   },
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/couples-caregiving-aging-parents",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
@@ -3303,10 +3305,11 @@
       "cycle": "2026-12-04",
       "inputs": {},
       "intent_at": "2026-12-04T11:20:54.136208+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 47293419718,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "0e8ebb485fb7180d4ebb15946f97dd01e1c0af4b"
+      "observed_active_run_id": 47324417057,
+      "dispatch_head_sha": "0e8ebb485fb7180d4ebb15946f97dd01e1c0af4b",
+      "dispatched_at": "2026-12-04T11:20:54.136208+00:00"
     }
   }
 }
