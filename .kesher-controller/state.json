@@ -39,8 +39,8 @@
     "image_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
     "merge_candidate_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
     "normalization_drift_count": 0,
-    "merge_dispatch_count": 0,
-    "merge_dispatch_at": null
+    "merge_dispatch_count": 1,
+    "merge_dispatch_at": "2026-12-04T11:16:22.880523+00:00"
   },
   "backlog": [
     {
@@ -3288,9 +3288,10 @@
         "slot": "2026-12-04"
       },
       "intent_at": "2026-12-04T11:15:54.801519+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 47323698170,
+      "dispatched_at": "2026-12-04T11:15:54.801519+00:00"
     }
   }
 }
