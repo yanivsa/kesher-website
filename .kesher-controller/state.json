@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "article_deploying",
+  "status": "article_live",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -30,7 +30,7 @@
       "completed_at": "2026-12-04T06:28:04.282989+00:00"
     },
     "deploy_run_id": 47293419718,
-    "next_deploy_retry_at": "2026-12-04T11:25:54.136208+00:00",
+    "next_deploy_retry_at": null,
     "pr_number": 1580,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1580",
     "current_pr_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
@@ -51,10 +51,11 @@
     "quality_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-04T11:25:48.637254+00:00",
+    "quality_checked_at": "2026-12-04T11:30:52.148502+00:00",
     "quality_violations": [],
-    "live": false,
-    "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00"
+    "live": true,
+    "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
+    "live_verified_at": "2026-12-04T11:30:54.236691+00:00"
   },
   "backlog": [
     {
@@ -1767,15 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-03T22:10:52.473442+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-03T22:15:54.186202+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2639,9 +2631,15 @@
         "http_status": 404,
         "attempt": 1
       }
+    },
+    {
+      "at": "2026-12-04T11:30:54.236721+00:00",
+      "from": "article_deploying",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
     }
   ],
-  "updated_at": "2026-12-04T11:25:51.050216+00:00",
+  "updated_at": "2026-12-04T11:30:54.236727+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2667,7 +2665,8 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "overview_evidence_required": true
   },
   "short": {
     "attempt_count": 0,
