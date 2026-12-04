@@ -644,6 +644,42 @@
       "stage": "long_video",
       "status": "human_blocker"
     },
+    "d3975d6b9b7eb89fa179dc6bc26bd9d26ca631f6d2956cfa78ac1fd7281d8e56": {
+      "acquisition_started_at": "2026-12-04T06:11:04.733027+00:00",
+      "affected": [
+        {
+          "article_run_id": 47278504643,
+          "article_session_id": null,
+          "artifact_id": null,
+          "content_sha256": null,
+          "cycle": "2026-12-04",
+          "idea_id": "couple-caregiving-aging-parents-20261107",
+          "item_id": null,
+          "pr_number": null,
+          "slug": null,
+          "source_id": null,
+          "task_id": null
+        }
+      ],
+      "created_at": "2026-12-04T06:11:04.733027+00:00",
+      "exact": {
+        "article_run_id": 47278504643,
+        "article_session_id": null,
+        "artifact_id": null,
+        "content_sha256": null,
+        "cycle": "2026-12-04",
+        "idea_id": "couple-caregiving-aging-parents-20261107",
+        "item_id": null,
+        "pr_number": null,
+        "slug": null,
+        "source_id": null,
+        "task_id": null
+      },
+      "failure_class": "JULES_API_ERROR",
+      "fingerprint": "4425f131aef3714b2e9131aefa667c67d45c79f502a669da17f1ddfb6585be11",
+      "stage": "article",
+      "status": "uncertain"
+    },
     "e555dbbe10b0424cfe9c6bb41bd3d5cf6338dfaf84a53cc6e42fa7f61b4d3d6c": {
       "acquisition_started_at": "2026-11-08T12:27:43.998416+00:00",
       "affected": [
