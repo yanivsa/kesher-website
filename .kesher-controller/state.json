@@ -1744,7 +1744,7 @@
     "stage": "controller",
     "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
     "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts",
-    "at": "2026-12-04T06:39:50.966151+00:00"
+    "at": "2026-12-04T06:45:45.209920+00:00"
   },
   "history": [
     {
@@ -2612,9 +2612,18 @@
       "details": {
         "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
       }
+    },
+    {
+      "at": "2026-12-04T06:45:45.209924+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-04T06:39:50.966161+00:00",
+  "updated_at": "2026-12-04T06:45:45.209928+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
