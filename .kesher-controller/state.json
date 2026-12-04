@@ -55,7 +55,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-04T12:40:55.847485+00:00"
+    "live_verified_at": "2026-12-04T12:41:27.642459+00:00"
   },
   "backlog": [
     {
@@ -1768,24 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T06:27:39.255809+00:00",
-      "from": "article_generating",
-      "to": "article_generating",
-      "reason": "owner run-now article workflow already active",
-      "details": {
-        "publication_slot": "2026-12-04"
-      }
-    },
-    {
-      "at": "2026-12-04T06:31:02.627965+00:00",
-      "from": "article_generating",
-      "to": "blocked",
-      "reason": "JULES_API_ERROR",
-      "details": {
-        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
-      }
-    },
-    {
       "at": "2026-12-04T06:33:33.125087+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2634,9 +2616,24 @@
       "details": {
         "retry_at": "2026-12-04T12:41:08.340862+00:00"
       }
+    },
+    {
+      "at": "2026-12-04T12:41:27.642501+00:00",
+      "from": "long_video_retry_wait",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-04T12:41:29.748213+00:00",
+      "from": "article_live",
+      "to": "video_retry_wait",
+      "reason": "video retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-04T12:41:08.340862+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-04T12:36:38.232915+00:00",
+  "updated_at": "2026-12-04T12:41:29.748235+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
