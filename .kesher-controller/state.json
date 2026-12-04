@@ -1744,18 +1744,9 @@
     "stage": "controller",
     "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
     "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts",
-    "at": "2026-12-04T07:45:50.231282+00:00"
+    "at": "2026-12-04T07:47:49.925890+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-03T18:26:01.016664+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-03T18:30:49.826452+00:00",
       "from": "article_needed",
@@ -2621,9 +2612,18 @@
       "details": {
         "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
       }
+    },
+    {
+      "at": "2026-12-04T07:47:49.925894+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-04T07:45:50.231289+00:00",
+  "updated_at": "2026-12-04T07:47:49.925900+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -2653,7 +2653,7 @@
     "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 47285746268,
+    "run_id": 47289547955,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
@@ -3255,10 +3255,10 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Kesher Daily NotebookLM Video Overview",
-    "run_id": 47289553707,
+    "workflow": "Kesher Daily Article Short V4",
+    "run_id": 47289547955,
     "conclusion": "success",
-    "source_slug": "gta-6-parental-boundaries",
+    "source_slug": "black-friday-kids-shopping-boundaries",
     "slot": "2026-12-04"
   },
   "processed_child_notifications": [
