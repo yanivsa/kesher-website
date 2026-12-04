@@ -29,7 +29,7 @@
       "github_run_id": "47281025244",
       "completed_at": "2026-12-04T06:28:04.282989+00:00"
     },
-    "deploy_run_id": 47284338467,
+    "deploy_run_id": 47293419718,
     "next_deploy_retry_at": "2026-12-04T06:18:46.950333+00:00"
   },
   "backlog": [
@@ -1744,18 +1744,9 @@
     "stage": "controller",
     "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
     "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts",
-    "at": "2026-12-04T08:01:10.745346+00:00"
+    "at": "2026-12-04T08:04:51.386608+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-03T18:45:51.309662+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-03T18:51:13.548446+00:00",
       "from": "article_needed",
@@ -2621,9 +2612,18 @@
       "details": {
         "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
       }
+    },
+    {
+      "at": "2026-12-04T08:04:51.386610+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-04T08:01:10.745355+00:00",
+  "updated_at": "2026-12-04T08:04:51.386615+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3255,10 +3255,10 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Kesher Daily Article Short V4",
-    "run_id": 47289547955,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 47293419718,
     "conclusion": "success",
-    "source_slug": "black-friday-kids-shopping-boundaries",
+    "source_slug": null,
     "slot": "2026-12-04"
   },
   "processed_child_notifications": [
