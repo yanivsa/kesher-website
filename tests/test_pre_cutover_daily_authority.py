@@ -40,6 +40,24 @@ def public_article_html(post: dict) -> str:
     )
 
 
+def historical_october_catalogs(posts_historical, posts_recent):
+    """Replay exact retained October articles in historical controller simulations."""
+    fixture = json.loads((ROOT / "tests/fixtures/kesher/reviewed-october-source-versions.json").read_text())
+    assert fixture["commit_sha"] == "00c2c851784c8f864b51f9e990306ff6934e44ec"
+    catalogs = {"src/data/posts.json": copy.deepcopy(posts_historical),
+                "src/data/postsRecent.json": copy.deepcopy(posts_recent)}
+    for row in fixture["records"]:
+        post = row["post"]
+        assert v5.article_source_identity(post)["content_sha256"] == row["source_sha256"]
+        if post.get("controllerManaged") is False:
+            assert (post["date"], core.canonical_slug(post), row["source_sha256"]) in core.REVIEWED_ADOPTABLE_POST_FREEZE_IDENTITIES
+        catalog = catalogs[row["path"]]
+        indexes = [i for i, current in enumerate(catalog) if core.canonical_slug(current) == core.canonical_slug(post)]
+        assert len(indexes) == 1
+        catalog[indexes[0]] = copy.deepcopy(post)
+    return catalogs["src/data/posts.json"], catalogs["src/data/postsRecent.json"]
+
+
 class PreCutoverDailyAuthorityTests(unittest.TestCase):
     WORKER_WORKFLOWS = (
         "kesher-article-generation.yml",
@@ -59,6 +77,26 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
             "GITHUB_WORKFLOW_REF": "yanivsa/kesher-website/.github/workflows/kesher-content-controller.yml@refs/heads/main",
             "KESHER_PRE_CUTOVER_DAILY_AUTHORITY": "true",
         }
+
+    def test_edited_october_catalog_does_not_inherit_historical_adoption(self):
+        fixture = json.loads((ROOT / "tests/fixtures/kesher/reviewed-october-source-versions.json").read_text())
+        for row in fixture["records"]:
+            old = row["post"]
+            slug = core.canonical_slug(old)
+            current, = [p for p in json.loads((ROOT / row["path"]).read_text()) if core.canonical_slug(p) == slug]
+            self.assertEqual(old.get("controllerManaged"), current.get("controllerManaged"))
+            self.assertTrue(core.is_controller_adoptable_post(old))
+            self.assertEqual(v5.article_source_identity(old)["content_sha256"], row["source_sha256"])
+            if v5.article_source_identity(current)["content_sha256"] == row["source_sha256"]:
+                current = dict(current, content=current["content"] + "<p>New revision.</p>")
+            self.assertNotEqual(v5.article_source_identity(current)["content_sha256"], row["source_sha256"])
+            if old.get("controllerManaged") is False:
+                self.assertFalse(core.is_controller_adoptable_post(current, state_slug=slug,
+                                 state_content_sha256=row["source_sha256"]))
+            else:
+                # Ordinary controller-managed content stays eligible; old
+                # and new source identities are nevertheless different.
+                self.assertTrue(core.is_controller_adoptable_post(current))
 
     # 9.A. Pre-cutover controller authority
     def test_controller_admitted_across_all_supported_events_on_schema5_state(self) -> None:
@@ -191,6 +229,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
     def test_unified_catalog_finds_articles_in_posts_recent_and_deduplicates(self) -> None:
         posts_historical = json.loads((ROOT / "src" / "data" / "posts.json").read_text(encoding="utf-8"))
         posts_recent = json.loads((ROOT / "src" / "data" / "postsRecent.json").read_text(encoding="utf-8"))
+        posts_historical, posts_recent = historical_october_catalogs(posts_historical, posts_recent)
 
         class RepoGitHub:
             api = "https://api.github.test/repos/yanivsa/kesher-website"
@@ -283,6 +322,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
     def test_ambiguous_2026_10_04_backlog_is_quarantined_and_unambiguous_backlog_advances(self) -> None:
         posts_historical = json.loads((ROOT / "src" / "data" / "posts.json").read_text(encoding="utf-8"))
         posts_recent = json.loads((ROOT / "src" / "data" / "postsRecent.json").read_text(encoding="utf-8"))
+        posts_historical, posts_recent = historical_october_catalogs(posts_historical, posts_recent)
 
         oct6_post = next(p for p in posts_recent if p.get("date") == "2026-10-06")
         oct6_source = v5.article_source_identity(oct6_post)
@@ -607,6 +647,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
     def test_controller_managed_false_is_preserved_and_only_exact_reviewed_identities_adopt(self) -> None:
         posts_historical = json.loads((ROOT / "src" / "data" / "posts.json").read_text(encoding="utf-8"))
         posts_recent = json.loads((ROOT / "src" / "data" / "postsRecent.json").read_text(encoding="utf-8"))
+        posts_historical, posts_recent = historical_october_catalogs(posts_historical, posts_recent)
 
         # 2.A: Arbitrary future post in postsRecent.json with controllerManaged: false on a date with no other post
         future_manual_post = copy.deepcopy(posts_recent[0])
@@ -928,6 +969,7 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
         posts_historical = json.loads((ROOT / "src" / "data" / "posts.json").read_text(encoding="utf-8"))
         posts_historical = [p for p in posts_historical if p.get("date") < "2026-10-13"]
         posts_recent = json.loads((ROOT / "src" / "data" / "postsRecent.json").read_text(encoding="utf-8"))
+        posts_historical, posts_recent = historical_october_catalogs(posts_historical, posts_recent)
 
         frozen_2026_10_04_state = {
             "schema_version": 5,

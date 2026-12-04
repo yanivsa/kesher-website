@@ -1,0 +1,23 @@
+{
+  "review_only": true,
+  "publication_authorized": false,
+  "slug": "separation-anxiety-morning-dropoff",
+  "canonical_url": "https://kesher.saharoni.com/blog/separation-anxiety-morning-dropoff",
+  "base_commit": "79696ce0f4c4ec43c703ae2cdfc748536005697f",
+  "git_path": "src/data/posts.json",
+  "old_source_sha256": "24a079c5d87f1ff47aa9c166378b6ab6f901d3a434e66ec6f57c3ea4d808e6fe",
+  "new_source_sha256": "05cfaf1aaeaa016e566b509ef11deaf49fed2740d558d74389371f371630a662",
+  "published_media_binding": null,
+  "recovered_media_matches": 0,
+  "changed_fields": [
+    "content",
+    "directAnswer",
+    "updatedAt"
+  ],
+  "historical_source_preserved_in_git": true,
+  "sources": [
+    "https://www.nhs.uk/baby/babys-development/behaviour/separation-anxiety/",
+    "https://www.healthychildren.org/english/ages-stages/toddler/pages/Soothing-Your-Childs-Separation-Anxiety.aspx"
+  ],
+  "other_october_sources_unchanged": true
+}
