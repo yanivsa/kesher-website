@@ -55,7 +55,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-04T13:00:49.985197+00:00"
+    "live_verified_at": "2026-12-04T13:01:11.047592+00:00"
   },
   "backlog": [
     {
@@ -1768,24 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T06:56:35.741221+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T06:59:05.342169+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
       "at": "2026-12-04T07:00:55.916208+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2627,9 +2609,24 @@
       "details": {
         "retry_at": "2026-12-04T13:06:22.151800+00:00"
       }
+    },
+    {
+      "at": "2026-12-04T13:01:11.047622+00:00",
+      "from": "long_video_retry_wait",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-04T13:01:12.416643+00:00",
+      "from": "article_live",
+      "to": "video_retry_wait",
+      "reason": "video retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-04T13:06:22.151800+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-04T12:56:42.349955+00:00",
+  "updated_at": "2026-12-04T13:01:12.416662+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
