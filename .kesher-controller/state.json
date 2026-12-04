@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "long_video_retry_wait",
+  "status": "article_live",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -55,7 +55,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-04T12:45:53.853295+00:00"
+    "live_verified_at": "2026-12-04T12:46:25.539903+00:00"
   },
   "backlog": [
     {
@@ -1768,15 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T06:33:33.125087+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
       "at": "2026-12-04T06:36:03.584835+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2631,9 +2622,15 @@
       "details": {
         "retry_at": "2026-12-04T12:41:08.340862+00:00"
       }
+    },
+    {
+      "at": "2026-12-04T12:46:25.539943+00:00",
+      "from": "long_video_retry_wait",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
     }
   ],
-  "updated_at": "2026-12-04T12:41:29.748235+00:00",
+  "updated_at": "2026-12-04T12:46:25.539952+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2651,7 +2648,7 @@
   },
   "long_video": {
     "attempt_count": 2,
-    "status": "running",
+    "status": "approved",
     "last_error": null,
     "next_retry_at": "2026-12-04T12:41:08.340862+00:00",
     "run_id": 47333460515,
@@ -3320,11 +3317,30 @@
         "target_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
         "target_item_id": "video-20261204-133217-739c273b4c"
       },
-      "intent_at": "2026-12-04T12:20:51.515106+00:00",
-      "status": "dispatched",
-      "previous_run_id": 47329698528,
-      "observed_active_run_id": 47333460515,
-      "dispatched_at": "2026-12-04T12:20:51.515106+00:00"
+      "intent_at": "2026-12-04T12:45:47.105773+00:00",
+      "status": "intent",
+      "previous_run_id": 47333460515,
+      "observed_active_run_id": null
     }
+  },
+  "video": {
+    "attempt_count": 2,
+    "status": "approved",
+    "last_error": null,
+    "next_retry_at": "2026-12-04T12:41:08.340862+00:00",
+    "run_id": 47333460515,
+    "processed_run_id": 47333460515,
+    "provider_id": null,
+    "failure_fingerprint": "VIDEO_WORKFLOW_FAILED",
+    "same_failure_streak": 3,
+    "failure_count_by_type": {
+      "VIDEO_WORKFLOW_FAILED": 3
+    },
+    "overview_evidence_required": true,
+    "last_run_conclusion": "failure",
+    "last_failed_run_id": 47333460515,
+    "item_id": "video-20261204-133217-739c273b4c",
+    "last_dispatch_at": "2026-12-04T12:21:20.454694+00:00",
+    "resume_dispatches": 2
   }
 }
