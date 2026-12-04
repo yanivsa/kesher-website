@@ -1766,21 +1766,12 @@
     }
   ],
   "last_error": {
-    "stage": "long_video",
-    "code": "VIDEO_ATTEMPTS_EXHAUSTED",
-    "message": "video exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-04T13:11:22.022108+00:00"
+    "stage": "controller",
+    "code": "CONTROLLER_STATE_NOT_LOADED",
+    "message": "CONTROLLER_STATE_NOT_LOADED",
+    "at": "2026-12-04T16:21:32.084264+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-04T07:15:14.682577+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
     {
       "at": "2026-12-04T07:17:58.666943+00:00",
       "from": "blocked",
@@ -2623,9 +2614,18 @@
       "details": {
         "message": "video exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-04T16:21:32.084275+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "CONTROLLER_STATE_NOT_LOADED",
+      "details": {
+        "message": "CONTROLLER_STATE_NOT_LOADED"
+      }
     }
   ],
-  "updated_at": "2026-12-04T13:11:22.022131+00:00",
+  "updated_at": "2026-12-04T16:21:32.084280+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
