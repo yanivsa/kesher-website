@@ -414,7 +414,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
-          python -u scripts/kesher_short_pipeline_v4.py --max-wait-seconds 360 ${DERIVE_SLUG:+--slug "$DERIVE_SLUG"}
+          python -u scripts/kesher_short_pipeline_v4.py --max-wait-seconds 900 ${DERIVE_SLUG:+--slug "$DERIVE_SLUG"}
           python - <<'PY'
           import json
           import os
