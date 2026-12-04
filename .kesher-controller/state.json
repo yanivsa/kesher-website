@@ -1744,18 +1744,9 @@
     "stage": "controller",
     "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
     "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts",
-    "at": "2026-12-04T08:45:50.328673+00:00"
+    "at": "2026-12-04T08:50:49.081028+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-03T19:40:47.428446+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-03T19:45:52.897718+00:00",
       "from": "article_needed",
@@ -2621,9 +2612,18 @@
       "details": {
         "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
       }
+    },
+    {
+      "at": "2026-12-04T08:50:49.081032+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-04T08:45:50.328681+00:00",
+  "updated_at": "2026-12-04T08:50:49.081037+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
