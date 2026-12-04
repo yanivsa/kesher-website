@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "publication_authorized": false,
+  "scope": "Existing image retrofit only; no media, dates or article content changed. Actual source and derivative inspected; Pexels free commercial license checked. Not a controller image action receipt. Exact individual public source pages and the Pexels license were checked on 2026-11-30. Source SHA is the effective catalog identity before internal-link backfill; rendered source hashes record the unchanged post-backfill identity separately.",
+  "items": [
+    {
+      "slug": "gifted-test-first-emotional-preparation-parents",
+      "catalog": "src/data/giftedParentPosts.json",
+      "source_sha256": "846448fba6c0f718beb4eb48e2ec635f37f5eb6fc7b1c4e6994acfd6b1fee75b",
+      "old_image": {
+        "path": "/images/generated/blog/gifted-test-first-emotional-preparation-parents.png",
+        "sha256": "207fce106aabc58b7d4e7aea90768ade5479ebb2b4090bbcaa9a53eb2dbe69cc"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/gifted-test-first-emotional-preparation-parents-photo-20261130.jpg",
+        "sha256": "22d1261da0cd9a644e1b563c4dd240a8ed63a7c71e082d334fd5a11c144fa867",
+        "downloaded_original_sha256": "065a42e8647a6f19090ad18d3629c0f22d0ee9f9cc5f0f141b5309bd555625f6",
+        "source_url": "https://www.pexels.com/photo/hands-writing-on-book-6986428/",
+        "download_url": "https://images.pexels.com/photos/6986428/pexels-photo-6986428.jpeg",
+        "photographer": "cottonbro studio",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
+        "visual_review": "צילום ידיים של ילד המחזיק עיפרון כתום וכותב בספר לימוד",
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 6986428,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
+      },
+      "review_only": true,
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "846448fba6c0f718beb4eb48e2ec635f37f5eb6fc7b1c4e6994acfd6b1fee75b",
+      "rendered_source_sha256_after": "846448fba6c0f718beb4eb48e2ec635f37f5eb6fc7b1c4e6994acfd6b1fee75b"
+    },
+    {
+      "slug": "child-not-selected-gifted-program-parent-response",
+      "catalog": "src/data/giftedParentPosts.json",
+      "source_sha256": "6044663cfb1d5a3f18db881856dd36430fbb90ec89b624abfce2052d6fa8f276",
+      "old_image": {
+        "path": "/images/generated/blog/child-not-selected-gifted-program-parent-response.png",
+        "sha256": "21cd133e08a4ff682e8289e2dcce161b4fa12125bda4ef195e96e34f6c64f674"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/child-not-selected-gifted-program-parent-response-photo-20261130.jpg",
+        "sha256": "bbd303e4ef1aa1a37d5b02dd0c4dd413623013fd945309a96b5774b83cc66fd5",
+        "downloaded_original_sha256": "531614abdf88c54a7bd746c122b8524f522a0fa040752f67212abb783d6c4986",
+        "source_url": "https://www.pexels.com/photo/close-up-of-a-child-drawing-with-colored-pencils-31769062/",
+        "download_url": "https://images.pexels.com/photos/31769062/pexels-photo-31769062.jpeg",
+        "photographer": "Allan González",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
+        "visual_review": "צילום ידיים של ילד הצובע ציור בעיפרון צבעוני על שולחן",
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 31769062,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
+      },
+      "review_only": true,
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "6044663cfb1d5a3f18db881856dd36430fbb90ec89b624abfce2052d6fa8f276",
+      "rendered_source_sha256_after": "6044663cfb1d5a3f18db881856dd36430fbb90ec89b624abfce2052d6fa8f276"
+    },
+    {
+      "slug": "after-gifted-identification-next-steps-family",
+      "catalog": "src/data/giftedParentPosts.json",
+      "source_sha256": "98b25394694d19f04129c137f6afadfe4e5b148d973eed286f1858ca7b2b0c9f",
+      "old_image": {
+        "path": "/images/generated/blog/after-gifted-identification-next-steps-family.png",
+        "sha256": "1eb75fd867ca7ef9f190bcace2771d1b8e8f3ca8eca27529efaa68448451d2ed"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/after-gifted-identification-next-steps-family-photo-20261130.jpg",
+        "sha256": "c0ff641b837971f4c35f324b0ee82d6f4747bcef572c507f9d15a77a7baf740a",
+        "downloaded_original_sha256": "320fd043e92cf4cb808ac00da105ed72e369fe1cef9638500ac97490bf1ecce9",
+        "source_url": "https://www.pexels.com/photo/hand-of-a-child-playing-with-educational-toy-blocks-12585860/",
+        "download_url": "https://images.pexels.com/photos/12585860/pexels-photo-12585860.jpeg",
+        "photographer": "BOOM 💥 Photography",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
+        "visual_review": "צילום תקריב של יד ילד המשחקת בקוביות חשבון צבעוניות על שולחן",
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 12585860,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
+      },
+      "review_only": true,
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "98b25394694d19f04129c137f6afadfe4e5b148d973eed286f1858ca7b2b0c9f",
+      "rendered_source_sha256_after": "98b25394694d19f04129c137f6afadfe4e5b148d973eed286f1858ca7b2b0c9f"
+    },
+    {
+      "slug": "how-to-talk-to-child-about-being-gifted",
+      "catalog": "src/data/giftedParentPostsWave2.json",
+      "source_sha256": "f1871623399430e11a038d8833dbac188fead2b3e7d26e9a9d9ed9baa5622fb5",
+      "old_image": {
+        "path": "/images/generated/blog/how-to-talk-to-child-about-being-gifted.png",
+        "sha256": "5c3c30af0fcd6a96542e4b18b1ab0d6294ce653d1d53cd9b2f27be3f3501076c"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/how-to-talk-to-child-about-being-gifted-photo-20261130.jpg",
+        "sha256": "b194800627317dbc9b80866c9a7b0fd9226f03dc3178fefc5540f40add1dbd05",
+        "downloaded_original_sha256": "74447fd5ab4bd1dc6c115a1a4511f713de650f2f90b1435e7d96a503c4cf5f98",
+        "source_url": "https://www.pexels.com/photo/crop-woman-teaching-girl-to-write-in-notebook-at-home-4173333/",
+        "download_url": "https://images.pexels.com/photos/4173333/pexels-photo-4173333.jpeg",
+        "photographer": "Gustavo Fring",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
+        "visual_review": "צילום תקריב של ידיים של מבוגר וילד בעת כתיבה משותפת במחברת",
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 4173333,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
+      },
+      "review_only": true,
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "f1871623399430e11a038d8833dbac188fead2b3e7d26e9a9d9ed9baa5622fb5",
+      "rendered_source_sha256_after": "f1871623399430e11a038d8833dbac188fead2b3e7d26e9a9d9ed9baa5622fb5"
+    },
+    {
+      "slug": "gifted-child-pressure-to-achieve-parent-guide",
+      "catalog": "src/data/giftedParentPostsWave2.json",
+      "source_sha256": "daeb9cb8c508d6dc2f7136b356ea313457c5bb5d1ef3f7ea54ff225fe6f20808",
+      "old_image": {
+        "path": "/images/generated/blog/gifted-child-pressure-to-achieve-parent-guide.png",
+        "sha256": "7e13a2457213d9f908dc18a712383105cd39488ef90535f9fc2fbf1ff495e3b1"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/gifted-child-pressure-to-achieve-parent-guide-photo-20261130.jpg",
+        "sha256": "8181d318f441800f1f2a92abe22cc06547580106908538eb5f5391bb4cdfd952",
+        "downloaded_original_sha256": "67070922f48c604565df52ee8b1c96c6c6cde4f734d07ba9ecb960cb93be9f06",
+        "source_url": "https://www.pexels.com/photo/hand-of-a-child-drawing-a-picture-1722402/",
+        "download_url": "https://images.pexels.com/photos/1722402/pexels-photo-1722402.jpeg",
+        "photographer": "Pragyan Bezbaruah",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
+        "visual_review": "צילום תקריב של יד ילד עם עיפרון ודף בסביבת למידה",
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 1722402,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
+      },
+      "review_only": true,
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "daeb9cb8c508d6dc2f7136b356ea313457c5bb5d1ef3f7ea54ff225fe6f20808",
+      "rendered_source_sha256_after": "daeb9cb8c508d6dc2f7136b356ea313457c5bb5d1ef3f7ea54ff225fe6f20808"
+    },
+    {
+      "slug": "gifted-child-emotional-sensitivity-myths",
+      "catalog": "src/data/giftedParentPostsWave2.json",
+      "source_sha256": "5b23f1c9c4aa029c1be21df010d5d71dbf0275f48a20b1025e834ac08d6b6f18",
+      "old_image": {
+        "path": "/images/generated/blog/gifted-child-emotional-sensitivity-myths.png",
+        "sha256": "e8287c70cb174c642d71e3f8b1ce72e5ac5a492c063e9864c02db70df967d575"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/gifted-child-emotional-sensitivity-myths-photo-20261130.jpg",
+        "sha256": "6d7ed90544e347e314e6f42bb98055a61a85e79db177ef01eba1d9ab49b713b3",
+        "downloaded_original_sha256": "74375310559c4660c76153d5bada60648db647d5203bd1e9cb44251d094062c2",
+        "source_url": "https://www.pexels.com/photo/mother-comforting-unrecognizable-son-in-room-6624323/",
+        "download_url": "https://images.pexels.com/photos/6624323/pexels-photo-6624323.jpeg",
+        "photographer": "Keira Burton",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
+        "visual_review": "צילום חיבוק בין הורה לילד על ספה, ללא פנים מזוהות",
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 6624323,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
+      },
+      "review_only": true,
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "5b23f1c9c4aa029c1be21df010d5d71dbf0275f48a20b1025e834ac08d6b6f18",
+      "rendered_source_sha256_after": "5b23f1c9c4aa029c1be21df010d5d71dbf0275f48a20b1025e834ac08d6b6f18"
+    },
+    {
+      "slug": "child-refuses-homework",
+      "catalog": "src/data/posts.json",
+      "source_sha256": "56cfeeb02176cfe4fddfb7cc7ddd336c5d85758a5f2d577f93331ce525a8c77b",
+      "old_image": {
+        "path": "/images/generated/blog/child-refuses-homework.png",
+        "sha256": "7867f90c4fadb79f6efa53ebb68a9938d2f98b4667ba105e85af4aea884d85b7"
+      },
+      "new_image": {
+        "path": "/images/generated/blog/child-refuses-homework-photo-20261130.jpg",
+        "sha256": "ba909fe8dc0f7726e77d30d9fab8d40d06190d609c25ef72dc940f8392eddee4",
+        "downloaded_original_sha256": "ae5028e72adfc27f11300d57bdcf54ad51d55af6a2bf10a71bb6c8284555811b",
+        "source_url": "https://www.pexels.com/photo/crop-ethnic-schoolboy-with-copybook-and-laptop-at-desk-5905882/",
+        "download_url": "https://images.pexels.com/photos/5905882/pexels-photo-5905882.jpeg",
+        "photographer": "Katerina Holmes",
+        "license_url": "https://www.pexels.com/license/",
+        "dimensions": [
+          1200,
+          675
+        ],
+        "processing": "EXIF transpose, face-excluding crop where necessary, 16:9 center crop, resize and JPEG encoding",
+        "visual_review": "צילום ידיים של ילד הכותב במחברת לצד מחשב נייד על שולחן",
+        "editorial_context": "Illustrative neutral stock; no depicted person identified as a client, gifted, diagnosed or in distress; no endorsement implied.",
+        "source_page_review": {
+          "checked_on": "2026-11-30",
+          "photo_id": 5905882,
+          "license_label": "Free",
+          "method": "Exact public photo page retrieved via web; photographer and free-use label observed. General Pexels license page retrieved and restrictions reviewed."
+        }
+      },
+      "review_only": true,
+      "publication_authorized": false,
+      "rendered_source_sha256_before": "ad6f5d05405950144222821b43e35fcef0feda431c33ea834b70231a9057107a",
+      "rendered_source_sha256_after": "ad6f5d05405950144222821b43e35fcef0feda431c33ea834b70231a9057107a"
+    }
+  ]
+}
