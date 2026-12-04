@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "blocked",
+  "status": "article_image_running",
   "article": {
     "attempt_count": 3,
     "status": "running",
@@ -15,7 +15,7 @@
     "failure_count_by_type": {},
     "attempts": 3,
     "deploy_attempts": 0,
-    "normalization_status": "pending",
+    "normalization_status": "complete",
     "last_dispatch_at": "2026-12-04T06:24:07.609192+00:00",
     "last_run_conclusion": "failure",
     "last_worker_result": {
@@ -30,7 +30,12 @@
       "completed_at": "2026-12-04T06:28:04.282989+00:00"
     },
     "deploy_run_id": 47293419718,
-    "next_deploy_retry_at": "2026-12-04T06:18:46.950333+00:00"
+    "next_deploy_retry_at": "2026-12-04T06:18:46.950333+00:00",
+    "pr_number": 1580,
+    "pr_url": "https://github.com/yanivsa/kesher-website/pull/1580",
+    "current_pr_head_sha": "0d229b987a899cf7afe0b185da977fcdb94925a6",
+    "jules_head_sha": "0d229b987a899cf7afe0b185da977fcdb94925a6",
+    "normalized_head_sha": "0d229b987a899cf7afe0b185da977fcdb94925a6"
   },
   "backlog": [
     {
@@ -1740,22 +1745,8 @@
       "last_error": "BACKLOG_ARTICLE_IDENTITY_AMBIGUOUS: 2026-10-29"
     }
   ],
-  "last_error": {
-    "stage": "controller",
-    "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
-    "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts",
-    "at": "2026-12-04T11:05:48.371242+00:00"
-  },
+  "last_error": null,
   "history": [
-    {
-      "at": "2026-12-03T21:55:57.933716+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-03T22:00:57.211723+00:00",
       "from": "article_needed",
@@ -2621,15 +2612,21 @@
       "details": {
         "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
       }
+    },
+    {
+      "at": "2026-12-04T11:10:56.579615+00:00",
+      "from": "blocked",
+      "to": "article_image_running",
+      "reason": "trusted image workflow already active"
     }
   ],
-  "updated_at": "2026-12-04T11:05:48.371251+00:00",
+  "updated_at": "2026-12-04T11:10:56.579633+00:00",
   "image": {
-    "attempt_count": 0,
-    "status": "pending",
+    "attempt_count": 1,
+    "status": "running",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": null,
+    "run_id": 47322734536,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
