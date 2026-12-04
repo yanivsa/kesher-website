@@ -747,7 +747,7 @@
         "read",
         "status_write"
       ],
-      "definition_sha256": "d5e312b9b88cd601efeb800b406abfa9232ef31e20494bb81721c93c09896ae7",
+      "definition_sha256": "2365d58540888ff691ac41b6cf90a0d7fff840a9ab19ab4ea45d59d3cbfd8bb4",
       "resources": [
         "github.statuses"
       ],
@@ -2222,7 +2222,7 @@
         "youtube_metadata",
         "youtube_upload"
       ],
-      "definition_sha256": "b8918be51c2db129e058cf46f13b118b5f94820796297f5a7a2d31cc4d7d5ed9",
+      "definition_sha256": "106f898f2e976bdcad26667318a6fd580db0d754bcc042b8a8bbd79754fdf648",
       "registration_id": 331086666,
       "resources": [
         "github.dispatch",
@@ -2585,8 +2585,8 @@
       "review": {
         "call_chain": {
           ".github/prompts/jules-remotion-video-upgrade.md": "b77ed706da6ca440bebb8fd4102b2ded5f0b96628039c372e50fe3fab3e13d6a",
-          ".github/workflows/kesher-daily-video.yml": "b8918be51c2db129e058cf46f13b118b5f94820796297f5a7a2d31cc4d7d5ed9",
-          ".github/workflows/kesher-short-v4.yml": "e9d9918f972c20ef7b144c3ddd08773ee754a874d1b267cbeb25d614f08d0b12",
+          ".github/workflows/kesher-daily-video.yml": "106f898f2e976bdcad26667318a6fd580db0d754bcc042b8a8bbd79754fdf648",
+          ".github/workflows/kesher-short-v4.yml": "e5e68613f22150b6952aa432c94987aa93e1ad9625619acd38c031ccbfc37c75",
           "config/kesher-production-contract.json": "b35f172d00892251942f368efc6fcf8d083d101c810a28be3bc67970b4179e75",
           "docs/forensics/2026-09-autonomous-stabilization/github-three-dispatchers-free-stock-source-20261001.py.txt": "a60b2592a5e3b845b81735047fddcd140da9e0c1954a4d1257f1c88a10570d2f",
           "docs/forensics/2026-09-autonomous-stabilization/github-three-dispatchers-goal-request-20261001.json.txt": "138a9faadef4e60f3b9a5f229571e3ca3f7cec53ebbfdca456ece5bbb44787a1",
@@ -2689,7 +2689,7 @@
               "youtube_metadata",
               "youtube_upload"
             ],
-            "definition_sha256": "b8918be51c2db129e058cf46f13b118b5f94820796297f5a7a2d31cc4d7d5ed9",
+            "definition_sha256": "106f898f2e976bdcad26667318a6fd580db0d754bcc042b8a8bbd79754fdf648",
             "inputs": {
               "operation": "full",
               "target_slug": "$.github/kesher-goal-request.json.target_slug"
@@ -2716,7 +2716,7 @@
               "youtube_metadata",
               "youtube_upload"
             ],
-            "definition_sha256": "e9d9918f972c20ef7b144c3ddd08773ee754a874d1b267cbeb25d614f08d0b12",
+            "definition_sha256": "e5e68613f22150b6952aa432c94987aa93e1ad9625619acd38c031ccbfc37c75",
             "inputs": {
               "derive_slug": "$.github/kesher-goal-request.json.target_slug",
               "operation": "full"
@@ -3118,8 +3118,8 @@
       ],
       "review": {
         "call_chain": {
-          ".github/workflows/kesher-daily-video.yml": "b8918be51c2db129e058cf46f13b118b5f94820796297f5a7a2d31cc4d7d5ed9",
-          ".github/workflows/kesher-short-v4.yml": "e9d9918f972c20ef7b144c3ddd08773ee754a874d1b267cbeb25d614f08d0b12",
+          ".github/workflows/kesher-daily-video.yml": "106f898f2e976bdcad26667318a6fd580db0d754bcc042b8a8bbd79754fdf648",
+          ".github/workflows/kesher-short-v4.yml": "e5e68613f22150b6952aa432c94987aa93e1ad9625619acd38c031ccbfc37c75",
           "package-lock.json": "e034a4b7b1d831b4f7521916ed45010dd079bffc564016b89b3ef570eb9c257f",
           "package.json": "78c9c96e5b5bddacdb87a7b41d22bb4fe5f835f932987fcd6dcca936e146322a",
           "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585",
@@ -3243,7 +3243,7 @@
         "youtube_metadata",
         "youtube_upload"
       ],
-      "definition_sha256": "e9d9918f972c20ef7b144c3ddd08773ee754a874d1b267cbeb25d614f08d0b12",
+      "definition_sha256": "e5e68613f22150b6952aa432c94987aa93e1ad9625619acd38c031ccbfc37c75",
       "registration_id": 349292838,
       "resources": [
         "github.dispatch",
@@ -4097,7 +4097,7 @@
           "tests/test_video_review_policy.py": "27092e8497c8b8d9bf327b8522d4112b43cc08d4686c1c17f281dff02723e2cd",
           "tests/test_video_review_schema.py": "5f31d330ffce90b2b243b48a2ea0b4982b1ab7f2a64acf70f1420fd664b6187f",
           "scripts/kesher_runtime/bridge_admission.py": "62db594dc8f57ef944688a5ae1122c006526856845165a59435158d8e50c244d",
-          ".github/workflows/kesher-daily-video.yml": "b8918be51c2db129e058cf46f13b118b5f94820796297f5a7a2d31cc4d7d5ed9",
+          ".github/workflows/kesher-daily-video.yml": "106f898f2e976bdcad26667318a6fd580db0d754bcc042b8a8bbd79754fdf648",
           "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585",
           "scripts/jules_article_runner_core.py": "d7adc85eaf9efdca846b8b122888a1ea6ea4d187b1a3434126b5532dde3e03b0",
           "scripts/kesher_article_contract.py": "2c3bf8e994a6df5815604e40043a4cfb08ae4e96fd341cdd41cebd42a656d52a",
@@ -4120,7 +4120,7 @@
           "tests/test_short_pipeline_v4.py": "9b6a2176b9c81860a94696bf7c69a0eb1fd23e14b96915fef15c5dca1e2d2b91",
           "tests/test_short_retry_policy_v4.py": "45d5596b39bfc88221ce6deb735d7dd7ac6fc6c80c205e7e2a0499fec8329971",
           "tests/test_v4_runtime_activation.py": "98b614126a9f1df68acd252ebf56de11472be8b38267e60430b1c7191fd7845e",
-          ".github/workflows/kesher-short-v4.yml": "e9d9918f972c20ef7b144c3ddd08773ee754a874d1b267cbeb25d614f08d0b12",
+          ".github/workflows/kesher-short-v4.yml": "e5e68613f22150b6952aa432c94987aa93e1ad9625619acd38c031ccbfc37c75",
           ".github/workflows/kesher-targeted-media-recovery-dispatch.yml": "ef12e7b71a5146700dfa2aef609129539b9461a317a77ac3e85c38ee446690a3",
           ".github/kesher-media-recovery-request.json": "016485d8aa02e28178dc033ce1e67a49a210fab0d65042739931a1f442090541",
           "scripts/kesher_final_attempt_fallback.py": "9e375c5a69b09e01b3ef098d7c8e6e7e2d343a7f5d1a1154803664984f80635d",
@@ -4146,7 +4146,7 @@
               "youtube_metadata",
               "youtube_upload"
             ],
-            "definition_sha256": "b8918be51c2db129e058cf46f13b118b5f94820796297f5a7a2d31cc4d7d5ed9",
+            "definition_sha256": "106f898f2e976bdcad26667318a6fd580db0d754bcc042b8a8bbd79754fdf648",
             "inputs": {
               "operation": "full",
               "target_slug": "$.github/kesher-media-recovery-request.json.target_slug"
@@ -4173,7 +4173,7 @@
               "youtube_metadata",
               "youtube_upload"
             ],
-            "definition_sha256": "e9d9918f972c20ef7b144c3ddd08773ee754a874d1b267cbeb25d614f08d0b12",
+            "definition_sha256": "e5e68613f22150b6952aa432c94987aa93e1ad9625619acd38c031ccbfc37c75",
             "inputs": {
               "derive_slug": "$.github/kesher-media-recovery-request.json.target_slug",
               "operation": "full"
