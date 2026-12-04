@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "long_video_retry_wait",
+  "status": "article_live",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -55,7 +55,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-04T11:55:57.953324+00:00"
+    "live_verified_at": "2026-12-04T11:56:31.671093+00:00"
   },
   "backlog": [
     {
@@ -1768,15 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-03T22:55:49.395030+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-03T23:00:57.191723+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2626,9 +2617,15 @@
       "details": {
         "retry_at": "2026-12-04T11:51:17.108356+00:00"
       }
+    },
+    {
+      "at": "2026-12-04T11:56:31.671118+00:00",
+      "from": "long_video_retry_wait",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
     }
   ],
-  "updated_at": "2026-12-04T11:51:13.172380+00:00",
+  "updated_at": "2026-12-04T11:56:31.671125+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2646,7 +2643,7 @@
   },
   "long_video": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "approved",
     "last_error": null,
     "next_retry_at": "2026-12-04T11:51:17.108356+00:00",
     "run_id": 47325952528,
@@ -2659,7 +2656,8 @@
     },
     "overview_evidence_required": true,
     "last_run_conclusion": "failure",
-    "last_failed_run_id": 47325952528
+    "last_failed_run_id": 47325952528,
+    "item_id": "video-20261204-133217-739c273b4c"
   },
   "short": {
     "attempt_count": 0,
@@ -3302,6 +3300,38 @@
       "observed_active_run_id": 47324417057,
       "dispatch_head_sha": "0e8ebb485fb7180d4ebb15946f97dd01e1c0af4b",
       "dispatched_at": "2026-12-04T11:20:54.136208+00:00"
+    },
+    "kesher-daily-video.yml": {
+      "workflow": "kesher-daily-video.yml",
+      "cycle": "2026-12-04",
+      "inputs": {
+        "operation": "upload",
+        "target_slug": "couples-caregiving-aging-parents",
+        "target_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
+        "target_item_id": "video-20261204-133217-739c273b4c"
+      },
+      "intent_at": "2026-12-04T11:55:52.931462+00:00",
+      "status": "intent",
+      "previous_run_id": 47325952528,
+      "observed_active_run_id": null
     }
+  },
+  "video": {
+    "attempt_count": 0,
+    "status": "approved",
+    "last_error": null,
+    "next_retry_at": "2026-12-04T11:51:17.108356+00:00",
+    "run_id": 47325952528,
+    "processed_run_id": 47325952528,
+    "provider_id": null,
+    "failure_fingerprint": "VIDEO_WORKFLOW_FAILED",
+    "same_failure_streak": 1,
+    "failure_count_by_type": {
+      "VIDEO_WORKFLOW_FAILED": 1
+    },
+    "overview_evidence_required": true,
+    "last_run_conclusion": "failure",
+    "last_failed_run_id": 47325952528,
+    "item_id": "video-20261204-133217-739c273b4c"
   }
 }
