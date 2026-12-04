@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "article_live",
+  "status": "long_video_running",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -1768,15 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T06:04:31.412053+00:00",
-      "from": "waiting_for_article_window",
-      "to": "article_generating",
-      "reason": "single article worker attempt dispatched",
-      "details": {
-        "attempt": 1
-      }
-    },
-    {
       "at": "2026-12-04T06:05:51.269883+00:00",
       "from": "article_generating",
       "to": "article_generating",
@@ -2640,9 +2631,19 @@
       "from": "long_video_retry_wait",
       "to": "article_live",
       "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-04T12:21:20.454717+00:00",
+      "from": "article_live",
+      "to": "video_running",
+      "reason": "existing video item dispatched/resumed",
+      "details": {
+        "operation": "upload",
+        "resume": 2
+      }
     }
   ],
-  "updated_at": "2026-12-04T12:21:14.461850+00:00",
+  "updated_at": "2026-12-04T12:21:20.454726+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2659,10 +2660,10 @@
     "image_path": "/images/generated/blog/couples-caregiving-aging-parents.jpg"
   },
   "long_video": {
-    "attempt_count": 1,
-    "status": "approved",
+    "attempt_count": 2,
+    "status": "running",
     "last_error": null,
-    "next_retry_at": "2026-12-04T12:16:24.114158+00:00",
+    "next_retry_at": null,
     "run_id": 47329698528,
     "processed_run_id": 47329698528,
     "provider_id": null,
@@ -2675,8 +2676,8 @@
     "last_run_conclusion": "failure",
     "last_failed_run_id": 47329698528,
     "item_id": "video-20261204-133217-739c273b4c",
-    "last_dispatch_at": "2026-12-04T11:56:39.858799+00:00",
-    "resume_dispatches": 1
+    "last_dispatch_at": "2026-12-04T12:21:20.454694+00:00",
+    "resume_dispatches": 2
   },
   "short": {
     "attempt_count": 0,
@@ -3330,29 +3331,10 @@
         "target_item_id": "video-20261204-133217-739c273b4c"
       },
       "intent_at": "2026-12-04T12:20:51.515106+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 47329698528,
-      "observed_active_run_id": null
+      "observed_active_run_id": 47333460515,
+      "dispatched_at": "2026-12-04T12:20:51.515106+00:00"
     }
-  },
-  "video": {
-    "attempt_count": 1,
-    "status": "approved",
-    "last_error": null,
-    "next_retry_at": "2026-12-04T12:16:24.114158+00:00",
-    "run_id": 47329698528,
-    "processed_run_id": 47329698528,
-    "provider_id": null,
-    "failure_fingerprint": "VIDEO_WORKFLOW_FAILED",
-    "same_failure_streak": 2,
-    "failure_count_by_type": {
-      "VIDEO_WORKFLOW_FAILED": 2
-    },
-    "overview_evidence_required": true,
-    "last_run_conclusion": "failure",
-    "last_failed_run_id": 47329698528,
-    "item_id": "video-20261204-133217-739c273b4c",
-    "last_dispatch_at": "2026-12-04T11:56:39.858799+00:00",
-    "resume_dispatches": 1
   }
 }
