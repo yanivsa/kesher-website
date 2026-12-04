@@ -974,6 +974,36 @@ class PipelineTestCase(unittest.TestCase):
         restored = CanonicalMediaState(state.context, item, encryption_key=state.encryption_key)
         self.assertEqual(restored.item["upload_session_uri"], "https://upload.invalid/session")
 
+    def test_start_resumable_upload_surfaces_youtube_error_reason(self) -> None:
+        video = self.state_dir / "sample.mp4"
+        video.parent.mkdir(parents=True, exist_ok=True)
+        video.write_bytes(b"v" * 256)
+        item = pipeline.new_item(pipeline.source_metadata(hebrew_post()))
+        item.update(
+            id="item-yt-err",
+            status="approved",
+            youtube_metadata={
+                "title": "כותרת בעברית",
+                "description": "תיאור בעברית",
+                "tags": ["זוגיות"],
+            },
+        )
+        state = self.claimed_media_state(item)
+        item = state.item
+        fake_resp = mock.Mock()
+        fake_resp.status_code = 400
+        fake_resp.headers = {}
+        fake_resp.json.return_value = {
+            "error": {
+                "code": 400,
+                "message": "The user has exceeded the number of videos they may upload.",
+                "errors": [{"reason": "uploadLimitExceeded", "domain": "youtube.video"}],
+            }
+        }
+        with mock.patch.object(pipeline.requests, "post", return_value=fake_resp):
+            with self.assertRaisesRegex(pipeline.PipelineError, r"HTTP 400.*reason=uploadLimitExceeded"):
+                pipeline.start_resumable_upload(state, item, "tok", video)
+
     def test_expired_resumable_session_fails_closed(self) -> None:
         response = SimpleNamespace(status_code=410, headers={})
         with mock.patch.object(pipeline.requests, "put", return_value=response):

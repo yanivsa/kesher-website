@@ -2117,6 +2117,31 @@ def update_youtube_privacy(video_id: str, privacy_status: str = "unlisted") -> d
     return response.json()
 
 
+def _youtube_error_summary(response: Any) -> str:
+    """Return sanitized YouTube API error reason and message without headers or tokens."""
+    try:
+        payload = response.json()
+    except Exception:
+        payload = None
+    if isinstance(payload, dict):
+        err = payload.get("error")
+        if isinstance(err, dict):
+            reasons = [
+                str(entry.get("reason") or "").strip()
+                for entry in (err.get("errors") or [])
+                if isinstance(entry, dict) and entry.get("reason")
+            ]
+            msg = str(err.get("message") or "").strip()
+            parts = []
+            if reasons:
+                parts.append(f"reason={','.join(reasons)}")
+            if msg:
+                parts.append(f"message={msg[:200]}")
+            if parts:
+                return " (" + "; ".join(parts) + ")"
+    return ""
+
+
 def start_resumable_upload(state: dict[str, Any], item: dict[str, Any], token: str, video_path: Path) -> str:
     from scripts.kesher_runtime.media_state import CanonicalMediaState
     from scripts.kesher_runtime.legacy_retirement import media_mutation
@@ -2152,7 +2177,8 @@ def start_resumable_upload(state: dict[str, Any], item: dict[str, Any], token: s
         )
         location = response.headers.get("Location")
         if response.status_code not in {200, 201} or not location:
-            raise PipelineError(f"YouTube resumable session creation failed with HTTP {response.status_code}")
+            detail = _youtube_error_summary(response)
+            raise PipelineError(f"YouTube resumable session creation failed with HTTP {response.status_code}{detail}")
         return location
 
     request = {"metadata": body, "final_sha256": sha256_file(video_path), "size_bytes": video_path.stat().st_size}
