@@ -2483,9 +2483,18 @@
       "details": {
         "attempt": 1
       }
+    },
+    {
+      "at": "2026-12-04T06:05:51.269883+00:00",
+      "from": "article_generating",
+      "to": "article_generating",
+      "reason": "owner run-now article workflow already active",
+      "details": {
+        "publication_slot": "2026-12-04"
+      }
     }
   ],
-  "updated_at": "2026-12-04T06:04:31.412060+00:00",
+  "updated_at": "2026-12-04T06:05:51.269910+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
