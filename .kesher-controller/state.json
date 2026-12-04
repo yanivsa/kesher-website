@@ -1,14 +1,14 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "article_generating",
+  "status": "blocked",
   "article": {
     "attempt_count": 3,
     "status": "running",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 47281025244,
-    "processed_run_id": 47279715056,
+    "processed_run_id": 47281025244,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
@@ -26,8 +26,8 @@
       "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
       "session_id": "",
       "pr_url": "",
-      "github_run_id": "47279715056",
-      "completed_at": "2026-12-04T06:18:32.815520+00:00"
+      "github_run_id": "47281025244",
+      "completed_at": "2026-12-04T06:28:04.282989+00:00"
     },
     "deploy_run_id": 47278395323,
     "next_deploy_retry_at": "2026-12-04T06:18:46.950333+00:00"
@@ -1740,7 +1740,12 @@
       "last_error": "BACKLOG_ARTICLE_IDENTITY_AMBIGUOUS: 2026-10-29"
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "stage": "article",
+    "code": "JULES_API_ERROR",
+    "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
+    "at": "2026-12-04T06:31:02.627948+00:00"
+  },
   "history": [
     {
       "at": "2026-12-03T16:55:58.057759+00:00",
@@ -2571,9 +2576,18 @@
       "details": {
         "publication_slot": "2026-12-04"
       }
+    },
+    {
+      "at": "2026-12-04T06:31:02.627965+00:00",
+      "from": "article_generating",
+      "to": "blocked",
+      "reason": "JULES_API_ERROR",
+      "details": {
+        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
+      }
     }
   ],
-  "updated_at": "2026-12-04T06:27:39.255829+00:00",
+  "updated_at": "2026-12-04T06:31:02.627970+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
