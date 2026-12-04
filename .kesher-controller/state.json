@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "long_video_running",
+  "status": "long_video_retry_wait",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -55,7 +55,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-04T12:25:46.265387+00:00"
+    "live_verified_at": "2026-12-04T12:26:06.644465+00:00"
   },
   "backlog": [
     {
@@ -1768,33 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T06:05:51.269883+00:00",
-      "from": "article_generating",
-      "to": "article_generating",
-      "reason": "owner run-now article workflow already active",
-      "details": {
-        "publication_slot": "2026-12-04"
-      }
-    },
-    {
-      "at": "2026-12-04T06:08:05.772079+00:00",
-      "from": "article_generating",
-      "to": "article_generating",
-      "reason": "owner run-now article workflow already active",
-      "details": {
-        "publication_slot": "2026-12-04"
-      }
-    },
-    {
-      "at": "2026-12-04T06:11:02.471225+00:00",
-      "from": "article_generating",
-      "to": "blocked",
-      "reason": "JULES_API_ERROR",
-      "details": {
-        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
-      }
-    },
-    {
       "at": "2026-12-04T06:13:56.346880+00:00",
       "from": "blocked",
       "to": "article_generating",
@@ -2641,9 +2614,37 @@
         "operation": "upload",
         "resume": 2
       }
+    },
+    {
+      "at": "2026-12-04T12:26:06.644492+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-04T12:26:08.340887+00:00",
+      "from": "article_live",
+      "to": "video_retry_wait",
+      "reason": "VIDEO_WORKFLOW_FAILED",
+      "details": {
+        "message": "video run 47333460515 completed with conclusion=failure",
+        "retry_at": "2026-12-04T12:41:08.340862+00:00",
+        "failure_streak": 3,
+        "run_id": 47333460515,
+        "session_id": null
+      }
+    },
+    {
+      "at": "2026-12-04T12:26:08.340918+00:00",
+      "from": "video_retry_wait",
+      "to": "video_retry_wait",
+      "reason": "video retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-04T12:41:08.340862+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-04T12:21:20.454726+00:00",
+  "updated_at": "2026-12-04T12:26:08.340922+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2663,18 +2664,18 @@
     "attempt_count": 2,
     "status": "running",
     "last_error": null,
-    "next_retry_at": null,
+    "next_retry_at": "2026-12-04T12:41:08.340862+00:00",
     "run_id": 47333460515,
-    "processed_run_id": 47329698528,
+    "processed_run_id": 47333460515,
     "provider_id": null,
     "failure_fingerprint": "VIDEO_WORKFLOW_FAILED",
-    "same_failure_streak": 2,
+    "same_failure_streak": 3,
     "failure_count_by_type": {
-      "VIDEO_WORKFLOW_FAILED": 2
+      "VIDEO_WORKFLOW_FAILED": 3
     },
     "overview_evidence_required": true,
     "last_run_conclusion": "failure",
-    "last_failed_run_id": 47329698528,
+    "last_failed_run_id": 47333460515,
     "item_id": "video-20261204-133217-739c273b4c",
     "last_dispatch_at": "2026-12-04T12:21:20.454694+00:00",
     "resume_dispatches": 2
