@@ -55,7 +55,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-04T12:05:55.344121+00:00"
+    "live_verified_at": "2026-12-04T12:06:36.301595+00:00"
   },
   "backlog": [
     {
@@ -1768,18 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-03T23:12:26.778901+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-03T23:15:42.817649+00:00",
-      "from": null,
-      "to": "article_needed",
-      "reason": "controller state initialized at schema v3"
-    },
-    {
       "at": "2026-12-03T23:15:42.817653+00:00",
       "from": "article_needed",
       "to": "article_needed",
@@ -2634,9 +2622,24 @@
       "details": {
         "retry_at": "2026-12-04T12:16:24.114158+00:00"
       }
+    },
+    {
+      "at": "2026-12-04T12:06:36.301624+00:00",
+      "from": "long_video_retry_wait",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-04T12:06:38.898645+00:00",
+      "from": "article_live",
+      "to": "video_retry_wait",
+      "reason": "video retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-04T12:16:24.114158+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-04T12:01:24.114231+00:00",
+  "updated_at": "2026-12-04T12:06:38.898667+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
