@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-04",
-  "status": "waiting_for_article_window",
+  "status": "blocked",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -1725,7 +1725,12 @@
       "last_error": "BACKLOG_ARTICLE_IDENTITY_AMBIGUOUS: 2026-10-29"
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "stage": "controller",
+    "code": "GITHUB_MUTATION_UNCERTAIN",
+    "message": "GITHUB_MUTATION_UNCERTAIN: PUT https://api.github.com/repos/yanivsa/kesher-website/contents/.kesher-controller/state.json HTTP 500; reconcile before retry",
+    "at": "2026-12-04T03:51:15.153448+00:00"
+  },
   "history": [
     {
       "at": "2026-12-03T16:55:58.057759+00:00",
@@ -2458,9 +2463,18 @@
       "from": "article_needed",
       "to": "waiting_for_article_window",
       "reason": "publication slot has not opened"
+    },
+    {
+      "at": "2026-12-04T03:51:15.153465+00:00",
+      "from": "waiting_for_article_window",
+      "to": "blocked",
+      "reason": "GITHUB_MUTATION_UNCERTAIN",
+      "details": {
+        "message": "GITHUB_MUTATION_UNCERTAIN: PUT https://api.github.com/repos/yanivsa/kesher-website/contents/.kesher-controller/state.json HTTP 500; reconcile before retry"
+      }
     }
   ],
-  "updated_at": "2026-12-04T03:51:07.931505+00:00",
+  "updated_at": "2026-12-04T03:51:15.153468+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
