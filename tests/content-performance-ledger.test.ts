@@ -68,7 +68,7 @@ describe('content performance ledger', () => {
     const dir = mkdtempSync(join(tmpdir(), 'kesher-ledger-'));
     const ledger = join(dir, 'ledger.jsonl');
     expect(run(sample(3), ledger).status).toBe(0);
-    expect(run(sample(4), ledger).status).toBe(0);
+    expect(run({ ...sample(4), observed_at: '2026-09-04T01:00:00+03:00' }, ledger).status).toBe(0);
 
     const rows = readFileSync(ledger, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
     expect(rows).toHaveLength(1);
