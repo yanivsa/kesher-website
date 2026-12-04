@@ -2534,9 +2534,18 @@
         "attempt": 2,
         "publication_slot": "2026-12-04"
       }
+    },
+    {
+      "at": "2026-12-04T06:15:52.890928+00:00",
+      "from": "article_generating",
+      "to": "article_generating",
+      "reason": "owner run-now article workflow already active",
+      "details": {
+        "publication_slot": "2026-12-04"
+      }
     }
   ],
-  "updated_at": "2026-12-04T06:13:56.346886+00:00",
+  "updated_at": "2026-12-04T06:15:52.890949+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
