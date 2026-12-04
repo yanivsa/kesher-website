@@ -55,7 +55,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-04T11:50:51.782757+00:00"
+    "live_verified_at": "2026-12-04T11:51:11.861142+00:00"
   },
   "backlog": [
     {
@@ -1768,24 +1768,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-03T22:45:48.279110+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-03T22:51:04.329204+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-03T22:55:49.395030+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2629,9 +2611,24 @@
       "details": {
         "retry_at": "2026-12-04T11:51:17.108356+00:00"
       }
+    },
+    {
+      "at": "2026-12-04T11:51:11.861174+00:00",
+      "from": "long_video_retry_wait",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-04T11:51:13.172360+00:00",
+      "from": "article_live",
+      "to": "video_retry_wait",
+      "reason": "video retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-04T11:51:17.108356+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-04T11:46:17.108419+00:00",
+  "updated_at": "2026-12-04T11:51:13.172380+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
