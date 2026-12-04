@@ -29,7 +29,7 @@
       "github_run_id": "47281025244",
       "completed_at": "2026-12-04T06:28:04.282989+00:00"
     },
-    "deploy_run_id": 47278395323,
+    "deploy_run_id": 47284338467,
     "next_deploy_retry_at": "2026-12-04T06:18:46.950333+00:00"
   },
   "backlog": [
@@ -1744,18 +1744,9 @@
     "stage": "controller",
     "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
     "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts",
-    "at": "2026-12-04T06:55:52.951178+00:00"
+    "at": "2026-12-04T06:56:35.741216+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-03T17:10:50.010038+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-03T17:15:52.865877+00:00",
       "from": "article_needed",
@@ -2621,9 +2612,18 @@
       "details": {
         "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
       }
+    },
+    {
+      "at": "2026-12-04T06:56:35.741221+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-04T06:55:52.951189+00:00",
+  "updated_at": "2026-12-04T06:56:35.741227+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3255,10 +3255,10 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Kesher Daily NotebookLM Video Overview",
-    "run_id": 47283060516,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 47284338467,
     "conclusion": "success",
-    "source_slug": "marital-satisfaction-choosing-your-partner",
+    "source_slug": null,
     "slot": "2026-12-04"
   },
   "processed_child_notifications": [
