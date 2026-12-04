@@ -3,8 +3,8 @@
   "cycle": "2026-12-04",
   "status": "article_pr_open",
   "article": {
-    "attempt_count": 3,
-    "status": "running",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 47281025244,
@@ -13,7 +13,7 @@
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "attempts": 3,
+    "attempts": 0,
     "deploy_attempts": 0,
     "normalization_status": "complete",
     "last_dispatch_at": "2026-12-04T06:24:07.609192+00:00",
@@ -43,7 +43,17 @@
     "merge_dispatch_at": "2026-12-04T11:16:22.880523+00:00",
     "merge_run_id": 47323698170,
     "last_refunded_auto_merge_run_id": 47323698170,
-    "deferred_auto_merge_refund_count": 1
+    "deferred_auto_merge_refund_count": 1,
+    "slug": "couples-caregiving-aging-parents",
+    "title": "טיפול בהורים מבוגרים וזוגיות: איך מחלקים את האחריות בלי להפוך לשני מחנות?",
+    "url": "https://kesher.saharoni.com/blog/couples-caregiving-aging-parents",
+    "published_date": "2026-12-04",
+    "quality_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
+    "reconciled_existing_article": true,
+    "quality_status": "passed",
+    "quality_checked_at": "2026-12-04T11:20:57.889865+00:00",
+    "quality_violations": [],
+    "live": false
   },
   "backlog": [
     {
@@ -2642,7 +2652,8 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "artifact_sha256": "588863f11911273bd6c6bf14c71ec167908ef34b10c7207529f7210cb796eb59",
-    "source_id": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image"
+    "source_id": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image",
+    "image_path": "/images/generated/blog/couples-caregiving-aging-parents.jpg"
   },
   "long_video": {
     "attempt_count": 0,
@@ -3286,6 +3297,16 @@
       "previous_run_id": 47279715056,
       "observed_active_run_id": null,
       "dispatched_at": "2026-12-04T06:23:52.383670+00:00"
+    },
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-04",
+      "inputs": {},
+      "intent_at": "2026-12-04T11:20:54.136208+00:00",
+      "status": "intent",
+      "previous_run_id": 47293419718,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "0e8ebb485fb7180d4ebb15946f97dd01e1c0af4b"
     }
   }
 }
