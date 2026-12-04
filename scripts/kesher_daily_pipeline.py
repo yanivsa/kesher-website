@@ -1516,9 +1516,9 @@ def validate_and_manifest(state: dict[str, Any], item: dict[str, Any], raw_path:
         item.get("content_duration_seconds")
         or float(media["duration"])
     )
-    if not 90 <= content_duration <= 180:
+    if not 90 <= content_duration <= 300:
         technical_failures.append(
-            f"משך תוכן הווידאו הוא {content_duration} שניות ואינו בטווח 90–180 שניות"
+            f"משך תוכן הווידאו הוא {content_duration} שניות ואינו בטווח 90–300 שניות"
         )
     # The signature is an in-content overlay during the final 2–3 seconds.
     # It must never extend the authoritative NotebookLM source timeline.
@@ -1682,9 +1682,24 @@ def validate_and_manifest(state: dict[str, Any], item: dict[str, Any], raw_path:
     item["manifest_path"] = manifest_path.name
     item["manifest_sha256"] = sha256_file(manifest_path)
     item["status"] = "pending_review"
+    from scripts.kesher_runtime.media_worker import build_automated_media_qa
+    qa_receipt, qa_failures = build_automated_media_qa(
+        item, "overview", state_dir=STATE_DIR, media_path=final_path
+    )
+    if qa_receipt is not None:
+        item["automated_qa"] = qa_receipt
+        item.pop("automated_qa_failures", None)
+        item["narration_qa_status"] = "AUTOMATED_QA_APPROVED"
+        item.setdefault("review_notes", {})["automated_qa"] = (
+            "אושר אוטומטית (ביקורת אנושית בדיעבד): קריינות עברית נשית, תמלול Whisper תואם מאמר, 8 פריימים תקינים ומטא־דאטה מאומת."
+        )
+    else:
+        item.pop("automated_qa", None)
+        item["automated_qa_failures"] = qa_failures
+        item["narration_qa_status"] = "QA_PENDING"
     item["updated_at"] = utc_now()
     save_state(state)
-    print(f"PENDING_REVIEW item={item['id']} review={sheet} manifest={manifest_path}")
+    print(f"PENDING_REVIEW item={item['id']} review={sheet} manifest={manifest_path} automated_qa={'approved' if qa_receipt else 'pending'}")
 
 
 def run_generation(

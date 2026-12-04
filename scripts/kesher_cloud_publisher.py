@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -42,6 +43,25 @@ ARTICLE_VIDEOS_FILE = ROOT / "src" / "data" / "articleVideos.json"
 RESULT_FILE = ROOT / "kesher-publish-result.json"
 
 DEFAULT_REPO = "yanivsa/kesher-website"
+# The owner held this extra candidate out of the original release scope.
+# It may cease to block the daily scheduler only after all eleven exact triads
+# are publicly verified; a changed or ready PR must fail closed.
+HELD_EXTRA_PR = 1552
+HELD_EXTRA_HEAD = "bfc42f6f0c12ea19fa4a0216d8b3d56666808221"
+HELD_EXTRA_BRANCH = "content/kesher-ai-homework-independent-learning-61e071c473c5"
+ORIGINAL_BACKLOG_SOURCES = (
+    ('2026-11-29', 'marital-satisfaction-choosing-your-partner', '20b362cc045b2908cc292251fbacb7f3f50d5734477eac1ca5e005465254f539'),
+    ('2026-11-29', 'parenting-clothing-boundaries-by-age', '6b76ea995981a0f761952b8401a5a3b31f72b636e5bebb7e2cb0d0e9433ff98b'),
+    ('2026-11-28', 'gta-6-parental-boundaries', 'b3ace818c70baf041f6416ada949b8eb429cda0fdb6178c1446d1158b1f06577'),
+    ('2026-11-28', 'children-curiosity-learning-through-discovery', 'b752ef07a547d805a2d56ffee772e54f17eaaf74b396563de4ad1b96ea161472'),
+    ('2026-11-26', 'returning-to-routine-after-infidelity', '819e2e9860a09c124e5d8b636909d1eef17214a68dbf3bda604be5ee80c57b2f'),
+    ('2026-11-26', 'adhd-homework-after-divorce', 'e905444116d072b3d52f877a7970bc5f6c925c10992f4d36a7b41b7097b05230'),
+    ('2026-11-26', 'parenting-perfectionism-social-media-pressure', 'e5aa077fdc8f03cb5069b46c246881363155304f7d8c23a965c499ab3c6c0c5e'),
+    ('2026-11-26', 'parents-phone-distraction-child-connection', '4a04bf10b84868cac315937e4c863a35b0faca069af18947c0e8a535fc85e7f6'),
+    ('2026-11-29', 'black-friday-kids-shopping-boundaries', '259de36a46a2edfad3594e822275cea221b9e8581ed9a061d9b7024d067825d3'),
+    ('2026-11-23', 'child-photo-consent-sharenting-family-privacy', 'e2319dabc2c2616b5febecf0143525afc9372dce31381dc1038f301d6e84c792'),
+    ('2026-11-30', 'family-gathering-conflict-children', 'd32dc4ff9228c6ce1c9e3c8d1293bc6cb0778fb2011edc90c8b7cbb0507f5c56'),
+)
 
 
 def israel_date_now() -> str:
@@ -91,6 +111,55 @@ class GitHubActionsClient:
             print(f"ERROR: dispatch to {workflow_name} failed ({exc.code}): {err_msg}", file=sys.stderr)
             raise
 
+    def pending_cloud_candidate_numbers(self) -> list[int]:
+        """Conservatively identify the existing main-bound cloud article backlog."""
+        url = f"{self.base_url}/pulls?state=open&base=main&per_page=100"
+        request = urllib.request.Request(url, headers=self._headers(), method="GET")
+        with urllib.request.urlopen(request, timeout=30) as resp:
+            rows = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(rows, list) or len(rows) >= 100:
+            raise RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INCOMPLETE")
+        pending, seen = [], set()
+        for row in rows:
+            if not isinstance(row, dict):
+                raise RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INVALID")
+            head, base = row.get("head"), row.get("base")
+            if (not isinstance(head, dict) or not isinstance(base, dict)
+                    or not isinstance(head.get("ref"), str) or base.get("ref") != "main"
+                    or row.get("state") != "open" or type(row.get("number")) is not int
+                    or row["number"] <= 0 or row["number"] in seen
+                    or not isinstance(base.get("repo"), dict)
+                    or not isinstance(base["repo"].get("full_name"), str)
+                    or base["repo"]["full_name"].casefold() != self.repo.casefold()
+                    or "repo" not in head):
+                raise RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INVALID")
+            seen.add(row["number"])
+            # Deleted forks and external contributors are not our staging queue.
+            if head["repo"] is None:
+                continue
+            if (not isinstance(head["repo"], dict)
+                    or not isinstance(head["repo"].get("full_name"), str)):
+                raise RuntimeError("CLOUD_ARTICLE_PR_SEARCH_INVALID")
+            if (head["repo"]["full_name"].casefold() == self.repo.casefold()
+                    and head["ref"].startswith("content/kesher-")):
+                pending.append(row["number"])
+        return sorted(pending)
+
+    def held_extra_candidate_is_exact(self) -> bool:
+        """Observe the preserved draft; never change or adopt it."""
+        req = urllib.request.Request(f"{self.base_url}/pulls/{HELD_EXTRA_PR}", headers=self._headers(), method="GET")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            row = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(row, dict) or not isinstance(row.get("head"), dict) or not isinstance(row.get("base"), dict):
+            return False
+        head, base = row["head"], row["base"]
+        return (self.repo == DEFAULT_REPO and row.get("number") == HELD_EXTRA_PR
+                and row.get("state") == "open" and row.get("draft") is True
+                and row.get("merged") is False and head.get("sha") == HELD_EXTRA_HEAD
+                and head.get("ref") == HELD_EXTRA_BRANCH and base.get("ref") == "main"
+                and (head.get("repo") or {}).get("full_name") == DEFAULT_REPO
+                and (base.get("repo") or {}).get("full_name") == DEFAULT_REPO)
+
     def lookup_cloud_candidate(self, slug: str, expected_branch: str, *, allow_stale_branch: bool = False) -> dict[str, Any] | None:
         """Read back exact open candidates before creating another PR."""
         url = f"{self.base_url}/pulls?state=open&per_page=100"
@@ -112,54 +181,12 @@ class GitHubActionsClient:
         return matches[0] if matches else None
 
     def create_cloud_candidate_pr(self, slug: str, title: str, source_sha: str, slot: str, branch: str) -> dict[str, Any]:
-        """Create a reviewable PR; never merge or mutate main in this request."""
-        url = f"{self.base_url}/pulls"
-        payload = {
-            "head": branch,
-            "base": "main",
-            "title": f"Publish Kesher article: {title[:160]}",
-            "body": (
-                "## Cloud article candidate (NOT published)\n\n"
-                f"Publication slot: `{slot}`\n"
-                f"Source slug: `{slug}`\n"
-                f"NotebookLM source SHA256: `{source_sha}`\n\n"
-                "Requires trusted content/image review, exact-head CI, "
-                "Schema-6 admission and approved merge before deployment or media."
-            ),
-            "draft": False,
-        }
-        request = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={**self._headers(), "Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(request, timeout=30) as resp:
-            if resp.status != 201:
-                raise RuntimeError("CLOUD_ARTICLE_PR_CREATION_NOT_CONFIRMED")
-            pr = json.loads(resp.read().decode("utf-8"))
-        if not isinstance(pr.get("number"), int) or pr.get("head", {}).get("ref") != branch:
-            raise RuntimeError("CLOUD_ARTICLE_PR_IDENTITY_NOT_CONFIRMED")
-        return pr
+        """The legacy cloud client cannot attest pre-PR image authority."""
+        raise RuntimeError("PROTECTED_PRE_PR_IMAGE_ADMISSION_REQUIRED")
 
     def merge_pr(self, pr_number: int, head_sha: str, commit_title: str | None = None) -> dict[str, Any]:
-        """Squash merge a validated candidate PR into main."""
-        url = f"{self.base_url}/pulls/{pr_number}/merge"
-        payload = {
-            "sha": head_sha,
-            "merge_method": "squash",
-            "commit_title": commit_title or f"Publish Kesher article PR #{pr_number}",
-        }
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={**self._headers(), "Content-Type": "application/json"},
-            method="PUT",
-        )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            if resp.status not in (200, 201):
-                raise RuntimeError(f"PR_MERGE_FAILED: status {resp.status}")
-            return json.loads(resp.read().decode("utf-8"))
+        """Retired release helper; kept as a fail-closed compatibility boundary."""
+        raise RuntimeError("CLOUD_PUBLISHER_PROTECTED_MERGE_REQUIRED")
 
     def get_run_artifact_zip(self, run_id: int, artifact_name: str) -> bytes:
         """Download artifact archive bytes for a completed workflow run."""
@@ -363,25 +390,8 @@ def verify_live_article(article_url: str, expected_sha: str, max_wait_seconds: i
 
 
 def deploy_to_cloudflare(client: GitHubActionsClient, max_retries: int = 3, max_wait_seconds: int = 600) -> dict:
-    """Dispatches and waits for deploy.yml on main, retrying upon transient failure."""
-    last_run = None
-    for attempt in range(1, max_retries + 1):
-        deploy_start_iso = datetime.now(timezone.utc).isoformat()
-        print(f"Deploying to Cloudflare Pages via deploy.yml on main (attempt {attempt}/{max_retries})...")
-        client.dispatch("deploy.yml", ref="main")
-        deploy_run = client.poll_workflow("deploy.yml", branch="main", dispatched_after_iso=deploy_start_iso, max_wait_seconds=max_wait_seconds)
-        last_run = deploy_run
-        if deploy_run.get("conclusion") == "success":
-            print(f"Deploy completed successfully on attempt {attempt} (run #{deploy_run.get('id')})")
-            return deploy_run
-        print(f"Deploy attempt {attempt} finished with conclusion: {deploy_run.get('conclusion')}")
-        if attempt < max_retries:
-            print("Retrying deploy after 20s backoff...")
-            time.sleep(20)
-    raise RuntimeError(
-        f"Deployment to Cloudflare Pages failed after {max_retries} attempts "
-        f"(last run #{last_run.get('id') if last_run else 'none'}, conclusion: {last_run.get('conclusion') if last_run else 'unknown'})"
-    )
+    """Retired release helper; canonical deployment requires an owned command."""
+    raise RuntimeError("CLOUD_PUBLISHER_PROTECTED_DEPLOY_REQUIRED")
 
 
 def matches_media_revision(item: dict[str, Any], slug: str, source_sha: str) -> bool:
@@ -428,42 +438,8 @@ def extract_short_state(client: GitHubActionsClient, run_id: int, slug: str, sou
 
 
 def update_article_videos(slug: str, long_id: str | None = None, short_id: str | None = None) -> None:
-    data: dict[str, Any] = {}
-    if ARTICLE_VIDEOS_FILE.is_file():
-        try:
-            data = json.loads(ARTICLE_VIDEOS_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            data = {}
-
-    entry = data.setdefault(slug, {})
-    if long_id:
-        entry["youtubeId"] = long_id
-    if short_id:
-        entry["youtubeShortId"] = short_id
-        entry["shortYoutubeId"] = short_id
-
-    ARTICLE_VIDEOS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated {ARTICLE_VIDEOS_FILE} for slug '{slug}': long={long_id}, short={short_id}")
-
-    # Synchronize posts.json so post.youtubeVideoId and post.youtubeShortId match articleVideos.json
-    if POSTS_FILE.is_file():
-        try:
-            posts = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
-            updated_posts = False
-            for p in posts:
-                if (p.get("slug") or p.get("id")) == slug:
-                    if long_id:
-                        p["youtubeVideoId"] = long_id
-                    if short_id:
-                        p["youtubeShortId"] = short_id
-                    updated_posts = True
-                    break
-            if updated_posts:
-                POSTS_FILE.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-                subprocess.run(["npm", "run", "generate"], check=False, cwd=ROOT, timeout=60)
-                print(f"Updated {POSTS_FILE} with video ids for slug '{slug}'")
-        except Exception as exc:
-            print(f"Warning: unable to synchronize posts.json with video ids: {exc}")
+    """Retired catalog writer; binding requires protected publication authority."""
+    raise RuntimeError("CLOUD_PUBLISHER_PROTECTED_MEDIA_BINDING_REQUIRED")
 
 
 def handle_audit(slot: str, target_slug: str | None = None) -> dict[str, Any]:
@@ -479,22 +455,11 @@ def handle_audit(slot: str, target_slug: str | None = None) -> dict[str, Any]:
 
 
 def handle_repair() -> dict[str, Any]:
-    print("🔧 Running bounded controller code repair...")
-    cmd = [sys.executable, "-m", "scripts.kesher_controller_repair"]
-    res = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
-    print(res.stdout)
-    if res.stderr:
-        print(res.stderr, file=sys.stderr)
-
-    slot = israel_date_now()
-    audit = run_supervisor_audit(slot)
-    return {
-        "action": "repair",
-        "slot": slot,
-        "repair_exit_code": res.returncode,
-        "contract_complete": audit["complete"],
-        "status": "success" if res.returncode == 0 else "failed",
-    }
+    # The legacy repair subprocess is authorized only from its exact controller
+    # invocation, never from this cloud staging entrypoint.
+    return {"action": "repair", "slot": israel_date_now(),
+            "status": "protected_repair_authority_required",
+            "contract_complete": False}
 
 
 def write_result(path: Path, result: dict[str, Any]) -> None:
@@ -524,6 +489,21 @@ def audited_links(audit: dict[str, Any], slug: str | None = None) -> dict[str, A
     }
 
 
+def original_backlog_publicly_complete() -> bool:
+    """Use the existing strict independent triad audit, never PR/CI status."""
+    for slot, slug, source_sha in ORIGINAL_BACKLOG_SOURCES:
+        report = run_supervisor_audit(slot, target_slug=slug)
+        rows = report.get("triads")
+        if report.get("error") or report.get("complete") is not True or not isinstance(rows, list) or len(rows) != 1:
+            return False
+        row = rows[0]
+        if (not isinstance(row, dict) or row.get("slug") != slug or row.get("date") != slot
+                or row.get("expected_source_sha256") != source_sha or row.get("complete") is not True
+                or row.get("quality_verified") is not True or row.get("cross_links_verified") is not True):
+            return False
+    return True
+
+
 def handle_daily(
     slot: str,
     client: GitHubActionsClient | None,
@@ -533,6 +513,8 @@ def handle_daily(
 ) -> dict[str, Any]:
     print(f"📅 Checking daily publication status for {slot}...")
     audit = run_supervisor_audit(slot)
+    if audit.get("error"):
+        raise RuntimeError("DAILY_AUDIT_UNAVAILABLE")
     if audit["complete"]:
         print(f"✅ Daily triad for {slot} is ALREADY COMPLETE. No duplicate generation required.")
         return {
@@ -573,14 +555,26 @@ def handle_daily(
 
     # A failed audit is not proof that no article exists. Verify both
     # canonical catalogs before starting a fresh publication.
-    if audit.get("error"):
-        raise RuntimeError("DAILY_AUDIT_UNAVAILABLE")
     for catalog in (POSTS_FILE, RECENT_POSTS_FILE):
         posts = json.loads(catalog.read_text(encoding="utf-8"))
         if not isinstance(posts, list) or any(not isinstance(p, dict) or not isinstance(p.get("date"), str) for p in posts):
             raise RuntimeError("DAILY_CATALOG_INVALID")
         if any(p["date"] == slot for p in posts):
             raise RuntimeError("DAILY_CATALOG_OCCUPIED_BUT_AUDIT_UNVERIFIED")
+    # Drain open article candidates before staging another scheduled article.
+    # Preserve exact existing-slot reconciliation above and explicit owner run_now.
+    if client and not dry_run:
+        pending = client.pending_cloud_candidate_numbers()
+        if (pending == [HELD_EXTRA_PR] and client.held_extra_candidate_is_exact() is True
+                and original_backlog_publicly_complete()):
+            # The extra PR stays open/draft. It is not part of the verified 11.
+            pending = []
+        if pending:
+            if checkpoint:
+                checkpoint(stage_only=True, phase="backlog_hold", pending_candidate_prs=pending)
+            return {"action": "daily", "slot": slot, "status": "backlog_hold_existing_candidates",
+                    "stage_only": True, "contract_complete": False,
+                    "pending_candidate_prs": pending}
     print(f"Daily triad for {slot} is not yet complete. Initiating publishing cycle...")
     # Research is prepared upstream by the existing Master, not by a second publisher.
     # A complete researched article must first be staged and reviewed, never silently
@@ -591,15 +585,19 @@ def handle_daily(
         try:
             trend = load_daily_trend(client, slot, load_all_posts())
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            print(f"Daily trend input unavailable or rejected ({type(exc).__name__}); using regular editorial fallback.")
-            trend = None
+            # An unreadable or invalid research packet is not proof of absence.
+            # Preserve the existing slot rather than silently replacing its topic.
+            raise ValueError("DAILY_EDITORIAL_INPUT_REQUIRED: trend intake unavailable or rejected") from exc
         if trend:
             issue_number, post = trend
             print(f"Staging researched daily article from TrendBrief #{issue_number}")
             if checkpoint:
                 checkpoint(stage_only=True, trend_brief_issue=issue_number)
             return handle_run_now(slot, client, article_json=post, stage_only=True, checkpoint=checkpoint)
-    return handle_run_now(slot, client, dry_run=dry_run, stage_only=stage_only, checkpoint=checkpoint)
+    # No actor name, manual dispatch, or dry-run flag supplies editorial input.
+    # Curated fallback research must arrive in the same validated TrendBrief.
+    return {"action": "daily", "slot": slot, "status": "validated_editorial_input_required",
+            "contract_complete": False}
 
 
 def handle_run_now(
@@ -618,7 +616,7 @@ def handle_run_now(
     if not dry_run and not client:
         raise RuntimeError("CLOUD_ARTICLE_GITHUB_CLIENT_REQUIRED")
 
-    # Step 1: Generate article & hero image
+    # Step 1: Prepare editorial text; protected worker owns hero attachment
     from scripts.kesher_cloud_article_generator import generate_article
     art_res = generate_article(
         slot,
@@ -633,7 +631,6 @@ def handle_run_now(
     title = art_res["title"]
     source_sha = art_res["source_sha256"]
     article_url = art_res["canonical_url"]
-    hero_image = art_res["hero_image"]
     post = art_res.get("post")
 
     if dry_run:
@@ -657,12 +654,13 @@ def handle_run_now(
     branch = f"content/kesher-{slug}-{source_sha[:12]}"
     if checkpoint:
         checkpoint(slug=slug, source_sha256=source_sha, phase="candidate", branch=branch, candidate_post=post)
-    ci_dispatch_iso: str | None = None
     existing = client.lookup_cloud_candidate(slug, branch)
     if existing:
         pr = existing
         print(f"Found existing candidate PR #{pr['number']} on branch {branch}")
         if stage_only:
+            if checkpoint:
+                checkpoint(stage_only=True, phase="candidate_pr", pr_number=pr["number"])
             return {
                 "action": "run_now",
                 "slot": slot,
@@ -675,219 +673,52 @@ def handle_run_now(
                 "contract_complete": False,
             }
     else:
-        # Canonical staging: update src/data/posts.json via normalized_posts
-        base_posts = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
-        from scripts.kesher_article_normalizer import normalized_posts
-        head_posts = normalized_posts(base_posts, post)
+        # #1463 requires a verified Hero before a publication PR exists.
+        # There is no approved pre-PR image admission in this cloud client.
+        # Retain the exact editorial snapshot in the existing result artifact,
+        # not a text-only PR, fake provider receipt, or competing image queue.
+        if not isinstance(post, dict) or any(key.startswith("image") for key in post):
+            raise RuntimeError("CLOUD_CANDIDATE_MUST_BE_TEXT_ONLY")
+        return pre_pr_image_hold(slot, slug, title, source_sha, article_url, post,
+                                 checkpoint=checkpoint)
 
-        subprocess.run(["git", "switch", "-c", branch], check=True, cwd=ROOT, timeout=30)
-        POSTS_FILE.write_text(json.dumps(head_posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        subprocess.run(["npm", "run", "generate"], check=True, cwd=ROOT, timeout=60)
-
-        hero_rel = "public/" + str(hero_image).lstrip("/")
-        staged_paths = [
-            "src/data/posts.json",
-            "src/data/postSummaries.json",
-            "public/sitemap.xml",
-            "public/rss.xml",
-            "public/llms.txt",
-            "public/llms-full.txt",
-            hero_rel,
-        ]
-        subprocess.run(["git", "add", "--", *staged_paths], check=True, cwd=ROOT, timeout=30)
-        subprocess.run(
-            ["git", "commit", "-m", f"feat(content): stage KESHER candidate {slug} [{source_sha[:12]}]"],
-            check=True, cwd=ROOT, timeout=45,
-        )
-        push_cmd = ["git", "push", "origin", f"HEAD:refs/heads/{branch}"]
-        res = subprocess.run(push_cmd, cwd=ROOT, timeout=90, capture_output=True, text=True)
-        if res.returncode != 0:
-            raise RuntimeError("CANDIDATE_BRANCH_PUSH_NOT_CONFIRMED")
-
-        try:
-            pr = client.create_cloud_candidate_pr(slug, title, source_sha, slot, branch)
-        except Exception as exc:
-            print(f"Warning: candidate PR creation returned {exc}; checking if PR exists...")
-            existing = client.lookup_cloud_candidate(slug, branch)
-            if existing:
-                pr = existing
-                print(f"Adopted existing candidate PR #{pr['number']}")
-            else:
-                raise
-        ci_dispatch_iso = datetime.now(timezone.utc).isoformat()
-        client.dispatch("ci.yml", ref=branch)
-
-        if stage_only:
-            return {
-                "action": "run_now",
-                "slot": slot,
-                "slug": slug,
-                "title": title,
-                "status": "candidate_pr_pending_ci_and_authority",
-                "pr_number": pr["number"],
-                "pr_url": pr.get("html_url"),
-                "source_sha256": source_sha,
-                "article_url": article_url,
-                "contract_complete": False,
-            }
 
     return finish_candidate(slot, client, slug, title, source_sha, article_url, branch, pr,
-                            ci_dispatch_iso=ci_dispatch_iso, checkpoint=checkpoint)
+                            checkpoint=checkpoint)
+
+
+def pre_pr_image_hold(slot, slug, title, source_sha, article_url, post,
+                      *, checkpoint=None, remote_head=None):
+    result = {
+        "action": "run_now", "slot": slot, "slug": slug, "title": title,
+        "source_sha256": source_sha, "article_url": article_url,
+        "status": "editorial_candidate_ready_image_authority_required",
+        "hero_status": "pre_pr_image_verification_required",
+        "publication_authorized": False, "contract_complete": False,
+        "snapshot_only": True, "requires_revalidation_before_consumption": True,
+        "candidate_post": post,
+    }
+    if remote_head is not None:
+        result["preserved_remote_head"] = remote_head
+    if checkpoint:
+        checkpoint(phase="pre_pr_image_hold", **{k: v for k, v in result.items() if k != "action"})
+    return result
 
 
 def finish_candidate(slot, client, slug, title, source_sha, article_url, branch, pr,
                      *, ci_dispatch_iso=None, checkpoint=None):
+    # A green check is evidence, not a publication command. This staging
+    # entrypoint has no protected Schema-6 merge/deploy/media authority.
+    # Do not dispatch CI manually: pull_request CI is the candidate gate.
     if checkpoint:
-        checkpoint(pr_number=pr["number"], phase="candidate_pr")
-
-    # Step 2: Poll CI on the candidate branch
-    print(f"Waiting for CI on candidate branch {branch}...")
-    branch_head_sha = pr.get("head", {}).get("sha")
-    ci_run = client.get_latest_run("ci.yml", branch=branch, head_sha=branch_head_sha)
-    if not ci_run or ci_run.get("status") != "completed":
-        if not ci_run and not ci_dispatch_iso:
-            ci_dispatch_iso = datetime.now(timezone.utc).isoformat()
-            client.dispatch("ci.yml", ref=branch)
-        ci_run = client.poll_workflow(
-            "ci.yml",
-            branch=branch,
-            head_sha=branch_head_sha,
-            dispatched_after_iso=ci_dispatch_iso,
-            max_wait_seconds=900,
-        )
-
-    if ci_run.get("conclusion") != "success":
-        raise RuntimeError(f"Candidate PR #{pr['number']} CI failed on branch {branch}: {ci_run.get('conclusion')}")
-    print(f"Candidate PR #{pr['number']} CI PASSED (run #{ci_run['id']})")
-
-    # Step 3: Merge candidate PR into main
-    branch_head_sha = ci_run.get("head_sha") or pr.get("head", {}).get("sha") or ""
-    merged = client.merge_pr(pr["number"], branch_head_sha, commit_title=f"Publish Kesher article: {title[:160]} (#{pr['number']})")
-    if merged.get("merged") is not True:
-        raise RuntimeError("CANDIDATE_MERGE_NOT_CONFIRMED")
-    print(f"Candidate PR #{pr['number']} merged into main.")
-    if checkpoint:
-        checkpoint(phase="published_article")
-
-    subprocess.run(["git", "switch", "main"], check=True, cwd=ROOT, timeout=30)
-    subprocess.run(["git", "reset", "--hard", "HEAD"], check=True, cwd=ROOT, timeout=30)
-    subprocess.run(["git", "clean", "-fd"], check=True, cwd=ROOT, timeout=30)
-    subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True, cwd=ROOT, timeout=60)
-
-    # Step 4: Deploy to Cloudflare Pages
-    print(f"Deploying article {slug} to Cloudflare Pages...")
-    deploy_to_cloudflare(client)
-
-    # Step 5: Verify live article
-    verify_live_article(article_url, source_sha)
-
-    # Step 6: Dispatch / Poll NotebookLM Long Video (16:9)
-    long_item_id = ""
-    long_yt = ""
-    for video_attempt in range(1, 6):
-        print(f"🎬 [Attempt {video_attempt}/5] Triggering/polling NotebookLM Long Video for {slug}...")
-        video_start_iso = datetime.now(timezone.utc).isoformat()
-        client.dispatch(
-            "kesher-daily-video.yml",
-            {
-                "operation": "full",
-                "target_slug": slug,
-                "target_content_sha256": source_sha,
-                "skip_jules_advisory": True,
-            },
-            ref="main",
-        )
-        video_run = client.poll_workflow(
-            "kesher-daily-video.yml",
-            branch="main",
-            dispatched_after_iso=video_start_iso,
-            max_wait_seconds=1800,
-        )
-        if video_run.get("conclusion") != "success":
-            raise RuntimeError(f"Long Video workflow failed with conclusion: {video_run.get('conclusion')}")
-        long_item_id, long_yt = extract_video_state(client, video_run["id"], slug, source_sha)
-        if long_item_id and long_yt:
-            print(f"Long video completed: item_id={long_item_id}, youtube={long_yt}")
-            break
-        print(f"Long video generation still in progress on provider, polling next cycle in 15s...")
-        time.sleep(15)
-    else:
-        raise RuntimeError(f"Long video for {slug} did not reach uploaded status after 5 attempts")
-
-    # Step 7: Dispatch / Poll NotebookLM Native Short (9:16)
-    short_yt = ""
-    for short_attempt in range(1, 6):
-        print(f"📱 [Attempt {short_attempt}/5] Triggering/polling NotebookLM Native Short for {slug}...")
-        short_start_iso = datetime.now(timezone.utc).isoformat()
-        client.dispatch(
-            "kesher-short-v4.yml",
-            {
-                "operation": "derive",
-                "derive_slug": slug,
-                "derive_content_sha256": source_sha,
-                "derive_long_item_id": long_item_id,
-            },
-            ref="main",
-        )
-        short_run = client.poll_workflow(
-            "kesher-short-v4.yml",
-            branch="main",
-            dispatched_after_iso=short_start_iso,
-            max_wait_seconds=1800,
-        )
-        if short_run.get("conclusion") != "success":
-            raise RuntimeError(f"Short workflow failed with conclusion: {short_run.get('conclusion')}")
-        short_yt = extract_short_state(client, short_run["id"], slug, source_sha)
-        if short_yt:
-            print(f"Short completed: youtube={short_yt}")
-            break
-        print(f"Short generation still in progress on provider, polling next cycle in 15s...")
-        time.sleep(15)
-    else:
-        raise RuntimeError(f"Short for {slug} did not reach uploaded status after 5 attempts")
-
-    # Step 8: Update articleVideos.json and re-deploy
-    subprocess.run(["git", "switch", "main"], check=True, cwd=ROOT, timeout=30)
-    subprocess.run(["git", "reset", "--hard", "HEAD"], check=True, cwd=ROOT, timeout=30)
-    subprocess.run(["git", "clean", "-fd"], check=True, cwd=ROOT, timeout=30)
-    subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True, cwd=ROOT, timeout=60)
-    update_article_videos(slug, long_id=long_yt, short_id=short_yt)
-    staged_media_meta = [
-        "src/data/articleVideos.json",
-        "src/data/posts.json",
-        "src/data/postSummaries.json",
-        "public/sitemap.xml",
-        "public/rss.xml",
-        "public/llms.txt",
-        "public/llms-full.txt",
-    ]
-    subprocess.run(["git", "add", "--", *staged_media_meta], check=True, cwd=ROOT)
-    subprocess.run(["git", "commit", "-m", f"chore(media): bind verified YouTube video and short for {slug}"], check=True, cwd=ROOT)
-    push_res = subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, timeout=60, capture_output=True, text=True)
-    if push_res.returncode != 0:
-        subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True, cwd=ROOT, timeout=60)
-        subprocess.run(["git", "push", "origin", "main"], check=True, cwd=ROOT, timeout=60)
-
-    deploy_to_cloudflare(client)
-
-    # Step 9: Final Supervisor Audit
-    audit = run_supervisor_audit(slot, target_slug=slug)
-    if not audit["complete"]:
-        raise RuntimeError(f"SUPERVISOR_AUDIT_NOT_COMPLETE for {slug}")
-
+        checkpoint(stage_only=True, pr_number=pr["number"], phase="candidate_pr")
     return {
-        "action": "run_now",
-        "slot": slot,
-        "slug": slug,
-        "title": title,
-        "status": "success",
-        "article_url": article_url,
-        "long_video_url": f"https://www.youtube.com/watch?v={long_yt}",
-        "short_video_url": f"https://www.youtube.com/shorts/{short_yt}",
-        "youtube_id": long_yt,
-        "short_youtube_id": short_yt,
-        "source_sha256": source_sha,
-        "contract_complete": True,
+        "action": "run_now", "slot": slot, "slug": slug, "title": title,
+        "status": "candidate_pr_pending_ci_and_authority",
+        "contract_complete": False, "pr_number": pr["number"],
+        "pr_url": pr.get("html_url"), "branch": branch,
+        "pr_head_sha": (pr.get("head") or {}).get("sha"),
+        "source_sha256": source_sha, "article_url": article_url,
     }
 
 
@@ -960,7 +791,11 @@ def recover_candidate(slot, client, slug, source_sha, *, checkpoint=None, candid
         raise RuntimeError("RECOVERY_CANDIDATE_SOURCE_MISMATCH")
     title = matches[0]["title"]
     if pr is None:
-        pr = client.create_cloud_candidate_pr(slug, title, source_sha, slot, branch)
+        # The exact orphan branch is preserved; neither its photo metadata nor
+        # bytes alone constitute an independently approved image receipt.
+        return pre_pr_image_hold(slot, slug, title, source_sha,
+                                 f"https://kesher.saharoni.com/blog/{slug}",
+                                 matches[0], checkpoint=checkpoint, remote_head=head)
     if (pr.get("head") or {}).get("sha") != head:
         raise RuntimeError("RECOVERY_PR_HEAD_CHANGED")
     if checkpoint:
@@ -988,8 +823,56 @@ def handle_resume(
     candidate_post=None,
 ) -> dict[str, Any]:
     print(f"🔄 Resuming publishing pipeline for {slot} (target_slug={target_slug})...")
-    posts = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
-    candidates = [p for p in posts if p.get("date") == slot and
+    # Use both canonical catalogs, as the supervisor does. A missing or
+    # ambiguous catalog is not proof that a source is unpublished.
+    from scripts.kesher_daily_pipeline import combine_post_catalogs, source_metadata
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate catalog JSON key")
+            result[key] = value
+        return result
+
+    def invalid_constant(_):
+        raise ValueError("Nonfinite catalog JSON number")
+
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError("Nonfinite catalog JSON number")
+        return number
+
+    def read_catalog(path):
+        try:
+            return json.loads(path.read_text(encoding="utf-8"),
+                              object_pairs_hook=unique_object,
+                              parse_constant=invalid_constant,
+                              parse_float=finite_float)
+        except (OSError, UnicodeError, ValueError) as exc:
+            raise RuntimeError("RESUME_CATALOG_INVALID") from exc
+
+    posts = combine_post_catalogs(read_catalog(POSTS_FILE), read_catalog(RECENT_POSTS_FILE))
+    for post in posts:
+        try:
+            # Historic Hebrew identities are valid; path syntax and falsey
+            # secondary identity fields are not.
+            for field in ("id", "slug"):
+                if field == "slug" and field not in post:
+                    continue
+                value = post.get(field)
+                if not isinstance(value, str) or not all(part.isalnum() for part in value.split("-")):
+                    raise ValueError("Invalid catalog identity")
+            if (("slug" in post and post["slug"] != post["id"])
+                    or not isinstance(post.get("date"), str)
+                    or date.fromisoformat(post["date"]).isoformat() != post["date"]):
+                raise ValueError("Invalid catalog identity or date")
+        except (TypeError, ValueError) as exc:
+            raise RuntimeError("RESUME_CATALOG_INVALID") from exc
+    if target_slug and any((p.get("slug") or p.get("id")) == target_slug
+                           and p["date"] != slot for p in posts):
+        raise RuntimeError("RESUME_TARGET_SLOT_MISMATCH")
+    candidates = [p for p in posts if p["date"] == slot and
                   (not target_slug or (p.get("slug") or p.get("id")) == target_slug)]
     if len(candidates) > 1:
         raise RuntimeError("AMBIGUOUS_RESUME_REQUIRES_EXACT_TARGET")
@@ -999,7 +882,6 @@ def handle_resume(
         return {"action": "resume", "slot": slot, "status": "no_candidate_found_to_resume", "contract_complete": False}
     candidate = candidates[0]
     slug = candidate.get("slug") or candidate["id"]
-    from scripts.kesher_daily_pipeline import source_metadata
     source_sha = source_metadata(candidate)["content_sha256"]
     if expected_source_sha and source_sha != expected_source_sha:
         raise RuntimeError("RECOVERY_PUBLISHED_SOURCE_CHANGED")
@@ -1012,160 +894,14 @@ def handle_resume(
     if not client or dry_run:
         return {"action": "resume", "slot": slot, "status": "dry_run_or_no_client", "contract_complete": False}
 
-    article_url = f"https://kesher.saharoni.com/blog/{slug}"
-
-    # Step 1: Ensure article is live
-    try:
-        verify_live_article(article_url, source_sha, max_wait_seconds=15)
-    except TimeoutError:
-        print(f"Article not yet live; triggering deployment to Cloudflare Pages...")
-        deploy_to_cloudflare(client)
-        verify_live_article(article_url, source_sha, max_wait_seconds=180)
-
-    # Step 2: Check or dispatch Long Video
-    long_item_id = None
-    long_yt = None
-    try:
-        latest_vzip = client.get_latest_artifact_zip("kesher-video-controller-state")
-        if latest_vzip:
-            with zipfile.ZipFile(io.BytesIO(latest_vzip)) as z:
-                vstate = json.loads(z.read("state.json").decode("utf-8"))
-            if vstate and isinstance(vstate.get("items"), list):
-                for item in vstate["items"]:
-                    if matches_media_revision(item, slug, source_sha) and item.get("status") == "uploaded":
-                        long_item_id = str(item.get("id") or item.get("item_id") or "")
-                        long_yt = str(item.get("youtube_id") or "")
-                        if long_item_id and long_yt:
-                            print(f"Found uploaded long video in latest artifact: item_id={long_item_id}, youtube={long_yt}")
-                            break
-    except Exception as exc:
-        print(f"Notice: unable to inspect latest video artifact directly: {exc}")
-
-    if not long_item_id or not long_yt:
-        if candidate.get("youtubeVideoId"):
-            raise RuntimeError("EXISTING_LONG_BINDING_WITHOUT_EXACT_STATE")
-        for video_attempt in range(1, 6):
-            print(f"🎬 [Resume Attempt {video_attempt}/5] Triggering/polling NotebookLM Long Video for {slug}...")
-            video_now = datetime.now(timezone.utc).isoformat()
-            client.dispatch(
-                "kesher-daily-video.yml",
-                {
-                    "operation": "full",
-                    "target_slug": slug,
-                    "target_content_sha256": source_sha,
-                    "skip_jules_advisory": True,
-                },
-                ref="main",
-            )
-            video_run = client.poll_workflow("kesher-daily-video.yml", branch="main", dispatched_after_iso=video_now, max_wait_seconds=1800)
-            if video_run.get("conclusion") != "success":
-                raise RuntimeError(f"Long Video workflow failed with conclusion: {video_run.get('conclusion')}")
-            long_item_id, long_yt = extract_video_state(client, video_run["id"], slug, source_sha)
-            if long_item_id and long_yt:
-                print(f"Long video uploaded: item_id={long_item_id}, youtube={long_yt}")
-                break
-            print(f"Long video still generating on provider, retrying poll in 15s...")
-            time.sleep(15)
-        else:
-            raise RuntimeError(f"Long video for {slug} did not reach uploaded status after 5 attempts")
-
-    # Step 3: Check or dispatch Short
-    short_yt = None
-    try:
-        latest_szip = client.get_latest_artifact_zip("kesher-short-v4-controller-state")
-        if latest_szip:
-            with zipfile.ZipFile(io.BytesIO(latest_szip)) as z:
-                sstate = json.loads(z.read("state.json").decode("utf-8"))
-            if sstate and isinstance(sstate.get("items"), list):
-                for item in sstate["items"]:
-                    if matches_media_revision(item, slug, source_sha) and item.get("uploaded") is True:
-                        short_yt = str(item.get("youtube_id") or "")
-                        if short_yt:
-                            print(f"Found uploaded short in latest artifact: youtube={short_yt}")
-                            break
-    except Exception as exc:
-        print(f"Notice: unable to inspect latest short artifact directly: {exc}")
-
-    if not short_yt:
-        if candidate.get("youtubeShortId"):
-            raise RuntimeError("EXISTING_SHORT_BINDING_WITHOUT_EXACT_STATE")
-        for short_attempt in range(1, 6):
-            print(f"📱 [Resume Attempt {short_attempt}/5] Triggering/polling NotebookLM Native Short for {slug}...")
-            short_now = datetime.now(timezone.utc).isoformat()
-            client.dispatch(
-                "kesher-short-v4.yml",
-                {
-                    "operation": "derive",
-                    "derive_slug": slug,
-                    "derive_content_sha256": source_sha,
-                    "derive_long_item_id": long_item_id,
-                },
-                ref="main",
-            )
-            short_run = client.poll_workflow("kesher-short-v4.yml", branch="main", dispatched_after_iso=short_now, max_wait_seconds=1800)
-            if short_run.get("conclusion") != "success":
-                raise RuntimeError(f"Short workflow failed with conclusion: {short_run.get('conclusion')}")
-            short_yt = extract_short_state(client, short_run["id"], slug, source_sha)
-            if short_yt:
-                print(f"Short uploaded: youtube={short_yt}")
-                break
-            print(f"Short still generating on provider, retrying poll in 15s...")
-            time.sleep(15)
-        else:
-            raise RuntimeError(f"Short for {slug} did not reach uploaded status after 5 attempts")
-
-    # Step 4: Ensure articleVideos.json and posts.json are up to date
-    vids = json.loads(ARTICLE_VIDEOS_FILE.read_text(encoding="utf-8")) if ARTICLE_VIDEOS_FILE.exists() else {}
-    current_entry = vids.get(slug, {})
-    posts = json.loads(POSTS_FILE.read_text(encoding="utf-8")) if POSTS_FILE.exists() else []
-    current_post = next((p for p in posts if (p.get("slug") or p.get("id")) == slug), {})
-    needs_commit = (
-        current_entry.get("youtubeId") != long_yt
-        or (current_entry.get("youtubeShortId") != short_yt and current_entry.get("shortYoutubeId") != short_yt)
-        or current_post.get("youtubeVideoId") != long_yt
-        or current_post.get("youtubeShortId") != short_yt
-    )
-    if needs_commit:
-        subprocess.run(["git", "switch", "main"], check=True, cwd=ROOT, timeout=30)
-        subprocess.run(["git", "reset", "--hard", "HEAD"], check=True, cwd=ROOT, timeout=30)
-        subprocess.run(["git", "clean", "-fd"], check=True, cwd=ROOT, timeout=30)
-        subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True, cwd=ROOT, timeout=60)
-        update_article_videos(slug, long_id=long_yt, short_id=short_yt)
-        staged_media_meta = [
-            "src/data/articleVideos.json",
-            "src/data/posts.json",
-            "src/data/postSummaries.json",
-            "public/sitemap.xml",
-            "public/rss.xml",
-            "public/llms.txt",
-            "public/llms-full.txt",
-        ]
-        subprocess.run(["git", "add", "--", *staged_media_meta], check=True, cwd=ROOT)
-        subprocess.run(["git", "commit", "-m", f"chore(media): bind verified YouTube video and short for {slug}"], check=True, cwd=ROOT)
-        push_res = subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, timeout=60, capture_output=True, text=True)
-        if push_res.returncode != 0:
-            subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True, cwd=ROOT, timeout=60)
-            subprocess.run(["git", "push", "origin", "main"], check=True, cwd=ROOT, timeout=60)
-        deploy_to_cloudflare(client)
-
-    # If an earlier run pushed bindings but died during deployment, repair the
-    # existing release instead of creating replacement media.
-    final_audit = run_supervisor_audit(slot, target_slug=slug)
-    if not needs_commit and not final_audit["complete"]:
-        deploy_to_cloudflare(client)
-        final_audit = run_supervisor_audit(slot, target_slug=slug)
+    # A published catalog row, source SHA, or recovery receipt is not a
+    # protected command for deployment, media generation or main writes.
     return {
-        "action": "resume",
-        "slot": slot,
-        "slug": slug,
+        "action": "resume", "slot": slot, "slug": slug,
         "source_sha256": source_sha,
-        "article_url": article_url,
-        "long_video_url": f"https://www.youtube.com/watch?v={long_yt}",
-        "short_video_url": f"https://www.youtube.com/shorts/{short_yt}",
-        "long_youtube_id": long_yt,
-        "short_youtube_id": short_yt,
-        "contract_complete": final_audit["complete"],
-        "status": "success" if final_audit["complete"] else "in_progress",
+        "article_url": f"https://kesher.saharoni.com/blog/{slug}",
+        "status": "published_article_pending_protected_authority",
+        "contract_complete": False,
     }
 
 
@@ -1179,7 +915,7 @@ def main():
     parser.add_argument("--idea-id", default="", help="Optional unique idea ID")
     parser.add_argument("--primary-keyword", default="", help="Optional Hebrew primary keyword")
     parser.add_argument("--article-json", default="", help="Path to article JSON or raw string")
-    parser.add_argument("--stage-only", action="store_true", help="Stage candidate PR and dispatch CI only")
+    parser.add_argument("--stage-only", action="store_true", help="Stage candidate PR only; pull_request CI and protected release are separate")
     parser.add_argument("--dry-run", action="store_true", help="Validate without mutating or dispatching")
     parser.add_argument("--output-json", default=str(RESULT_FILE), help="Structured result JSON destination")
     args = parser.parse_args()

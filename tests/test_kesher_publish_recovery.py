@@ -60,6 +60,28 @@ class RecoveryTest(unittest.TestCase):
         self.assertIsNone(r.retry_identity(receipt(recovery_attempt=3), run(), lambda _:run()))
         self.assertIsNone(r.retry_identity(receipt(request_issue='43'), run(), lambda _:run()))
 
+    def test_editorial_exhaustion_and_protected_holds_do_not_auto_retry(self):
+        daily = dict(run(), event='workflow_dispatch', display_title='Kesher Publish (daily) - '+SLOT)
+        data = receipt(action='daily', request_issue='', slug='', source_sha256='',
+                       error='DAILY_EDITORIAL_INPUT_REQUIRED: no unused curated topic')
+        self.assertIsNone(r.retry_identity(data, daily, lambda _: daily))
+        for state in ('editorial_candidate_ready_image_authority_required',
+                      'candidate_pr_pending_ci_and_authority',
+                      'published_article_pending_protected_authority'):
+            self.assertIsNone(r.retry_identity(receipt(status=state), run(), lambda _:run()))
+
+    def test_retired_mutators_refuse_before_effect(self):
+        with patch.object(p.urllib.request, 'urlopen') as net, patch.object(p.subprocess, 'run') as shell:
+            with self.assertRaisesRegex(RuntimeError, 'PROTECTED_MERGE_REQUIRED'):
+                p.GitHubActionsClient('unused').merge_pr(1, SHA[:40])
+            with self.assertRaisesRegex(RuntimeError, 'PROTECTED_DEPLOY_REQUIRED'):
+                p.deploy_to_cloudflare(Mock())
+            with self.assertRaisesRegex(RuntimeError, 'PROTECTED_MEDIA_BINDING_REQUIRED'):
+                p.update_article_videos(SLUG, 'abcdefghijk', 'lmnopqrstuv')
+            self.assertFalse(p.handle_repair()['contract_complete'])
+            net.assert_not_called()
+            shell.assert_not_called()
+
     def test_planning_issue_preserves_original_topic(self):
         data = receipt(slug='', source_sha256='', request_payload={'topic_brief':'topic'})
         self.assertEqual(r.retry_identity(data, run(), lambda _:run())['topic_brief'], 'topic')
@@ -147,6 +169,58 @@ class RecoveryTest(unittest.TestCase):
             self.assertFalse(data['contract_complete'])
             self.assertEqual(data['request_root'],'10')
 
+    def test_daily_bot_stage_requires_validated_research_even_if_inventory_is_empty(self):
+        with tempfile.TemporaryDirectory() as d:
+            catalog=Path(d)/"posts.json"; catalog.write_text("[]")
+            with patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.dict(os.environ,{"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"github-actions[bot]"}), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch.object(p,"handle_run_now") as create:
+                result=p.handle_daily(SLOT,Mock(pending_cloud_candidate_numbers=Mock(return_value=[])),stage_only=True)
+                self.assertEqual(result["status"],"validated_editorial_input_required")
+                self.assertFalse(result["contract_complete"])
+                create.assert_not_called()
+
+    def test_daily_missing_research_holds_for_every_invocation(self):
+        with tempfile.TemporaryDirectory() as d:
+            catalog=Path(d)/"posts.json"; catalog.write_text("[]")
+            for env, client, dry_run, stage_only in (
+                ({"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"github-actions[bot]"}, Mock(), False, True),
+                ({"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"owner"}, Mock(), False, False),
+                ({"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"owner"}, Mock(), False, True),
+                ({}, Mock(), False, False), ({}, None, False, False), ({}, None, True, False),
+            ):
+                with self.subTest(env=env,dry_run=dry_run,stage_only=stage_only), patch.dict(os.environ,env,clear=True), patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch.object(p,"handle_run_now") as create:
+                    if client is not None:
+                        client.pending_cloud_candidate_numbers.return_value=[]
+                    result=p.handle_daily(SLOT,client,dry_run=dry_run,stage_only=stage_only)
+                    self.assertEqual(result["status"],"validated_editorial_input_required")
+                    self.assertFalse(result["contract_complete"])
+                    create.assert_not_called()
+
+    def test_daily_validated_research_only_stages_exact_article(self):
+        with tempfile.TemporaryDirectory() as d:
+            catalog=Path(d)/"posts.json"; catalog.write_text("[]")
+            client=Mock(pending_cloud_candidate_numbers=Mock(return_value=[])); post={"slug":"reviewed-topic"}; checkpoint=Mock()
+            with patch.dict(os.environ,{"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"owner"},clear=True), patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=(1546,post)), patch.object(p,"handle_run_now",return_value={"contract_complete":False}) as create:
+                result=p.handle_daily(SLOT,client,checkpoint=checkpoint)
+                self.assertFalse(result["contract_complete"])
+                create.assert_called_once_with(SLOT,client,article_json=post,stage_only=True,checkpoint=checkpoint)
+                checkpoint.assert_called_once_with(stage_only=True,trend_brief_issue=1546)
+
+    def test_daily_audit_error_refuses_even_with_partial_rows(self):
+        audit={"complete":False,"error":"INVALID_SUPERVISOR_JSON","article_count":1,"triad_slugs":[SLUG]}
+        with patch.object(p,"run_supervisor_audit",return_value=audit), patch.object(p,"handle_run_now") as create, patch.object(p,"handle_resume") as resume:
+            with self.assertRaisesRegex(RuntimeError,"DAILY_AUDIT_UNAVAILABLE"):
+                p.handle_daily(SLOT,Mock())
+            create.assert_not_called()
+            resume.assert_not_called()
+
+    def test_daily_invalid_or_unavailable_trend_is_not_replaced_by_fallback(self):
+        with tempfile.TemporaryDirectory() as d:
+            catalog=Path(d)/"posts.json"; catalog.write_text("[]")
+            with patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.dict(os.environ,{"GITHUB_ACTIONS":"true"}), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",side_effect=ValueError("TREND_PACKET_AMBIGUOUS")), patch.object(p,"handle_run_now") as create:
+                with self.assertRaisesRegex(ValueError,"DAILY_EDITORIAL_INPUT_REQUIRED"):
+                    p.handle_daily(SLOT,Mock(pending_cloud_candidate_numbers=Mock(return_value=[])))
+                create.assert_not_called()
+
     def test_daily_accepts_verified_triad_without_touching_unrelated_pending_article(self):
         row = {'slug': SLUG, 'date': SLOT, 'complete': True,
                'expected_source_sha256': SHA,
@@ -164,76 +238,50 @@ class RecoveryTest(unittest.TestCase):
         create.assert_not_called()
         resume.assert_not_called()
 
-    def test_three_integrated_failure_recovery_cycles(self):
-        import sys, io, zipfile
+    def test_published_resume_without_protected_authority_never_mutates(self):
+        import sys
         from contextlib import ExitStack
         from scripts.kesher_daily_pipeline import source_metadata
-        slot=SLOT; slug='controlled-recovery-fixture'
-        post={'id':slug,'slug':slug,'title':'תקשורת במשפחה','date':slot,'category':'הדרכת הורים',
-              'excerpt':'הקשבה ושיתוף פעולה בבית','content':'<p>תוכן בדיקה בעברית.</p>'}
-        sha=source_metadata(post)['content_sha256']; long='abcdefghijk'; short='lmnopqrstuv'
-        def artifact(items):
-            out=io.BytesIO()
-            with zipfile.ZipFile(out,'w') as z:
-                z.writestr('state.json',json.dumps({'items':items}))
-            return out.getvalue()
-        src={'slug':slug,'content_sha256':sha}
-        longstate=artifact([{'source':src,'id':'existing-item','status':'uploaded','youtube_id':long}])
-        shortstate=artifact([{'source':src,'uploaded':True,'youtube_id':short}])
+        slot = SLOT; slug = 'controlled-recovery-fixture'
+        post = {'id': slug, 'slug': slug, 'title': 'תקשורת במשפחה', 'date': slot, 'category': 'הדרכת הורים',
+                'excerpt': 'הקשבה ושיתוף פעולה בבית', 'content': '<p>תוכן בדיקה בעברית.</p>'}
+        sha = source_metadata(post)['content_sha256']; long = 'abcdefghijk'; short = 'lmnopqrstuv'
         def audit(complete):
-            return {'complete':complete,'triads':[{'complete':complete,'slug':slug,'date':slot,
-                    'expected_source_sha256':sha,'article':{'url':f'https://kesher.saharoni.com/blog/{slug}'},
-                    'long_video':{'youtube_url':f'https://www.youtube.com/watch?v={long}'},
-                    'short':{'youtube_url':f'https://www.youtube.com/shorts/{short}'}}]}
-        for fault in ('long_auth','short_failure','deploy_failure'):
-            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
-                root=Path(tmp); posts=root/'posts.json'; videos=root/'videos.json'; out=root/'result.json'
-                posts.write_text(json.dumps([post])); videos.write_text('{}')
-                client=Mock(); state={'long':False,'short':False,'deployed':False,'faulted':False}; dispatches=[]
-                def dispatch(workflow, *a, **k):
-                    dispatches.append(workflow)
-                    return True
-                def poll(workflow,*a,**k):
-                    if workflow=='kesher-daily-video.yml':
-                        if fault=='long_auth' and not state['faulted']:
-                            state['faulted']=True; return {'conclusion':'failure','id':1}
-                        state['long']=True; return {'conclusion':'success','id':2}
-                    if workflow=='kesher-short-v4.yml':
-                        if fault=='short_failure' and not state['faulted']:
-                            state['faulted']=True; return {'conclusion':'failure','id':3}
-                        state['short']=True; return {'conclusion':'success','id':4}
-                    raise AssertionError(workflow)
-                def latest(name):
-                    return (longstate if state['long'] else None) if name=='kesher-video-controller-state' else (shortstate if state['short'] else None)
-                def bind(s,long_id,short_id):
-                    assert s==slug and long_id==long and short_id==short
-                    videos.write_text(json.dumps({slug:{'youtubeId':long,'youtubeShortId':short}}))
-                    posts.write_text(json.dumps([{**post,'youtubeVideoId':long,'youtubeShortId':short}]))
-                def deploy(*a,**k):
-                    if fault=='deploy_failure' and not state['faulted']:
-                        state['faulted']=True; raise RuntimeError('simulated deploy timeout')
-                    state['deployed']=True
-                client.dispatch.side_effect=dispatch; client.poll_workflow.side_effect=poll
-                client.get_latest_artifact_zip.side_effect=latest
-                client.get_run_artifact_zip.side_effect=lambda i,n: longstate if 'video-controller' in n else shortstate
-                for name,value in [('POSTS_FILE',posts),('ARTICLE_VIDEOS_FILE',videos),('GitHubActionsClient',Mock(return_value=client)),('run_supervisor_audit',Mock(side_effect=lambda *a,**k:audit(state['deployed']))),('verify_live_article',Mock(return_value=True)),('deploy_to_cloudflare',Mock(side_effect=deploy)),('update_article_videos',Mock(side_effect=bind))]:
-                    stack.enter_context(patch.object(p,name,value))
-                stack.enter_context(patch.object(p.subprocess,'run',return_value=Mock(returncode=0)))
-                stack.enter_context(patch.dict(os.environ,{'GITHUB_TOKEN':'fake-no-network','GITHUB_RUN_ID':'10','KESHER_REQUEST_ROOT':'10','KESHER_REQUEST_ISSUE':'42','KESHER_RECOVERY_ATTEMPT':'0'}))
-                args=['publisher','resume','--slot',slot,'--target-slug',slug,'--expected-source-sha',sha,'--output-json',str(out)]
-                with patch.object(sys,'argv',[a for a in args if a not in ('--expected-source-sha',sha)]): assert p.main()==1
-                failed=json.loads(out.read_text()); assert failed['contract_complete'] is False and failed['source_sha256']==sha
-                rootrun={'id':10,'path':r.WORKFLOW_PATH,'head_branch':'main','status':'completed','event':'issues','display_title':'Kesher Publish from Issue #42: [Publish] test','conclusion':'failure','updated_at':'2026-11-25T19:00:00Z'}
-                identity=r.retry_identity(failed,rootrun,lambda _:rootrun)
-                assert identity and identity['target_slug']==slug and identity['expected_source_sha']==sha
-                with patch.dict(os.environ,{'KESHER_RECOVERY_ATTEMPT':'1','GITHUB_RUN_ID':'11'}),patch.object(sys,'argv',args): assert p.main()==0
-                receipt=json.loads(out.read_text()); assert r.complete_receipt(receipt,issue='42')
-                before=dispatches[:]
-                with patch.object(sys,'argv',args): assert p.main()==0
-                assert dispatches==before
-                assert dispatches.count('kesher-daily-video.yml')==(2 if fault=='long_auth' else 1)
-                assert dispatches.count('kesher-short-v4.yml')==(2 if fault=='short_failure' else 1)
-                self.assertTrue(state['deployed'])
+            return {'complete': complete, 'triads': [{'complete': complete, 'slug': slug, 'date': slot,
+                    'expected_source_sha256': sha, 'article': {'url': f'https://kesher.saharoni.com/blog/{slug}'},
+                    'long_video': {'youtube_url': f'https://www.youtube.com/watch?v={long}'},
+                    'short': {'youtube_url': f'https://www.youtube.com/shorts/{short}'}}]}
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            root = Path(tmp); posts = root / 'posts.json'; out = root / 'result.json'
+            posts.write_text(json.dumps([post])); before = posts.read_bytes()
+            client = Mock(); client.poll_workflow.return_value = {'conclusion': 'success', 'id': 123}
+            supervisor = Mock(return_value=audit(False))
+            deploy = Mock(); update = Mock(); verify = Mock(side_effect=TimeoutError('not live'))
+            for name, value in [('POSTS_FILE', posts), ('GitHubActionsClient', Mock(return_value=client)),
+                                ('run_supervisor_audit', supervisor), ('verify_live_article', verify),
+                                ('deploy_to_cloudflare', deploy), ('update_article_videos', update)]:
+                stack.enter_context(patch.object(p, name, value))
+            run = stack.enter_context(patch.object(p.subprocess, 'run'))
+            stack.enter_context(patch.dict(os.environ, {'GITHUB_TOKEN': 'fake-no-network', 'GITHUB_RUN_ID': '10',
+                                                       'KESHER_REQUEST_ROOT': '10', 'KESHER_REQUEST_ISSUE': '42',
+                                                       'KESHER_RECOVERY_ATTEMPT': '0'}))
+            args = ['publisher', 'resume', '--slot', slot, '--target-slug', slug, '--expected-source-sha', sha,
+                    '--output-json', str(out)]
+            with patch.object(sys, 'argv', args):
+                self.assertEqual(p.main(), 1)
+            pending = json.loads(out.read_text())
+            self.assertEqual(pending['status'], 'published_article_pending_protected_authority')
+            self.assertFalse(pending['contract_complete'])
+            self.assertFalse(r.complete_receipt(pending, issue='42'))
+            # Only a later independently completed protected pipeline may be audited as complete.
+            supervisor.return_value = audit(True)
+            with patch.object(sys, 'argv', args):
+                self.assertEqual(p.main(), 0)
+            self.assertTrue(r.complete_receipt(json.loads(out.read_text()), issue='42'))
+            self.assertEqual(client.mock_calls, [])
+            self.assertEqual(posts.read_bytes(), before)
+            for effect in (deploy, update, verify, run):
+                effect.assert_not_called()
 
 if __name__=='__main__':
     unittest.main()

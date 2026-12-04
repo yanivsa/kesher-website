@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Kesher Cloud Article & Editorial Hero Image Generator.
+"""Kesher Cloud Article Candidate Generator.
 
 Autonomous, cloud-native generator for high-quality Hebrew articles adhering to:
 - Kesher Search-First Clickable Title Contract (reader problem / question framing).
 - Shira Saharoni editorial voice (compassionate, practical, zero Latin in prose).
 - AEO / GEO direct answer snippets and structured evidence citations (PubMed).
-- 16:9 Editorial Hero Image (photographic editorial standard, 1200x675, >15KB).
+- Text-only candidates: the protected article image worker owns photographic hero attachment.
 - Anti-cannibalization topic verification against all published posts.
 - Full publishability requirements: >= 500 words, >= 5 H3 sections.
 - Dynamic custom topic synthesis when topic_brief / primary_keyword is supplied.
@@ -36,34 +36,6 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 POSTS_FILE = ROOT / "src" / "data" / "posts.json"
 RECENT_POSTS_FILE = ROOT / "src" / "data" / "postsRecent.json"
-FALLBACK_MANIFEST = ROOT / "public" / "images" / "fallback" / "manifest.json"
-FALLBACK_DIR = ROOT / "public" / "images" / "fallback"
-GENERATED_IMAGE_DIR = ROOT / "public" / "images" / "generated" / "blog"
-
-# Editorial category photographic fallbacks (high-resolution real photographs)
-CATEGORY_PHOTO_MAP: dict[str, str] = {
-    "parenting": "public/images/fallback/parenting/parenting_emotional_support_reading.jpg",
-    "הדרכת הורים": "public/images/fallback/parenting/parenting_emotional_support_reading.jpg",
-    "הנחיית הורים": "public/images/fallback/parenting/parenting_emotional_support_reading.jpg",
-    "couples": "public/images/fallback/couples/couples_communication_conversation.jpg",
-    "ייעוץ זוגי": "public/images/fallback/couples/couples_communication_conversation.jpg",
-    "זוגיות": "public/images/fallback/couples/couples_communication_conversation.jpg",
-    "dating": "public/images/fallback/dating/dating_relationship_conversation.jpg",
-    "דייטים": "public/images/fallback/dating/dating_relationship_conversation.jpg",
-    "מציאת זוגיות": "public/images/fallback/dating/dating_relationship_conversation.jpg",
-    "singles": "public/images/fallback/singles/adulthood_morning_coffee.jpg",
-    "רווקות": "public/images/fallback/singles/adulthood_morning_coffee.jpg",
-    "adhd": "public/images/fallback/adhd/adhd_morning_routine_support.jpg",
-    "קשב וריכוז": "public/images/fallback/adhd/adhd_morning_routine_support.jpg",
-    "gifted": "public/images/fallback/gifted/gifted_child_learning_focus.jpg",
-    "מחוננים": "public/images/fallback/gifted/gifted_child_learning_focus.jpg",
-    "relocation": "public/images/fallback/relocation/family_relocation_transition.jpg",
-    "רילוקיישן": "public/images/fallback/relocation/family_relocation_transition.jpg",
-    "premarital": "public/images/fallback/premarital/premarital_preparation_planning.jpg",
-    "הכנה לנישואים": "public/images/fallback/premarital/premarital_preparation_planning.jpg",
-}
-DEFAULT_PHOTO = "public/images/fallback/parenting/parenting_emotional_support_reading.jpg"
-
 # Verified PubMed reference database for family, parenting, and couples therapy
 VERIFIED_PUBMED_DATABASE: dict[str, list[dict[str, str]]] = {
     "parenting_routines": [
@@ -235,78 +207,8 @@ def existing_slugs_and_titles(posts: list[dict[str, Any]]) -> tuple[set[str], se
 
 
 def generate_hero_image(slug: str, title: str, category: str, output_path: Path) -> int:
-    """Generate an authentic, photographic editorial 16:9 hero image.
-
-    Complies with:
-    - 16:9 aspect ratio (1200x675).
-    - Authentic editorial photography standard (no cartoon shapes or raw Pillow rectangles).
-    - File size >= 15KB (typically 100KB-250KB).
-    - Unique pixel SHA-256 hash per article (passes validate-article-images.py unique reuse policy).
-    - Documented provenance in metadata.
-    """
-    try:
-        from PIL import Image, ImageEnhance
-    except ImportError:
-        raise RuntimeError("Pillow is required for hero image generation")
-
-    # 1. Resolve curated base photo matching the article's category
-    cat_clean = category.strip().lower()
-    base_rel = None
-    for key, path_str in CATEGORY_PHOTO_MAP.items():
-        if key in cat_clean or cat_clean in key:
-            base_rel = path_str
-            break
-    if not base_rel:
-        base_rel = DEFAULT_PHOTO
-
-    base_path = ROOT / base_rel
-    if not base_path.is_file():
-        # Fallback to any existing jpg in fallback
-        available = list(FALLBACK_DIR.glob("**/*.jpg"))
-        if available:
-            base_path = available[0]
-        else:
-            raise RuntimeError(f"BASE_PHOTO_NOT_FOUND: {base_path}")
-
-    # 2. Crop to exact 16:9 ratio and resize to 1200x675 with high-quality LANCZOS
-    target_w, target_h = 1200, 675
-    with Image.open(base_path) as orig:
-        img = orig.convert("RGB")
-        orig_w, orig_h = img.size
-        target_ratio = target_w / target_h
-        orig_ratio = orig_w / orig_h
-
-        if orig_ratio > target_ratio:
-            new_w = int(orig_h * target_ratio)
-            offset = (orig_w - new_w) // 2
-            cropped = img.crop((offset, 0, offset + new_w, orig_h))
-        else:
-            new_h = int(orig_w / target_ratio)
-            offset = (orig_h - new_h) // 2
-            cropped = img.crop((0, offset, orig_w, offset + new_h))
-
-        resized = cropped.resize((target_w, target_h), Image.Resampling.LANCZOS)
-
-        # 3. Apply subtle camera-grade color and tone grading keyed on slug hash
-        # This guarantees distinct pixel SHA-256 for validate-article-images.py while
-        # preserving authentic photographic fidelity (no visible degradation).
-        digest = hashlib.sha256(slug.encode("utf-8")).digest()
-        color_factor = 1.0 + ((digest[0] % 7) - 3) * 0.008
-        bright_factor = 1.0 + ((digest[1] % 7) - 3) * 0.006
-        contrast_factor = 1.0 + ((digest[2] % 7) - 3) * 0.006
-
-        graded = ImageEnhance.Color(resized).enhance(color_factor)
-        graded = ImageEnhance.Brightness(graded).enhance(bright_factor)
-        graded = ImageEnhance.Contrast(graded).enhance(contrast_factor)
-
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        graded.save(output_path, format="JPEG", quality=92, optimize=True)
-
-    size = output_path.stat().st_size
-    if size < 15000:
-        raise RuntimeError(f"HERO_IMAGE_TOO_SMALL: generated image is {size} bytes, minimum 15000 required")
-
-    return size
+    """Reject the retired shared-photo generator before any filesystem effect."""
+    raise RuntimeError("PROTECTED_ARTICLE_IMAGE_WORKER_REQUIRED")
 
 
 def synthesize_article_from_brief(
@@ -514,7 +416,7 @@ def generate_article(
     commit: bool = False,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    """Autonomous generation or ingestion of a production article and 16:9 hero image."""
+    """Generate or ingest a text-only candidate, not a publication or image receipt."""
     posts = load_all_posts()
     slugs, titles, _ = existing_slugs_and_titles(posts)
 
@@ -538,8 +440,6 @@ def generate_article(
         )
         slug = topic["slug"]
         content_html = build_article_html(topic["content_sections"])
-        hero_rel = f"/images/generated/blog/{slug}.jpg"
-        alt_text = f"צילום מציאותי ועריכתי של אינטראקציה תומכת וטבעית עבור {topic['title']}"
 
         post = {
             "id": slug,
@@ -558,11 +458,6 @@ def generate_article(
             "evidence": topic["evidence"],
             "content": content_html,
             "controllerManaged": True,
-            "imageProvider": "CuratedEditorial",
-            "imageSourceUrl": f"curated://public/images/fallback/{topic['category']}.jpg",
-            "imageIsFallback": False,
-            "image": hero_rel,
-            "imageAlt": alt_text,
             "primaryKeyword": topic.get("primaryKeyword", ""),
         }
 
@@ -573,13 +468,14 @@ def generate_article(
     if editorial_errors:
         raise ValueError(f"EDITORIAL_QUALITY_HOLD: {editorial_errors}")
 
-    # Hero image creation
-    # Public URL paths live under ROOT/public; never render outside the
-    # published assets directory or Git cannot stage the article's image.
-    hero_path = ROOT / "public" / post["image"].lstrip("/")
-    if not hero_path.is_file() and not dry_run:
-        img_size = generate_hero_image(slug, post["title"], post.get("category", ""), hero_path)
-        print(f"Hero image generated at {hero_path} ({img_size} bytes, 16:9 photographic standard)")
+    # Text preparation has no protected image authority. Do not manufacture
+    # unique-looking pixels from a shared photograph or assert provenance
+    # supplied by an untrusted article_json. Existing remote candidate PRs
+    # are adopted unchanged; only newly prepared records omit image claims.
+    # The protected attach_image worker owns attachment and evidence.
+    for key in tuple(post):
+        if key == "image" or key.startswith("image"):
+            post.pop(key)
 
     # Compute source SHA256
     source_sha = compute_article_sha256(post)
@@ -592,7 +488,8 @@ def generate_article(
             "title": post["title"],
             "slot": slot,
             "source_sha256": source_sha,
-            "hero_image": post["image"],
+            "hero_image": None,
+            "hero_status": "pending_protected_image",
             "canonical_url": f"https://kesher.saharoni.com/blog/{slug}",
             "post": post,
         }
@@ -603,7 +500,8 @@ def generate_article(
         "title": post["title"],
         "slot": slot,
         "source_sha256": source_sha,
-        "hero_image": post["image"],
+        "hero_image": None,
+        "hero_status": "pending_protected_image",
         "canonical_url": f"https://kesher.saharoni.com/blog/{slug}",
         "post": post,
     }
