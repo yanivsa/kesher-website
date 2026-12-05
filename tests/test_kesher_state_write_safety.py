@@ -8,7 +8,9 @@ import urllib.error
 from unittest.mock import Mock, patch
 
 from scripts import kesher_content_controller as controller
+from scripts import kesher_content_controller_stabilized as stabilized
 from scripts.kesher_content_controller_stabilized import StabilizedRuntimeV5Controller
+from scripts.kesher_content_controller_v5_runtime_base import RuntimeV5Controller
 
 
 class StateServer(controller.GitHubClient):
@@ -96,6 +98,45 @@ class StateWriteSafetyTests(unittest.TestCase):
             )
         client.load_controller_state.assert_not_called()
         self.assertEqual(client.writes, [])
+
+    def test_runtime_preserves_first_write_error(self):
+        state = {'article': {'reconciled_existing_article': True}}
+        github = SimpleNamespace(save_controller_state=Mock(side_effect=[
+            controller.ControllerError('GITHUB_HTTP_409: revision changed'),
+            controller.ControllerError('CONTROLLER_STATE_NOT_LOADED'),
+        ]))
+        runtime = SimpleNamespace(
+            github=github,
+            state=Mock(return_value=state),
+            _article_source=Mock(return_value={'slug': 'example'}),
+        )
+        with patch('scripts.kesher_content_controller_v5_runtime_base.v5.core.block'), \
+             patch('scripts.kesher_content_controller_v5_runtime_base.delivery_guard.delivery_contract', return_value=(False, {})):
+            with self.assertRaisesRegex(controller.ControllerError, 'GITHUB_HTTP_409'):
+                RuntimeV5Controller.tick(runtime)
+        self.assertEqual(github.save_controller_state.call_count, 1)
+
+    def test_stabilized_tick_preserves_conflict_without_saving_again(self):
+        client = StateServer()
+        client.load_controller_state()
+        runtime = StabilizedRuntimeV5Controller(github=client, site=Mock())
+        state = {'cycle': '2026-09-17', 'status': 'blocked', 'article': {}}
+
+        def failed_write(_state):
+            client._controller_state_loaded = False
+            raise controller.ControllerError('GITHUB_HTTP_409: revision changed')
+
+        with patch.object(runtime, 'state', return_value=state), \
+             patch.object(stabilized.idea_queue, 'finalize_if_complete', return_value=False), \
+             patch.object(stabilized.idea_queue, 'ingest_from_env', return_value=None), \
+             patch.object(runtime, '_terminal_short_handoff_allowed', return_value=False), \
+             patch.object(stabilized.v5.v3.entry, 'irrelevant_child_workflow_run', return_value=False), \
+             patch.object(runtime, '_child_notification_env', return_value={'workflow': '', 'run_id': '', 'conclusion': '', 'source_slug': '', 'slot': ''}), \
+             patch.object(runtime, '_recover_exhausted_article_after_late_head_change', side_effect=failed_write), \
+             patch.object(runtime, '_safe_save_controller_state') as save:
+            with self.assertRaisesRegex(controller.ControllerError, 'GITHUB_HTTP_409'):
+                runtime.tick()
+        save.assert_not_called()
 
     def test_lost_dispatch_response_is_not_blindly_retried(self):
         client = controller.GitHubClient('owner/repo', 'test-only-token')

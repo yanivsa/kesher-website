@@ -2939,6 +2939,8 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
             self._safe_save_controller_state(self._active_state_ref)
             return self._active_state_ref, v5.core.Action("wait", suppressed.reason)
         except v5.core.ControllerError as exc:
+            if not getattr(self.github, "_controller_state_loaded", True):
+                raise
             code = str(exc).split(":", 1)[0]
             v5.core.block(state, "controller", code, str(exc))
             action = v5.core.Action("blocked", str(exc))
