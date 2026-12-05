@@ -36,6 +36,64 @@ class MediaExternalEffectCrashConsistencyTests(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
+    def test_timeout_after_source_request_remains_uncertain_on_retry(self):
+        state = {'version': 1, 'items': []}
+        item = {'id': 'source-timeout'}
+        state['items'].append(item)
+        request = {'notebook_id': 'nb-1'}
+        create = mock.Mock(side_effect=TimeoutError('response lost'))
+        with mock.patch('scripts.kesher_daily_pipeline.save_state'), \
+             mock.patch('scripts.kesher_daily_pipeline._load_remote_media_intent', return_value=None), \
+             mock.patch('scripts.kesher_daily_pipeline._persist_remote_media_intent'):
+            with self.assertRaises(TimeoutError):
+                legacy_external_effect(state, item, 'provider_source', request, create)
+            with self.assertRaisesRegex(PipelineError, 'EXTERNAL_RESULT_UNCERTAIN'):
+                legacy_external_effect(state, item, 'provider_source', request, create)
+        self.assertEqual(create.call_count, 1)
+        self.assertEqual(item['external_effects']['provider_source']['status'], 'intent')
+
+    def test_legacy_failed_effect_without_definitive_rejection_is_uncertain(self):
+        request = {'notebook_id': 'nb-1'}
+        item = {'id': 'old-failure', 'external_effects': {'provider_generation': {
+            'status': 'failed', 'request': request, 'error': 'connection reset'}}}
+        state = {'version': 1, 'items': [item]}
+        create = mock.Mock(return_value={'task_id': 'duplicate'})
+        with mock.patch('scripts.kesher_daily_pipeline.save_state'), \
+             mock.patch('scripts.kesher_daily_pipeline._persist_remote_media_intent'):
+            with self.assertRaisesRegex(PipelineError, 'EXTERNAL_RESULT_UNCERTAIN'):
+                legacy_external_effect(state, item, 'provider_generation', request, create)
+        create.assert_not_called()
+
+    def test_youtube_confirmed_upload_limit_can_be_retried(self):
+        request = {'final_sha256': 'abc'}
+        item = {'id': 'known-rejection', 'external_effects': {'youtube_session': {
+            'status': 'failed', 'request': request,
+            'error': 'YouTube resumable session creation failed with HTTP 400 (reason=uploadLimitExceeded)'}}}
+        state = {'version': 1, 'items': [item]}
+        with mock.patch('scripts.kesher_daily_pipeline.save_state'), \
+             mock.patch('scripts.kesher_daily_pipeline._persist_remote_media_intent'):
+            result = legacy_external_effect(state, item, 'youtube_session', request,
+                                            lambda: {'location': 'session'})
+        self.assertEqual(result, {'location': 'session'})
+
+    def test_source_error_never_prunes_or_repeats_creation(self):
+        state = {'version': 1, 'items': []}
+        item = {'id': 'source-error', 'source': {'title': 'Title'}}
+        state['items'].append(item)
+        with mock.patch.dict('os.environ', {'TARGET_SLUG': '', 'DERIVE_SLUG': ''}), \
+             mock.patch('scripts.kesher_daily_pipeline.is_recovery_mode', return_value=False), \
+             mock.patch('scripts.kesher_runtime.legacy_retirement.media_mutation'), \
+             mock.patch('scripts.kesher_daily_pipeline.article_body_for_item', return_value='source body'), \
+             mock.patch('scripts.kesher_daily_pipeline.save_state'), \
+             mock.patch('scripts.kesher_daily_pipeline._load_remote_media_intent', return_value=None), \
+             mock.patch('scripts.kesher_daily_pipeline._persist_remote_media_intent'), \
+             mock.patch('scripts.kesher_daily_pipeline.run_notebooklm', side_effect=PipelineError('command timed out')) as call, \
+             mock.patch('scripts.kesher_daily_pipeline.prune_notebooklm_sources') as prune:
+            with self.assertRaises(PipelineError):
+                add_source(state, item)
+        self.assertEqual(call.call_count, 1)
+        prune.assert_not_called()
+
     def test_crash_after_notebooklm_source_acceptance_recovers_or_fails_closed(self):
         state = {"version": 1, "items": []}
         item = {"id": "video-test-1", "source": {"title": "Test Title"}}
