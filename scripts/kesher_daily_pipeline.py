@@ -862,6 +862,15 @@ def _persist_remote_media_intent(item_id: str, name: str, entry: dict[str, Any])
         pass
 
 
+def _confirmed_youtube_quota_rejection(name: str, error: str) -> bool:
+    if name != "youtube_session":
+        return False
+    return bool(re.match(
+        r"^YouTube resumable session creation failed with HTTP (?:400 \(reason=uploadLimitExceeded|403 \(reason=quotaExceeded)(?:[;)])",
+        error,
+    ))
+
+
 def legacy_external_effect(
     state: dict[str, Any],
     item: dict[str, Any],
@@ -890,11 +899,8 @@ def legacy_external_effect(
             if entry.get("request") != request:
                 raise PipelineError(f"EXTERNAL_EFFECT_REQUEST_MISMATCH: {name}")
             return copy.deepcopy(entry["receipt"])
-        known_rejection = (
-            name == "youtube_session"
-            and entry.get("status") == "failed"
-            and "YouTube resumable session creation failed with HTTP 400" in str(entry.get("error") or "")
-            and "reason=uploadLimitExceeded" in str(entry.get("error") or "")
+        known_rejection = entry.get("status") == "failed" and _confirmed_youtube_quota_rejection(
+            name, str(entry.get("error") or "")
         )
         if entry.get("status") in {"intent", "failed"} and not known_rejection:
             if entry.get("request") != request:
@@ -924,11 +930,7 @@ def legacy_external_effect(
         receipt = create_func()
     except Exception as exc:
         message = str(exc)
-        known_rejection = (
-            name == "youtube_session"
-            and "YouTube resumable session creation failed with HTTP 400" in message
-            and "reason=uploadLimitExceeded" in message
-        )
+        known_rejection = _confirmed_youtube_quota_rejection(name, message)
         effects[name]["status"] = "failed" if known_rejection else "intent"
         effects[name]["error"] = message
         save_state(state)

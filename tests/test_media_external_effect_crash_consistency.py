@@ -76,6 +76,28 @@ class MediaExternalEffectCrashConsistencyTests(unittest.TestCase):
                                             lambda: {'location': 'session'})
         self.assertEqual(result, {'location': 'session'})
 
+    def test_youtube_confirmed_api_quota_rejection_can_be_retried(self):
+        request = {'final_sha256': 'abc'}
+        item = {'id': 'quota-rejection', 'external_effects': {'youtube_session': {
+            'status': 'failed', 'request': request,
+            'error': 'YouTube resumable session creation failed with HTTP 403 (reason=quotaExceeded)'}}}
+        state = {'version': 1, 'items': [item]}
+        with mock.patch('scripts.kesher_daily_pipeline.save_state'), \
+             mock.patch('scripts.kesher_daily_pipeline._persist_remote_media_intent'):
+            result = legacy_external_effect(state, item, 'youtube_session', request,
+                                            lambda: {'location': 'session'})
+        self.assertEqual(result, {'location': 'session'})
+
+    def test_youtube_quota_rejection_does_not_match_ambiguous_errors(self):
+        from scripts.kesher_daily_pipeline import _confirmed_youtube_quota_rejection
+        for name, error in (
+            ('youtube_session', 'YouTube resumable session creation failed with HTTP 503 (reason=quotaExceeded)'),
+            ('youtube_session', 'connection lost: reason=quotaExceeded'),
+            ('provider_generation', 'YouTube resumable session creation failed with HTTP 403 (reason=quotaExceeded)'),
+        ):
+            with self.subTest(name=name, error=error):
+                self.assertFalse(_confirmed_youtube_quota_rejection(name, error))
+
     def test_source_error_never_prunes_or_repeats_creation(self):
         state = {'version': 1, 'items': []}
         item = {'id': 'source-error', 'source': {'title': 'Title'}}
