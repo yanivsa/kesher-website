@@ -3,10 +3,12 @@ import base64
 import copy
 import json
 import unittest
+from types import SimpleNamespace
 import urllib.error
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from scripts import kesher_content_controller as controller
+from scripts.kesher_content_controller_stabilized import StabilizedRuntimeV5Controller
 
 
 class StateServer(controller.GitHubClient):
@@ -68,6 +70,31 @@ class StateWriteSafetyTests(unittest.TestCase):
         client = StateServer()
         with self.assertRaisesRegex(controller.ControllerError, 'STATE_NOT_LOADED'):
             client.save_controller_state({'cycle': '2026-09-17', 'status': 'complete'})
+        self.assertEqual(client.writes, [])
+
+    def test_stabilized_save_does_not_rebind_stale_state_after_conflict(self):
+        client = StateServer()
+        stale = client.load_controller_state()
+        client.document['status'] = 'publicly_verified'
+        client.sha = 'concurrent-writer-2'
+        stale['status'] = 'generating'
+        with self.assertRaisesRegex(controller.ControllerError, '409'):
+            client.save_controller_state(stale)
+        with self.assertRaisesRegex(controller.ControllerError, 'STATE_NOT_LOADED'):
+            StabilizedRuntimeV5Controller._safe_save_controller_state(
+                SimpleNamespace(github=client), stale
+            )
+        self.assertEqual(len(client.writes), 1)
+        self.assertEqual(client.document['status'], 'publicly_verified')
+
+    def test_stabilized_save_requires_observed_revision(self):
+        client = StateServer()
+        client.load_controller_state = Mock(side_effect=RuntimeError('read failed'))
+        with self.assertRaisesRegex(controller.ControllerError, 'STATE_NOT_LOADED'):
+            StabilizedRuntimeV5Controller._safe_save_controller_state(
+                SimpleNamespace(github=client), {'cycle': '2026-09-17'}
+            )
+        client.load_controller_state.assert_not_called()
         self.assertEqual(client.writes, [])
 
     def test_lost_dispatch_response_is_not_blindly_retried(self):
