@@ -1769,18 +1769,9 @@
     "stage": "controller",
     "code": "CONTROLLER_STATE_NOT_LOADED",
     "message": "CONTROLLER_STATE_NOT_LOADED",
-    "at": "2026-12-04T16:56:03.037601+00:00"
+    "at": "2026-12-05T04:20:11.571290+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-04T07:20:50.185154+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
     {
       "at": "2026-12-04T07:26:17.737365+00:00",
       "from": "blocked",
@@ -2623,9 +2614,18 @@
       "details": {
         "message": "CONTROLLER_STATE_NOT_LOADED"
       }
+    },
+    {
+      "at": "2026-12-05T04:20:11.571303+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "CONTROLLER_STATE_NOT_LOADED",
+      "details": {
+        "message": "CONTROLLER_STATE_NOT_LOADED"
+      }
     }
   ],
-  "updated_at": "2026-12-04T16:56:03.037614+00:00",
+  "updated_at": "2026-12-05T04:20:11.571309+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
