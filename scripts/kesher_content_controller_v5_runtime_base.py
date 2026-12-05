@@ -548,8 +548,6 @@ class RuntimeV5Controller(v5.V5Controller):
         state = self.state()
         try:
             source = self._article_source(state)
-            if (state.get("article") or {}).get("reconciled_existing_article") is True:
-                self.github.save_controller_state(state)
         except v5.core.ControllerError as exc:
             code = str(exc).split(":", 1)[0]
             v5.core.block(state, "controller", code, str(exc))
@@ -558,6 +556,8 @@ class RuntimeV5Controller(v5.V5Controller):
             state["deliverables"] = deliverables
             self.github.save_controller_state(state)
             return state, action
+        if (state.get("article") or {}).get("reconciled_existing_article") is True:
+            self.github.save_controller_state(state)
         if source is not None:
             is_pub, deploy_action = self._ensure_article_public_and_deployed(state)
             if not is_pub and deploy_action is not None:
