@@ -185,6 +185,28 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
                     self.assertEqual(bridge_admission.main([]), 1)
 
     # 9.C. Single scheduler policy
+    def test_daily_selector_can_follow_failed_admitted_legacy_tick_only(self) -> None:
+        text = (WORKFLOWS_DIR / "kesher-content-controller.yml").read_text(encoding="utf-8")
+        jobs = yaml.safe_load(text)["jobs"]
+        control = jobs["control"]
+        nightly = jobs["nightly_daily"]
+        self.assertEqual(control["outputs"]["bridge_admitted"],
+                         "${{ steps.bridge_admission.outcome == 'success' }}")
+        condition = nightly["if"]
+        self.assertIn("needs.canonical_tick.result != 'failure'", condition)
+        self.assertIn("needs.control.result != 'cancelled'", condition)
+        self.assertIn("needs.control.outputs.bridge_admitted == 'true'", condition)
+        self.assertIn("vars.KESHER_CUTOVER_GATEWAY_URL == ''", condition)
+        steps = nightly["steps"]
+        admission = next(i for i, step in enumerate(steps)
+                         if step.get("id") == "nightly_bridge_admission")
+        selector = next(i for i, step in enumerate(steps) if step.get("id") == "guard")
+        self.assertLess(admission, selector)
+        self.assertIn("scripts.kesher_runtime.bridge_admission --controller",
+                      steps[admission]["run"])
+        self.assertEqual(steps[admission]["if"], "${{ vars.KESHER_CUTOVER_GATEWAY_URL == '' }}")
+        self.assertIn("steps.guard.outputs.allow == 'true'", steps[-1]["if"])
+
     def test_only_content_controller_is_active_kesher_production_scheduler(self) -> None:
         controller_text = (WORKFLOWS_DIR / "kesher-content-controller.yml").read_text(encoding="utf-8")
         controller_data = yaml.safe_load(controller_text)
