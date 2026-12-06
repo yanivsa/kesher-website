@@ -434,6 +434,45 @@ def restore_prior_trusted_image(repo, pr, post, head_posts, base_posts, token) -
     return True
 
 
+def prepare_image_attachment(post: dict[str, Any], candidate: core.ImageCandidate) -> tuple[dict[str, Any], str, dict[str, str]]:
+    """Assemble existing worker output without a PR or repository mutation.
+
+    The candidate must come from the trusted provider-selection path. This
+    helper grants no provider, branch, PR or publication authority. The
+    calling worker binds Image Evidence Head only to the actual commit.
+    """
+    post = dict(post)
+    width, height, ext = core.validate_candidate(candidate.data)
+    image_path = f"{IMAGE_PREFIX}{post['id']}.{ext}"
+    public_path = f"{PUBLIC_PREFIX}{post['id']}.{ext}"
+    post["image"] = public_path
+    post["imageAlt"] = candidate.visual_match
+    post["imageProvider"] = candidate.provider
+    post["imageSourceUrl"] = candidate.source_url
+    post["imageIsFallback"] = candidate.provider == "Local"
+    if candidate.provider == "Pexels":
+        post["imageCredit"] = "צילום דרך Pexels"
+        post["imageCreditUrl"] = candidate.source_url
+    else:
+        post.pop("imageCredit", None)
+        post.pop("imageCreditUrl", None)
+    digest = hashlib.sha256(candidate.data).hexdigest()
+    evidence = {
+        "Image Pipeline Version": "2",
+        "Image Provider": candidate.provider,
+        "Image Attempt Chain": "/".join(candidate.attempts),
+        "Image Generation Result": IMAGE_PROVIDER_RULES[candidate.provider][0],
+        "Image Source URL": candidate.source_url,
+        "Image SHA-256": digest,
+        "Image Dimensions": f"{width}x{height}",
+        "Image Visual Match": candidate.visual_match,
+        "Image Article ID": str(post["id"]),
+        "Image Article SHA-256": article_sha256(post),
+    }
+
+    return post, image_path, evidence
+
+
 def ensure_image(repo: str, pr: dict[str, Any], token: str) -> bool:
     if pr.get("state") != "open" or pr.get("draft"):
         return False
@@ -474,34 +513,10 @@ def ensure_image(repo: str, pr: dict[str, Any], token: str) -> bool:
     if candidate is None:
         print(f"ARTICLE_IMAGE_SKIPPED id={post.get('id')} reason=no_unique_image_available")
         return False
-    width, height, ext = core.validate_candidate(candidate.data)
-    image_path = f"{IMAGE_PREFIX}{post['id']}.{ext}"
-    public_path = f"{PUBLIC_PREFIX}{post['id']}.{ext}"
-    post["image"] = public_path
-    post["imageAlt"] = candidate.visual_match
-    post["imageProvider"] = candidate.provider
-    post["imageSourceUrl"] = candidate.source_url
-    post["imageIsFallback"] = candidate.provider == "Local"
-    if candidate.provider == "Pexels":
-        post["imageCredit"] = "צילום דרך Pexels"
-        post["imageCreditUrl"] = candidate.source_url
-    else:
-        post.pop("imageCredit", None)
-        post.pop("imageCreditUrl", None)
-    digest = hashlib.sha256(candidate.data).hexdigest()
-    evidence = {
-        "Image Pipeline Version": "2",
-        "Image Provider": candidate.provider,
-        "Image Attempt Chain": "/".join(candidate.attempts),
-        "Image Generation Result": IMAGE_PROVIDER_RULES[candidate.provider][0],
-        "Image Source URL": candidate.source_url,
-        "Image SHA-256": digest,
-        "Image Dimensions": f"{width}x{height}",
-        "Image Visual Match": candidate.visual_match,
-        "Image Article ID": str(post["id"]),
-        "Image Article SHA-256": article_sha256(post),
-        "Image Evidence Head": pr["head"]["sha"],
-    }
+    prepared_post, image_path, evidence = prepare_image_attachment(post, candidate)
+    post.clear()
+    post.update(prepared_post)
+    evidence["Image Evidence Head"] = pr["head"]["sha"]
 
     # Evidence first makes a commit/body split failure self-healing: a retry can
     # overwrite stale evidence and regenerate the exact trusted image.
