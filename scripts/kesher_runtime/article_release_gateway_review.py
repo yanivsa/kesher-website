@@ -255,6 +255,31 @@ def read_native_pre_pr_snapshot(*, github, download, artifact_id, expected_run_i
             'candidate_post': receipt['candidate_post']}
 
 
+def prepare_native_pre_pr_stock_image(*, image_worker, **snapshot_args):
+    """Rehearse existing owned-image selection for an exact native snapshot.
+
+    The reviewed host supplies the existing V4 worker from its trusted checkout.
+    Local selection reads the current hero catalog, checks duplicates and
+    applies the existing topic-fit rules. This path makes no provider request
+    and returns no authority to create a PR or deploy.
+    """
+    snapshot = read_native_pre_pr_snapshot(**snapshot_args)
+    post = snapshot['candidate_post']
+    candidate = image_worker.local_fallback(
+        REPO, post, snapshot_args['reviewed_run_sha'], '', [])
+    if candidate is None:
+        return {**snapshot, 'image_status': 'NO_ELIGIBLE_OWNED_IMAGE'}
+    require(candidate.provider == 'Local', 'ARTICLE_SNAPSHOT_OWNED_IMAGE_REQUIRED')
+    prepared_post, image_path, evidence = image_worker.v3.prepare_image_attachment(
+        post, candidate)
+    require(evidence['Image Article ID'] == snapshot_args['source']['slug']
+            and evidence['Image Article SHA-256'] == snapshot_args['source']['content_sha256'],
+            'ARTICLE_SNAPSHOT_IMAGE_BINDING_MISMATCH')
+    return {**snapshot, 'image_status': 'OWNED_IMAGE_PREPARED_REVIEW_ONLY',
+            'prepared_post': prepared_post, 'image_path': image_path,
+            'image_bytes': candidate.data, 'image_evidence': evidence}
+
+
 def verify_native_build_archive(proposal, *, github, merged_sha, artifact_id, download):
     """Read an exact successful main build and verify its complete archived bytes.
 

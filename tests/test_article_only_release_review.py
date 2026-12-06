@@ -670,6 +670,42 @@ class PrePrSnapshotReviewTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_SERVICE_DIGEST_MISMATCH'):
                         read_native_pre_pr_snapshot(**native_args)
 
+    def test_pre_pr_stock_preparation_requires_native_snapshot_and_owned_image(self):
+        from scripts.kesher_runtime import article_release_gateway_review as gateway
+
+        receipt, args = self.fixture()
+        post = receipt['candidate_post']
+        source = args['source']
+        image_worker = Mock()
+        snapshot = {'candidate_post': post, 'review': {'publication_authorized': False}}
+        options = {'source': source, 'reviewed_run_sha': args['reviewed_run_sha']}
+        with patch.object(gateway, 'read_native_pre_pr_snapshot', return_value=snapshot) as read:
+            image_worker.local_fallback.return_value = None
+            result = gateway.prepare_native_pre_pr_stock_image(image_worker=image_worker, **options)
+            self.assertEqual(result['image_status'], 'NO_ELIGIBLE_OWNED_IMAGE')
+            image_worker.v3.prepare_image_attachment.assert_not_called()
+            read.assert_called_once_with(**options)
+
+            candidate = Mock(provider='Local', data=b'fixture')
+            image_worker.local_fallback.return_value = candidate
+            evidence = {'Image Article ID': source['slug'],
+                        'Image Article SHA-256': source['content_sha256']}
+            image_worker.v3.prepare_image_attachment.return_value = (
+                post, 'public/images/fixture.jpg', evidence)
+            result = gateway.prepare_native_pre_pr_stock_image(image_worker=image_worker, **options)
+            self.assertEqual(result['image_status'], 'OWNED_IMAGE_PREPARED_REVIEW_ONLY')
+            self.assertEqual(result['image_bytes'], b'fixture')
+            self.assertIs(result['review']['publication_authorized'], False)
+
+            evidence['Image Article SHA-256'] = '0' * 64
+            with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_IMAGE_BINDING_MISMATCH'):
+                gateway.prepare_native_pre_pr_stock_image(image_worker=image_worker, **options)
+        image_worker.reset_mock()
+        with patch.object(gateway, 'read_native_pre_pr_snapshot', side_effect=ValueError('invalid snapshot')):
+            with self.assertRaisesRegex(ValueError, 'invalid snapshot'):
+                gateway.prepare_native_pre_pr_stock_image(image_worker=image_worker, **options)
+        image_worker.local_fallback.assert_not_called()
+
     def test_wrong_run_or_receipt_is_refused(self):
         receipt,args=self.fixture()
         for change in ({'run_attempt':2},{'head_sha':HEAD},{'repository':{'full_name':'other/repo'}},
