@@ -573,6 +573,49 @@ class PrePrSnapshotReviewTests(unittest.TestCase):
             validate.assert_called_once_with(receipt['candidate_post'])
             quality.assert_called_once_with(receipt['candidate_post'],[])
 
+    def daily_fixture(self):
+        receipt, args = self.fixture()
+        receipt.update(action='daily', trend_brief_issue=1586)
+        args['run']['display_title'] = 'Kesher Publish (daily) - ' + args['source'].slot
+        args['daily_trend_issue'] = {
+            'number': 1586, 'title': '[TrendBrief] ' + args['source'].slot,
+            'state': 'open', 'author_association': 'OWNER',
+            'user': {'login': 'yanivsa'},
+        }
+        return receipt, args
+
+    def test_daily_snapshot_requires_matching_owner_trend_and_full_post(self):
+        receipt, args = self.daily_fixture()
+        original = {**receipt['candidate_post'], 'imageAlt': 'תיאור תמונה'}
+        with patch('scripts.kesher_daily_trend.parse_issue', return_value=original) as parse, \
+             patch('scripts.kesher_cloud_article_generator.validate_article_candidate'), \
+             patch('scripts.kesher_editorial_quality.candidate_errors', return_value=[]):
+            report = r.verify_pre_pr_snapshot(receipt, **args)
+            parse.assert_called_once_with(args['daily_trend_issue'], args['source'].slot, [])
+            self.assertIs(report['publication_authorized'], False)
+            self.assertIs(report['contract_complete'], False)
+            self.assertIn('imageAlt', original)
+        with patch('scripts.kesher_daily_trend.parse_issue',
+                   return_value={**original, 'category': 'ייעוץ זוגי'}):
+            with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_DAILY_TREND_CHANGED'):
+                r.verify_pre_pr_snapshot(receipt, **args)
+
+    def test_daily_snapshot_refuses_missing_wrong_or_non_owner_trend(self):
+        receipt, args = self.daily_fixture()
+        issue = args['daily_trend_issue']
+        for wrong in (None, {**issue, 'number': 1585},
+                      {**issue, 'number': True}, {**issue, 'pull_request': {}}):
+            with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH'):
+                r.verify_pre_pr_snapshot(receipt, **{**args, 'daily_trend_issue': wrong})
+        with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH'):
+            r.verify_pre_pr_snapshot(receipt, **{**args, 'run': {
+                **args['run'], 'display_title': 'Kesher Publish (run_now)'}})
+        with self.assertRaisesRegex(ValueError, 'TREND_ISSUE_OWNER'):
+            r.verify_pre_pr_snapshot(receipt, **{**args, 'daily_trend_issue': {
+                **issue, 'author_association': 'MEMBER'}})
+        with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH'):
+            r.verify_pre_pr_snapshot({**receipt, 'action': 'run_now'}, **args)
+
     def test_wrong_run_or_receipt_is_refused(self):
         receipt,args=self.fixture()
         for change in ({'run_attempt':2},{'head_sha':HEAD},{'repository':{'full_name':'other/repo'}},
