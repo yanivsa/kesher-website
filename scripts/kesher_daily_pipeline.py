@@ -862,6 +862,15 @@ def _persist_remote_media_intent(item_id: str, name: str, entry: dict[str, Any])
         pass
 
 
+def _confirmed_youtube_quota_rejection(name: str, error: str) -> bool:
+    if name != "youtube_session":
+        return False
+    return bool(re.match(
+        r"^YouTube resumable session creation failed with HTTP (?:400 \(reason=uploadLimitExceeded|403 \(reason=quotaExceeded)(?:[;)])",
+        error,
+    ))
+
+
 def legacy_external_effect(
     state: dict[str, Any],
     item: dict[str, Any],
@@ -884,11 +893,16 @@ def legacy_external_effect(
             entry = remote_entry
 
     if entry:
+        if entry.get("status") == "failed" and entry.get("request") != request:
+            raise PipelineError(f"EXTERNAL_EFFECT_REQUEST_MISMATCH: {name}")
         if entry.get("status") == "completed" and entry.get("receipt"):
             if entry.get("request") != request:
                 raise PipelineError(f"EXTERNAL_EFFECT_REQUEST_MISMATCH: {name}")
             return copy.deepcopy(entry["receipt"])
-        if entry.get("status") == "intent":
+        known_rejection = entry.get("status") == "failed" and _confirmed_youtube_quota_rejection(
+            name, str(entry.get("error") or "")
+        )
+        if entry.get("status") in {"intent", "failed"} and not known_rejection:
             if entry.get("request") != request:
                 raise PipelineError(f"EXTERNAL_EFFECT_REQUEST_MISMATCH: {name}")
             reconciled = reconcile_legacy_effect(state, item, name, entry, request)
@@ -915,8 +929,10 @@ def legacy_external_effect(
     try:
         receipt = create_func()
     except Exception as exc:
-        effects[name]["status"] = "failed"
-        effects[name]["error"] = str(exc)
+        message = str(exc)
+        known_rejection = _confirmed_youtube_quota_rejection(name, message)
+        effects[name]["status"] = "failed" if known_rejection else "intent"
+        effects[name]["error"] = message
         save_state(state)
         _persist_remote_media_intent(item_id, name, effects[name])
         raise
@@ -977,7 +993,7 @@ def add_source(state: dict[str, Any], item: dict[str, Any], *, allow_exact_recov
         if not effect and item.get("id"):
             effect = _load_remote_media_intent(item["id"], "provider_source")
         if not any(item.get(key) for key in ("source_id", "task_id", "artifact_id")):
-            if not effect or effect.get("status") == "failed":
+            if not effect:
                 notebook_id = NEW_SOURCE_NOTEBOOK_ID
             else:
                 # An unfinished or completed write belongs to the notebook
@@ -985,22 +1001,10 @@ def add_source(state: dict[str, Any], item: dict[str, Any], *, allow_exact_recov
                 notebook_id = (effect.get("request") or {}).get("notebook_id") or notebook_id
 
     def create_source():
-        try:
-            payload = run_notebooklm(
-                ["source", "add", body, "--type", "text", "--title", title, "--notebook", notebook_id],
-                timeout=180,
-            )
-        except PipelineError as exc:
-            # Exact OWNER-targeted media work must not delete any earlier notebook source.
-            # An exhausted notebook quota is an explicit blocker, never an archive purge.
-            if (os.environ.get("TARGET_SLUG") or os.environ.get("DERIVE_SLUG") or "").strip():
-                raise PipelineError("EXACT_SOURCE_ADD_BLOCKED_NO_NOTEBOOK_PRUNE") from exc
-            print(f"WARN: source add failed ({exc}), pruning older notebook sources and retrying...")
-            prune_notebooklm_sources(notebook_id, keep_count=25)
-            payload = run_notebooklm(
-                ["source", "add", body, "--type", "text", "--title", title, "--notebook", notebook_id],
-                timeout=180,
-            )
+        payload = run_notebooklm(
+            ["source", "add", body, "--type", "text", "--title", title, "--notebook", notebook_id],
+            timeout=180,
+        )
         source_id = nested_identifier(payload, ("source_id", "sourceId", "id"))
         if not source_id:
             raise PipelineError("NotebookLM source add returned no source ID")
