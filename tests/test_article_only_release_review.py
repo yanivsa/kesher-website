@@ -616,6 +616,60 @@ class PrePrSnapshotReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH'):
             r.verify_pre_pr_snapshot({**receipt, 'action': 'run_now'}, **args)
 
+    def test_native_snapshot_reader_uses_real_archive_and_exact_run(self):
+        import hashlib
+        import io
+        import json
+        import zipfile
+        from scripts.kesher_runtime.article_release_gateway_review import read_native_pre_pr_snapshot
+        for daily in (False, True):
+            with self.subTest(daily=daily):
+                receipt, args = self.daily_fixture() if daily else self.fixture()
+                issue = args.pop('daily_trend_issue', None)
+                run = args.pop('run')
+                for key in ('repository', 'head_repository'):
+                    run[key]['id'] = 100
+                archive = io.BytesIO()
+                with zipfile.ZipFile(archive, 'w') as zipped:
+                    zipped.writestr('kesher-publish-result.json', json.dumps(receipt))
+                raw = archive.getvalue()
+                metadata = {'id': 52, 'name': 'kesher-publish-result-123',
+                    'expired': False, 'size_in_bytes': len(raw),
+                    'digest': 'sha256:' + hashlib.sha256(raw).hexdigest(),
+                    'workflow_run': {'id': 123, 'repository_id': 100,
+                        'head_repository_id': 100, 'head_sha': BASE, 'head_branch': 'main'}}
+                github = Mock()
+                def read(method, path):
+                    self.assertEqual(method, 'GET')
+                    if path == '/repos/' + r.REPO:
+                        return {'id': 100, 'full_name': r.REPO}
+                    if path.endswith('/artifacts/52'):
+                        return metadata
+                    if path.endswith('/runs/123/attempts/1'):
+                        return run
+                    if daily and path.endswith('/issues/1586'):
+                        return issue
+                    raise AssertionError(path)
+                github.request.side_effect = read
+                download = Mock(side_effect=lambda artifact_id, target: target.write_bytes(raw))
+                native_args = dict(github=github, download=download, artifact_id=52, **args)
+                with patch('scripts.kesher_daily_trend.parse_issue', return_value=receipt['candidate_post']), \
+                     patch('scripts.kesher_cloud_article_generator.validate_article_candidate'), \
+                     patch('scripts.kesher_editorial_quality.candidate_errors', return_value=[]):
+                    result = read_native_pre_pr_snapshot(**native_args)
+                    self.assertEqual(result['candidate_post'], receipt['candidate_post'])
+                    self.assertIs(result['review']['publication_authorized'], False)
+                    self.assertIs(result['review']['contract_complete'], False)
+                    download.assert_called_once()
+                    metadata['workflow_run']['repository_id'] = 101
+                    with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_ARTIFACT_IDENTITY_INVALID'):
+                        read_native_pre_pr_snapshot(**native_args)
+                    self.assertEqual(download.call_count, 1)
+                    metadata['workflow_run']['repository_id'] = 100
+                    metadata['digest'] = 'sha256:' + '0' * 64
+                    with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_SERVICE_DIGEST_MISMATCH'):
+                        read_native_pre_pr_snapshot(**native_args)
+
     def test_wrong_run_or_receipt_is_refused(self):
         receipt,args=self.fixture()
         for change in ({'run_attempt':2},{'head_sha':HEAD},{'repository':{'full_name':'other/repo'}},
