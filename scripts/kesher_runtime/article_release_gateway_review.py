@@ -263,7 +263,11 @@ def prepare_native_pre_pr_stock_image(*, image_worker, **snapshot_args):
     applies the existing topic-fit rules. This path makes no provider request
     and returns no authority to create a PR or deploy.
     """
+    from scripts.kesher_article_contract import article_sha256
+    from scripts.kesher_cloud_article_generator import compute_article_sha256
+
     snapshot = read_native_pre_pr_snapshot(**snapshot_args)
+    source = snapshot_args['source']
     post = snapshot['candidate_post']
     candidate = image_worker.local_fallback(
         REPO, post, snapshot_args['reviewed_run_sha'], '', [])
@@ -272,8 +276,9 @@ def prepare_native_pre_pr_stock_image(*, image_worker, **snapshot_args):
     require(candidate.provider == 'Local', 'ARTICLE_SNAPSHOT_OWNED_IMAGE_REQUIRED')
     prepared_post, image_path, evidence = image_worker.v3.prepare_image_attachment(
         post, candidate)
-    require(evidence['Image Article ID'] == snapshot_args['source']['slug']
-            and evidence['Image Article SHA-256'] == snapshot_args['source']['content_sha256'],
+    require(evidence['Image Article ID'] == source.slug
+            and evidence['Image Article SHA-256'] == article_sha256(prepared_post)
+            and compute_article_sha256(prepared_post) == source.content_sha256,
             'ARTICLE_SNAPSHOT_IMAGE_BINDING_MISMATCH')
     return {**snapshot, 'image_status': 'OWNED_IMAGE_PREPARED_REVIEW_ONLY',
             'prepared_post': prepared_post, 'image_path': image_path,

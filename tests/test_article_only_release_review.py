@@ -671,6 +671,7 @@ class PrePrSnapshotReviewTests(unittest.TestCase):
                         read_native_pre_pr_snapshot(**native_args)
 
     def test_pre_pr_stock_preparation_requires_native_snapshot_and_owned_image(self):
+        from scripts.kesher_article_contract import article_sha256
         from scripts.kesher_runtime import article_release_gateway_review as gateway
 
         receipt, args = self.fixture()
@@ -688,8 +689,8 @@ class PrePrSnapshotReviewTests(unittest.TestCase):
 
             candidate = Mock(provider='Local', data=b'fixture')
             image_worker.local_fallback.return_value = candidate
-            evidence = {'Image Article ID': source['slug'],
-                        'Image Article SHA-256': source['content_sha256']}
+            evidence = {'Image Article ID': source.slug,
+                        'Image Article SHA-256': article_sha256(post)}
             image_worker.v3.prepare_image_attachment.return_value = (
                 post, 'public/images/fixture.jpg', evidence)
             result = gateway.prepare_native_pre_pr_stock_image(image_worker=image_worker, **options)
