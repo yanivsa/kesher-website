@@ -2,7 +2,7 @@ name: Kesher Content Controller
 
 on:
   schedule:
-    - cron: "4,9,14,19,24,29,34,39,44,49,54,59 * * * *"
+    - cron: "0 */3 * * *"
     # The canonical 01:00 local daily entrypoint; GitHub applies Israel DST.
     - cron: "0 1 * * *"
       timezone: "Asia/Jerusalem"

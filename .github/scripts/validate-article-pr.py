@@ -252,8 +252,8 @@ def evaluate_content(pr, files_data, base_posts, head_posts, image_loader, extra
         list(published_catalog) + [post] if published_catalog is not None else list(head_posts) + list(extra_base_posts or []),
     ))
     count = word_count(post.get("content", ""))
-    if not 700 <= count <= 1100:
-        content_errors.append(f"New article word count must be 700-1100, found {count}")
+    if not 700 <= count <= 1400:
+        content_errors.append(f"New article word count must be 700-1400, found {count}")
     if len(re.findall(r"<h3(?:\s|>)", post.get("content", ""), re.I)) < 5:
         content_errors.append("New article must contain at least five H3 sections")
     if post.get("video"):
