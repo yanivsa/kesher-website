@@ -1435,7 +1435,7 @@
           "scripts/kesher_runtime/legacy_retirement.py": "90555d274327debeac3e16adb50ac5e011f38cf353f78e888f228040a3027d4c",
           "scripts/kesher_runtime/state.py": "add4c8030a6a552183b0f869d82f53c495a931d319784561ac899c3554f0d5dc",
           "tests/test_jules_article_runner.py": "c175c33fcbb78bcad76d80b4e36821fc65dda45f8ce56cdc724df39011654009",
-          ".github/scripts/article-image-worker-v3.py": "ce63b1d9ee5f4e3cba08c12e032c63e00042b5095cfc30666201e64f4d5d7fcf",
+          ".github/scripts/article-image-worker-v3.py": "6792a93a137e898822d4585f428b6f458246113d656284669d1fe787c5eb12ea",
           ".github/scripts/article-image-worker.py": "d21ea25e4eeead30a0096a2936760d6e90de395980760fd7a8e11ed923f1c239",
           "scripts/kesher_article_contract.py": "2c3bf8e994a6df5815604e40043a4cfb08ae4e96fd341cdd41cebd42a656d52a"
         },
