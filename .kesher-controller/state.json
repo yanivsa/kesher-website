@@ -51,11 +51,11 @@
     "quality_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-07T14:10:59.364864+00:00",
+    "quality_checked_at": "2026-12-07T14:15:08.517348+00:00",
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-07T14:11:00.621383+00:00"
+    "live_verified_at": "2026-12-07T14:15:09.584722+00:00"
   },
   "backlog": [
     {
@@ -2631,7 +2631,7 @@
     "status": "complete",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 47322734536,
+    "run_id": 47839417502,
     "processed_run_id": null,
     "provider_id": "Gemini",
     "failure_fingerprint": null,
@@ -3268,8 +3268,8 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 47776295799,
+    "workflow": "Kesher Trusted Article Image",
+    "run_id": 47839417502,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-04"
