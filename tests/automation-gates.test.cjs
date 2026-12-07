@@ -259,7 +259,7 @@ function testArticleAutomergeAndRepairContracts() {
   assert(controller.indexOf('merged = request_json(') < controller.indexOf('/actions/workflows/deploy.yml/dispatches'));
   assert(gate.includes('Expected exactly one new article'));
   assert(gate.includes('Article publication PR may not modify or remove existing posts'));
-  assert(gate.includes('New article word count must be 700-1100'));
+  assert(gate.includes('New article word count must be 700-1400'));
 }
 
 function testJulesWatchdogContracts() {
