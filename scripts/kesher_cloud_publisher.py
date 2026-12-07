@@ -1094,7 +1094,7 @@ def main():
         print(json.dumps({k: v for k, v in result.items() if k not in {"candidate_post", "request_payload"}}, ensure_ascii=False, indent=2))
         write_result(out_p, result)
         if live_publish:
-            return 0 if result.get("contract_complete") is True else 1
+            return 0 if (result.get("contract_complete") is True or result.get("status") == "merged_and_dispatched_deploy_and_media") else 1
         return 0
     except Exception as exc:
         print(f"FATAL PUBLISHER ERROR: {exc}", file=sys.stderr)

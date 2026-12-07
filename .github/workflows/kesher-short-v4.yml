@@ -553,6 +553,32 @@ jobs:
             python -u scripts/kesher_short_pipeline_v4.py --upload-only ${DERIVE_SLUG:+--slug "$DERIVE_SLUG"}
           fi
 
+      - name: Auto-embed uploaded Short into articleVideos.json and deploy
+        if: ${{ github.event_name != 'pull_request' && success() && steps.prepare_upload.outputs.ready == 'true' && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'derive') }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SLUG: ${{ steps.prepare_upload.outputs.slug || inputs.derive_slug }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "Kesher Automation Bot"
+          git config --global user.email "bot@kesher.saharoni.com"
+          SHORT_ID="$(python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          slug = (os.environ.get("TARGET_SLUG") or "").strip()
+          state = json.loads((Path(os.environ["KESHER_STATE_DIR"]) / "state.json").read_text(encoding="utf-8"))
+          for item in reversed(state.get("items") or []):
+              if isinstance(item, dict) and (item.get("source") or {}).get("slug") == slug and item.get("youtube_id"):
+                  print(item["youtube_id"])
+                  break
+          PY
+          )"
+          if [ -n "$TARGET_SLUG" ] && [ -n "$SHORT_ID" ]; then
+            git fetch origin main && git checkout -B main origin/main
+            python3 scripts/kesher_embed_video.py --slug "$TARGET_SLUG" --short-id "$SHORT_ID" --commit-and-deploy
+          fi
+
       - name: Remove uploaded media after public verification
         if: ${{ github.event_name != 'pull_request' && success() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'derive' || inputs.operation == 'historical') }}
         run: python -u scripts/kesher_short_pipeline_v4.py --prune-uploaded-media

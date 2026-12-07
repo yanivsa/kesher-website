@@ -193,9 +193,9 @@ def ensure_hero_image(
     prompt = _english_prompt(post)
     providers = [
         ("Gemini", lambda attempt: _try_gemini(prompt)),
-        ("DeepAI", lambda attempt: _try_deepai(prompt)),
         ("Pollinations", lambda attempt: _try_pollinations(prompt, seed=abs(hash(f"{slug}-{attempt}")) % 100000)),
         ("Pexels", lambda attempt: _try_pexels(slug)),
+        ("DeepAI", lambda attempt: _try_deepai(prompt)),
     ]
 
     jpeg_bytes: bytes | None = None

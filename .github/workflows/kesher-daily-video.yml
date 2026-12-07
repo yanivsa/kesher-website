@@ -732,6 +732,57 @@ jobs:
           PY
           python -u scripts/kesher_daily_pipeline.py --upload-only --slug "$TARGET_SLUG" --item-id "$TARGET_ITEM_ID"
 
+      - name: Auto-embed uploaded Overview into articleVideos.json and deploy
+        if: ${{ success() && steps.prepare_upload.outputs.ready == 'true' && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SLUG: ${{ steps.prepare_upload.outputs.slug || inputs.target_slug }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "Kesher Automation Bot"
+          git config --global user.email "bot@kesher.saharoni.com"
+          YT_ID="$(python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          slug = (os.environ.get("TARGET_SLUG") or "").strip()
+          state = json.loads((Path(os.environ["KESHER_STATE_DIR"]) / "state.json").read_text(encoding="utf-8"))
+          for item in reversed(state.get("items") or []):
+              if isinstance(item, dict) and (item.get("source") or {}).get("slug") == slug and item.get("youtube_id"):
+                  print(item["youtube_id"])
+                  break
+          PY
+          )"
+          if [ -n "$TARGET_SLUG" ] && [ -n "$YT_ID" ]; then
+            git fetch origin main && git checkout -B main origin/main
+            python3 scripts/kesher_embed_video.py --slug "$TARGET_SLUG" --youtube-id "$YT_ID" --commit-and-deploy
+          fi
+
+      - name: Auto-retry female voice generation (up to 3 attempts)
+        if: ${{ success() && steps.prepare_upload.outputs.ready != 'true' && inputs.operation == 'full' && inputs.target_slug != '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SLUG: ${{ inputs.target_slug }}
+        run: |
+          set -euo pipefail
+          SHOULD_RETRY="$(python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          slug = (os.environ.get("TARGET_SLUG") or "").strip()
+          state = json.loads((Path(os.environ["KESHER_STATE_DIR"]) / "state.json").read_text(encoding="utf-8"))
+          items = [i for i in (state.get("items") or []) if isinstance(i, dict) and (i.get("source") or {}).get("slug") == slug]
+          if items and not any(i.get("uploaded") is True for i in items):
+              latest = items[-1]
+              attempt = int(latest.get("generation_attempt") or len(items))
+              if latest.get("status") == "rejected" and attempt < 3:
+                  print("yes")
+          PY
+          )"
+          if [ "$SHOULD_RETRY" = "yes" ]; then
+            gh workflow run kesher-daily-video.yml --ref main -f operation=full -f target_slug="$TARGET_SLUG"
+          fi
+
       - name: Remove uploaded MP4 files after public verification
         if: ${{ success() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
         run: python -u scripts/kesher_daily_pipeline.py --prune-uploaded-media

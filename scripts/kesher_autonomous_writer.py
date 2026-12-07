@@ -38,9 +38,11 @@ def next_backed_up_snapshot(existing_slugs: set[str], slot: str) -> dict[str, An
         slug = str(post.get("slug") or post.get("id") or "").strip()
         if not slug or slug in existing_slugs:
             continue
+        from datetime import date as _date
+        effective_slot = min(slot, _date.today().isoformat())
         post = dict(post)
-        post["date"] = slot
-        post["updatedAt"] = slot
+        post["date"] = effective_slot
+        post["updatedAt"] = effective_slot
         return post
     return None
 
