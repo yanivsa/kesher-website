@@ -89,7 +89,8 @@
     "image": "/images/blog/hanukkah-couples-shared-rituals.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: חנוכה בזוגיות: איך הופכים את הדלקת הנרות לרגע של קרבה?",
     "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeVideoId": "BSyvsAWzNkQ"
   },
   {
     "slug": "hanukkah-adhd-children-sensory-overload",
@@ -140,7 +141,8 @@
     "image": "/images/blog/hanukkah-adhd-children-sensory-overload.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: חנוכה עם ילדים עם הפרעת קשב: איך מתמודדים עם עומס וגירויים?",
     "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeVideoId": "XPGaOS1PDOc"
   },
   {
     "serviceUrl": "/services/parenting",
