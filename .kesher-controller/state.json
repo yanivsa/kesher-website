@@ -29,7 +29,7 @@
       "github_run_id": "47281025244",
       "completed_at": "2026-12-04T06:28:04.282989+00:00"
     },
-    "deploy_run_id": 47293419718,
+    "deploy_run_id": 47759521018,
     "next_deploy_retry_at": null,
     "pr_number": 1580,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1580",
@@ -51,11 +51,11 @@
     "quality_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-07T05:55:44.468171+00:00",
+    "quality_checked_at": "2026-12-07T05:59:15.480629+00:00",
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-07T05:55:45.938271+00:00"
+    "live_verified_at": "2026-12-07T05:59:17.009943+00:00"
   },
   "backlog": [
     {
@@ -3268,8 +3268,8 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Auto-merge Kesher article PRs",
-    "run_id": 47323698170,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 47759521018,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-04"
@@ -3291,17 +3291,6 @@
       "previous_run_id": 47279715056,
       "observed_active_run_id": null,
       "dispatched_at": "2026-12-04T06:23:52.383670+00:00"
-    },
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-04",
-      "inputs": {},
-      "intent_at": "2026-12-04T11:20:54.136208+00:00",
-      "status": "dispatched",
-      "previous_run_id": 47293419718,
-      "observed_active_run_id": 47324417057,
-      "dispatch_head_sha": "0e8ebb485fb7180d4ebb15946f97dd01e1c0af4b",
-      "dispatched_at": "2026-12-04T11:20:54.136208+00:00"
     },
     "kesher-daily-video.yml": {
       "workflow": "kesher-daily-video.yml",
