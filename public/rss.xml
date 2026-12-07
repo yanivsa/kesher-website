@@ -5,37 +5,10 @@
     <link>https://kesher.saharoni.com/blog</link>
     <description>מאמרים מקצועיים, תובנות וכלים מעשיים בנושאי ייעוץ זוגי, הדרכת הורים וגישור משפחתי מאת שירה סהרוני.</description>
     <language>he-IL</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
     <managingEditor>shira@saharoni.com (Shira Saharoni)</managingEditor>
     <webMaster>shira@saharoni.com (Shira Saharoni)</webMaster>
     <atom:link href="https://kesher.saharoni.com/rss.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>דמי חנוכה: איך מלמדים ילדים להתנהל עם כסף בלי לחץ?</title>
-      <link>https://kesher.saharoni.com/blog/hanukkah-gelt-children-money-choices</link>
-      <guid isPermaLink="true">https://kesher.saharoni.com/blog/hanukkah-gelt-children-money-choices</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>מה עושים כשהילד מקבל כסף בחנוכה ורוצה לבזבז הכול מיד? כך הופכים את דמי החנוכה להזדמנות לבחירה, תכנון ושיחה משפחתית מותאמת לגיל.</description>
-      <category>כלכלת המשפחה</category>
-      <author>shira@saharoni.com (Shira Saharoni)</author>
-    </item>
-    <item>
-      <title>חנוכה בזוגיות: איך הופכים את הדלקת הנרות לרגע של קרבה?</title>
-      <link>https://kesher.saharoni.com/blog/hanukkah-couples-shared-rituals</link>
-      <guid isPermaLink="true">https://kesher.saharoni.com/blog/hanukkah-couples-shared-rituals</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>בין הסופגניות, האירוחים והמשימות, אפשר למצוא בחנוכה גם רגע זוגי. מה מחקרים על טקסים משותפים מציעים ואיך בונים מסורת שמדברת לשניכם?</description>
-      <category>ייעוץ זוגי</category>
-      <author>shira@saharoni.com (Shira Saharoni)</author>
-    </item>
-    <item>
-      <title>חנוכה עם ילדים עם הפרעת קשב: איך מתמודדים עם עומס וגירויים?</title>
-      <link>https://kesher.saharoni.com/blog/hanukkah-adhd-children-sensory-overload</link>
-      <guid isPermaLink="true">https://kesher.saharoni.com/blog/hanukkah-adhd-children-sensory-overload</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>הדלקת נרות, רעש, אורחים והמתנה ממושכת יכולים להקשות על ילדים עם הפרעת קשב. כך מתאימים את המפגש לילד בלי לוותר על שייכות ובטיחות.</description>
-      <category>הדרכת הורים</category>
-      <author>shira@saharoni.com (Shira Saharoni)</author>
-    </item>
     <item>
       <title>התמודדות עם הפסד במשחק: איך מכינים את הילד לאכזבה בלי לוותר על הכללים?</title>
       <link>https://kesher.saharoni.com/blog/children-losing-games-frustration-school</link>
@@ -43,6 +16,33 @@
       <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <description>הילד בוכה כשהוא מפסיד במשחק? כך בוחרים משחק מתאים, שומרים על הכללים ומלמדים בהדרגה להתמודד עם אכזבה לקראת בית הספר.</description>
       <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>חנוכה עם ילדים עם הפרעת קשב: איך מתמודדים עם עומס וגירויים?</title>
+      <link>https://kesher.saharoni.com/blog/hanukkah-adhd-children-sensory-overload</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/hanukkah-adhd-children-sensory-overload</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>הדלקת נרות, רעש, אורחים והמתנה ממושכת יכולים להקשות על ילדים עם הפרעת קשב. כך מתאימים את המפגש לילד בלי לוותר על שייכות ובטיחות.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>חנוכה בזוגיות: איך הופכים את הדלקת הנרות לרגע של קרבה?</title>
+      <link>https://kesher.saharoni.com/blog/hanukkah-couples-shared-rituals</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/hanukkah-couples-shared-rituals</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>בין הסופגניות, האירוחים והמשימות, אפשר למצוא בחנוכה גם רגע זוגי. מה מחקרים על טקסים משותפים מציעים ואיך בונים מסורת שמדברת לשניכם?</description>
+      <category>ייעוץ זוגי</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
+    <item>
+      <title>דמי חנוכה: איך מלמדים ילדים להתנהל עם כסף בלי לחץ?</title>
+      <link>https://kesher.saharoni.com/blog/hanukkah-gelt-children-money-choices</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/hanukkah-gelt-children-money-choices</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>מה עושים כשהילד מקבל כסף בחנוכה ורוצה לבזבז הכול מיד? כך הופכים את דמי החנוכה להזדמנות לבחירה, תכנון ושיחה משפחתית מותאמת לגיל.</description>
+      <category>כלכלת המשפחה</category>
       <author>shira@saharoni.com (Shira Saharoni)</author>
     </item>
     <item>
