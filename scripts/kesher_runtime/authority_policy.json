@@ -3523,7 +3523,7 @@
           "scripts/requirements-article.txt": "8c620822e39bbd1233c03fd0296879f1f58dbc5a1f4366f6650c3d3c7cb32a77",
           "tests/fixtures/kesher/schema5-freeze-20261004.json": "e678d1bc8be8aa4bdf1cf083cc6e044fd4d578f186cb7fdca1697ff4aecfcb00",
           "tests/kesher_daily_pipeline_suite.py": "2ab33e80c758e025e16e3815515d123ecaac5f39064931eab019179e9bea7132",
-          "tests/test_article_image_contract.py": "a17dc563be398c694cee21d9680105a68bb7f9d22e4d14a180ca03832edb9e14",
+          "tests/test_article_image_contract.py": "7957224309f44558a50f402bad56dd4e09f3a08cc42d034d99e00103fedf2f7e",
           "tests/test_controller_artifact_download.py": "94a173327d416e4921eea6335d734b91f7b38e2cf4fcca17946aa3d667034fff",
           "tests/test_jules_article_runner.py": "c175c33fcbb78bcad76d80b4e36821fc65dda45f8ce56cdc724df39011654009",
           "tests/test_kesher_article_deploy.py": "e64f191df3e1cc45ca06db1edd4267f9cd71574a1cb314954f0585f9b435c683",
