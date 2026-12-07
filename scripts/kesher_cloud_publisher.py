@@ -696,7 +696,12 @@ def handle_run_now(
         posts_data = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
         posts_data.insert(0, post)
         POSTS_FILE.write_text(json.dumps(posts_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        subprocess.run(["git", "add", str(POSTS_FILE), f"public{hero['image']}"], cwd=ROOT, check=True)
+        subprocess.run(["npm", "run", "generate"], cwd=ROOT, check=False)
+        to_add = [str(POSTS_FILE), f"public{hero['image']}"]
+        for derived in ("src/data/postSummaries.json", "public/sitemap.xml", "public/llms-full.txt", "public/rss.xml"):
+            if (ROOT / derived).exists():
+                to_add.append(derived)
+        subprocess.run(["git", "add", *to_add], cwd=ROOT, check=True)
         subprocess.run(["git", "commit", "-m", f"Publish Kesher article: {title}"], cwd=ROOT, check=True)
         subprocess.run(["git", "push", "-u", "origin", branch, "--force-with-lease"], cwd=ROOT, check=True)
         pr_out = subprocess.check_output(
@@ -718,7 +723,38 @@ def handle_run_now(
         ).strip()
         pr = client.lookup_cloud_candidate(slug, branch) or {"number": 0, "html_url": pr_out, "head": {}}
         if not stage_only and pr.get("number"):
-            subprocess.run(["gh", "pr", "merge", str(pr["number"]), "--auto", "--squash"], cwd=ROOT, check=False)
+            pr_num = str(pr["number"])
+            merged_now = subprocess.run(["gh", "pr", "merge", pr_num, "--squash", "--delete-branch"], cwd=ROOT, check=False)
+            if merged_now.returncode != 0:
+                subprocess.run(["gh", "pr", "merge", pr_num, "--auto", "--squash", "--delete-branch"], cwd=ROOT, check=False)
+            # Bounded wait loop (up to 3 minutes) for merge confirmation
+            pr_merged = False
+            for _ in range(12):
+                st = subprocess.run(
+                    ["gh", "pr", "view", pr_num, "--json", "state", "--jq", ".state"],
+                    cwd=ROOT, capture_output=True, text=True, check=False,
+                ).stdout.strip()
+                if st == "MERGED":
+                    pr_merged = True
+                    break
+                time.sleep(15)
+            if pr_merged:
+                subprocess.run(["gh", "workflow", "run", "deploy.yml", "--ref", "main"], cwd=ROOT, check=False)
+                subprocess.run(
+                    ["gh", "workflow", "run", "kesher-daily-video.yml", "--ref", "main", "-f", "operation=full", "-f", f"target_slug={slug}"],
+                    cwd=ROOT, check=False,
+                )
+                subprocess.run(
+                    ["gh", "workflow", "run", "kesher-short-v4.yml", "--ref", "main", "-f", "operation=full", "-f", f"derive_slug={slug}"],
+                    cwd=ROOT, check=False,
+                )
+                return {
+                    "action": "run_now", "slot": slot, "slug": slug, "title": title,
+                    "status": "merged_and_dispatched_deploy_and_media",
+                    "contract_complete": False, "pr_number": pr["number"],
+                    "pr_url": pr.get("html_url"), "branch": branch,
+                    "source_sha256": source_sha, "article_url": article_url,
+                }
 
 
     return finish_candidate(slot, client, slug, title, source_sha, article_url, branch, pr,

@@ -1,5 +1,23 @@
 [
   {
+    "id": "hanukkah-adhd-children-sensory-overload",
+    "title": "חנוכה עם ילדים עם הפרעת קשב: איך מתמודדים עם עומס וגירויים?",
+    "date": "2026-12-08",
+    "category": "הדרכת הורים",
+    "subcategory": "הפרעת קשב ותפקודים ניהוליים",
+    "excerpt": "הדלקת נרות, רעש, אורחים והמתנה ממושכת יכולים להקשות על ילדים עם הפרעת קשב. כך מתאימים את המפגש לילד בלי לוותר על שייכות ובטיחות.",
+    "image": "/images/blog/hanukkah-adhd-children-sensory-overload.jpg"
+  },
+  {
+    "id": "children-losing-games-frustration-school",
+    "title": "התמודדות עם הפסד במשחק: איך מכינים את הילד לאכזבה בלי לוותר על הכללים?",
+    "date": "2026-12-07",
+    "category": "הדרכת הורים",
+    "subcategory": "מוכנות לכיתה א׳",
+    "excerpt": "הילד בוכה כשהוא מפסיד במשחק? כך בוחרים משחק מתאים, שומרים על הכללים ומלמדים בהדרגה להתמודד עם אכזבה לקראת בית הספר.",
+    "image": "/images/blog/children-losing-games-frustration-school.jpg"
+  },
+  {
     "id": "couples-caregiving-aging-parents",
     "title": "טיפול בהורים מבוגרים וזוגיות: איך מחלקים את האחריות בלי להפוך לשני מחנות?",
     "date": "2026-12-04",
