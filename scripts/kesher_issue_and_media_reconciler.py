@@ -14,6 +14,7 @@ the daily 01:00 slot:
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 import re
 import subprocess
@@ -49,6 +50,31 @@ def _workflow_active(wf: str) -> bool:
         return True
 
 
+def _recent_failure_cooldown(wf: str, minutes: int = 15) -> bool:
+    """Avoid tight retry loops when the latest completed run failed within cooldown."""
+    try:
+        runs = _gh_json(["run", "list", "--workflow", wf, "--limit", "1", "--json", "status,conclusion,createdAt"])
+        if not runs:
+            return False
+        latest = runs[0]
+        if latest.get("status") != "completed" or latest.get("conclusion") != "failure":
+            return False
+        created = datetime.fromisoformat(str(latest["createdAt"]).replace("Z", "+00:00"))
+        age_seconds = (datetime.now(timezone.utc) - created).total_seconds()
+        return age_seconds < minutes * 60
+    except Exception:
+        return False
+
+
+def _issue_blocks_retry(issue: dict[str, Any]) -> bool:
+    parts = [str(issue.get("title") or ""), str(issue.get("body") or "")]
+    for c in issue.get("comments") or []:
+        if isinstance(c, dict):
+            parts.append(str(c.get("body") or ""))
+    combined = "\n".join(parts).lower()
+    return "do not retry" in combined
+
+
 def _extract_slug(issue: dict[str, Any]) -> str:
     text = f"{issue.get('title', '')}\n{issue.get('body', '')}"
     for key in ("target_slug", "idea_id", "slug"):
@@ -62,14 +88,15 @@ def _extract_slug(issue: dict[str, Any]) -> str:
 def main() -> int:
     posts = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
     videos = json.loads(VIDEOS_FILE.read_text(encoding="utf-8"))
-    video_active = _workflow_active("kesher-daily-video.yml")
-    short_active = _workflow_active("kesher-short-v4.yml")
+    video_active = _workflow_active("kesher-daily-video.yml") or _recent_failure_cooldown("kesher-daily-video.yml")
+    short_active = _workflow_active("kesher-short-v4.yml") or _recent_failure_cooldown("kesher-short-v4.yml")
     dispatched_video = False
     dispatched_short = False
+    blocked_slugs: set[str] = set()
 
     # 1. Reconcile open [Publish] issues
     try:
-        issues = _gh_json(["issue", "list", "--state", "open", "--limit", "30", "--json", "number,title,body"])
+        issues = _gh_json(["issue", "list", "--state", "open", "--limit", "30", "--json", "number,title,body,comments"])
     except Exception as exc:
         print(f"[reconciler] could not list issues: {exc}")
         issues = []
@@ -81,6 +108,10 @@ def main() -> int:
         num = str(issue["number"])
         slug = _extract_slug(issue)
         if not slug:
+            continue
+        if _issue_blocks_retry(issue):
+            blocked_slugs.add(slug)
+            print(f"[reconciler] skipping issue #{num} ({slug}): do-not-retry hold")
             continue
         url = f"{SITE}/blog/{slug}"
         if not _http_200(url):
@@ -118,7 +149,7 @@ def main() -> int:
     # 2. Backfill newest 10 published articles missing Overview or Short
     for post in posts[:10]:
         slug = str(post.get("slug") or post.get("id") or "").strip()
-        if not slug:
+        if not slug or slug in blocked_slugs:
             continue
         v = videos.get(slug) or {}
         yt_id = str(v.get("youtubeId") or "").strip()

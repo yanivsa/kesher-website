@@ -42,7 +42,9 @@
     "image": "/images/blog/hanukkah-gelt-children-money-choices.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: דמי חנוכה: איך מלמדים ילדים להתנהל עם כסף בלי לחץ?",
     "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeVideoId": "rIDY37kj9OI",
+    "youtubeShortId": "MZs13FrT0o0"
   },
   {
     "slug": "hanukkah-couples-shared-rituals",
@@ -179,7 +181,8 @@
     "image": "/images/blog/children-losing-games-frustration-school.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: התמודדות עם הפסד במשחק: איך מכינים את הילד לאכזבה בלי לוותר על הכללים?",
     "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeVideoId": "KaIqggwpU9U"
   },
   {
     "id": "couples-caregiving-aging-parents",
