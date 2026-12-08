@@ -170,7 +170,13 @@ def main() -> int:
         old_len = len(prev["description"])
         new_len = len(target_desc)
 
-        if prev["description"] == target_desc:
+        hebrew_codes = {"he", "iw"}
+        lang_needs_repair = (
+            prev.get("defaultLanguage") not in hebrew_codes
+            or prev.get("defaultAudioLanguage") not in hebrew_codes
+        )
+
+        if prev["description"] == target_desc and not lang_needs_repair:
             print(f"VIDEO_UNCHANGED {vid} chars={new_len}")
             results.append({
                 "video_id": vid,
@@ -182,13 +188,14 @@ def main() -> int:
             continue
 
         if args.dry_run:
-            print(f"DRY_RUN_WOULD_UPDATE {vid} old_chars={old_len} new_chars={new_len}")
+            print(f"DRY_RUN_WOULD_UPDATE {vid} old_chars={old_len} new_chars={new_len} lang_repair={lang_needs_repair}")
             results.append({
                 "video_id": vid,
                 "title": prev["title"],
                 "status": "dry_run",
                 "old_chars": old_len,
                 "new_chars": new_len,
+                "lang_repair": lang_needs_repair,
             })
             continue
 
@@ -196,13 +203,11 @@ def main() -> int:
             "title": prev["title"],
             "description": target_desc,
             "categoryId": str(prev.get("categoryId") or "22"),
+            "defaultLanguage": prev["defaultLanguage"] if prev.get("defaultLanguage") in hebrew_codes else "iw",
+            "defaultAudioLanguage": prev["defaultAudioLanguage"] if prev.get("defaultAudioLanguage") in hebrew_codes else "iw",
         }
         if prev.get("tags"):
             new_snippet["tags"] = prev["tags"]
-        if prev.get("defaultLanguage"):
-            new_snippet["defaultLanguage"] = prev["defaultLanguage"]
-        if prev.get("defaultAudioLanguage"):
-            new_snippet["defaultAudioLanguage"] = prev["defaultAudioLanguage"]
 
         body_bytes = json.dumps(
             {"id": vid, "snippet": new_snippet},

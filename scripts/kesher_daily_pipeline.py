@@ -226,7 +226,27 @@ def require_article_title_hebrew(title: str, post: dict[str, Any]) -> None:
         require_hebrew(title, "title")
 
 
-def validate_youtube_description_links(description: str, canonical_url: str, category: str = "") -> None:
+def validate_youtube_description_links(
+    description: str,
+    canonical_url: str,
+    category: str = "",
+    *,
+    geo_profile: str = "legacy",
+) -> None:
+    try:
+        from youtube_description_validator import validate_youtube_geo_aeo_description
+    except ImportError:
+        from scripts.youtube_description_validator import validate_youtube_geo_aeo_description
+
+    geo_errors = validate_youtube_geo_aeo_description(
+        description,
+        kind=geo_profile,
+        require_geo_structure=geo_profile != "legacy",
+        require_timestamps=False,
+        check_buzzwords=geo_profile != "legacy",
+    )
+    if geo_errors:
+        raise PipelineError("YouTube description GEO/AEO validation failed: " + "; ".join(geo_errors))
     lines = [line.strip() for line in str(description).splitlines() if line.strip()]
     if not canonical_url or canonical_url not in lines:
         raise PipelineError("YouTube description is missing the exact article URL")
@@ -351,6 +371,16 @@ def source_metadata(post: dict[str, Any]) -> dict[str, Any]:
             "tags": short_tags,
         },
     }
+    video_geo_description = str(
+        post.get("videoGeoDescription") or post.get("video_geo_description") or ""
+    ).strip()
+    short_geo_description = str(
+        post.get("shortGeoDescription") or post.get("short_geo_description") or ""
+    ).strip()
+    if video_geo_description:
+        source["video_geo_description"] = video_geo_description
+    if short_geo_description:
+        source["short_geo_description"] = short_geo_description
     try:
         source["youtube_metadata"] = publication_metadata(source, "overview")
         source["short_youtube_metadata"] = publication_metadata(source, "short")
@@ -1178,13 +1208,28 @@ def transcribe_hebrew(video_path: Path, item: dict[str, Any]) -> Path:
     model_name = os.environ.get("KESHER_WHISPER_MODEL", "small")
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
     segments, info = model.transcribe(str(video_path), language="he", vad_filter=True, beam_size=5)
-    lines = [segment.text.strip() for segment in segments if segment.text.strip()]
+    segment_records = []
+    lines = []
+    for segment in segments:
+        seg_text = segment.text.strip()
+        if not seg_text:
+            continue
+        lines.append(seg_text)
+        segment_records.append(
+            {
+                "start": round(float(getattr(segment, "start", 0.0)), 2),
+                "end": round(float(getattr(segment, "end", 0.0)), 2),
+                "text": seg_text,
+            }
+        )
     transcript = "\n".join(lines).strip()
     if not transcript or len(re.findall(r"[\u0590-\u05ff]", transcript)) < 40:
         raise PipelineError("Hebrew transcript is empty or too weak for semantic review")
     if getattr(info, "language", "he") not in {"he", "iw"}:
         raise PipelineError("Transcription did not identify Hebrew narration")
     transcript_path.write_text(transcript + "\n", encoding="utf-8")
+    segments_path = STATE_DIR / f"{item['id']}-transcript-he-segments.json"
+    atomic_json_write(segments_path, {"segments": segment_records, "language": getattr(info, "language", "he")})
     return transcript_path
 
 
