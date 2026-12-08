@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import parentingCoordinationArticleIds from '../../src/data/parentingCoordinationArticleIds.json';
+import { readFileSync } from 'node:fs';
+
+const parentingCoordinationArticleIds: string[] = JSON.parse(
+  readFileSync(new URL('../../src/data/parentingCoordinationArticleIds.json', import.meta.url), 'utf8'),
+);
 
 const articleIds = [
   'what-is-parenting-coordination',
