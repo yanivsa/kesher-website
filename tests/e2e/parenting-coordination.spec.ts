@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import parentingCoordinationArticleIds from '../../src/data/parentingCoordinationArticleIds.json';
 
 const articleIds = [
   'what-is-parenting-coordination',
@@ -38,7 +39,7 @@ test('service page and editorial hub are indexable, linked and responsive', asyn
     expect(sizes.scroll).toBeLessThanOrEqual(sizes.available);
   }
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', origin + '/images/generated/services/parenting-room.jpg');
-  await expect(page.locator('section[aria-label="מאמרים בנושא תיאום הורי"] article')).toHaveCount(5);
+  await expect(page.locator('section[aria-label="מאמרים בנושא תיאום הורי"] article')).toHaveCount(parentingCoordinationArticleIds.length);
   // JSON-LD can mount after visible cards during client hydration on slower mobile CI.
   // Poll for the same required CollectionPage schema rather than racing its insertion.
   await expect.poll(async () => (
