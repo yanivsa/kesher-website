@@ -345,7 +345,6 @@ def source_metadata(post: dict[str, Any]) -> dict[str, Any]:
         f"\n\n{cta_label}:\n{cta_url}"
     )
     require_hebrew(description, "description", allow_url=True)
-    validate_youtube_description_links(description, canonical_url, category)
     source = {
         "id": str(post["id"]),
         "slug": slug,
@@ -386,6 +385,12 @@ def source_metadata(post: dict[str, Any]) -> dict[str, Any]:
         source["short_youtube_metadata"] = publication_metadata(source, "short")
     except VerificationError as exc:
         raise PipelineError(str(exc)) from exc
+    validate_youtube_description_links(
+        source["youtube_metadata"]["description"], canonical_url, category
+    )
+    validate_youtube_description_links(
+        source["short_youtube_metadata"]["description"], canonical_url, category
+    )
     require_hebrew(source["youtube_metadata"]["description"], "description", allow_url=True)
     return source
 
