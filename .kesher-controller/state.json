@@ -30,7 +30,7 @@
       "completed_at": "2026-12-04T06:28:04.282989+00:00"
     },
     "deploy_run_id": 48146063139,
-    "next_deploy_retry_at": null,
+    "next_deploy_retry_at": "2026-12-08T20:01:24.741274+00:00",
     "pr_number": 1580,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1580",
     "current_pr_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
