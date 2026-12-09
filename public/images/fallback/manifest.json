@@ -58,6 +58,13 @@
       "origin_provider": "OpenAI Image Generation",
       "origin_provenance": "Original KESHER editorial image generated 2026-11-15, manually inspected, uploaded to Creative Cloud for binary transfer",
       "sha256": "17ffe2d06e2133804c91ad9105a18fd74b0e7b79128bee42435a5243c7ce9b3f"
+    },
+    {
+      "category": "couples",
+      "path": "public/images/fallback/couples/family-agreements-conversation-20261207.jpg",
+      "description": "צילום עריכתי מציאותי של שני מבוגרים בשיחה רגועה ליד שולחן עם מחברת פתוחה, לצורך תכנון והסכמות במשפחה",
+      "origin_provider": "Adobe Firefly",
+      "origin_provenance": "Original generated fictional editorial scene for KESHER 2026-12-07; Adobe generation request 737375f0-4acd-4038-bbb3-04970586922a; JPEG rendition visually inspected; not real clients; exact Git blob 96f0bdf6f1931697669f566dac8657219da43926"
     }
   ]
 }
