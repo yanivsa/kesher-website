@@ -102,7 +102,7 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
                    "canonical_url": f"https://kesher.saharoni.com/blog/{self.slug}"}
         self.client.lookup_cloud_candidate.side_effect = [
             RuntimeError(f"CLOUD_ARTICLE_PR_SOURCE_CONFLICT: {self.slug}"), self.pr]
-        refs = f"{self.head}\\trefs/heads/{self.branch}\\n"
+        refs = f"{self.head}\trefs/heads/{self.branch}\n"
 
         def run(args, **kwargs):
             if args[:2] == ["git", "ls-remote"]:

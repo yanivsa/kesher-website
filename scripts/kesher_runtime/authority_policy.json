@@ -755,7 +755,7 @@
         "call_chain": {
           "scripts/kesher_cloud_publisher.py": "ba4b412121263895c56bd210b2c57c08712758114b5bdbd91bf50dfa541c39d3",
           "tests/test_publish_request_workflow.py": "a8713949c9c87ea74a688c56c222b46f27fbaf79a64e2d151badc52fcdde5023",
-          "tests/test_cloud_candidate_stale_branch_recovery.py": "620d919db5f969069cfce3b23ec81b035b4d3fc8da253ef2abe59114bb19e6a3",
+          "tests/test_cloud_candidate_stale_branch_recovery.py": "ce5b741c9eb578b7549c3e8b741b9d78c1d3ccbca24a8002f8bd3fca40479c1d",
           "tests/test_kesher_publish_recovery.py": "c549364617026c9eacb4a0a192940561cf8dfed913a8bb5435115ebff1ce745b",
           ".github/scripts/select-ci-profile.py": "6e9c8676df8cf50b32645887019eb86e0ed8cc82b57d7244da18347723a4537f",
           ".github/scripts/validate-article-images.py": "2f7635c618f60e52e1a28f76a3917d5713df2d7cf295f2741778674239049496",
