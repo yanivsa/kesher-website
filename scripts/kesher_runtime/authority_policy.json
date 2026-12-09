@@ -1910,7 +1910,7 @@
         "youtube_metadata",
         "youtube_upload"
       ],
-      "definition_sha256": "cde3fc44748c67204eab1c0bb402b9b2890fcf62f1e9f2374e8884f2063091f6",
+      "definition_sha256": "57a3a8d24a395141eee587f5daf09fcfd1dc57cf86fee0a04c32b3781ecb1a62",
       "resources": [
         "cloudflare.account",
         "github.dispatch",
