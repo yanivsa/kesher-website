@@ -76,7 +76,7 @@ def _verify_native_review(pid, revision, prefix, *, run, reviews, environment, e
 
 
 
-def verify_pre_pr_snapshot(receipt, *, run, source, snapshot_sha256, reviewed_run_sha, expected_run_id, catalog):
+def verify_pre_pr_snapshot(receipt, *, run, source, snapshot_sha256, reviewed_run_sha, expected_run_id, catalog, daily_trend_issue=None):
     """Revalidate exact text snapshot before a future trusted image admission.
 
     The caller must obtain the run and receipt through the native repository
@@ -84,6 +84,9 @@ def verify_pre_pr_snapshot(receipt, *, run, source, snapshot_sha256, reviewed_ru
     complete post digest. These checks do not establish transport trust, photo
     provenance, a native fence, provider authorization or permission to write.
     A snapshot cannot expand the existing article-only release SCOPE.
+    For a daily receipt the caller must also independently retrieve the exact
+    owner-authored TrendBrief issue from this repository. Reparse its current
+    content against the catalog and compare the full prepared text snapshot.
     """
     require(isinstance(source, SourceIdentity), 'ARTICLE_SNAPSHOT_SOURCE_REQUIRED')
     require_sha(snapshot_sha256)
@@ -105,7 +108,7 @@ def verify_pre_pr_snapshot(receipt, *, run, source, snapshot_sha256, reviewed_ru
             and receipt.get('request_issue') == ''
             and type(receipt.get('recovery_attempt')) is int
             and receipt['recovery_attempt'] == 0
-            and receipt.get('action') == 'run_now'
+            and receipt.get('action') in ('run_now', 'daily')
             and receipt.get('slot') == source.slot
             and receipt.get('slug') == source.slug
             and receipt.get('source_sha256') == source.content_sha256
@@ -136,6 +139,25 @@ def verify_pre_pr_snapshot(receipt, *, run, source, snapshot_sha256, reviewed_ru
             'ARTICLE_SNAPSHOT_SOURCE_CHANGED')
     require(isinstance(catalog, list) and all(isinstance(row, dict) for row in catalog),
             'ARTICLE_SNAPSHOT_CATALOG_INVALID')
+    if receipt['action'] == 'daily':
+        issue_number = receipt.get('trend_brief_issue')
+        require(type(issue_number) is int and issue_number > 0
+                and run.get('display_title') == 'Kesher Publish (daily) - ' + source.slot
+                and isinstance(daily_trend_issue, dict)
+                and type(daily_trend_issue.get('number')) is int
+                and daily_trend_issue['number'] == issue_number
+                and 'pull_request' not in daily_trend_issue,
+                'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH')
+        from scripts.kesher_daily_trend import parse_issue
+        original = parse_issue(daily_trend_issue, source.slot, catalog)
+        # Match the publisher's intentional removal of untrusted image fields.
+        prepared = {key: value for key, value in original.items()
+                    if not key.startswith('image')}
+        require(digest(prepared) == snapshot_sha256 and prepared == post,
+                'ARTICLE_SNAPSHOT_DAILY_TREND_CHANGED')
+    else:
+        require(daily_trend_issue is None and 'trend_brief_issue' not in receipt,
+                'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH')
     validate_article_candidate(post)
     require(not candidate_errors(post, catalog), 'ARTICLE_SNAPSHOT_EDITORIAL_HOLD')
     return {'status': 'PRE_PR_SNAPSHOT_REVALIDATED_REVIEW_ONLY',

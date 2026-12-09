@@ -58,11 +58,30 @@ def get_authenticated_service():
             
     return build('youtube', 'v3', credentials=credentials)
 
-def upload_video(youtube, video_path, title, description, tags, privacy_status="private", category_id="27"):
-    """Upload a local video file to YouTube with metadata."""
+def upload_video(
+    youtube,
+    video_path,
+    title,
+    description,
+    tags,
+    privacy_status="private",
+    category_id="27",
+    geo_profile="overview",
+    require_geo_structure=False,
+):
+    """Upload a local video file to YouTube with validated metadata."""
     if not os.path.exists(video_path):
         print(f"Error: Video file not found at '{video_path}'")
         return None
+
+    sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+    from youtube_description_validator import assert_valid_youtube_geo_aeo_description
+
+    assert_valid_youtube_geo_aeo_description(
+        description,
+        kind=geo_profile if require_geo_structure else "legacy",
+        require_geo_structure=require_geo_structure,
+    )
         
     body = {
         'snippet': {
@@ -127,11 +146,17 @@ def main():
     parser.add_argument("--tags", type=str, help="Comma-separated list of tags (overrides metadata tags)")
     parser.add_argument("--privacy", type=str, default="private", choices=["private", "unlisted", "public"], help="Privacy status (default: private)")
     parser.add_argument("--title-idx", type=int, default=1, choices=[1, 2, 3], help="Which of the 3 title ideas to use (default: 1)")
+    parser.add_argument("--profile", type=str, default="overview", choices=["overview", "short", "legacy"], help="GEO/AEO validation profile (default: overview)")
+    parser.add_argument("--geo-strict", action="store_true", help="Require full GEO/AEO structure (bullets, length, canonical link) before upload")
+    parser.add_argument("--description-file", type=str, help="Read description from a UTF-8 file")
     
     args = parser.parse_args()
     
     title = args.title
     description = args.description
+    if args.description_file and not description:
+        with open(args.description_file, "r", encoding="utf-8") as desc_file:
+            description = desc_file.read().strip()
     tags = []
     
     if args.tags:
@@ -187,7 +212,9 @@ def main():
         title=title,
         description=description,
         tags=tags,
-        privacy_status=args.privacy
+        privacy_status=args.privacy,
+        geo_profile=args.profile,
+        require_geo_structure=args.geo_strict,
     )
 
 if __name__ == "__main__":

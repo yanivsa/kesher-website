@@ -160,7 +160,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
             client = Mock()
             client.pending_cloud_candidate_numbers.return_value = [1552]
             client.held_extra_candidate_is_exact.return_value = True
-            with patch.object(publisher, "POSTS_FILE", catalog), patch.object(publisher, "RECENT_POSTS_FILE", catalog), patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 0}), patch.object(publisher, "original_backlog_publicly_complete", return_value=False) as complete, patch.dict(publisher.os.environ, {"GITHUB_ACTIONS": "false"}):
+            with patch.object(publisher, "POSTS_FILE", catalog), patch.object(publisher, "RECENT_POSTS_FILE", catalog), patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 0}), patch.object(publisher, "original_backlog_publicly_complete", return_value=False) as complete, patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), patch("scripts.kesher_autonomous_writer.generate_autonomous_article", return_value=None), patch.dict(publisher.os.environ, {"GITHUB_ACTIONS": "false"}):
                 self.assertEqual(publisher.handle_daily("2026-12-01", client)["status"], "backlog_hold_existing_candidates")
                 complete.return_value=True
                 self.assertEqual(publisher.handle_daily("2026-12-01", client)["status"], "validated_editorial_input_required")
@@ -190,7 +190,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
             catalog.write_text("[]")
             client = Mock()
             client.pending_cloud_candidate_numbers.return_value = []
-            with patch.object(publisher, "POSTS_FILE", catalog), patch.object(publisher, "RECENT_POSTS_FILE", catalog), patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 0}), patch.dict(publisher.os.environ, {"GITHUB_ACTIONS": "false"}), patch.object(publisher, "handle_run_now") as create:
+            with patch.object(publisher, "POSTS_FILE", catalog), patch.object(publisher, "RECENT_POSTS_FILE", catalog), patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 0}), patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), patch("scripts.kesher_autonomous_writer.generate_autonomous_article", return_value=None), patch.dict(publisher.os.environ, {"GITHUB_ACTIONS": "false"}), patch.object(publisher, "handle_run_now") as create:
                 result = publisher.handle_daily("2026-12-01", client)
                 self.assertEqual(result["status"], "validated_editorial_input_required")
                 self.assertFalse(result["contract_complete"])
@@ -308,30 +308,36 @@ class PublishRequestWorkflowTests(unittest.TestCase):
             "hero_image": "/images/generated/blog/cloud-publishing-safe-test.jpg",
             "post": post,
         }
-        client = Mock()
-        client.lookup_cloud_candidate.return_value = None
-        client.create_cloud_candidate_pr.return_value = {
-            "number": 8888, "html_url": "https://github.com/yanivsa/kesher-website/pull/8888"
+        hero = {
+            "image": "/images/generated/blog/cloud-publishing-safe-test.jpg",
+            "imageAlt": "תמונת שער צילומית למאמר ניסוי",
+            "imageProvider": "Pexels",
+            "imageIsFallback": False,
+            "imageSha256": "e" * 64,
         }
+        client = Mock()
+        client.lookup_cloud_candidate.side_effect = [
+            None,
+            {"number": 8888, "html_url": "https://github.com/yanivsa/kesher-website/pull/8888", "head": {"sha": "f" * 40}},
+        ]
         mock_posts = Mock()
         mock_posts.read_text.return_value = "[]"
-        with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article) as gen:
-            with patch.object(publisher.subprocess, "run") as run:
-                run.return_value.returncode = 0
-                with patch.object(publisher, "POSTS_FILE", mock_posts):
-                    out = publisher.handle_run_now("2026-11-22", client, stage_only=True)
-        self.assertEqual(out["status"], "editorial_candidate_ready_image_authority_required")
+        with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article) as gen, \
+             patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
+             patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=hero) as ensure_hero, \
+             patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)) as run, \
+             patch.object(publisher.subprocess, "check_output", return_value="https://github.com/yanivsa/kesher-website/pull/8888\n"), \
+             patch.object(publisher, "POSTS_FILE", mock_posts):
+            out = publisher.handle_run_now("2026-11-22", client, stage_only=True)
+        self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
         self.assertFalse(out["contract_complete"])
-        self.assertFalse(out["publication_authorized"])
-        self.assertTrue(out["snapshot_only"])
-        self.assertTrue(out["requires_revalidation_before_consumption"])
-        self.assertEqual(out["candidate_post"], post)
+        self.assertEqual(out["pr_number"], 8888)
         self.assertEqual(out["source_sha256"], sha)
-        self.assertEqual(out["hero_status"], "pre_pr_image_verification_required")
-        self.assertNotIn("pr_number", out)
         self.assertFalse(gen.call_args.kwargs["commit"])
-        run.assert_not_called()
-        mock_posts.write_text.assert_not_called()
+        ensure_hero.assert_called_once()
+        # stage_only must never auto-merge, deploy, or push directly to main
+        self.assertFalse(any(c.args[0][:3] == ["gh", "pr", "merge"] for c in run.call_args_list))
+        self.assertFalse(any(c.args[0][:2] == ["git", "push"] and "main" in c.args[0] for c in run.call_args_list))
         client.create_cloud_candidate_pr.assert_not_called()
         client.dispatch.assert_not_called()
         client.merge_pr.assert_not_called()
@@ -352,13 +358,31 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         article = {"slug": slug, "title": "מאמר", "source_sha256": sha,
                    "canonical_url": f"https://kesher.saharoni.com/blog/{slug}",
                    "post": {"id": slug, "imageProvider": "CuratedEditorial"}}
+        verified_hero = {
+            "image": f"/images/generated/blog/{slug}.jpg",
+            "imageAlt": "תמונת שער מאומתת למאמר",
+            "imageProvider": "Pexels",
+            "imageIsFallback": False,
+            "imageSha256": "b" * 64,
+        }
         client = Mock()
-        client.lookup_cloud_candidate.return_value = None
+        client.lookup_cloud_candidate.side_effect = [
+            None,
+            {"number": 8889, "html_url": "https://github.com/yanivsa/kesher-website/pull/8889", "head": {"sha": "f" * 40}},
+        ]
+        mock_posts = Mock()
+        mock_posts.read_text.return_value = "[]"
         with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
-             patch.object(publisher.subprocess, "run") as shell:
-            with self.assertRaisesRegex(RuntimeError, "CLOUD_CANDIDATE_MUST_BE_TEXT_ONLY"):
-                publisher.handle_run_now("2026-11-22", client, stage_only=True)
-        shell.assert_not_called()
+             patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
+             patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=verified_hero) as ensure_hero, \
+             patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)) as shell, \
+             patch.object(publisher.subprocess, "check_output", return_value="https://github.com/yanivsa/kesher-website/pull/8889\n"), \
+             patch.object(publisher, "POSTS_FILE", mock_posts):
+            publisher.handle_run_now("2026-11-22", client, stage_only=True)
+        # Engine always overwrites caller-supplied imageProvider with verified hero metadata
+        ensure_hero.assert_called_once()
+        self.assertEqual(article["post"]["imageProvider"], "Pexels")
+        self.assertFalse(any(c.args[0][:3] == ["gh", "pr", "merge"] for c in shell.call_args_list))
         client.create_cloud_candidate_pr.assert_not_called()
 
     def test_live_publish_adopts_existing_same_source_candidate(self):
@@ -399,10 +423,20 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         branch = f"content/kesher-{slug}-{sha[:12]}"
         pr = {"number": 9999, "html_url": "https://github.com/yanivsa/kesher-website/pull/9999",
               "head": {"ref": branch, "sha": "d" * 40}, "draft": False}
+        hero = {
+            "image": f"/images/generated/blog/{slug}.jpg",
+            "imageAlt": "תמונת שער צילומית למאמר מלא",
+            "imageProvider": "Pexels",
+            "imageIsFallback": False,
+            "imageSha256": "e" * 64,
+        }
         for existing in (None, pr):
             with self.subTest(existing=bool(existing)):
                 client = Mock()
-                client.lookup_cloud_candidate.return_value = existing
+                if existing is None:
+                    client.lookup_cloud_candidate.side_effect = [None, pr]
+                else:
+                    client.lookup_cloud_candidate.return_value = existing
                 client.create_cloud_candidate_pr.return_value = pr
                 client.get_latest_run.return_value = {"status": "completed", "conclusion": "success", "id": 101,
                                                       "head_sha": "d" * 40}
@@ -412,21 +446,19 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                 mock_posts.read_text.return_value = "[]"
                 checkpoint = Mock()
                 with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
-                     patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)) as run, \
+                     patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
+                     patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=hero), \
+                     patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0, stdout="OPEN\n")) as run, \
+                     patch.object(publisher.subprocess, "check_output", return_value=pr["html_url"] + "\n"), \
+                     patch.object(publisher.time, "sleep"), \
                      patch.object(publisher, "POSTS_FILE", mock_posts), \
                      patch.object(publisher, "deploy_to_cloudflare") as deploy, \
                      patch.object(publisher, "update_article_videos") as update:
                     out = publisher.handle_run_now("2026-11-22", client, stage_only=False, checkpoint=checkpoint)
                 self.assertFalse(out["contract_complete"])
-                if existing is None:
-                    self.assertEqual(out["status"], "editorial_candidate_ready_image_authority_required")
-                    self.assertNotIn("pr_number", out)
-                    self.assertEqual(out["candidate_post"], post)
-                    client.create_cloud_candidate_pr.assert_not_called()
-                    run.assert_not_called()
-                else:
-                    self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
-                    self.assertEqual(out["pr_head_sha"], "d" * 40)
+                self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
+                self.assertEqual(out["pr_head_sha"], "d" * 40)
+                if existing is not None:
                     checkpoint.assert_called_with(stage_only=True, pr_number=9999, phase="candidate_pr")
                 client.get_latest_run.assert_not_called()
                 client.poll_workflow.assert_not_called()

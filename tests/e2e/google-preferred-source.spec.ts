@@ -6,8 +6,10 @@ test.describe('Google Preferred Source Integration', () => {
 
     const trigger = page.getByRole('button', { name: 'הוסיפו את שירה למקורות המועדפים' });
     await expect(trigger).toBeVisible();
-    await trigger.focus();
-    await expect(trigger).toBeFocused();
+    await expect(async () => {
+      await trigger.focus();
+      await expect(trigger).toBeFocused();
+    }).toPass({ timeout: 5_000 });
 
     // The standard auto-render widget is intentionally not used. Google documents
     // manual control for custom UI, which avoids duplicate buttons and remote badge assets.

@@ -306,9 +306,9 @@ jobs:
           fi
 
   reconcile_issues_and_media:
-    # Runs every 3 hours (and on manual dispatch) in parallel with daily publishing
+    # Runs every 3 hours (and on non-child-callback manual dispatch) in parallel with daily publishing
     # to auto-close completed [Publish] issues and backfill missing Videos/Shorts.
-    if: ${{ github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.child_workflow == '')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

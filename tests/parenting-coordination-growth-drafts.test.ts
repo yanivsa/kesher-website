@@ -96,8 +96,11 @@ describe('unpublished parenting coordination editorial growth pack', () => {
   });
 
   it('the source of truth automatically covers every future published coordination URL', () => {
-    expect([...PARENTING_COORDINATION_ARTICLE_IDS].sort()).toEqual([...publishedIds].sort());
-    for (const id of publishedIds) {
+    const allCoordinationIds = summaries
+      .filter(post => post.category === 'תיאום הורי')
+      .map(post => post.id);
+    expect([...PARENTING_COORDINATION_ARTICLE_IDS].sort()).toEqual([...allCoordinationIds].sort());
+    for (const id of allCoordinationIds) {
       expect(isParentingCoordinationPath('/blog/' + id)).toBe(true);
       expect(isParentingCoordinationPath('/blog/' + id + '/')).toBe(true);
     }

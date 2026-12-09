@@ -698,7 +698,13 @@ def handle_run_now(
         POSTS_FILE.write_text(json.dumps(posts_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         subprocess.run(["npm", "run", "generate"], cwd=ROOT, check=False)
         to_add = [str(POSTS_FILE), f"public{hero['image']}"]
-        for derived in ("src/data/postSummaries.json", "public/sitemap.xml", "public/llms-full.txt", "public/rss.xml"):
+        for derived in (
+            "src/data/postSummaries.json",
+            "src/data/parentingCoordinationArticleIds.json",
+            "public/sitemap.xml",
+            "public/llms-full.txt",
+            "public/rss.xml",
+        ):
             if (ROOT / derived).exists():
                 to_add.append(derived)
         subprocess.run(["git", "add", *to_add], cwd=ROOT, check=True)
