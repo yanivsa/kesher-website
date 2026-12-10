@@ -30,7 +30,7 @@
       "completed_at": "2026-12-04T06:28:04.282989+00:00"
     },
     "deploy_run_id": 48662648613,
-    "next_deploy_retry_at": "2026-12-10T22:42:26.693758+00:00",
+    "next_deploy_retry_at": null,
     "pr_number": 1580,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1580",
     "current_pr_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
@@ -51,11 +51,11 @@
     "quality_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-10T22:37:30.092533+00:00",
+    "quality_checked_at": "2026-12-10T22:40:45.869555+00:00",
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-10T22:37:31.311053+00:00"
+    "live_verified_at": "2026-12-10T22:40:47.004752+00:00"
   },
   "backlog": [
     {
