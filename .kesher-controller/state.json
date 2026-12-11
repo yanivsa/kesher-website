@@ -51,11 +51,11 @@
     "quality_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-11T02:45:52.386123+00:00",
+    "quality_checked_at": "2026-12-11T02:50:47.491066+00:00",
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-11T02:45:53.194229+00:00"
+    "live_verified_at": "2026-12-11T02:50:48.599452+00:00"
   },
   "backlog": [
     {
