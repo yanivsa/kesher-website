@@ -4,7 +4,7 @@ import { publishedTools } from '../../features/kesher-lab/core/ToolRegistry';
 import styles from '../../features/kesher-lab/core/Lab.module.css';
 export default function ToolsHub() {
   return <div className={styles.page} dir="rtl">
-    <MetaTags title="מעבדת הקשר – כלים לזוגיות ולהורות" description="כלים אינטראקטיביים בעברית לתרגול תקשורת זוגית ומשפחתית, ללא הרשמה." canonical="https://kesher.saharoni.com/tools" image="/images/generated/services/couples-room.jpg"/>
+    <MetaTags title="מעבדת הקשר – כלים לזוגיות ולהורות" description="מעבדת הקשר: כלים אינטראקטיביים בעברית לתרגול תקשורת זוגית ומשפחתית, ויסות רגשי ומעגל המריבות – ללא הרשמה וללא אבחון." canonical="https://kesher.saharoni.com/tools" image="/images/generated/services/couples-room.jpg"/>
     <header className={styles.hero}><span className={styles.eyebrow}>KESHER LAB</span><h1>מעבדת הקשר</h1><p>כלים קטנים לחיים טובים יותר יחד. מתנסים, מגלים דרך נוספת להגיב, ובוחרים מה מתאים לנו.</p><p>ללא הרשמה. התרגילים אינם אבחון ואין צורך למסור תשובות אישיות.</p></header>
     {publishedTools.map(tool => <article className={styles.card} key={tool.slug}><h2>{tool.title}</h2><p>{tool.description}</p><Link className={styles.cta} to={`/tools/${tool.slug}`}>{tool.cta}</Link></article>)}
     <section><h2>רוצים להעמיק?</h2><p><Link to="/blog">מאמרים מקצועיים</Link> · <Link to="/services/couples">ייעוץ זוגי</Link> · <Link to="/services/parenting">הדרכת הורים</Link></p></section>
