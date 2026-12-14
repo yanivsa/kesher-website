@@ -25,8 +25,16 @@ const SignatureMark: React.FC<SignatureMarkProps> = ({
     const node = rootRef.current;
     if (!node) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotion.matches) return;
+    const reducedMotion =
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+    if (reducedMotion?.matches) return;
+
+    if (typeof IntersectionObserver !== 'function') {
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
