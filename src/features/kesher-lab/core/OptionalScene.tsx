@@ -23,12 +23,13 @@ export default function OptionalScene({ kind }: { kind: ResponseKind | null }) {
       const canvas = document.createElement('canvas');
       const gl = canvas.getContext('webgl2');
       if (!gl) { setUnavailable(true); return; }
+      // Release the capability-probe context before creating the scene.
       gl.getExtension('WEBGL_lose_context')?.loseContext();
       setEnabled(true);
     } catch { setUnavailable(true); }
   };
   const fail = () => { setEnabled(false); setUnavailable(true); };
-  return <div className={styles.visual}>
+  return <div className={styles.visual} data-testid="lab-visual">
     {enabled ? <SceneBoundary fallback={<><Diagram kind={kind}/><p role="status">תלת־ממד אינו זמין. אפשר להמשיך בתרגול.</p></>}>
       <Suspense fallback={<Diagram kind={kind}/>}><Scene kind={kind} onUnavailable={fail}/></Suspense>
     </SceneBoundary> : <Diagram kind={kind}/>}

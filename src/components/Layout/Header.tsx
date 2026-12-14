@@ -169,6 +169,7 @@ const Header: React.FC = () => {
             </div>
             <Link to="/lectures" onClick={closeMenu}>הרצאות וסדנאות</Link>
             <Link to="/blog" onClick={closeMenu}>בלוג</Link>
+            <Link to="/tools" onClick={closeMenu}>מעבדת הקשר</Link>
             <Link to="/faq" onClick={closeMenu}>שאלות נפוצות</Link>
             <Link to={coordinationInquiry ? PARENTING_COORDINATION_CONTACT_URL : SITE_CONFIG.links.appointment} className={styles.cta} onClick={closeMenu}>{coordinationInquiry ? "לבירור התאמה" : "לתיאום פגישה"}</Link>
           </nav>

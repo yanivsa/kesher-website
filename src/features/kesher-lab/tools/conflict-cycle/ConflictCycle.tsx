@@ -19,7 +19,7 @@ export default function ConflictCycle() {
   useEffect(() => { if (shouldFocus.current) { focusTarget.current?.focus(); shouldFocus.current = false; } }, [index, complete]);
   const scenario = scenarios[index];
   const answer = scenario.options.find(option => option.kind === kind);
-  const restart = () => { focusTarget.current?.focus(); setIndex(0); setKind(null); setComplete(false); };
+  const restart = () => { if (index === 0 && !complete) focusTarget.current?.focus(); else shouldFocus.current = true; setIndex(0); setKind(null); setComplete(false); };
   const advance = () => {
     if (!answer) return;
     shouldFocus.current = true;
