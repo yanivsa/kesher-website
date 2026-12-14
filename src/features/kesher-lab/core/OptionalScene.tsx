@@ -2,9 +2,10 @@ import { Component, lazy, Suspense, useState, type ReactNode } from 'react';
 import type { ResponseKind } from '../tools/conflict-cycle/scenarios';
 import styles from './Lab.module.css';
 const Scene = lazy(() => import('./RelationshipScene'));
-class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
+class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode; onUnavailable: () => void }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { this.props.onUnavailable(); }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 function Diagram({ kind }: { kind: ResponseKind | null }) {
@@ -30,7 +31,7 @@ export default function OptionalScene({ kind }: { kind: ResponseKind | null }) {
   };
   const fail = () => { setEnabled(false); setUnavailable(true); };
   return <div className={styles.visual} data-testid="lab-visual">
-    {enabled ? <SceneBoundary fallback={<><Diagram kind={kind}/><p role="status">תלת־ממד אינו זמין. אפשר להמשיך בתרגול.</p></>}>
+    {enabled ? <SceneBoundary onUnavailable={fail} fallback={<><Diagram kind={kind}/><p role="status">תלת־ממד אינו זמין. אפשר להמשיך בתרגול.</p></>}>
       <Suspense fallback={<Diagram kind={kind}/>}><Scene kind={kind} onUnavailable={fail}/></Suspense>
     </SceneBoundary> : <Diagram kind={kind}/>}
     {unavailable ? <p role="status">תלת־ממד אינו זמין במכשיר זה. כל התרגול זמין כרגיל.</p> : <button type="button" aria-pressed={enabled} onClick={enabled ? () => setEnabled(false) : activate}>{enabled ? 'חזרה להמחשה רגילה' : 'הצגת המחשה בתלת־ממד'}</button>}

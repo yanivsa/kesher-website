@@ -4,7 +4,7 @@ export interface Scenario { id: string; title: string; situation: string; option
 const option = (kind: ResponseKind, text: string, consequence: string): ResponseOption => ({ kind, text, consequence });
 export const scenarios: readonly Scenario[] = [
   { id: 'late-arrival', title: 'איחור ללא עדכון', situation: 'בן או בת הזוג הגיעו הביתה מאוחר בלי לעדכן אותך.', options: [
-    option('escalate', 'תמיד רק לעצמך אכפת!', 'הכללה עלולה לעורר התגוננות במקום שיחה על האיחור.'),
+    option('escalate', 'מבחינתך רק מה שנוח לך חשוב!', 'הכללה עלולה לעורר התגוננות במקום שיחה על האיחור.'),
     option('withdraw', 'לא אדבר על זה בכלל.', 'השתיקה עשויה להפחית מתח רגעי, אבל להשאיר את הדאגה ללא מענה.'),
     option('connect', 'דאגתי כשלא קיבלתי עדכון. אפשר להודיע בפעם הבאה?', 'תיאור הרגש ובקשה ממוקדת עשויים לפתוח שיחה על תיאום ציפיות.')
   ], exercise: 'נסחו יחד הודעה קצרה שתשלחו כשצפוי איחור.' },

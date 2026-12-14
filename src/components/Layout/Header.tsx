@@ -148,6 +148,7 @@ const Header: React.FC = () => {
                 <Link to="/services/family-financial-guidance" onClick={closeMenu}>ליווי כלכלי לזוגות ומשפחות</Link>
                 <Link to="/couples-counseling-ashdod" onClick={closeMenu}>ייעוץ זוגי באשדוד</Link>
                 <Link to="/services/parenting" onClick={closeMenu}>הדרכת הורים</Link>
+                <Link to="/tools" onClick={closeMenu}>מעבדת הקשר</Link>
                 <Link to="/parenting-guidance-ashdod" onClick={closeMenu}>הדרכת הורים באשדוד</Link>
                 <Link to="/services/mediation" onClick={closeMenu}>גישור</Link>
                 <Link to="/services/parenting-coordination" onClick={closeMenu}>תיאום הורי</Link>
@@ -169,7 +170,6 @@ const Header: React.FC = () => {
             </div>
             <Link to="/lectures" onClick={closeMenu}>הרצאות וסדנאות</Link>
             <Link to="/blog" onClick={closeMenu}>בלוג</Link>
-            <Link to="/tools" onClick={closeMenu}>מעבדת הקשר</Link>
             <Link to="/faq" onClick={closeMenu}>שאלות נפוצות</Link>
             <Link to={coordinationInquiry ? PARENTING_COORDINATION_CONTACT_URL : SITE_CONFIG.links.appointment} className={styles.cta} onClick={closeMenu}>{coordinationInquiry ? "לבירור התאמה" : "לתיאום פגישה"}</Link>
           </nav>

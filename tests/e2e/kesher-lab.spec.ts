@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, chromium } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 test('Lab hub and simulator: five scenarios, static fallback, navigation and canonical', async ({ page }) => {
   const response = await page.goto('/tools');
   expect(response?.status()).toBe(200);
@@ -60,4 +61,29 @@ test('3D is opt-in and the visual can be disabled without losing the answer', as
   }
   await expect(page.getByRole('radio').first()).toBeChecked();
   await expect(page.getByText('ניסוח אפשרי:')).toBeVisible();
+});
+
+test('keyboard interaction and no serious accessibility violations in lab content', async ({ page }) => {
+  await page.goto('/tools/conflict-cycle');
+  const exercise = page.getByRole('region',{name:'תרגול תגובות במעגל המריבות'});
+  const radio = exercise.getByRole('radio').first();
+  await radio.focus();
+  await page.keyboard.press('Space');
+  await expect(radio).toBeChecked();
+  const results = await new AxeBuilder({page}).include('#main-content').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  expect(results.violations.filter(v => v.impact === 'critical' || v.impact === 'serious')).toEqual([]);
+});
+test('render actual Three.js scene in Chromium software WebGL', async () => {
+  const browser = await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+  try {
+    const page = await browser.newPage();
+    await page.goto('http://127.0.0.1:4173/tools/conflict-cycle');
+    await page.getByRole('button',{name:'הצגת המחשה בתלת־ממד'}).click();
+    const canvas = page.getByTestId('lab-visual').locator('canvas');
+    await expect(canvas).toBeVisible({timeout:20000});
+    await expect.poll(() => canvas.evaluate(el => el.width * el.height)).toBeGreaterThan(0);
+    await page.getByRole('radio').first().check();
+    await expect(canvas).toBeVisible();
+    await expect(page.getByText('ניסוח אפשרי:')).toBeVisible();
+  } finally { await browser.close(); }
 });
