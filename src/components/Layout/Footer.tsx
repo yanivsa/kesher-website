@@ -31,6 +31,7 @@ const Footer: React.FC<{ onPhoneClick?: () => void }> = ({ onPhoneClick }) => {
           <Link to="/services/mediation">גישור</Link>
           <Link to="/services/parenting-coordination">תיאום הורי</Link>
           <Link to="/services/family-financial-guidance">ליווי כלכלי למשפחה</Link>
+          <Link to="/blog/category/family-finances">מאמרים על כלכלת המשפחה</Link>
           <Link to="/lectures">הרצאות וסדנאות</Link>
           <Link to="/blog">מאמרים</Link>
           <Link to="/tools">מעבדת הקשר – כלים אינטראקטיביים</Link>
