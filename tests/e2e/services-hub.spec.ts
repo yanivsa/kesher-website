@@ -26,3 +26,26 @@ test('home, local landing and general service share contact footer', async ({pag
     await expect(footer.locator('a[href^="https://wa.me/"]')).toHaveCount(1);
   }
 });
+
+test('service hero images decode and local intent is distinct', async ({ page }) => {
+  for (const [path, heading] of [['/services/couples','ייעוץ זוגי'], ['/services/parenting','הדרכת הורים'], ['/services/mediation','גישור'], ['/parenting-guidance-ashdod','הדרכת הורים'], ['/services','ייעוץ זוגי']]) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', {level: 1})).toContainText(heading);
+    const image = page.locator('img[src="/images/shira-saharoni-about.webp"]').first();
+    await expect(image).toHaveCount(1);
+    // The two original service layouts intentionally hide large images on narrow screens.
+    if (await image.isVisible()) await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBeTruthy();
+  }
+});
+test('hub content exists without JavaScript and is in sitemap', async ({browser, request}) => {
+  const context = await browser.newContext({javaScriptEnabled: false});
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4173/services');
+    await expect(page.getByRole('heading', {level: 1})).toContainText('ייעוץ זוגי');
+    await expect(page.locator('main a[href="/services/parenting"]')).toBeVisible();
+    const sitemap = await request.get('/sitemap.xml');
+    expect(sitemap.ok()).toBeTruthy();
+    expect(await sitemap.text()).toContain('<loc>https://kesher.saharoni.com/services</loc>');
+  } finally { await context.close(); }
+});

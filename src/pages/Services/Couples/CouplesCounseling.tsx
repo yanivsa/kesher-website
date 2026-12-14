@@ -34,7 +34,7 @@ const schemaData = {
           "name": "ישראל"
         }
       ],
-      "description": "ייעוץ זוגי ממוקד ומעשי באשדוד ובאונליין לזוגות המתמודדים עם קשיי תקשורת, ריבים חוזרים, משברים ורצון בשיפור הקשר.",
+      "description": "ייעוץ זוגי ממוקד ומעשי, גם במפגשי אונליין לזוגות המתמודדים עם קשיי תקשורת, ריבים חוזרים, משברים ורצון בשיפור הקשר.",
       "image": `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`
     },
     {
@@ -92,7 +92,7 @@ const CouplesCounseling: React.FC = () => {
             </div>
           </div>
           <div className={styles.heroImageWrapper}>
-            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="1600" height="900" fetchPriority="high" />
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" fetchPriority="high" />
           </div>
         </div>
       </header>

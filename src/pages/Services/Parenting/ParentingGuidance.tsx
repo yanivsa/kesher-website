@@ -77,7 +77,7 @@ const ParentingGuidance: React.FC = () => {
             <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>קביעת פגישת ייעוץ</Link>
           </div>
           <div className={styles.heroImageWrapper}>
-            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="1600" height="900" fetchPriority="high" />
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" fetchPriority="high" />
           </div>
         </div>
       </header>

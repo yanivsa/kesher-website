@@ -80,8 +80,8 @@ const CouplesAliyahRelocationPage: React.FC = () => (
             <img
               src="/images/shira-saharoni-about.webp"
               alt="שירה סהרוני"
-              width="1600"
-              height="900"
+              width="477"
+              height="1024"
               fetchPriority="high"
             />
           </div>

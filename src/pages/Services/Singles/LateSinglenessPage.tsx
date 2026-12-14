@@ -57,7 +57,7 @@ const LateSinglenessPage: React.FC = () => (
           </div>
         </div>
         <aside className={styles.heroPanel} aria-label="נושאים בייעוץ לרווקות מאוחרת">
-          <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="400" height="500" style={{ width: '100%', maxWidth: '240px', height: 'auto', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
+          <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
           <h2>אפשר להביא לפגישה</h2>
           <ul className={styles.checkList}>
             <li>שחיקה, בדידות או אובדן תקווה</li>

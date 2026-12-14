@@ -286,8 +286,8 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
               src={config.bio.image || '/images/shira-saharoni-sea.webp'}
               alt={`${config.bio.name} - ${config.bio.role}`}
               className={styles.heroImage}
-              width="400"
-              height="500"
+              width="477"
+              height="1024"
               fetchPriority="high"
             />
             <div className={styles.heroImageBadge}>
