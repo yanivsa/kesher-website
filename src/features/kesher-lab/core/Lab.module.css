@@ -1,0 +1,28 @@
+.page { max-width: 960px; margin-inline: auto; padding: clamp(24px,5vw,72px) 20px 100px; color: #263c32; }
+.hero { background: #e9eee7; border-radius: 24px; padding: clamp(20px,5vw,48px); margin-bottom: 26px; }
+.hero h1 { margin-block: 8px 16px; line-height: 1.2; }
+.eyebrow { color: #49685a; font-weight: 700; }
+.card, .exercise { border: 1px solid #cbd9ce; background: #fff; border-radius: 20px; padding: clamp(16px,3vw,30px); margin-block: 24px; }
+.page p, .page li { line-height: 1.75; }
+.page a { color: #345b48; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.page .cta, .exercise button { display: inline-block; min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid #345b48; background: #345b48; color: #fff; font: inherit; cursor: pointer; margin: 8px 0 8px 8px; text-decoration: none; }
+.exercise button:disabled { background: #e1e5df; color: #536458; border-color: #ccd4cc; cursor: default; }
+.exercise fieldset { min-width: 0; border: 0; padding: 0; margin-block: 12px; }
+.exercise legend { font-weight: 600; margin-bottom: 10px; }
+.option label { display: flex; align-items: center; gap: 12px; padding: 12px; min-height: 48px; margin-block: 8px; border: 1px solid #b8c9bd; border-radius: 10px; cursor: pointer; }
+.option input { flex: none; accent-color: #345b48; width: 20px; height: 20px; }
+.option label:has(input:checked) { background: #edf3ed; border-color: #345b48; }
+.visual { margin-block: 16px; }
+.diagram, .canvas { display: block; width: 100%; height: clamp(145px,32vw,260px); border-radius: 18px; overflow: hidden; background: #e9eee7; }
+.caption { font-size: .9rem; color: #46564a; }
+.guide { margin-block: 24px; }
+.guide summary { cursor: pointer; font-weight: 600; padding-block: 12px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.exercise select { min-height: 44px; max-width: 100%; font: inherit; color: #263c32; background: #fff; border: 1px solid #789181; border-radius: 8px; padding: 8px; margin-inline-start: 8px; }
+.timer { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.breathShape { transform-origin: center; transition: transform 800ms ease; }
+.topicGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 12px; padding: 0; list-style: none; }
+.topicGrid li { border: 1px solid #cbd9ce; border-radius: 12px; padding: 12px; }
+.topicGrid button[aria-pressed="true"] { outline: 2px solid #345b48; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .breathShape { transition: none; } }
