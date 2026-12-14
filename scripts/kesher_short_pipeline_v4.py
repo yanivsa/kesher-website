@@ -581,9 +581,24 @@ def validate_and_manifest(
     item["manifest_path"] = manifest_path.name
     item["manifest_sha256"] = core.sha256_file(manifest_path)
     item["status"] = "pending_review"
+    from scripts.kesher_runtime.media_worker import build_automated_media_qa
+    qa_receipt, qa_failures = build_automated_media_qa(
+        item, "short", state_dir=core.STATE_DIR, media_path=final_path
+    )
+    if qa_receipt is not None:
+        item["automated_qa"] = qa_receipt
+        item.pop("automated_qa_failures", None)
+        item["narration_qa_status"] = "AUTOMATED_QA_APPROVED"
+        item.setdefault("review_notes", {})["automated_qa"] = (
+            "אושר אוטומטית לשורט (ביקורת אנושית בדיעבד): קריינות עברית נשית, תמלול Whisper תואם מאמר, 8 פריימים תקינים ומטא־דאטה מאומת."
+        )
+    else:
+        item.pop("automated_qa", None)
+        item["automated_qa_failures"] = qa_failures
+        item["narration_qa_status"] = "QA_PENDING"
     item["updated_at"] = core.utc_now()
     core.save_state(state)
-    print(f"SHORT_PENDING_REVIEW item={item['id']} review={sheet} manifest={manifest_path}")
+    print(f"SHORT_PENDING_REVIEW item={item['id']} review={sheet} manifest={manifest_path} automated_qa={'approved' if qa_receipt else 'pending'}")
 
 
 def install() -> None:

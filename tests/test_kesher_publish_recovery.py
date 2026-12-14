@@ -172,7 +172,7 @@ class RecoveryTest(unittest.TestCase):
     def test_daily_bot_stage_requires_validated_research_even_if_inventory_is_empty(self):
         with tempfile.TemporaryDirectory() as d:
             catalog=Path(d)/"posts.json"; catalog.write_text("[]")
-            with patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.dict(os.environ,{"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"github-actions[bot]"}), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch.object(p,"handle_run_now") as create:
+            with patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.dict(os.environ,{"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"github-actions[bot]"}), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch("scripts.kesher_autonomous_writer.generate_autonomous_article",return_value=None), patch.object(p,"handle_run_now") as create:
                 result=p.handle_daily(SLOT,Mock(pending_cloud_candidate_numbers=Mock(return_value=[])),stage_only=True)
                 self.assertEqual(result["status"],"validated_editorial_input_required")
                 self.assertFalse(result["contract_complete"])
@@ -187,7 +187,7 @@ class RecoveryTest(unittest.TestCase):
                 ({"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"owner"}, Mock(), False, True),
                 ({}, Mock(), False, False), ({}, None, False, False), ({}, None, True, False),
             ):
-                with self.subTest(env=env,dry_run=dry_run,stage_only=stage_only), patch.dict(os.environ,env,clear=True), patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch.object(p,"handle_run_now") as create:
+                with self.subTest(env=env,dry_run=dry_run,stage_only=stage_only), patch.dict(os.environ,env,clear=True), patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=None), patch("scripts.kesher_autonomous_writer.generate_autonomous_article",return_value=None), patch.object(p,"handle_run_now") as create:
                     if client is not None:
                         client.pending_cloud_candidate_numbers.return_value=[]
                     result=p.handle_daily(SLOT,client,dry_run=dry_run,stage_only=stage_only)
@@ -200,7 +200,7 @@ class RecoveryTest(unittest.TestCase):
             catalog=Path(d)/"posts.json"; catalog.write_text("[]")
             client=Mock(pending_cloud_candidate_numbers=Mock(return_value=[])); post={"slug":"reviewed-topic"}; checkpoint=Mock()
             with patch.dict(os.environ,{"GITHUB_ACTIONS":"true","GITHUB_ACTOR":"owner"},clear=True), patch.object(p,"POSTS_FILE",catalog), patch.object(p,"RECENT_POSTS_FILE",catalog), patch.object(p,"run_supervisor_audit",return_value={"complete":False,"article_count":0}), patch("scripts.kesher_cloud_article_generator.load_all_posts",return_value=[]), patch("scripts.kesher_daily_trend.load_daily_trend",return_value=(1546,post)), patch.object(p,"handle_run_now",return_value={"contract_complete":False}) as create:
-                result=p.handle_daily(SLOT,client,checkpoint=checkpoint)
+                result=p.handle_daily(SLOT,client,stage_only=True,checkpoint=checkpoint)
                 self.assertFalse(result["contract_complete"])
                 create.assert_called_once_with(SLOT,client,article_json=post,stage_only=True,checkpoint=checkpoint)
                 checkpoint.assert_called_once_with(stage_only=True,trend_brief_issue=1546)

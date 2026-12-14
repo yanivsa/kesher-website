@@ -1,0 +1,34 @@
+{
+  "review_only": true,
+  "publication_authorized": false,
+  "records": [
+    {
+      "slug": "child-refuses-homework",
+      "path": "src/data/posts.json",
+      "old_source_sha256": "56cfeeb02176cfe4fddfb7cc7ddd336c5d85758a5f2d577f93331ce525a8c77b",
+      "new_source_sha256": "cf478ce559d3919587ab439118b4d7cce7d48df20a44655bb8c9412fca216072",
+      "old_rendered_source_sha256": "ad6f5d05405950144222821b43e35fcef0feda431c33ea834b70231a9057107a",
+      "historical_commit": "00c2c851784c8f864b51f9e990306ff6934e44ec",
+      "candidate_origin": "343feac6d30701ba7e1465d67920c5dee1318a80",
+      "published_media_binding": null,
+      "source_change_requires_review": true,
+      "new_rendered_source_sha256": "0cda73456344f9dd5192ecfd142045082ce2707433475a7fa00605b8f023afad"
+    },
+    {
+      "slug": "child-meltdown-after-school",
+      "path": "src/data/postsRecent.json",
+      "old_source_sha256": "4f5b0dfa23a56b7088fd332cc3f538a6d0bca9b1e7c09b601d43ec6e8d464e9a",
+      "new_source_sha256": "36101d9d917bc69b181239e17b222853c3f22a14d912f5d90ade7be027efd99b",
+      "old_rendered_source_sha256": "72664589378a20d45dc8b137b7961018c0413064bc122d261398016096cabe00",
+      "historical_commit": "00c2c851784c8f864b51f9e990306ff6934e44ec",
+      "candidate_origin": "343feac6d30701ba7e1465d67920c5dee1318a80",
+      "published_media_binding": null,
+      "source_change_requires_review": true,
+      "new_rendered_source_sha256": "735b71ad7e109588696747da302bb6b0c444db44fca0ab280d70a9cebf1ac786"
+    }
+  ],
+  "existing_july_refresh_unchanged": true,
+  "source_historical_verification": "6369864308d4ffaf0f6b6fc6611ff773e6e032e9 exact native tree and blob readback",
+  "no_new_url": true,
+  "no_media_generation": true
+}
