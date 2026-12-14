@@ -1,0 +1,80 @@
+import base64
+import json
+import os
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+from scripts import kesher_embed_video, kesher_issue_and_media_reconciler as reconciler
+
+
+class KesherReconcilerAndEmbedTests(unittest.TestCase):
+    def test_recent_run_cooldown_blocks_tight_loop_after_success(self):
+        now_iso = (datetime.now(timezone.utc) - timedelta(seconds=45)).isoformat()
+        with mock.patch.object(
+            reconciler,
+            "_gh_json",
+            return_value=[{"status": "completed", "conclusion": "success", "updatedAt": now_iso}],
+        ):
+            self.assertTrue(reconciler._recent_run_cooldown("kesher-daily-video.yml", minutes=20))
+
+    def test_recent_run_cooldown_allows_after_window(self):
+        old_iso = (datetime.now(timezone.utc) - timedelta(minutes=25)).isoformat()
+        with mock.patch.object(
+            reconciler,
+            "_gh_json",
+            return_value=[{"status": "completed", "conclusion": "success", "updatedAt": old_iso}],
+        ):
+            self.assertFalse(reconciler._recent_run_cooldown("kesher-daily-video.yml", minutes=20))
+
+    def test_reconciler_skips_dispatch_when_already_uploaded_in_controller_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src/data").mkdir(parents=True)
+            (root / "src/data/posts.json").write_text(
+                json.dumps([{"slug": "picky-eating-children-calm-mealtimes", "title": "Test"}]),
+                encoding="utf-8",
+            )
+            (root / "src/data/articleVideos.json").write_text("{}", encoding="utf-8")
+            with (
+                mock.patch.object(reconciler, "POSTS_FILE", root / "src/data/posts.json"),
+                mock.patch.object(reconciler, "VIDEOS_FILE", root / "src/data/articleVideos.json"),
+                mock.patch.object(reconciler, "_workflow_active", return_value=False),
+                mock.patch.object(reconciler, "_recent_run_cooldown", return_value=False),
+                mock.patch.object(
+                    reconciler,
+                    "_controller_uploaded_ids",
+                    side_effect=[
+                        {"picky-eating-children-calm-mealtimes": "JalUTSsWJAo"},
+                        {"picky-eating-children-calm-mealtimes": "ox2TwcO6osc"},
+                    ],
+                ),
+                mock.patch.object(reconciler, "_gh_json", return_value=[]),
+                mock.patch.object(reconciler, "_http_200", return_value=True),
+                mock.patch.object(reconciler.subprocess, "run") as run_mock,
+            ):
+                rc = reconciler.main()
+                self.assertEqual(rc, 0)
+                run_mock.assert_not_called()
+
+    def test_git_auth_args_uses_token_when_no_extraheader(self):
+        with (
+            mock.patch.dict(os.environ, {"GH_TOKEN": "tok-test-123"}, clear=False),
+            mock.patch.object(
+                kesher_embed_video.subprocess,
+                "run",
+                return_value=mock.Mock(returncode=1, stdout=""),
+            ),
+        ):
+            args = kesher_embed_video._git_auth_args()
+            expected = base64.b64encode(b"x-access-token:tok-test-123").decode("ascii")
+            self.assertEqual(
+                args,
+                ["-c", f"http.https://github.com/.extraheader=AUTHORIZATION: basic {expected}"],
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -167,6 +167,124 @@ class ArticleReleaseAdmission:
                 'contract_complete': False, 'review_only': True}
 
 
+def read_native_pre_pr_snapshot(*, github, download, artifact_id, expected_run_id,
+                                source, snapshot_sha256, reviewed_run_sha, catalog):
+    """Recover the exact staged article using the existing native artifact transport.
+
+    The reviewed host supplies the catalog, expected identities and download
+    transport, as with the existing build reader. No writes, provider call,
+    release scope expansion or publication authority are granted here.
+    """
+    import hashlib
+    import json
+    import tempfile
+    import zipfile
+    from pathlib import Path
+    from .article_only_release_review import verify_pre_pr_snapshot
+
+    require(type(expected_run_id) is int and expected_run_id > 0
+            and type(artifact_id) is int and artifact_id > 0,
+            'ARTICLE_SNAPSHOT_ARTIFACT_ID_INVALID')
+    require_sha(reviewed_run_sha, 40)
+    require_sha(snapshot_sha256)
+    api = '/repos/' + REPO
+    repo = github.request('GET', api)
+    repo_id = repo.get('id')
+    require(repo.get('full_name') == REPO and type(repo_id) is int and repo_id > 0,
+            'ARTICLE_SNAPSHOT_REPOSITORY_INVALID')
+    path = api + '/actions/artifacts/' + str(artifact_id)
+    metadata = github.request('GET', path)
+    owner = metadata.get('workflow_run') or {}
+    size = metadata.get('size_in_bytes')
+    service_digest = metadata.get('digest')
+    require(metadata.get('id') == artifact_id
+            and metadata.get('name') == 'kesher-publish-result-' + str(expected_run_id)
+            and metadata.get('expired') is False
+            and owner.get('id') == expected_run_id
+            and owner.get('repository_id') == repo_id
+            and owner.get('head_repository_id') == repo_id
+            and owner.get('head_sha') == reviewed_run_sha
+            and owner.get('head_branch') == 'main'
+            and type(size) is int and 0 < size <= 1024 * 1024
+            and isinstance(service_digest, str) and service_digest.startswith('sha256:'),
+            'ARTICLE_SNAPSHOT_ARTIFACT_IDENTITY_INVALID')
+    require_sha(service_digest[7:])
+    run_path = api + '/actions/runs/' + str(expected_run_id) + '/attempts/1'
+    run = github.request('GET', run_path)
+    require(run.get('id') == expected_run_id and run.get('run_attempt') == 1
+            and run.get('head_sha') == reviewed_run_sha
+            and run.get('head_branch') == 'main'
+            and run.get('event') == 'workflow_dispatch'
+            and run.get('path') == '.github/workflows/kesher-publish-request.yml'
+            and run.get('status') == 'completed' and run.get('conclusion') == 'success'
+            and (run.get('repository') or {}).get('id') == repo_id
+            and (run.get('head_repository') or {}).get('id') == repo_id,
+            'ARTICLE_SNAPSHOT_RUN_MISMATCH')
+    with tempfile.TemporaryDirectory(prefix='kesher-snapshot-') as directory:
+        archive = Path(directory) / 'receipt.zip'
+        download(artifact_id, archive)
+        require(archive.is_file() and not archive.is_symlink()
+                and archive.stat().st_size == size
+                and hashlib.sha256(archive.read_bytes()).hexdigest() == service_digest[7:],
+                'ARTICLE_SNAPSHOT_SERVICE_DIGEST_MISMATCH')
+        with zipfile.ZipFile(archive) as zipped:
+            rows = zipped.infolist()
+            require(len(rows) == 1 and rows[0].filename == 'kesher-publish-result.json'
+                    and 0 < rows[0].file_size <= 1024 * 1024
+                    and not rows[0].flag_bits & 1,
+                    'ARTICLE_SNAPSHOT_ARCHIVE_INVALID')
+            receipt = json.loads(zipped.read(rows[0]), object_pairs_hook=_unique_object)
+    require(isinstance(receipt, dict), 'ARTICLE_SNAPSHOT_RECEIPT_MISMATCH')
+    issue_path = None
+    issue = None
+    if receipt.get('action') == 'daily':
+        number = receipt.get('trend_brief_issue')
+        require(type(number) is int and number > 0,
+                'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH')
+        issue_path = api + '/issues/' + str(number)
+        issue = github.request('GET', issue_path)
+    report = verify_pre_pr_snapshot(receipt, run=run, source=source,
+        snapshot_sha256=snapshot_sha256, reviewed_run_sha=reviewed_run_sha,
+        expected_run_id=expected_run_id, catalog=catalog, daily_trend_issue=issue)
+    require(github.request('GET', path) == metadata
+            and github.request('GET', run_path) == run
+            and (issue_path is None or github.request('GET', issue_path) == issue),
+            'ARTICLE_SNAPSHOT_NATIVE_READBACK_CHANGED')
+    return {'review': report, 'artifact_id': artifact_id,
+            'archive_sha256': service_digest[7:],
+            'candidate_post': receipt['candidate_post']}
+
+
+def prepare_native_pre_pr_stock_image(*, image_worker, **snapshot_args):
+    """Rehearse existing owned-image selection for an exact native snapshot.
+
+    The reviewed host supplies the existing V4 worker from its trusted checkout.
+    Local selection reads the current hero catalog, checks duplicates and
+    applies the existing topic-fit rules. This path makes no provider request
+    and returns no authority to create a PR or deploy.
+    """
+    from scripts.kesher_article_contract import article_sha256
+    from scripts.kesher_cloud_article_generator import compute_article_sha256
+
+    snapshot = read_native_pre_pr_snapshot(**snapshot_args)
+    source = snapshot_args['source']
+    post = snapshot['candidate_post']
+    candidate = image_worker.local_fallback(
+        REPO, post, snapshot_args['reviewed_run_sha'], '', [])
+    if candidate is None:
+        return {**snapshot, 'image_status': 'NO_ELIGIBLE_OWNED_IMAGE'}
+    require(candidate.provider == 'Local', 'ARTICLE_SNAPSHOT_OWNED_IMAGE_REQUIRED')
+    prepared_post, image_path, evidence = image_worker.v3.prepare_image_attachment(
+        post, candidate)
+    require(evidence['Image Article ID'] == source.slug
+            and evidence['Image Article SHA-256'] == article_sha256(prepared_post)
+            and compute_article_sha256(prepared_post) == source.content_sha256,
+            'ARTICLE_SNAPSHOT_IMAGE_BINDING_MISMATCH')
+    return {**snapshot, 'image_status': 'OWNED_IMAGE_PREPARED_REVIEW_ONLY',
+            'prepared_post': prepared_post, 'image_path': image_path,
+            'image_bytes': candidate.data, 'image_evidence': evidence}
+
+
 def verify_native_build_archive(proposal, *, github, merged_sha, artifact_id, download):
     """Read an exact successful main build and verify its complete archived bytes.
 
