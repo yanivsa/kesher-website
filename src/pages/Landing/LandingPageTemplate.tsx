@@ -504,7 +504,7 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
       </section>
 
       {/* 10. Minimalist Footer */}
-      <Footer />
+      <Footer onPhoneClick={() => trackPhoneClick('footer')} />
 
       {/* 11. Mobile Sticky Bottom Bar */}
       {!isBookingInView && (
