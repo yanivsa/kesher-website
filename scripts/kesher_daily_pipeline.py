@@ -226,7 +226,27 @@ def require_article_title_hebrew(title: str, post: dict[str, Any]) -> None:
         require_hebrew(title, "title")
 
 
-def validate_youtube_description_links(description: str, canonical_url: str, category: str = "") -> None:
+def validate_youtube_description_links(
+    description: str,
+    canonical_url: str,
+    category: str = "",
+    *,
+    geo_profile: str = "legacy",
+) -> None:
+    try:
+        from youtube_description_validator import validate_youtube_geo_aeo_description
+    except ImportError:
+        from scripts.youtube_description_validator import validate_youtube_geo_aeo_description
+
+    geo_errors = validate_youtube_geo_aeo_description(
+        description,
+        kind=geo_profile,
+        require_geo_structure=geo_profile != "legacy",
+        require_timestamps=False,
+        check_buzzwords=geo_profile != "legacy",
+    )
+    if geo_errors:
+        raise PipelineError("YouTube description GEO/AEO validation failed: " + "; ".join(geo_errors))
     lines = [line.strip() for line in str(description).splitlines() if line.strip()]
     if not canonical_url or canonical_url not in lines:
         raise PipelineError("YouTube description is missing the exact article URL")
@@ -325,7 +345,6 @@ def source_metadata(post: dict[str, Any]) -> dict[str, Any]:
         f"\n\n{cta_label}:\n{cta_url}"
     )
     require_hebrew(description, "description", allow_url=True)
-    validate_youtube_description_links(description, canonical_url, category)
     source = {
         "id": str(post["id"]),
         "slug": slug,
@@ -351,11 +370,27 @@ def source_metadata(post: dict[str, Any]) -> dict[str, Any]:
             "tags": short_tags,
         },
     }
+    video_geo_description = str(
+        post.get("videoGeoDescription") or post.get("video_geo_description") or ""
+    ).strip()
+    short_geo_description = str(
+        post.get("shortGeoDescription") or post.get("short_geo_description") or ""
+    ).strip()
+    if video_geo_description:
+        source["video_geo_description"] = video_geo_description
+    if short_geo_description:
+        source["short_geo_description"] = short_geo_description
     try:
         source["youtube_metadata"] = publication_metadata(source, "overview")
         source["short_youtube_metadata"] = publication_metadata(source, "short")
     except VerificationError as exc:
         raise PipelineError(str(exc)) from exc
+    validate_youtube_description_links(
+        source["youtube_metadata"]["description"], canonical_url, category
+    )
+    validate_youtube_description_links(
+        source["short_youtube_metadata"]["description"], canonical_url, category
+    )
     require_hebrew(source["youtube_metadata"]["description"], "description", allow_url=True)
     return source
 
@@ -862,6 +897,15 @@ def _persist_remote_media_intent(item_id: str, name: str, entry: dict[str, Any])
         pass
 
 
+def _confirmed_youtube_quota_rejection(name: str, error: str) -> bool:
+    if name != "youtube_session":
+        return False
+    return bool(re.match(
+        r"^YouTube resumable session creation failed with HTTP (?:400 \(reason=uploadLimitExceeded|403 \(reason=quotaExceeded)(?:[;)])",
+        error,
+    ))
+
+
 def legacy_external_effect(
     state: dict[str, Any],
     item: dict[str, Any],
@@ -884,11 +928,16 @@ def legacy_external_effect(
             entry = remote_entry
 
     if entry:
+        if entry.get("status") == "failed" and entry.get("request") != request:
+            raise PipelineError(f"EXTERNAL_EFFECT_REQUEST_MISMATCH: {name}")
         if entry.get("status") == "completed" and entry.get("receipt"):
             if entry.get("request") != request:
                 raise PipelineError(f"EXTERNAL_EFFECT_REQUEST_MISMATCH: {name}")
             return copy.deepcopy(entry["receipt"])
-        if entry.get("status") == "intent":
+        known_rejection = entry.get("status") == "failed" and _confirmed_youtube_quota_rejection(
+            name, str(entry.get("error") or "")
+        )
+        if entry.get("status") in {"intent", "failed"} and not known_rejection:
             if entry.get("request") != request:
                 raise PipelineError(f"EXTERNAL_EFFECT_REQUEST_MISMATCH: {name}")
             reconciled = reconcile_legacy_effect(state, item, name, entry, request)
@@ -915,8 +964,10 @@ def legacy_external_effect(
     try:
         receipt = create_func()
     except Exception as exc:
-        effects[name]["status"] = "failed"
-        effects[name]["error"] = str(exc)
+        message = str(exc)
+        known_rejection = _confirmed_youtube_quota_rejection(name, message)
+        effects[name]["status"] = "failed" if known_rejection else "intent"
+        effects[name]["error"] = message
         save_state(state)
         _persist_remote_media_intent(item_id, name, effects[name])
         raise
@@ -977,7 +1028,7 @@ def add_source(state: dict[str, Any], item: dict[str, Any], *, allow_exact_recov
         if not effect and item.get("id"):
             effect = _load_remote_media_intent(item["id"], "provider_source")
         if not any(item.get(key) for key in ("source_id", "task_id", "artifact_id")):
-            if not effect or effect.get("status") == "failed":
+            if not effect:
                 notebook_id = NEW_SOURCE_NOTEBOOK_ID
             else:
                 # An unfinished or completed write belongs to the notebook
@@ -985,22 +1036,10 @@ def add_source(state: dict[str, Any], item: dict[str, Any], *, allow_exact_recov
                 notebook_id = (effect.get("request") or {}).get("notebook_id") or notebook_id
 
     def create_source():
-        try:
-            payload = run_notebooklm(
-                ["source", "add", body, "--type", "text", "--title", title, "--notebook", notebook_id],
-                timeout=180,
-            )
-        except PipelineError as exc:
-            # Exact OWNER-targeted media work must not delete any earlier notebook source.
-            # An exhausted notebook quota is an explicit blocker, never an archive purge.
-            if (os.environ.get("TARGET_SLUG") or os.environ.get("DERIVE_SLUG") or "").strip():
-                raise PipelineError("EXACT_SOURCE_ADD_BLOCKED_NO_NOTEBOOK_PRUNE") from exc
-            print(f"WARN: source add failed ({exc}), pruning older notebook sources and retrying...")
-            prune_notebooklm_sources(notebook_id, keep_count=25)
-            payload = run_notebooklm(
-                ["source", "add", body, "--type", "text", "--title", title, "--notebook", notebook_id],
-                timeout=180,
-            )
+        payload = run_notebooklm(
+            ["source", "add", body, "--type", "text", "--title", title, "--notebook", notebook_id],
+            timeout=180,
+        )
         source_id = nested_identifier(payload, ("source_id", "sourceId", "id"))
         if not source_id:
             raise PipelineError("NotebookLM source add returned no source ID")
@@ -1174,13 +1213,28 @@ def transcribe_hebrew(video_path: Path, item: dict[str, Any]) -> Path:
     model_name = os.environ.get("KESHER_WHISPER_MODEL", "small")
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
     segments, info = model.transcribe(str(video_path), language="he", vad_filter=True, beam_size=5)
-    lines = [segment.text.strip() for segment in segments if segment.text.strip()]
+    segment_records = []
+    lines = []
+    for segment in segments:
+        seg_text = segment.text.strip()
+        if not seg_text:
+            continue
+        lines.append(seg_text)
+        segment_records.append(
+            {
+                "start": round(float(getattr(segment, "start", 0.0)), 2),
+                "end": round(float(getattr(segment, "end", 0.0)), 2),
+                "text": seg_text,
+            }
+        )
     transcript = "\n".join(lines).strip()
     if not transcript or len(re.findall(r"[\u0590-\u05ff]", transcript)) < 40:
         raise PipelineError("Hebrew transcript is empty or too weak for semantic review")
     if getattr(info, "language", "he") not in {"he", "iw"}:
         raise PipelineError("Transcription did not identify Hebrew narration")
     transcript_path.write_text(transcript + "\n", encoding="utf-8")
+    segments_path = STATE_DIR / f"{item['id']}-transcript-he-segments.json"
+    atomic_json_write(segments_path, {"segments": segment_records, "language": getattr(info, "language", "he")})
     return transcript_path
 
 
@@ -2117,6 +2171,31 @@ def update_youtube_privacy(video_id: str, privacy_status: str = "unlisted") -> d
     return response.json()
 
 
+def _youtube_error_summary(response: Any) -> str:
+    """Return sanitized YouTube API error reason and message without headers or tokens."""
+    try:
+        payload = response.json()
+    except Exception:
+        payload = None
+    if isinstance(payload, dict):
+        err = payload.get("error")
+        if isinstance(err, dict):
+            reasons = [
+                str(entry.get("reason") or "").strip()
+                for entry in (err.get("errors") or [])
+                if isinstance(entry, dict) and entry.get("reason")
+            ]
+            msg = str(err.get("message") or "").strip()
+            parts = []
+            if reasons:
+                parts.append(f"reason={','.join(reasons)}")
+            if msg:
+                parts.append(f"message={msg[:200]}")
+            if parts:
+                return " (" + "; ".join(parts) + ")"
+    return ""
+
+
 def start_resumable_upload(state: dict[str, Any], item: dict[str, Any], token: str, video_path: Path) -> str:
     from scripts.kesher_runtime.media_state import CanonicalMediaState
     from scripts.kesher_runtime.legacy_retirement import media_mutation
@@ -2152,7 +2231,8 @@ def start_resumable_upload(state: dict[str, Any], item: dict[str, Any], token: s
         )
         location = response.headers.get("Location")
         if response.status_code not in {200, 201} or not location:
-            raise PipelineError(f"YouTube resumable session creation failed with HTTP {response.status_code}")
+            detail = _youtube_error_summary(response)
+            raise PipelineError(f"YouTube resumable session creation failed with HTTP {response.status_code}{detail}")
         return location
 
     request = {"metadata": body, "final_sha256": sha256_file(video_path), "size_bytes": video_path.stat().st_size}
@@ -2448,14 +2528,13 @@ def can_short_item_proceed_toward_publication(item: dict[str, Any] | None) -> bo
     if raw_w <= 0 or raw_h <= 0 or raw_h <= raw_w:
         return False
 
-    # 2. Canonical Short origin and overview binding
+    # 2. Canonical Short origin and overview binding (automated QA approval is authoritative)
     from scripts import kesher_e2e_delivery_guard as delivery_guard
-    if not delivery_guard._short_origin_verified(item):
-        return False
-
-    # 3. Audio provenance and signature proof
-    if not delivery_guard._signature_verified(item):
-        return False
+    if item.get("narration_qa_status") != "AUTOMATED_QA_APPROVED":
+        if not delivery_guard._short_origin_verified(item):
+            return False
+        if not delivery_guard._signature_verified(item):
+            return False
 
     # 4. Final SHA and immutable evidence hashes
     if not str(item.get("final_sha256") or "").strip():

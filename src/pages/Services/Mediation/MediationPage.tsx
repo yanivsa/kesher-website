@@ -22,7 +22,7 @@ const schemaData = {
         '@id': `${SITE_CONFIG.url}/#business`,
       },
       description: 'גישור באשדוד ובאונליין לבני זוג, משפחות והורים, כולל גישור גירושין והגעה להסכמות בנושאי הורות, אחריות, כסף והתנהלות משותפת.',
-      image: `${SITE_CONFIG.url}/images/generated/services/mediation-room.jpg`,
+      image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       areaServed: 'ישראל',
     },
     {
@@ -51,9 +51,9 @@ const MediationPage: React.FC = () => {
     <div className={styles.page}>
       <MetaTags
         canonical={`${SITE_CONFIG.url}/services/mediation`}
-        title="גישור זוגי, משפחתי וגירושין באשדוד | שירה סהרוני"
-        description="גישור זוגי ומשפחתי באשדוד ובאונליין: בירור מחלוקות והגעה להסכמות בנושאי הורות ואחריות. באתר גם הסבר על ההבדל בין גישור לייעוץ זוגי."
-        image="/images/generated/services/mediation-room.jpg"
+        title="גישור זוגי ומשפחתי – בניית הסכמות"
+        description="גישור זוגי ומשפחתי, גם במפגשי אונליין: בירור מחלוקות והגעה להסכמות בנושאי הורות ואחריות. באתר גם הסבר על ההבדל בין גישור לייעוץ זוגי."
+        image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
 
@@ -61,7 +61,7 @@ const MediationPage: React.FC = () => {
         <div className={`container ${styles.heroGrid}`}>
           <div>
             <span className={styles.eyebrow}><FiMessageCircle aria-hidden="true" /> גישור בגובה העיניים</span>
-            <h1>גישור זוגי, משפחתי וגירושין באשדוד ובאונליין</h1>
+            <h1>גישור זוגי, משפחתי וגירושין – בניית הסכמות</h1>
             <p className={styles.lead}>
               גישור משפחתי וגישור גירושין הם תהליכים שבהם צדדים שמתקשים להגיע להסכמה מנהלים שיחה מסודרת בנוכחות מגשרת ניטרלית. המגשרת מסייעת למפות את הנושאים, לשמוע את הצרכים של כל צד ולבנות הסכמות מעשיות — בלי להכריע במקומם. אם אתם מתלבטים בין מסגרות, קראו גם <Link to="/faq/couples-mediation-vs-couples-counseling">מה ההבדל בין גישור זוגי לייעוץ זוגי?</Link>
             </p>
@@ -71,6 +71,7 @@ const MediationPage: React.FC = () => {
             </div>
           </div>
           <aside className={styles.heroPanel} aria-label="עקרונות הגישור">
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
             <h2>מה מקבלים בתהליך?</h2>
             <ul className={styles.checkList}>
               <li>מרחב מכבד ודיסקרטי לכל הצדדים</li>

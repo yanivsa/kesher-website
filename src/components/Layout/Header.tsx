@@ -144,10 +144,12 @@ const Header: React.FC = () => {
             <div className={styles.dropdown}>
               <button type="button" className={styles.navLink}>שירותים</button>
               <div className={styles.dropdownContent}>
+                <Link to="/services" onClick={closeMenu}>כל השירותים</Link>
                 <Link to="/services/couples" onClick={closeMenu}>ייעוץ זוגי</Link>
                 <Link to="/services/family-financial-guidance" onClick={closeMenu}>ליווי כלכלי לזוגות ומשפחות</Link>
                 <Link to="/couples-counseling-ashdod" onClick={closeMenu}>ייעוץ זוגי באשדוד</Link>
                 <Link to="/services/parenting" onClick={closeMenu}>הדרכת הורים</Link>
+                <Link to="/tools" onClick={closeMenu}>מעבדת הקשר</Link>
                 <Link to="/parenting-guidance-ashdod" onClick={closeMenu}>הדרכת הורים באשדוד</Link>
                 <Link to="/services/mediation" onClick={closeMenu}>גישור</Link>
                 <Link to="/services/parenting-coordination" onClick={closeMenu}>תיאום הורי</Link>

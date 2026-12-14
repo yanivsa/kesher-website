@@ -70,6 +70,7 @@ videos_raw/
 /data/
 reports/
 output/
+backups/
 .agents/skills/take-one/
 
 .scratch/

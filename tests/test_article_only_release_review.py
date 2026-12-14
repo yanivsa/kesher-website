@@ -573,6 +573,140 @@ class PrePrSnapshotReviewTests(unittest.TestCase):
             validate.assert_called_once_with(receipt['candidate_post'])
             quality.assert_called_once_with(receipt['candidate_post'],[])
 
+    def daily_fixture(self):
+        receipt, args = self.fixture()
+        receipt.update(action='daily', trend_brief_issue=1586)
+        args['run']['display_title'] = 'Kesher Publish (daily) - ' + args['source'].slot
+        args['daily_trend_issue'] = {
+            'number': 1586, 'title': '[TrendBrief] ' + args['source'].slot,
+            'state': 'open', 'author_association': 'OWNER',
+            'user': {'login': 'yanivsa'},
+        }
+        return receipt, args
+
+    def test_daily_snapshot_requires_matching_owner_trend_and_full_post(self):
+        receipt, args = self.daily_fixture()
+        original = {**receipt['candidate_post'], 'imageAlt': 'תיאור תמונה'}
+        with patch('scripts.kesher_daily_trend.parse_issue', return_value=original) as parse, \
+             patch('scripts.kesher_cloud_article_generator.validate_article_candidate'), \
+             patch('scripts.kesher_editorial_quality.candidate_errors', return_value=[]):
+            report = r.verify_pre_pr_snapshot(receipt, **args)
+            parse.assert_called_once_with(args['daily_trend_issue'], args['source'].slot, [])
+            self.assertIs(report['publication_authorized'], False)
+            self.assertIs(report['contract_complete'], False)
+            self.assertIn('imageAlt', original)
+        with patch('scripts.kesher_daily_trend.parse_issue',
+                   return_value={**original, 'category': 'ייעוץ זוגי'}):
+            with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_DAILY_TREND_CHANGED'):
+                r.verify_pre_pr_snapshot(receipt, **args)
+
+    def test_daily_snapshot_refuses_missing_wrong_or_non_owner_trend(self):
+        receipt, args = self.daily_fixture()
+        issue = args['daily_trend_issue']
+        for wrong in (None, {**issue, 'number': 1585},
+                      {**issue, 'number': True}, {**issue, 'pull_request': {}}):
+            with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH'):
+                r.verify_pre_pr_snapshot(receipt, **{**args, 'daily_trend_issue': wrong})
+        with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH'):
+            r.verify_pre_pr_snapshot(receipt, **{**args, 'run': {
+                **args['run'], 'display_title': 'Kesher Publish (run_now)'}})
+        with self.assertRaisesRegex(ValueError, 'TREND_ISSUE_OWNER'):
+            r.verify_pre_pr_snapshot(receipt, **{**args, 'daily_trend_issue': {
+                **issue, 'author_association': 'MEMBER'}})
+        with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_DAILY_TREND_IDENTITY_MISMATCH'):
+            r.verify_pre_pr_snapshot({**receipt, 'action': 'run_now'}, **args)
+
+    def test_native_snapshot_reader_uses_real_archive_and_exact_run(self):
+        import hashlib
+        import io
+        import json
+        import zipfile
+        from scripts.kesher_runtime.article_release_gateway_review import read_native_pre_pr_snapshot
+        for daily in (False, True):
+            with self.subTest(daily=daily):
+                receipt, args = self.daily_fixture() if daily else self.fixture()
+                issue = args.pop('daily_trend_issue', None)
+                run = args.pop('run')
+                for key in ('repository', 'head_repository'):
+                    run[key]['id'] = 100
+                archive = io.BytesIO()
+                with zipfile.ZipFile(archive, 'w') as zipped:
+                    zipped.writestr('kesher-publish-result.json', json.dumps(receipt))
+                raw = archive.getvalue()
+                metadata = {'id': 52, 'name': 'kesher-publish-result-123',
+                    'expired': False, 'size_in_bytes': len(raw),
+                    'digest': 'sha256:' + hashlib.sha256(raw).hexdigest(),
+                    'workflow_run': {'id': 123, 'repository_id': 100,
+                        'head_repository_id': 100, 'head_sha': BASE, 'head_branch': 'main'}}
+                github = Mock()
+                def read(method, path):
+                    self.assertEqual(method, 'GET')
+                    if path == '/repos/' + r.REPO:
+                        return {'id': 100, 'full_name': r.REPO}
+                    if path.endswith('/artifacts/52'):
+                        return metadata
+                    if path.endswith('/runs/123/attempts/1'):
+                        return run
+                    if daily and path.endswith('/issues/1586'):
+                        return issue
+                    raise AssertionError(path)
+                github.request.side_effect = read
+                download = Mock(side_effect=lambda artifact_id, target: target.write_bytes(raw))
+                native_args = dict(github=github, download=download, artifact_id=52, **args)
+                with patch('scripts.kesher_daily_trend.parse_issue', return_value=receipt['candidate_post']), \
+                     patch('scripts.kesher_cloud_article_generator.validate_article_candidate'), \
+                     patch('scripts.kesher_editorial_quality.candidate_errors', return_value=[]):
+                    result = read_native_pre_pr_snapshot(**native_args)
+                    self.assertEqual(result['candidate_post'], receipt['candidate_post'])
+                    self.assertIs(result['review']['publication_authorized'], False)
+                    self.assertIs(result['review']['contract_complete'], False)
+                    download.assert_called_once()
+                    metadata['workflow_run']['repository_id'] = 101
+                    with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_ARTIFACT_IDENTITY_INVALID'):
+                        read_native_pre_pr_snapshot(**native_args)
+                    self.assertEqual(download.call_count, 1)
+                    metadata['workflow_run']['repository_id'] = 100
+                    metadata['digest'] = 'sha256:' + '0' * 64
+                    with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_SERVICE_DIGEST_MISMATCH'):
+                        read_native_pre_pr_snapshot(**native_args)
+
+    def test_pre_pr_stock_preparation_requires_native_snapshot_and_owned_image(self):
+        from scripts.kesher_article_contract import article_sha256
+        from scripts.kesher_runtime import article_release_gateway_review as gateway
+
+        receipt, args = self.fixture()
+        post = receipt['candidate_post']
+        source = args['source']
+        image_worker = Mock()
+        snapshot = {'candidate_post': post, 'review': {'publication_authorized': False}}
+        options = {'source': source, 'reviewed_run_sha': args['reviewed_run_sha']}
+        with patch.object(gateway, 'read_native_pre_pr_snapshot', return_value=snapshot) as read:
+            image_worker.local_fallback.return_value = None
+            result = gateway.prepare_native_pre_pr_stock_image(image_worker=image_worker, **options)
+            self.assertEqual(result['image_status'], 'NO_ELIGIBLE_OWNED_IMAGE')
+            image_worker.v3.prepare_image_attachment.assert_not_called()
+            read.assert_called_once_with(**options)
+
+            candidate = Mock(provider='Local', data=b'fixture')
+            image_worker.local_fallback.return_value = candidate
+            evidence = {'Image Article ID': source.slug,
+                        'Image Article SHA-256': article_sha256(post)}
+            image_worker.v3.prepare_image_attachment.return_value = (
+                post, 'public/images/fixture.jpg', evidence)
+            result = gateway.prepare_native_pre_pr_stock_image(image_worker=image_worker, **options)
+            self.assertEqual(result['image_status'], 'OWNED_IMAGE_PREPARED_REVIEW_ONLY')
+            self.assertEqual(result['image_bytes'], b'fixture')
+            self.assertIs(result['review']['publication_authorized'], False)
+
+            evidence['Image Article SHA-256'] = '0' * 64
+            with self.assertRaisesRegex(ValueError, 'ARTICLE_SNAPSHOT_IMAGE_BINDING_MISMATCH'):
+                gateway.prepare_native_pre_pr_stock_image(image_worker=image_worker, **options)
+        image_worker.reset_mock()
+        with patch.object(gateway, 'read_native_pre_pr_snapshot', side_effect=ValueError('invalid snapshot')):
+            with self.assertRaisesRegex(ValueError, 'invalid snapshot'):
+                gateway.prepare_native_pre_pr_stock_image(image_worker=image_worker, **options)
+        image_worker.local_fallback.assert_not_called()
+
     def test_wrong_run_or_receipt_is_refused(self):
         receipt,args=self.fixture()
         for change in ({'run_attempt':2},{'head_sha':HEAD},{'repository':{'full_name':'other/repo'}},

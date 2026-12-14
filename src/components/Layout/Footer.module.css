@@ -50,13 +50,13 @@
   margin-bottom: var(--spacing-sm);
 }
 
-.links a, .legal a {
+.links a, .legal a, .contact a {
   color: rgba(255, 255, 255, 0.7);
   margin-bottom: 0.5rem;
   font-size: 0.9rem;
 }
 
-.links a:hover, .legal a:hover {
+.links a:hover, .legal a:hover, .contact a:hover {
   color: var(--color-primary-light);
 }
 

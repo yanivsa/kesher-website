@@ -20,7 +20,7 @@ const schemaData = {
         '@id': `${SITE_CONFIG.url}/#business`,
       },
       description: 'ייעוץ זוגי והנחיית הורים למשפחות עולים לישראל ולתושבים חוזרים, באשדוד ובאונליין.',
-      image: `${SITE_CONFIG.url}/images/generated/site/home-hero.jpg`,
+      image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       areaServed: 'ישראל',
     },
     {
@@ -51,7 +51,7 @@ const AliyahFamiliesPage: React.FC = () => {
         canonical={`${SITE_CONFIG.url}/services/aliyah-families`}
         title="ייעוץ למשפחות עולים ותושבים חוזרים"
         description="ייעוץ זוגי והנחיית הורים למשפחות עולים ותושבים חוזרים: הסתגלות, מסגרות חינוכיות, זוגיות, הורות ושייכות."
-        image="/images/generated/site/home-hero.jpg"
+        image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
 
@@ -67,8 +67,14 @@ const AliyahFamiliesPage: React.FC = () => {
               <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>קביעת פגישת ייעוץ</Link>
               <Link to="/services/couples-aliyah-relocation" className={styles.secondaryButton}>ייעוץ זוגי סביב עלייה ורילוקיישן</Link>
             </div>
+            <div className={styles.note} role="region" aria-label="תמצית מענה למשפחות עולים ותושבים חוזרים">
+              <p>
+                <strong>מענה ישיר:</strong> עלייה או חזרה לישראל מפגישות זוגות וילדים עם פערי הסתגלות, שינויי תפקידים ואתגרי שפה ומסגרות. ליווי המשלב ייעוץ זוגי והנחיית הורים מאפשר לבסס שגרה משפחתית, לחלק מחדש עומסים ולחזק תחושת שייכות בבית החדש.
+              </p>
+            </div>
           </div>
           <aside className={styles.heroPanel} aria-label="נושאים בליווי משפחות עולים">
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
             <h2>המעבר משפיע על כולם</h2>
             <ul className={styles.checkList}>
               <li>פערים בקצב ההסתגלות בין בני המשפחה</li>
@@ -164,6 +170,26 @@ const AliyahFamiliesPage: React.FC = () => {
               <h3>בונים שגרה חדשה</h3>
               <p>מפתחים כלים שמתאימים לחיים בישראל ומחזקים בהדרגה ביטחון, שייכות ועצמאות.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className="container">
+          <div className={styles.sectionHeader}>
+            <h2>מאמרים רלוונטיים למשפחות עולים ותושבים חוזרים</h2>
+            <p>קריאה נוספת על זוגיות, קריירה והסתגלות משפחתית בתקופת מעבר.</p>
+          </div>
+          <div className={styles.articleLinks}>
+            <Link to="/blog/returning-to-israel-after-relocation-relationship" className={styles.articleLink}>
+              חזרה לישראל אחרי רילוקיישן
+            </Link>
+            <Link to="/blog/relocation-career-loss-and-dependence" className={styles.articleLink}>
+              כשבן הזוג מאבד את הקריירה ברילוקיישן
+            </Link>
+            <Link to="/blog/aliyah-partners-different-adjustment-pace" className={styles.articleLink}>
+              אחד כבר בבית והשני עדיין אורח
+            </Link>
           </div>
         </div>
       </section>

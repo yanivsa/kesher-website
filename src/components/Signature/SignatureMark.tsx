@@ -17,16 +17,21 @@ const SignatureMark: React.FC<SignatureMarkProps> = ({
   className = '',
 }) => {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(!animated);
+  const [visible, setVisible] = useState(
+    () => !animated || typeof IntersectionObserver !== 'function'
+  );
 
   useEffect(() => {
-    if (!animated) return;
+    if (!animated || typeof IntersectionObserver !== 'function') return;
 
     const node = rootRef.current;
     if (!node) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotion.matches) return;
+    const reducedMotion =
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+    if (reducedMotion?.matches) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {

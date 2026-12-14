@@ -5,7 +5,7 @@ import { isParentingCoordinationPath, PARENTING_COORDINATION_CONTACT_URL } from 
 import SignatureMark from '../Signature/SignatureMark';
 import styles from './Footer.module.css';
 
-const Footer: React.FC = () => {
+const Footer: React.FC<{ onPhoneClick?: () => void }> = ({ onPhoneClick }) => {
   const { pathname, search } = useLocation();
   const coordinationInquiry = isParentingCoordinationPath(pathname, search);
   return (
@@ -25,30 +25,25 @@ const Footer: React.FC = () => {
           <h4>ניווט מהיר</h4>
           <Link to="/">דף הבית</Link>
           <Link to="/about">אודות</Link>
-          <Link to="/couples-counseling-ashdod">ייעוץ זוגי באשדוד</Link>
-          <Link to="/parenting-guidance-ashdod">הדרכת הורים באשדוד</Link>
-          <Link to="/couples-mediation-ashdod">גישור זוגי באשדוד</Link>
-          <Link to="/lectures">הרצאות וסדנאות</Link>
+          <Link to="/services">כל השירותים</Link>
           <Link to="/services/couples">ייעוץ זוגי</Link>
-          <Link to="/services/family-financial-guidance">ליווי כלכלי לזוגות ומשפחות</Link>
-          <Link to="/blog/category/family-finances">מאמרים על כלכלת המשפחה</Link>
           <Link to="/services/parenting">הדרכת הורים</Link>
           <Link to="/services/mediation">גישור</Link>
           <Link to="/services/parenting-coordination">תיאום הורי</Link>
-          <Link to="/services/premarital-first-year">הכנה לנישואים והשנה הראשונה</Link>
-          <Link to="/services/couples-aliyah-relocation">זוגיות בעלייה וברילוקיישן</Link>
-          <Link to="/services/late-singleness">ייעוץ ברווקות מאוחרת</Link>
-          <Link to="/services/finding-relationship">ליווי למציאת זוגיות</Link>
-          <Link to="/services/gifted-parenting">הורים לילדים מחוננים</Link>
-          <Link to="/services/aliyah-families">עולים ותושבים חוזרים</Link>
+          <Link to="/services/family-financial-guidance">ליווי כלכלי למשפחה</Link>
+          <Link to="/blog/category/family-finances">מאמרים על כלכלת המשפחה</Link>
+          <Link to="/lectures">הרצאות וסדנאות</Link>
+          <Link to="/blog">מאמרים</Link>
+          <Link to="/tools">מעבדת הקשר – כלים אינטראקטיביים</Link>
           <Link to="/faq">שאלות נפוצות</Link>
           <Link to={coordinationInquiry ? PARENTING_COORDINATION_CONTACT_URL : SITE_CONFIG.links.appointment}>{coordinationInquiry ? "בירור התאמה לתיאום הורי" : "קביעת פגישה"}</Link>
           <Link to="/contact">צור קשר</Link>
         </div>
         <div className={styles.contact}>
           <h4>פרטי התקשרות</h4>
-          <p>{`טלפון: ${SITE_CONFIG.contact.phone}`}</p>
-          <p>{`אימייל: ${SITE_CONFIG.contact.email}`}</p>
+          <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\D/g, "")}`} onClick={onPhoneClick}>טלפון: <bdi>{SITE_CONFIG.contact.phone}</bdi></a>
+          <a href={SITE_CONFIG.links.whatsapp}>WhatsApp – שליחת הודעה</a>
+          <a href={`mailto:${SITE_CONFIG.contact.email}`}>אימייל: <bdi>{SITE_CONFIG.contact.email}</bdi></a>
           <p>{`מיקום: ${SITE_CONFIG.contact.location}`}</p>
         </div>
         <div className={styles.legal}>

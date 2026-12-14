@@ -1,0 +1,54 @@
+name: KESHER YouTube GEO/AEO Description Backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: Path to JSON manifest of video descriptions to backfill
+        required: true
+        default: scripts/data/youtube_geo_pilot_20261208.json
+        type: string
+      dry_run:
+        description: Validate and back up current descriptions without modifying YouTube
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  backfill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run YouTube GEO/AEO description backfill
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          ARGS=(
+            --manifest "${{ inputs.manifest }}"
+            --backup-out youtube_descriptions_backup.json
+            --receipt-out youtube_backfill_receipt.json
+          )
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python3 scripts/backfill_youtube_geo_descriptions.py "${ARGS[@]}"
+
+      - name: Upload pre-update backup and verification receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-geo-backfill-${{ github.run_id }}
+          path: |
+            youtube_descriptions_backup.json
+            youtube_backfill_receipt.json
+          retention-days: 90
+          if-no-files-found: warn
