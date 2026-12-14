@@ -3,6 +3,7 @@
 .hero h1 { max-width: 920px; margin: 0.8rem 0 1rem; font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.2; }
 .hero p { max-width: 800px; color: var(--color-text-muted); line-height: 1.85; font-size: 1.1rem; }
 .breadcrumb { color: var(--color-text-muted); font-size: .9rem; }
+.breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
 .button { display: inline-block; margin-top: 1.25rem; background: var(--color-primary-dark); color: white !important; padding: .9rem 1.4rem; border-radius: var(--radius-md); font-weight: 700; }
 .button:focus-visible, .card a:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 4px; }
 .section { padding-top: 3.5rem; padding-bottom: 4rem; }
