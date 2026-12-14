@@ -610,6 +610,17 @@ jobs:
           test -n "${{ inputs.rebuild_item_id }}"
           python -u scripts/kesher_daily_pipeline.py --remotion-rebuild-item "${{ inputs.rebuild_item_id }}"
 
+      - name: Recover missing exact native Overview before upload
+        if: ${{ success() && (inputs.operation == 'full' || inputs.operation == 'recovery' || inputs.operation == 'upload') }}
+        env:
+          RECOVER_ITEM_ID: ${{ inputs.target_item_id || env.TARGET_ITEM_ID }}
+          RECOVER_SLUG: ${{ inputs.target_slug || env.TARGET_SLUG }}
+          RECOVER_SOURCE_SHA: ${{ inputs.target_content_sha256 || env.TARGET_CONTENT_SHA256 }}
+        run: |
+          set -euo pipefail
+          python -m scripts.kesher_video_evidence_repair --recover-missing-approved \
+            --item-id "$RECOVER_ITEM_ID" --slug "$RECOVER_SLUG" --content-sha256 "$RECOVER_SOURCE_SHA"
+
       - name: Detect pending advisory Jules review
         if: ${{ (inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') && inputs.skip_jules_advisory != true }}
         id: pending
