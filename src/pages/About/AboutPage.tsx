@@ -28,13 +28,16 @@ const schemaData = {
         "url": `${SITE_CONFIG.url}/about`,
         "sameAs": [
           SITE_CONFIG.links.facebook,
-          SITE_CONFIG.links.instagram
+          SITE_CONFIG.links.instagram,
+          "https://www.youtube.com/channel/UCx5fEFvdVf28HLAR2dFW64Q"
         ],
         "image": `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
         "knowsAbout": [
           "ייעוץ זוגי",
           "גישור",
+          "הדרכת הורים",
           "הנחיית הורים",
+          "תיאום הורי",
           "ילדים מחוננים",
           "ADHD",
           "מעברים חינוכיים",

@@ -30,7 +30,7 @@ const BlogPreview: React.FC = () => {
                       loading="lazy"
                       {...getImageDimensions(post.image)}
                     />
-                    <span className={styles.category}>{post.category}</span>
+                    <span className={styles.category} aria-hidden="true">{post.category}</span>
                   </div>
                 </Link>
               )}

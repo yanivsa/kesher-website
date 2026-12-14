@@ -128,6 +128,10 @@ const schemaData = {
           name: 'אשדוד',
         },
         {
+          '@type': 'City',
+          name: 'אשקלון',
+        },
+        {
           '@type': 'AdministrativeArea',
           name: 'אשדוד והסביבה',
         },
@@ -139,6 +143,7 @@ const schemaData = {
       sameAs: [
         SITE_CONFIG.links.facebook,
         SITE_CONFIG.links.instagram,
+        'https://www.youtube.com/channel/UCx5fEFvdVf28HLAR2dFW64Q',
       ],
     },
     {

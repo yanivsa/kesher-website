@@ -28,11 +28,21 @@ const schemaData = {
           "name": "אשדוד"
         },
         {
+          "@type": "City",
+          "name": "אשקלון"
+        },
+        {
           "@type": "Country",
           "name": "ישראל"
         }
       ],
-      "description": "הדרכת הורים באשדוד ובאונליין לילדים מחוננים, לילדים עם ADHD ולמשפחות המתכוננות לכיתה א' ולמעברים חינוכיים.",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "ILS",
+        "url": `${SITE_CONFIG.url}/services/parenting`
+      },
+      "description": "הדרכת הורים באשדוד ובאונליין לגיל הרך, לילדים ולמתבגרים, כולל ADHD, מחוננים והכנה לכיתה א'. פגישה בת 50 דקות, 500 ₪.",
       "image": `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`
     },
     {
@@ -84,6 +94,7 @@ const ParentingGuidance: React.FC = () => {
 
       <section className={styles.segments}>
         <div className="container">
+          <h2 style={{ marginBottom: '1.5rem' }}>הדרכת הורים מעשית — מגיל רך ועד גיל ההתבגרות</h2>
           <div className={styles.segmentGrid}>
             <div className={styles.segment}>
               <FiZap className={styles.icon} />
@@ -104,7 +115,7 @@ const ParentingGuidance: React.FC = () => {
             </div>
           </div>
           <p style={{ marginTop: '1.5rem' }}>
-            בתקופות או בגילים שדורשים מענה ממוקד יותר, אפשר לקרוא על <Link to="/parenting-guidance-divorce">הדרכת הורים בזמן פרידה וגירושין</Link> ועל <Link to="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</Link>. כשהמחלוקות נמשכות גם אחרי הפרידה סביב יישום הסדרי ההורות, כדאי להכיר גם את <Link to="/services/parenting-coordination">התיאום ההורי</Link> — תהליך נפרד שמחייב בירור התאמה.
+            ההדרכה מותאמת לשלב ההתפתחותי של הילדים — מהגיל הרך, דרך שנות בית הספר היסודי ועד הדרכת הורים למתבגרים — ומתקיימת באשדוד (נגיש גם למשפחות מאשקלון, גן יבנה והסביבה) או כהדרכת הורים אונליין בזום. בתקופות או בגילים שדורשים מענה ממוקד יותר, אפשר לקרוא על <Link to="/parenting-guidance-divorce">הדרכת הורים בזמן פרידה וגירושין</Link> ועל <Link to="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</Link>. כשהמחלוקות נמשכות גם אחרי הפרידה סביב יישום הסדרי ההורות, כדאי להכיר גם את <Link to="/services/parenting-coordination">התיאום ההורי</Link> — תהליך נפרד שמחייב בירור התאמה.
           </p>
         </div>
       </section>
@@ -128,17 +139,17 @@ const ParentingGuidance: React.FC = () => {
           <div className={styles.processSteps}>
             <div className={styles.step}>
               <div className={styles.stepNum}>01</div>
-              <h4>מכירים את השגרה</h4>
+              <h3>מכירים את השגרה</h3>
               <p>נבין באילו רגעים קשה במיוחד, מה קורה לפני העימות ואיך כל אחד מגיב.</p>
             </div>
             <div className={styles.step}>
               <div className={styles.stepNum}>02</div>
-              <h4>בוחרים שינוי אחד</h4>
+              <h3>בוחרים שינוי אחד</h3>
               <p>נבחר תגובה או הרגל שמתאימים לגיל הילד ולמציאות בבית, ונגדיר איך לנסות אותם.</p>
             </div>
             <div className={styles.step}>
               <div className={styles.stepNum}>03</div>
-              <h4>בודקים ומדייקים</h4>
+              <h3>בודקים ומדייקים</h3>
               <p>בפגישה הבאה נבדוק מה עזר, מה לא היה ישים ומה כדאי לשנות.</p>
             </div>
           </div>

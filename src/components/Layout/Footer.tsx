@@ -22,7 +22,7 @@ const Footer: React.FC<{ onPhoneClick?: () => void }> = ({ onPhoneClick }) => {
           <p>יועצת זוגית, מנחת הורים ומגשרת מוסמכת.</p>
         </div>
         <div className={styles.links}>
-          <h4>ניווט מהיר</h4>
+          <h2>ניווט מהיר</h2>
           <Link to="/">דף הבית</Link>
           <Link to="/about">אודות</Link>
           <Link to="/services">כל השירותים</Link>
@@ -40,14 +40,14 @@ const Footer: React.FC<{ onPhoneClick?: () => void }> = ({ onPhoneClick }) => {
           <Link to="/contact">צור קשר</Link>
         </div>
         <div className={styles.contact}>
-          <h4>פרטי התקשרות</h4>
+          <h2>פרטי התקשרות</h2>
           <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\D/g, "")}`} onClick={onPhoneClick}>טלפון: <bdi>{SITE_CONFIG.contact.phone}</bdi></a>
           <a href={SITE_CONFIG.links.whatsapp}>WhatsApp – שליחת הודעה</a>
           <a href={`mailto:${SITE_CONFIG.contact.email}`}>אימייל: <bdi>{SITE_CONFIG.contact.email}</bdi></a>
           <p>{`מיקום: ${SITE_CONFIG.contact.location}`}</p>
         </div>
         <div className={styles.legal}>
-          <h4>מידע משפטי ורשת</h4>
+          <h2>מידע משפטי ורשת</h2>
           <Link to="/now">עמוד Now</Link>
           <Link to="/friends">דף שותפים וקישורים</Link>
           <Link to="/accessibility">הצהרת נגישות</Link>

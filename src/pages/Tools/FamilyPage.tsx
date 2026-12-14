@@ -4,7 +4,7 @@ import FamilyConnections from '../../features/kesher-lab/tools/family-connection
 import styles from '../../features/kesher-lab/core/Lab.module.css';
 export default function FamilyPage() {
  return <div className={styles.page} dir="rtl">
-  <MetaTags title="מפת הקשרים המשפחתית" description="שישה נושאים לחיזוק התקשורת בבית, הצעות לתרגול ומאמרים להרחבה." canonical="https://kesher.saharoni.com/tools/family-connections" image="/images/generated/services/couples-room.jpg"/>
+  <MetaTags title="מפת הקשרים המשפחתית" description="מפת הקשרים המשפחתית: שישה נושאים מעשיים לחיזוק התקשורת בבית, הצעות לתרגול משותף ומאמרים להרחבה ממעבדת הקשר – ללא הרשמה." canonical="https://kesher.saharoni.com/tools/family-connections" image="/images/generated/services/couples-room.jpg"/>
   <header className={styles.hero}><Link to="/tools">חזרה למעבדת הקשר</Link><h1>מפת הקשרים המשפחתית</h1><p>שישה נושאים לחיזוק התקשורת בבית, הצעות לתרגול ומאמרים להרחבה.</p></header>
   <FamilyConnections/>
   <section className={styles.card}><h2>להעמיק בקשר</h2><p><Link to="/services/parenting">הדרכת הורים</Link> · <Link to="/blog">מאמרים נוספים</Link> · <Link to="/tools/conflict-cycle">סימולטור מעגל המריבות</Link></p><Link className={styles.cta} to="/contact">פנייה לשירה</Link></section>

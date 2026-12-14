@@ -43,10 +43,12 @@
   flex-direction: column;
 }
 
-.links h4, .contact h4, .legal h4 {
+.links h2, .contact h2, .legal h2 {
   color: white;
   font-family: inherit;
   font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 0;
   margin-bottom: var(--spacing-sm);
 }
 

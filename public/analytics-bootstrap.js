@@ -31,11 +31,40 @@
     // Local storage can be unavailable. The denied default remains authoritative.
   }
 
-  var bootstrapScript = document.currentScript;
+  var bootstrapScript = document.currentScript || document.querySelector('script[data-gtm-id]');
   var containerId = bootstrapScript && bootstrapScript.getAttribute('data-gtm-id');
   if (!containerId || containerId.indexOf('VITE_') === 0 || containerId === 'disabled') {
     return;
   }
+
+  var injectScript = function (src) {
+    var loaded = false;
+    var loadNow = function () {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = src;
+      document.head.appendChild(s);
+    };
+
+    var scheduleLoad = function () {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(loadNow, { timeout: 2500 });
+      } else {
+        window.setTimeout(loadNow, 1500);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleLoad();
+    } else {
+      window.addEventListener('load', scheduleLoad, { once: true });
+    }
+    ['pointerdown', 'keydown', 'scroll'].forEach(function (evt) {
+      window.addEventListener(evt, loadNow, { once: true, passive: true });
+    });
+  };
 
   if (/^GTM-[A-Z0-9]+$/i.test(containerId)) {
     window.__kesherMeasurementMode = 'gtm';
@@ -44,10 +73,7 @@
       event: 'gtm.js',
     });
 
-    var gtmScript = document.createElement('script');
-    gtmScript.async = true;
-    gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(containerId);
-    document.head.appendChild(gtmScript);
+    injectScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(containerId));
     return;
   }
 
@@ -57,9 +83,6 @@
     window.gtag('config', containerId);
     window.gtag('config', GOOGLE_ADS_ID);
 
-    var gaScript = document.createElement('script');
-    gaScript.async = true;
-    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(containerId);
-    document.head.appendChild(gaScript);
+    injectScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(containerId));
   }
 })();
