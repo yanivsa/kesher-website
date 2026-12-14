@@ -1,3 +1,4 @@
+import Footer from '../../components/Layout/Footer';
 import React, { useEffect, useRef, useState } from 'react';
 import { FaPhone, FaWhatsapp } from 'react-icons/fa';
 import {
@@ -188,7 +189,7 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
         <div className={`container ${styles.headerInner}`}>
           <a href="/" className={styles.brand} aria-label="מעבר לדף הבית של שירה סהרוני">
             <img
-              src="/logo-kesher.svg"
+              src="/apple-touch-icon.png"
               alt="קשר - שירה סהרוני"
               className={styles.brandLogo}
               width="40"
@@ -503,23 +504,7 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
       </section>
 
       {/* 10. Minimalist Footer */}
-      <footer className={styles.footer}>
-        <div className={`container ${styles.footerInner}`}>
-          <div className={styles.footerLinks}>
-            <a href="/">דף הבית</a>
-            <a href="/about">אודות שירה סהרוני</a>
-            <a href="/services/couples">ייעוץ זוגי</a>
-            <a href="/services/parenting">הדרכת הורים</a>
-            <a href="/services/mediation">גישור</a>
-            <a href="/privacy">מדיניות פרטיות</a>
-            <a href="/accessibility">הצהרת נגישות</a>
-            <a href="/terms">תנאי שימוש</a>
-          </div>
-          <p className={styles.copyright}>
-            © {new Date().getFullYear()} שירה סהרוני — קשר. כל הזכויות שמורות.
-          </p>
-        </div>
-      </footer>
+      <Footer />
 
       {/* 11. Mobile Sticky Bottom Bar */}
       {!isBookingInView && (

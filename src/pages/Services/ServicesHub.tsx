@@ -1,0 +1,48 @@
+import { Link } from 'react-router-dom';
+import MetaTags from '../../components/SEO/MetaTags';
+import SchemaOrg from '../../components/SEO/SchemaOrg';
+import { SITE_CONFIG } from '../../constants/siteConfig';
+import styles from './ServicesHub.module.css';
+
+const groups = [
+  { title: 'זוגיות וקשר', description: 'ליווי במעברים, במשברים ובבניית תקשורת וקרבה.', links: [
+    ['ייעוץ זוגי ואונליין', '/services/couples'], ['הכנה לנישואים והשנה הראשונה', '/services/premarital-first-year'], ['התמודדות עם משבר זוגי', '/services/couples/crisis'], ['ייעוץ לפני פרידה', '/services/couples/before-separation'], ['אחרי בגידה', '/couples-counseling-after-infidelity'], ['זוגיות וקשב', '/couples-adhd'], ['זוגיות בפרק ב׳', '/couples-second-chapter'],
+  ] },
+  { title: 'הורות ומשפחה', description: 'כלים מעשיים לשגרה, גבולות ויחסים בבית.', links: [
+    ['הדרכת הורים', '/services/parenting'], ['הורות לילדים מחוננים', '/services/gifted-parenting'], ['הורות בגיל הרך', '/parenting-guidance-early-childhood'], ['הדרכת הורים סביב גירושין', '/parenting-guidance-divorce'],
+  ] },
+  { title: 'גישור ותיאום הורי', description: 'בירור מחלוקות, בניית הסכמות ושמירה על התקשורת ההורית.', links: [
+    ['גישור זוגי ומשפחתי', '/services/mediation'], ['תיאום הורי – בירור התאמה', '/services/parenting-coordination'],
+  ] },
+  { title: 'רווקות והיכרויות', description: 'ליווי אישי בבחירת קשר, בגבולות ובהתמודדות עם שחיקה.', links: [
+    ['ייעוץ במצבי רווקות מאוחרת', '/services/late-singleness'], ['ליווי למציאת זוגיות', '/services/finding-relationship'],
+  ] },
+  { title: 'עלייה ורילוקיישן', description: 'ליווי זוגי והורי סביב מעבר מדינה ושינויים במשפחה.', links: [
+    ['ייעוץ זוגי ברילוקיישן', '/services/couples-aliyah-relocation'], ['משפחות עולים ותושבים חוזרים', '/services/aliyah-families'],
+  ] },
+  { title: 'כלכלת המשפחה', description: 'שיחות על כסף, תכנון וחלוקת אחריות.', links: [
+    ['ליווי כלכלי לזוגות ומשפחות', '/services/family-financial-guidance'], ['ליווי כלכלי זוגי', '/financial-guidance-couples'], ['תקציב משפחתי', '/family-budget-guidance'],
+  ] },
+];
+const local = [
+  ['ייעוץ זוגי באשדוד', '/couples-counseling-ashdod'], ['הדרכת הורים באשדוד', '/parenting-guidance-ashdod'], ['גישור זוגי באשדוד', '/couples-mediation-ashdod'], ['ייעוץ זוגי במשבר באשדוד', '/couples-crisis-ashdod'], ['הדרכת הורים וקשב באשדוד', '/parenting-adhd-ashdod'], ['ייעוץ זוגי לתושבי גן יבנה', '/couples-counseling-gan-yavne'],
+];
+export default function ServicesHub() {
+  const url = SITE_CONFIG.url + '/services';
+  const image = '/images/shira-saharoni-about.webp';
+  return <div className={styles.page} dir="rtl">
+    <MetaTags title="כל השירותים – ייעוץ זוגי, הדרכת הורים וגישור" description="הכירו את שירותי שירה סהרוני: ייעוץ זוגי, הדרכת הורים, גישור, תיאום הורי וליווי במעברי חיים. פגישות באשדוד ובאונליין בהתאם לשירות." canonical={url} image={image} />
+    <SchemaOrg data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'דף הבית', item: SITE_CONFIG.url }, { '@type': 'ListItem', position: 2, name: 'כל השירותים', item: url }] }} />
+    <div className="container">
+      <nav className={styles.crumb} aria-label="נתיב ניווט"><Link to="/">דף הבית</Link><span aria-hidden="true"> / </span><span aria-current="page">כל השירותים</span></nav>
+      <section className={styles.hero}>
+        <div><span className={styles.eyebrow}>קשר | שירה סהרוני</span><h1>ייעוץ זוגי, הדרכת הורים וגישור – לבחור את הליווי המתאים</h1><p>כשהקשר, ההורות או השגרה משתנים, לא תמיד ברור מאיפה להתחיל. כאן אפשר להכיר את תחומי הליווי, להבין במה כל שירות עוסק ולבחור את הצעד המתאים לכם. מפגשים באשדוד ובאונליין בהתאם לסוג השירות.</p>
+        <div className={styles.actions}><Link className={styles.primary} to={SITE_CONFIG.links.appointment}>תיאום שיחת היכרות</Link><a className={styles.secondary} href={SITE_CONFIG.links.whatsapp}>כתבו לי ב־WhatsApp</a></div></div>
+        <img className={styles.portrait} src={image} alt="שירה סהרוני, יועצת זוגית ומנחת הורים" width="400" height="500" fetchPriority="high" />
+      </section>
+      <section aria-labelledby="services-heading"><h2 id="services-heading">איך אפשר לעזור לכם?</h2><div className={styles.grid}>{groups.map(group => <article key={group.title} className={styles.card}><h3>{group.title}</h3><p>{group.description}</p><ul>{group.links.map(([name,path]) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul></article>)}</div></section>
+      <section className={styles.local}><h2>מפגשים באשדוד ובאונליין</h2><p>אם אתם מחפשים ליווי באזור אשדוד, כאן תמצאו מידע ממוקד. אפשר גם לברר התאמה למפגש מרחוק. לתושבי גן יבנה, המפגשים בקליניקה באשדוד או אונליין בהתאם לשירות.</p><ul>{local.map(([name,path]) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul></section>
+      <section className={styles.local}><h2>לא בטוחים במה לבחור?</h2><p>אפשר להתחיל בבירור קצר על הצורך שלכם. לתיאום הורי יש <Link to="/contact/parenting-coordination">מסלול בירור התאמה נפרד</Link>. אפשר גם לקרוא <Link to="/about">על שירה</Link> או לעיין ב<Link to="/blog">מאמרים</Link>.</p><div className={styles.actions}><Link className={styles.primary} to="/contact">יצירת קשר</Link><a className={styles.secondary} href={'tel:' + SITE_CONFIG.contact.phone.replace(/\D/g, '')}>טלפון: <bdi>{SITE_CONFIG.contact.phone}</bdi></a></div></section>
+    </div>
+  </div>;
+}

@@ -30,7 +30,7 @@ const schemaData = {
       serviceType: 'הכנה זוגית מעשית לפני החתונה וליווי לזוגות בתחילת הנישואים',
       url: `${SITE_CONFIG.url}/services/premarital-first-year`,
       provider: { '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business` },
-      image: `${SITE_CONFIG.url}/images/generated/services/premarital-first-year.webp`,
+      image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       description: 'פגישות הכנה לנישואים וליווי בשנה הראשונה סביב כסף, בית, משפחות, אינטימיות, תקשורת, חלוקת אחריות ותיקון אחרי ריב.',
       areaServed: 'ישראל',
     },
@@ -56,7 +56,7 @@ const PremaritalFirstYearPage: React.FC = () => (
         canonical={`${SITE_CONFIG.url}/services/premarital-first-year`}
       title="ייעוץ זוגי לפני נישואין | הכנה לקראת החתונה"
       description="ייעוץ זוגי לפני נישואין ולקראת החתונה: שיחות על כסף, חלוקת אחריות, משפחות, תקשורת וגבולות לפני החיים המשותפים, לצד אפשרות לליווי בשנה הראשונה."
-      image="/images/generated/services/premarital-first-year.webp"
+      image="/images/shira-saharoni-about.webp"
     />
     <SchemaOrg data={schemaData} />
 
@@ -76,8 +76,8 @@ const PremaritalFirstYearPage: React.FC = () => (
         <aside className={styles.heroPanel} aria-label="נושאים בהכנה לנישואים">
           <div className={styles.heroMedia}>
             <img
-              src="/images/generated/services/premarital-first-year.webp"
-              alt="זוג מאורס מנהל שיחת הכנה מעשית לקראת החיים המשותפים"
+              src="/images/shira-saharoni-about.webp"
+              alt="שירה סהרוני"
               width="1600"
               height="900"
               fetchPriority="high"

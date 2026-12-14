@@ -29,7 +29,7 @@ const schemaData = {
       serviceType: 'ייעוץ זוגי לפני עלייה או רילוקיישן, בתקופת ההסתגלות ולאחר החזרה',
       url: `${SITE_CONFIG.url}/services/couples-aliyah-relocation`,
       provider: { '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business` },
-      image: `${SITE_CONFIG.url}/images/generated/services/couples-aliyah-relocation.webp`,
+      image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       description: 'ייעוץ זוגי לעולים, לתושבים חוזרים ולזוגות לפני רילוקיישן או במהלכו, סביב פערי הסתגלות, שינוי תפקידים, כסף, שייכות ורשת תמיכה.',
       areaServed: 'אונליין',
     },
@@ -55,7 +55,7 @@ const CouplesAliyahRelocationPage: React.FC = () => (
         canonical={`${SITE_CONFIG.url}/services/couples-aliyah-relocation`}
       title="ייעוץ זוגי לעולים ולזוגות ברילוקיישן"
       description="ייעוץ זוגי לפני עלייה או רילוקיישן, בתקופת ההסתגלות ולאחר החזרה: תפקידים, כסף, בדידות, שייכות ותקשורת זוגית."
-      image="/images/generated/services/couples-aliyah-relocation.webp"
+      image="/images/shira-saharoni-about.webp"
     />
     <SchemaOrg data={schemaData} />
 
@@ -65,21 +65,21 @@ const CouplesAliyahRelocationPage: React.FC = () => (
           <span className={styles.eyebrow}><FiGlobe aria-hidden="true" /> זוגיות כשהכתובת משתנה</span>
           <h1>ייעוץ זוגי לעולים ולזוגות ברילוקיישן</h1>
           <p className={styles.lead}>
-            מעבר למדינה חדשה משנה יותר מהכתובת. הוא יכול לשנות מי עובד, מי תלוי במי, מי כבר מרגיש בבית ומי עדיין מתגעגע. בייעוץ נותנים מקום לשני הסיפורים ובונים הסכמות שמתאימות לחיים החדשים — לפני המעבר, במהלכו או אחרי החזרה.
+            ייעוץ זוגי ברילוקיישן נותן מקום לשינויים שמעבר למדינה חדשה מביא לקשר. הוא יכול לשנות מי עובד, מי תלוי במי, מי כבר מרגיש בבית ומי עדיין מתגעגע. בייעוץ נותנים מקום לשני הסיפורים ובונים הסכמות שמתאימות לחיים החדשים — לפני המעבר, במהלכו או אחרי החזרה.
           </p>
-          <div className={styles.note} role="region" aria-label="תמצית מענה על זוגיות ברילוקיישן">
-            <p><strong>מענה ישיר:</strong> מעבר רילוקיישן או עלייה מפגיש זוגות עם פערי הסתגלות, שינויי תפקידים ואובדן רשת תמיכה טבעית. ליווי זוגי ממוקד מסייע לבסס תיאום ציפיות מחודש, לחלק מחדש עומסים רגשיים ומעשיים, ולשמור על הזוגיות כעוגן יציב בתקופת המעבר.</p>
-          </div>
           <div className={styles.heroActions}>
             <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>קביעת פגישה זוגית</Link>
             <Link to="/services/aliyah-families" className={styles.secondaryButton}>ליווי הורי למשפחות עולים</Link>
+          </div>
+          <div className={styles.note} role="region" aria-label="תמצית מענה על זוגיות ברילוקיישן">
+            <p><strong>מענה ישיר:</strong> מעבר רילוקיישן או עלייה מפגיש זוגות עם פערי הסתגלות, שינויי תפקידים ואובדן רשת תמיכה טבעית. ליווי זוגי ממוקד מסייע לבסס תיאום ציפיות מחודש, לחלק מחדש עומסים רגשיים ומעשיים, ולשמור על הזוגיות כעוגן יציב בתקופת המעבר.</p>
           </div>
         </div>
         <aside className={styles.heroPanel} aria-label="נושאים בייעוץ זוגי סביב עלייה ורילוקיישן">
           <div className={styles.heroMedia}>
             <img
-              src="/images/generated/services/couples-aliyah-relocation.webp"
-              alt="בני זוג מתכננים יחד מעבר למדינה חדשה"
+              src="/images/shira-saharoni-about.webp"
+              alt="שירה סהרוני"
               width="1600"
               height="900"
               fetchPriority="high"

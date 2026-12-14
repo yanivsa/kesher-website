@@ -35,7 +35,7 @@ const schemaData = {
         }
       ],
       "description": "ייעוץ זוגי ממוקד ומעשי באשדוד ובאונליין לזוגות המתמודדים עם קשיי תקשורת, ריבים חוזרים, משברים ורצון בשיפור הקשר.",
-      "image": `${SITE_CONFIG.url}/images/generated/services/couples-room.jpg`
+      "image": `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`
     },
     {
       "@type": "BreadcrumbList",
@@ -63,18 +63,18 @@ const CouplesCounseling: React.FC = () => {
   return (
     <div className={styles.page}>
       <MetaTags 
-        title="ייעוץ זוגי באשדוד ואונליין"
-        description="ייעוץ זוגי מקצועי ורגיש באשדוד ובאונליין (Zoom). שיפור תקשורת זוגית, חיזוק האינטימיות, התמודדות עם משברים והכנה לחתונה."
+        title="ייעוץ זוגי אונליין – ליווי זוגות ותקשורת"
+        description="ייעוץ זוגי מקצועי ורגיש גם במפגשי אונליין (Zoom). שיפור תקשורת זוגית, חיזוק האינטימיות, התמודדות עם משברים והכנה לחתונה."
         canonical={`${SITE_CONFIG.url}/services/couples`}
-        image="/images/generated/services/couples-room.jpg"
+        image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
       
       <header className={styles.hero}>
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
-            <Link to="/couples-counseling-ashdod" className={styles.badge}>ייעוץ זוגי באשדוד ובאונליין ←</Link>
-            <h1>לדבר על מה שקורה <br /><span>לפני ששוברים את הכלים</span></h1>
+            <Link to="/couples-counseling-ashdod" className={styles.badge}>לייעוץ זוגי באשדוד ←</Link>
+            <h1>ייעוץ זוגי – לדבר על מה שקורה <br /><span>לפני ששוברים את הכלים</span></h1>
             <p className={styles.subtitle}>ייעוץ זוגי סביב מתחים וקשיי תקשורת בזוגיות. לזהות את מעגל הוויכוחים, לפנות מקום לקרבה ולתרגל דרך אחרת לתקשר. מרחב מכבד שבו אפשר לבחון את הקשר בלי להאשים.</p>
             <div className={styles.heroActions}>
               <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>
@@ -92,7 +92,7 @@ const CouplesCounseling: React.FC = () => {
             </div>
           </div>
           <div className={styles.heroImageWrapper}>
-            <img src="/images/generated/services/couples-room.jpg" alt="מרחב שיחה זוגי נעים" width="1600" height="900" fetchPriority="high" />
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="1600" height="900" fetchPriority="high" />
           </div>
         </div>
       </header>

@@ -63,17 +63,18 @@ const AliyahFamiliesPage: React.FC = () => {
             <p className={styles.lead}>
               עלייה או חזרה לישראל היא שינוי של מדינה, שפה, מסגרת ולעיתים גם זהות משפחתית. גם כשהמעבר רצוי, הוא יכול להעמיס על הזוגיות, ההורות והילדים.
             </p>
+            <div className={styles.heroActions}>
+              <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>קביעת פגישת ייעוץ</Link>
+              <Link to="/services/couples-aliyah-relocation" className={styles.secondaryButton}>ייעוץ זוגי סביב עלייה ורילוקיישן</Link>
+            </div>
             <div className={styles.note} role="region" aria-label="תמצית מענה למשפחות עולים ותושבים חוזרים">
               <p>
                 <strong>מענה ישיר:</strong> עלייה או חזרה לישראל מפגישות זוגות וילדים עם פערי הסתגלות, שינויי תפקידים ואתגרי שפה ומסגרות. ליווי המשלב ייעוץ זוגי והנחיית הורים מאפשר לבסס שגרה משפחתית, לחלק מחדש עומסים ולחזק תחושת שייכות בבית החדש.
               </p>
             </div>
-            <div className={styles.heroActions}>
-              <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>קביעת פגישת ייעוץ</Link>
-              <Link to="/services/couples-aliyah-relocation" className={styles.secondaryButton}>ייעוץ זוגי סביב עלייה ורילוקיישן</Link>
-            </div>
           </div>
           <aside className={styles.heroPanel} aria-label="נושאים בליווי משפחות עולים">
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="400" height="500" style={{ width: '100%', maxWidth: '240px', height: 'auto', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
             <h2>המעבר משפיע על כולם</h2>
             <ul className={styles.checkList}>
               <li>פערים בקצב ההסתגלות בין בני המשפחה</li>
