@@ -41,6 +41,7 @@ const Footer: React.FC = () => {
           <Link to="/services/finding-relationship">ליווי למציאת זוגיות</Link>
           <Link to="/services/gifted-parenting">הורים לילדים מחוננים</Link>
           <Link to="/services/aliyah-families">עולים ותושבים חוזרים</Link>
+          <Link to="/tools">מעבדת הקשר – כלים אינטראקטיביים</Link>
           <Link to="/faq">שאלות נפוצות</Link>
           <Link to={coordinationInquiry ? PARENTING_COORDINATION_CONTACT_URL : SITE_CONFIG.links.appointment}>{coordinationInquiry ? "בירור התאמה לתיאום הורי" : "קביעת פגישה"}</Link>
           <Link to="/contact">צור קשר</Link>

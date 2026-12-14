@@ -473,6 +473,7 @@ const Home: React.FC = () => {
             <a href="#about" onClick={() => setMenuOpen(false)}>אודות</a>
             <a href="#process" onClick={() => setMenuOpen(false)}>איך זה עובד</a>
             <Link to="/blog" onClick={() => setMenuOpen(false)}>מאמרים</Link>
+            <Link to="/tools" onClick={() => setMenuOpen(false)}>מעבדת הקשר</Link>
             <Link to={SITE_CONFIG.links.appointment} onClick={() => setMenuOpen(false)}>תיאום שיחת היכרות</Link>
           </nav>
         )}
@@ -712,6 +713,11 @@ const Home: React.FC = () => {
           </div>
         </section>
 
+        <section className="container" aria-labelledby="kesher-lab-home-title" style={{paddingBlock:'2.5rem'}}>
+          <h2 id="kesher-lab-home-title">מעבדת הקשר</h2>
+          <p>תרגול אינטראקטיבי למצבים מוכרים בזוגיות. אפשר לנסות דרך נוספת להגיב, ללא הרשמה.</p>
+          <Link to="/tools">לכלים של מעבדת הקשר ←</Link>
+        </section>
         <BlogPreview />
 
         <ContactSection />
