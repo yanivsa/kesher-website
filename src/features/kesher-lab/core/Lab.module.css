@@ -17,3 +17,12 @@
 .caption { font-size: .9rem; color: #46564a; }
 .guide { margin-block: 24px; }
 .guide summary { cursor: pointer; font-weight: 600; padding-block: 12px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.exercise select { min-height: 44px; max-width: 100%; font: inherit; color: #263c32; background: #fff; border: 1px solid #789181; border-radius: 8px; padding: 8px; margin-inline-start: 8px; }
+.timer { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.breathShape { transform-origin: center; transition: transform 800ms ease; }
+.topicGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 12px; padding: 0; list-style: none; }
+.topicGrid li { border: 1px solid #cbd9ce; border-radius: 12px; padding: 12px; }
+.topicGrid button[aria-pressed="true"] { outline: 2px solid #345b48; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .breathShape { transition: none; } }
