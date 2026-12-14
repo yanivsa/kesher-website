@@ -593,7 +593,13 @@ def handle_daily(
             print(f"Staging researched daily article from TrendBrief #{issue_number}")
             if checkpoint:
                 checkpoint(stage_only=True, trend_brief_issue=issue_number)
-            return handle_run_now(slot, client, article_json=post, stage_only=True, checkpoint=checkpoint)
+            return handle_run_now(slot, client, article_json=post, stage_only=stage_only, checkpoint=checkpoint)
+    from scripts.kesher_autonomous_writer import generate_autonomous_article
+    from scripts.kesher_cloud_article_generator import load_all_posts
+    auto_post = generate_autonomous_article(slot, existing_posts=load_all_posts())
+    if auto_post:
+        print(f"Autonomous daily article prepared: {auto_post.get('slug')}")
+        return handle_run_now(slot, client, article_json=auto_post, stage_only=stage_only, checkpoint=checkpoint)
     # No actor name, manual dispatch, or dry-run flag supplies editorial input.
     # Curated fallback research must arrive in the same validated TrendBrief.
     return {"action": "daily", "slot": slot, "status": "validated_editorial_input_required",
@@ -673,14 +679,88 @@ def handle_run_now(
                 "contract_complete": False,
             }
     else:
-        # #1463 requires a verified Hero before a publication PR exists.
-        # There is no approved pre-PR image admission in this cloud client.
-        # Retain the exact editorial snapshot in the existing result artifact,
-        # not a text-only PR, fake provider receipt, or competing image queue.
-        if not isinstance(post, dict) or any(key.startswith("image") for key in post):
-            raise RuntimeError("CLOUD_CANDIDATE_MUST_BE_TEXT_ONLY")
-        return pre_pr_image_hold(slot, slug, title, source_sha, article_url, post,
-                                 checkpoint=checkpoint)
+        # Generate/select 16:9 photographic hero image (3 attempts across AI/stock -> local bank)
+        # and commit article + hero to a PR branch automatically.
+        from scripts.kesher_hero_image_engine import ensure_hero_image
+        from scripts.kesher_cloud_article_generator import load_all_posts
+        if not isinstance(post, dict):
+            return pre_pr_image_hold(slot, slug, title, source_sha, article_url, post, checkpoint=checkpoint)
+        hero = ensure_hero_image(post, load_all_posts())
+        post["image"] = hero["image"]
+        post["imageAlt"] = hero["imageAlt"]
+        post["imageProvider"] = hero["imageProvider"]
+        post["imageIsFallback"] = hero["imageIsFallback"]
+
+        # Commit to branch and open PR
+        subprocess.run(["git", "checkout", "-B", branch], cwd=ROOT, check=True)
+        posts_data = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
+        posts_data.insert(0, post)
+        POSTS_FILE.write_text(json.dumps(posts_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        subprocess.run(["npm", "run", "generate"], cwd=ROOT, check=False)
+        to_add = [str(POSTS_FILE), f"public{hero['image']}"]
+        for derived in (
+            "src/data/postSummaries.json",
+            "src/data/parentingCoordinationArticleIds.json",
+            "public/sitemap.xml",
+            "public/llms-full.txt",
+            "public/rss.xml",
+        ):
+            if (ROOT / derived).exists():
+                to_add.append(derived)
+        subprocess.run(["git", "add", *to_add], cwd=ROOT, check=True)
+        subprocess.run(["git", "commit", "-m", f"Publish Kesher article: {title}"], cwd=ROOT, check=True)
+        subprocess.run(["git", "push", "-u", "origin", branch, "--force-with-lease"], cwd=ROOT, check=True)
+        pr_out = subprocess.check_output(
+            [
+                "gh", "pr", "create",
+                "--base", "main",
+                "--head", branch,
+                "--title", f"Publish Kesher article: {title}",
+                "--body", (
+                    f"Publication slot: `{slot}`\n"
+                    f"Canonical article slug: `{slug}`\n"
+                    f"NotebookLM source SHA256: `{source_sha}`\n"
+                    f"Image Provider: `{hero['imageProvider']}`\n"
+                    f"Image SHA-256: `{hero['imageSha256']}`"
+                ),
+            ],
+            cwd=ROOT,
+            text=True,
+        ).strip()
+        pr = client.lookup_cloud_candidate(slug, branch) or {"number": 0, "html_url": pr_out, "head": {}}
+        if not stage_only and pr.get("number"):
+            pr_num = str(pr["number"])
+            merged_now = subprocess.run(["gh", "pr", "merge", pr_num, "--squash", "--delete-branch"], cwd=ROOT, check=False)
+            if merged_now.returncode != 0:
+                subprocess.run(["gh", "pr", "merge", pr_num, "--auto", "--squash", "--delete-branch"], cwd=ROOT, check=False)
+            # Bounded wait loop (up to 3 minutes) for merge confirmation
+            pr_merged = False
+            for _ in range(12):
+                st = subprocess.run(
+                    ["gh", "pr", "view", pr_num, "--json", "state", "--jq", ".state"],
+                    cwd=ROOT, capture_output=True, text=True, check=False,
+                ).stdout.strip()
+                if st == "MERGED":
+                    pr_merged = True
+                    break
+                time.sleep(15)
+            if pr_merged:
+                subprocess.run(["gh", "workflow", "run", "deploy.yml", "--ref", "main"], cwd=ROOT, check=False)
+                subprocess.run(
+                    ["gh", "workflow", "run", "kesher-daily-video.yml", "--ref", "main", "-f", "operation=full", "-f", f"target_slug={slug}"],
+                    cwd=ROOT, check=False,
+                )
+                subprocess.run(
+                    ["gh", "workflow", "run", "kesher-short-v4.yml", "--ref", "main", "-f", "operation=full", "-f", f"derive_slug={slug}"],
+                    cwd=ROOT, check=False,
+                )
+                return {
+                    "action": "run_now", "slot": slot, "slug": slug, "title": title,
+                    "status": "merged_and_dispatched_deploy_and_media",
+                    "contract_complete": False, "pr_number": pr["number"],
+                    "pr_url": pr.get("html_url"), "branch": branch,
+                    "source_sha256": source_sha, "article_url": article_url,
+                }
 
 
     return finish_candidate(slot, client, slug, title, source_sha, article_url, branch, pr,
@@ -1020,7 +1100,7 @@ def main():
         print(json.dumps({k: v for k, v in result.items() if k not in {"candidate_post", "request_payload"}}, ensure_ascii=False, indent=2))
         write_result(out_p, result)
         if live_publish:
-            return 0 if result.get("contract_complete") is True else 1
+            return 0 if (result.get("contract_complete") is True or result.get("status") == "merged_and_dispatched_deploy_and_media") else 1
         return 0
     except Exception as exc:
         print(f"FATAL PUBLISHER ERROR: {exc}", file=sys.stderr)

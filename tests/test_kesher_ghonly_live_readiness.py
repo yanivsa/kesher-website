@@ -206,5 +206,127 @@ class CloudAuthProbeTests(unittest.TestCase):
                 self.assertNotIn("github_only_auth_probe", job["if"])
 
 
+
+class PrivateBacklogCloudReadbackTests(unittest.IsolatedAsyncioTestCase):
+    async def test_shared_prompt_source_binding_and_fail_closed(self):
+        from types import SimpleNamespace as N
+        from unittest.mock import AsyncMock
+        from scripts.kesher_runtime import private_backlog_cloud_readback as m
+        ids=["00000000-0000-0000-0000-%012d" % i for i in range(1,8)]
+        body="source body"
+        digest=m.sha(body)
+        targets=[{"pr":pr,"slug":slug,"slot":"2026-11-30","sha":digest,"normalized":digest,
+                  "prompts":{"overview":m.sha("same prompt"),"short":m.sha("short")}}
+                 for pr,slug in [(1545,"family"),(1509,"infidelity")]]
+        sources=[N(id=ids[i+1],title="private:"+t["slug"]+":"+digest) for i,t in enumerate(targets)]
+        async def full(_,sid):
+            return N(source_id=sid,title=next(s.title for s in sources if s.id==sid),content=body)
+        def video(i,sid,prompt="same prompt"):
+            return N(id=ids[i],kind="video",source_ids=(sid,),generation_prompt=prompt,status_str="completed")
+        records=[video(3,sources[0].id),video(4,sources[1].id),video(5,sources[0].id,"short")]
+        client=N(notebooks=N(list=AsyncMock(return_value=[N(id=ids[0],title=m.TITLE,role=1)])),
+                 sources=N(list=AsyncMock(return_value=sources),get_fulltext=AsyncMock(side_effect=full)),
+                 artifacts=N(list_with_status=AsyncMock(return_value=N(items=records,is_complete=True,failures=()))))
+        current=lambda slug:{"slug":slug,"date":"2026-11-30","content_sha256":digest,"body":body}
+        report=await m.inspect(client,targets,current)
+        self.assertEqual([x["status"] for x in report["rows"]],["EXACT_COMPLETED_QA_PENDING"]*3+["NO_MATCH_HOLD"])
+        self.assertTrue(report["rows"][-1]["prior_uncertain"])
+        self.assertEqual(report["rows"][-1]["provider_source_reason"],"PROVIDER_SOURCE_EXACT")
+        self.assertEqual(report["rows"][-1]["singleton_source_task_count"],1)
+        self.assertEqual(report["rows"][-1]["current_source_reason"],"CURRENT_SOURCE_EXACT")
+        self.assertEqual(report["rows"][0]["task_fingerprint"],m.sha(ids[3]))
+        self.assertEqual(report["rows"][2]["task_fingerprint"],m.sha(ids[4]))
+        self.assertFalse(any(x["generation_authorized"] or x["upload_authorized"] for x in report["rows"]))
+        self.assertNotIn(ids[0],str(report))
+        records.append(video(6,sources[0].id))
+        report=await m.inspect(client,targets,current)
+        self.assertEqual(report["rows"][0]["status"],"DUPLICATE_MATCH_HOLD")
+        report=await m.inspect(client,targets,lambda slug:{**current(slug),"body":"changed"})
+        self.assertTrue(all(x["status"]=="SOURCE_CHANGED_HOLD" for x in report["rows"]))
+        self.assertTrue(all(x["current_source_reason"]=="CURRENT_CONTENT_SHA_MISMATCH" for x in report["rows"]))
+        client.sources.list.return_value=sources[:1]
+        report=await m.inspect(client,targets,current)
+        self.assertEqual(report["rows"][-1]["provider_source_reason"],"EXPECTED_TITLE_ABSENT")
+        self.assertEqual(report["rows"][-1]["expected_title_count"],0)
+        self.assertEqual(report["rows"][-1]["status"],"SOURCE_UNVERIFIED_HOLD")
+        client.sources.list.return_value=sources
+        client.artifacts.list_with_status.return_value=N(items=records,is_complete=False,failures=())
+        with self.assertRaisesRegex(ValueError,"INCOMPLETE_LIST"):
+            await m.inspect(client,targets,current)
+
+    def test_full_decode_and_duration_reject_exact_held_bytes(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace as N
+        from unittest.mock import patch
+        from scripts.kesher_runtime import private_backlog_cloud_readback as m
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"video.mp4"
+            path.write_bytes(b"x"*2048)
+            expected=hashlib.sha256(path.read_bytes()).hexdigest()
+            probe={"streams":[{"codec_type":"video","codec_name":"h264","width":1080,"height":1920},
+                              {"codec_type":"audio","codec_name":"aac"}],"format":{"duration":"75"}}
+            with patch.object(m.subprocess,"run",side_effect=[N(stdout=json.dumps(probe)),N(returncode=0)]) as run:
+                report=m.technical_media_report(path,"short",expected)
+                self.assertNotIn("DURATION_OUTSIDE_TARGET",report["reasons"])
+                self.assertIn("DURATION_OUTSIDE_TARGET",report["advisories"])
+                self.assertEqual(report["duration_target_seconds"],[45,60])
+                self.assertFalse(report["duration_target_met"])
+                self.assertFalse(report["duration_within_target"])
+                self.assertEqual(report["duration_review_range_seconds"],[45,90])
+                self.assertTrue(report["duration_within_review_range"])
+                self.assertNotIn("DURATION_OUTSIDE_REVIEW_RANGE",report["reasons"])
+                self.assertEqual(report["disposition"],"QUALITY_HOLD")
+                self.assertIn("PREVIOUS_EXACT_FILE_QUALITY_HOLD",report["reasons"])
+                self.assertTrue(report["full_stream_decode_pass"])
+                self.assertFalse(report["publication_authorized"])
+                self.assertFalse(report["female_narration_verified"])
+                self.assertIn("-xerror",run.call_args_list[1].args[0])
+        self.assertEqual(len(m.HELD_BYTES),11)
+
+    def test_overview_duration_review_range_consistent_with_delivery_guard(self):
+        from scripts.kesher_e2e_delivery_guard import overview_edit_verified, CANONICAL_NATIVE_OVERVIEW_PIPELINE
+        stage={"overview_evidence_required":True,"technical_verified":True,
+               "visual_pipeline":CANONICAL_NATIVE_OVERVIEW_PIPELINE,"codec":"h264",
+               "width":1280,"height":720,"signature_duration_seconds":3.0,
+               "signature_overlay":True,"signature_asset_sha256":"a"*64}
+        for duration,expected in [(89.9,False),(90.0,True),(180.0,True),(254.816,True),(300.0,True),(300.1,False)]:
+            with self.subTest(duration=duration):
+                self.assertEqual(overview_edit_verified({**stage,"content_duration_seconds":duration,
+                                                        "duration":duration}),expected)
+        self.assertFalse(overview_edit_verified({**stage,"content_duration_seconds":254.816,"duration":250.0}))
+        self.assertFalse(overview_edit_verified({**stage,"content_duration_seconds":254.816,"duration":254.816,
+                                                 "signature_overlay":False}))
+
+    def test_review_duration_boundary_preserves_all_holds(self):
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace as N
+        from scripts.kesher_runtime import private_backlog_cloud_readback as m
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"video.mp4"
+            path.write_bytes(b"x"*2048)
+            for duration,valid,in_range in [("90",True,True),("90.1",True,False),("0",False,False),("nan",False,False)]:
+                with self.subTest(duration=duration):
+                    probe={"streams":[{"codec_type":"video","codec_name":"h264","width":720,"height":1280},
+                                      {"codec_type":"audio","codec_name":"aac"}],"format":{"duration":duration}}
+                    with patch.object(m.subprocess,"run",side_effect=[N(stdout=json.dumps(probe)),N(returncode=0)]):
+                        report=m.technical_media_report(path,"short","a"*64)
+                    self.assertEqual(report["duration_within_review_range"],in_range)
+                    self.assertEqual("INVALID_DURATION" in report["reasons"],not valid)
+                    self.assertEqual("DURATION_OUTSIDE_REVIEW_RANGE" in report["reasons"],valid and not in_range)
+                    self.assertEqual(report["disposition"],"QUALITY_HOLD")
+                    self.assertFalse(report["publication_authorized"])
+
+    def test_original_scope_and_uncertain_prompt(self):
+        from scripts.kesher_runtime import private_backlog_cloud_readback as m
+        self.assertEqual(len(m.TARGETS),11)
+        self.assertEqual(len({t["slug"] for t in m.TARGETS}),11)
+        self.assertEqual(next(t for t in m.TARGETS if t["pr"]==1509)["prompts"]["short"],
+                         "c48f03f175ddd239351b5d1a26c5fc9b1a63448d309c60d38986b780016a5034")
+        self.assertEqual(m.main({}),2)
+
 if __name__ == "__main__":
     unittest.main()

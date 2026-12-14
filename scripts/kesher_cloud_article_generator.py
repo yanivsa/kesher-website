@@ -421,7 +421,17 @@ def generate_article(
     slugs, titles, _ = existing_slugs_and_titles(posts)
 
     if topic_brief and not article_json:
-        raise ValueError("EDITORIAL_ARTICLE_JSON_REQUIRED: prepare original full article using the pinned writing skills")
+        from scripts.kesher_autonomous_writer import generate_autonomous_article
+        generated = generate_autonomous_article(
+            slot,
+            topic_brief=topic_brief,
+            idea_id=idea_id,
+            primary_keyword=primary_keyword,
+            existing_posts=posts,
+        )
+        if not generated:
+            raise ValueError("EDITORIAL_ARTICLE_JSON_REQUIRED: set GEMINI_API_KEY/OPENAI_API_KEY or supply article_json")
+        article_json = generated
     if article_json:
         # Ingestion mode
         post = copy.deepcopy(article_json)
