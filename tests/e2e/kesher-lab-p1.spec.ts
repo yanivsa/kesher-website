@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 test('breathing guide: start, pause, resume, reset and completion', async ({page})=>{
  await page.goto('/tools');
@@ -25,7 +25,7 @@ test('family map: six published article links and keyboard selection',async ({pa
  await page.goto('/tools/family-connections');
  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://kesher.saharoni.com/tools/family-connections');
  const links=page.getByRole('link',{name:/למאמר על/});await expect(links).toHaveCount(6);
- for(const link of await links.all()){const href=await link.getAttribute('href');expect(href).toBeTruthy();expect((await request.get(href!)).ok()).toBeTruthy();}
+ for(const link of await links.all()){const href=await link.getAttribute('href');expect(href).toBeTruthy();expect((await request.get(href ?? '')).ok()).toBeTruthy();}
  const button=page.getByRole('button',{name:'בחירה: יחסים בין אחים'});await button.focus();await page.keyboard.press('Space');await expect(button).toHaveAttribute('aria-pressed','true');
  await expect(page.getByRole('status').filter({hasText:'הנושא שנבחר:'})).toContainText('יחסים בין אחים');
  const results=await new AxeBuilder({page}).include('#main-content').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
@@ -37,4 +37,30 @@ test('P1 guides work without WebGL and default to static visual',async ({page})=
   await page.goto('/tools/'+slug);const visual=page.getByTestId('lab-guide-visual');await expect(visual.locator('canvas')).toHaveCount(0);
   await visual.getByRole('button',{name:'הצגת המחשה בתלת־ממד'}).click();await expect(visual.getByRole('status')).toContainText('תלת־ממד אינו זמין');
  }
+});
+
+test('P1 static instructions and article links remain available without JavaScript',async ({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});try{
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:4173/tools/emotional-regulation');
+  await expect(page.getByRole('heading',{name:'אפשר גם ללא מסך'})).toBeVisible();
+  await page.goto('http://127.0.0.1:4173/tools/family-connections');
+  await expect(page.getByRole('link',{name:/למאמר על/})).toHaveCount(6);
+ }finally{await context.close();}
+});
+test('P1 actual Three.js visuals are opt-in and usable with reduced motion',async ()=>{
+ const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+ try{
+  const page=await browser.newPage({reducedMotion:'reduce'});
+  for(const slug of ['emotional-regulation','family-connections']){
+   await page.goto('http://127.0.0.1:4173/tools/'+slug);
+   const visual=page.getByTestId('lab-guide-visual');
+   await expect(visual.locator('canvas')).toHaveCount(0);
+   await visual.getByRole('button',{name:'הצגת המחשה בתלת־ממד'}).click();
+   const canvas=visual.locator('canvas');await expect(canvas).toBeVisible({timeout:15000});
+   await expect.poll(()=>canvas.evaluate(el=>el.width*el.height)).toBeGreaterThan(0);
+   await visual.getByRole('button',{name:'חזרה להמחשה רגילה'}).click();
+   await expect(canvas).toHaveCount(0);
+  }
+ }finally{await browser.close();}
 });

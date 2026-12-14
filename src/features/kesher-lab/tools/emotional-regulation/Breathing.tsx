@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import GuideVisual from '../../core/GuideVisual';
 import styles from '../../core/Lab.module.css';
-export function breathPhase(elapsed: number) {return elapsed%8<4?'in':'out';}
+import { breathPhase } from './breathPhase';
 export default function Breathing() {
  const [duration,setDuration]=useState(60);
  const [elapsed,setElapsed]=useState(0);

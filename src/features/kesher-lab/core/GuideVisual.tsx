@@ -8,7 +8,7 @@ class Boundary extends Component<{children: ReactNode; fallback: ReactNode; fail
   componentDidCatch() { this.props.fail(); }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
-export const nodePosition = (index: number) => ({x: Math.cos(index*Math.PI/3), y: Math.sin(index*Math.PI/3)});
+const nodePosition = (index: number) => ({x: Math.cos(index*Math.PI/3), y: Math.sin(index*Math.PI/3)});
 export default function GuideVisual({mode, value}: {mode: GuideMode; value: number}) {
   const [enabled,setEnabled] = useState(false);
   const [unavailable,setUnavailable] = useState(false);
