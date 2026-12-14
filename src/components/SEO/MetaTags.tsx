@@ -32,14 +32,7 @@ const MetaTags = ({
     : image || `${SITE_CONFIG.url}/apple-touch-icon.png`;
 
   useEffect(() => {
-    const fullTitle =
-      title.includes(SITE_CONFIG.brand) || title.includes('קשר')
-        ? title
-        : title.length <= 45
-          ? `${title} | ${SITE_CONFIG.brand}`
-          : title.length <= 54
-            ? `${title} | קשר`
-            : title;
+    const fullTitle = title.includes(SITE_CONFIG.brand) ? title : `${title} | ${SITE_CONFIG.brand}`;
     document.title = fullTitle;
 
     const headChildren = document.head.children;
