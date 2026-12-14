@@ -71,6 +71,7 @@ const MediationPage: React.FC = () => {
             </div>
           </div>
           <aside className={styles.heroPanel} aria-label="עקרונות הגישור">
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
             <h2>מה מקבלים בתהליך?</h2>
             <ul className={styles.checkList}>
               <li>מרחב מכבד ודיסקרטי לכל הצדדים</li>

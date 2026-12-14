@@ -120,7 +120,7 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
         'עצירת הסלמה זוגית',
         'ייעוץ זוגי דחוף באשדוד'
       ],
-      image: '/images/generated/services/couples-room.jpg'
+      image: '/images/shira-saharoni-about.webp'
     },
     hero: {
       badge: 'מרחב מוגן לעצירת הסלמה וחידוש השיח | אשדוד ובזום',
@@ -273,7 +273,7 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
         'שיתוק ציפייה ילדים',
         'קשיי התארגנות בוקר'
       ],
-      image: '/images/generated/services/parenting-room.jpg'
+      image: '/images/shira-saharoni-about.webp'
     },
     hero: {
       badge: 'כלים מעשיים לאתגרי קשב ושגרה | אשדוד ובזום',
@@ -432,7 +432,7 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
         'ייעוץ זוגי יישובי גדרות',
         'ייעוץ זוגי שפלה ודרום'
       ],
-      image: '/images/generated/services/couples-room.jpg'
+      image: '/images/shira-saharoni-about.webp'
     },
     hero: {
       badge: 'ייעוץ זוגי לתושבי גן יבנה, ביצרון והסביבה | אשדוד ובזום',
@@ -585,7 +585,7 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
         'מגשרת זוגית אשדוד',
         'גישור מחוץ לבית משפט'
       ],
-      image: '/images/generated/services/mediation-room.jpg'
+      image: '/images/shira-saharoni-about.webp'
     },
     hero: {
       badge: 'גישור זוגי והסכמי שלום בית | שירה סהרוני, מגשרת מוסמכת',

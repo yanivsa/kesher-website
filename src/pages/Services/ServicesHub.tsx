@@ -38,7 +38,7 @@ export default function ServicesHub() {
       <section className={styles.hero}>
         <div><span className={styles.eyebrow}>קשר | שירה סהרוני</span><h1>ייעוץ זוגי, הדרכת הורים וגישור – לבחור את הליווי המתאים</h1><p>כשהקשר, ההורות או השגרה משתנים, לא תמיד ברור מאיפה להתחיל. כאן אפשר להכיר את תחומי הליווי, להבין במה כל שירות עוסק ולבחור את הצעד המתאים לכם. מפגשים באשדוד ובאונליין בהתאם לסוג השירות.</p>
         <div className={styles.actions}><Link className={styles.primary} to={SITE_CONFIG.links.appointment}>תיאום שיחת היכרות</Link><a className={styles.secondary} href={SITE_CONFIG.links.whatsapp}>כתבו לי ב־WhatsApp</a></div></div>
-        <img className={styles.portrait} src={image} alt="שירה סהרוני, יועצת זוגית ומנחת הורים" width="400" height="500" fetchPriority="high" />
+        <img className={styles.portrait} src={image} alt="שירה סהרוני, יועצת זוגית ומנחת הורים" width="477" height="1024" fetchPriority="high" />
       </section>
       <section aria-labelledby="services-heading"><h2 id="services-heading">איך אפשר לעזור לכם?</h2><div className={styles.grid}>{groups.map(group => <article key={group.title} className={styles.card}><h3>{group.title}</h3><p>{group.description}</p><ul>{group.links.map(([name,path]) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul></article>)}</div></section>
       <section className={styles.local}><h2>מפגשים באשדוד ובאונליין</h2><p>אם אתם מחפשים ליווי באזור אשדוד, כאן תמצאו מידע ממוקד. אפשר גם לברר התאמה למפגש מרחוק. לתושבי גן יבנה, המפגשים בקליניקה באשדוד או אונליין בהתאם לשירות.</p><ul>{local.map(([name,path]) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul></section>

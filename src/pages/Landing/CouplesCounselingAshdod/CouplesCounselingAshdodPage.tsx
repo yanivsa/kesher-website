@@ -1,3 +1,4 @@
+import Footer from '../../../components/Layout/Footer';
 import React, { useEffect, useState } from 'react';
 import { FaPhone, FaWhatsapp } from 'react-icons/fa';
 import {
@@ -488,11 +489,11 @@ const CouplesCounselingAshdodPage: React.FC = () => {
         <div className={`container ${styles.aboutGrid}`}>
           <div className={styles.aboutImageWrapper}>
             <img
-              src="/images/generated/services/couples-room.jpg"
-              alt="מרחב שיחה וייעוץ זוגי - שירה סהרוני"
+              src="/images/shira-saharoni-about.webp"
+              alt="שירה סהרוני, יועצת זוגית"
               className={styles.aboutImage}
-              width="1600"
-              height="900"
+              width="477"
+              height="1024"
               loading="lazy"
             />
           </div>
@@ -695,31 +696,7 @@ const CouplesCounselingAshdodPage: React.FC = () => {
       </section>
 
       {/* 12. Footer מצומצם */}
-      <footer className={styles.footer}>
-        <div className={`container ${styles.footerGrid}`}>
-          <div className={styles.footerBrand}>
-            שירה סהרוני — קשר
-          </div>
-          <div className={styles.footerContact}>
-            <a href={`tel:${SITE_CONFIG.contact.phone.replace(/-/g, '')}`} onClick={trackPhoneClick}>
-              טלפון: {SITE_CONFIG.contact.phone}
-            </a>
-            <a href={`mailto:${SITE_CONFIG.contact.email}`}>
-              דוא״ל: {SITE_CONFIG.contact.email}
-            </a>
-            <span>קליניקה באשדוד / אונליין</span>
-          </div>
-          <div className={styles.footerLinks}>
-            <a href="/privacy">מדיניות פרטיות</a>
-            <a href="/accessibility">הצהרת נגישות</a>
-            <a href="/terms">תנאי שימוש</a>
-            <a href="/">לדף הבית של האתר</a>
-          </div>
-          <div className={styles.copyright}>
-            © {new Date().getFullYear()} שירה סהרוני. כל הזכויות שמורות.
-          </div>
-        </div>
-      </footer>
+      <Footer onPhoneClick={trackPhoneClick} />
 
       {/* 13. Mobile Sticky Bar */}
       {!isBookingInView && (

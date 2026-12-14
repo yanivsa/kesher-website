@@ -15,7 +15,7 @@ const schemaData = {
       url, provider: { '@id': SITE_CONFIG.url + '/#business', '@type': 'LocalBusiness' }, areaServed: [
       { '@type': 'City', name: 'אשדוד' }, { '@type': 'Country', name: 'ישראל' }],
       description: 'ליווי המשלב חינוך פיננסי, שיח זוגי, תכנון תקציב והרגלי התנהלות כלכלית בבית. אינו ייעוץ השקעות, פנסיה או מס.',
-      image: SITE_CONFIG.url + '/images/financial-guidance/family-financial-guidance.svg' },
+      image: SITE_CONFIG.url + '/images/shira-saharoni-about.webp' },
     { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'עמוד הבית', item: SITE_CONFIG.url },
       { '@type': 'ListItem', position: 2, name: 'ליווי כלכלי לזוגות ומשפחות', item: url }] },
@@ -23,13 +23,13 @@ const schemaData = {
 };
 const FinancialGuidancePage: React.FC = () => (
   <div className={styles.page}>
-    <MetaTags title="ליווי כלכלי לזוגות ומשפחות" description="ליווי כלכלי לזוגות ולמשפחות באשדוד ובאונליין: סדר בהוצאות, תקציב משפחתי, תקשורת זוגית סביב כסף וחינוך פיננסי בגישה מעשית." canonical={url} image="/images/generated/site/home-hero.jpg" />
+    <MetaTags title="ליווי כלכלי לזוגות ומשפחות" description="ליווי כלכלי לזוגות ולמשפחות באשדוד ובאונליין: סדר בהוצאות, תקציב משפחתי, תקשורת זוגית סביב כסף וחינוך פיננסי בגישה מעשית." canonical={url} image="/images/shira-saharoni-about.webp" />
     <SchemaOrg data={schemaData} />
     <header className={styles.hero}>
       <div className={`container ${styles.heroGrid}`}>
         <div>
           <h1>ליווי כלכלי לזוגות ומשפחות — לעשות סדר בכסף ובשיח בבית</h1>
-          <p className={styles.lead}>התנהלות כלכלית אינה רק רשימת מספרים. היא גם סדרי עדיפויות, שיחות שקשה לפתוח, הרגלים שהצטברו והחלטות שמקבלים יחד. שירה סהרוני משלבת חינוך פיננסי עם ניסיון בליווי זוגי ומשפחתי כדי לסייע לכם להבין את התמונה ולבחור צעדים מעשיים שמתאימים לבית שלכם.</p>
+          <p className={styles.lead}>ליווי כלכלי לזוגות ומשפחות עוסק ביותר מרשימת מספרים. היא גם סדרי עדיפויות, שיחות שקשה לפתוח, הרגלים שהצטברו והחלטות שמקבלים יחד. שירה סהרוני משלבת חינוך פיננסי עם ניסיון בליווי זוגי ומשפחתי כדי לסייע לכם להבין את התמונה ולבחור צעדים מעשיים שמתאימים לבית שלכם.</p>
           <p>אפשר לבחון יחד את התקציב המשפחתי, ללמוד לנהל שיחות על הוצאות וחיסכון ולבנות הסכמות שמתאימות לאנשים שחיים בבית. אין צורך לחשוף נתוני חשבון או חובות בטופס הפנייה הראשוני.</p>
           <div className={styles.heroActions}>
             <Link className={styles.primaryButton} to="/appointment?service=family-financial-guidance">בירור התאמה וקביעת פגישה</Link>
@@ -37,7 +37,7 @@ const FinancialGuidancePage: React.FC = () => (
           </div>
         </div>
         <aside className={styles.heroPanel}>
-          <div className={styles.heroMedia}><img src="/images/financial-guidance/family-financial-guidance.svg" width="1200" height="675" alt="איור מחברת תקציב, לוח תכנון ושני ספלי קפה כסמל לשיחה כלכלית משותפת" fetchPriority="high" /></div>
+          <div className={styles.heroMedia}><img src="/images/shira-saharoni-about.webp" width="477" height="1024" alt="שירה סהרוני" fetchPriority="high" /></div>
           <h2>באילו מצבים הליווי יכול להתאים?</h2>
           <ul className={styles.checkList}><li>ויכוחים חוזרים על הוצאות וקניות</li><li>תקציב ביתי שאינו מתוכנן מראש</li><li>פערים בין בני זוג בגישה לחיסכון ולצריכה</li><li>שאלות על חינוך פיננסי לילדים</li></ul>
         </aside>

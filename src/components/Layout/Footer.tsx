@@ -5,7 +5,7 @@ import { isParentingCoordinationPath, PARENTING_COORDINATION_CONTACT_URL } from 
 import SignatureMark from '../Signature/SignatureMark';
 import styles from './Footer.module.css';
 
-const Footer: React.FC = () => {
+const Footer: React.FC<{ onPhoneClick?: () => void }> = ({ onPhoneClick }) => {
   const { pathname, search } = useLocation();
   const coordinationInquiry = isParentingCoordinationPath(pathname, search);
   return (
@@ -40,7 +40,7 @@ const Footer: React.FC = () => {
         </div>
         <div className={styles.contact}>
           <h4>פרטי התקשרות</h4>
-          <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\D/g, "")}`}>טלפון: <bdi>{SITE_CONFIG.contact.phone}</bdi></a>
+          <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\D/g, "")}`} onClick={onPhoneClick}>טלפון: <bdi>{SITE_CONFIG.contact.phone}</bdi></a>
           <a href={SITE_CONFIG.links.whatsapp}>WhatsApp – שליחת הודעה</a>
           <a href={`mailto:${SITE_CONFIG.contact.email}`}>אימייל: <bdi>{SITE_CONFIG.contact.email}</bdi></a>
           <p>{`מיקום: ${SITE_CONFIG.contact.location}`}</p>

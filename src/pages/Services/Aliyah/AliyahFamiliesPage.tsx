@@ -20,7 +20,7 @@ const schemaData = {
         '@id': `${SITE_CONFIG.url}/#business`,
       },
       description: 'ייעוץ זוגי והנחיית הורים למשפחות עולים לישראל ולתושבים חוזרים, באשדוד ובאונליין.',
-      image: `${SITE_CONFIG.url}/images/generated/site/home-hero.jpg`,
+      image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       areaServed: 'ישראל',
     },
     {
@@ -51,7 +51,7 @@ const AliyahFamiliesPage: React.FC = () => {
         canonical={`${SITE_CONFIG.url}/services/aliyah-families`}
         title="ייעוץ למשפחות עולים ותושבים חוזרים"
         description="ייעוץ זוגי והנחיית הורים למשפחות עולים ותושבים חוזרים: הסתגלות, מסגרות חינוכיות, זוגיות, הורות ושייכות."
-        image="/images/generated/site/home-hero.jpg"
+        image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
 
@@ -74,7 +74,7 @@ const AliyahFamiliesPage: React.FC = () => {
             </div>
           </div>
           <aside className={styles.heroPanel} aria-label="נושאים בליווי משפחות עולים">
-            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="400" height="500" style={{ width: '100%', maxWidth: '240px', height: 'auto', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
             <h2>המעבר משפיע על כולם</h2>
             <ul className={styles.checkList}>
               <li>פערים בקצב ההסתגלות בין בני המשפחה</li>
