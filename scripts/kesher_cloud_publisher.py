@@ -660,7 +660,19 @@ def handle_run_now(
     branch = f"content/kesher-{slug}-{source_sha[:12]}"
     if checkpoint:
         checkpoint(slug=slug, source_sha256=source_sha, phase="candidate", branch=branch, candidate_post=post)
-    existing = client.lookup_cloud_candidate(slug, branch)
+    try:
+        existing = client.lookup_cloud_candidate(slug, branch)
+    except RuntimeError as exc:
+        if str(exc) != f"CLOUD_ARTICLE_PR_SOURCE_CONFLICT: {slug}" or not isinstance(post, dict):
+            raise
+        # A corrected article may retain the original branch suffix. Reuse
+        # the existing exact-source recovery checks, not the suffix, and
+        # leave production release to the protected publication authority.
+        recovered = recover_candidate(
+            slot, client, slug, source_sha, checkpoint=checkpoint,
+            candidate_post=post, explicit_adoption_only=True,
+        )
+        return {**recovered, "action": "run_now"}
     if existing:
         pr = existing
         print(f"Found existing candidate PR #{pr['number']} on branch {branch}")

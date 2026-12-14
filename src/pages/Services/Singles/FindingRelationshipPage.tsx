@@ -19,7 +19,7 @@ const schemaData = {
       url: `${SITE_CONFIG.url}/services/finding-relationship`,
       provider: { '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business` },
       description: 'ליווי אישי סביב היכרויות, דייטים, בחירת קשר, תקשורת, גבולות והמעבר מהיכרות לזוגיות, באשדוד ובאונליין.',
-      image: `${SITE_CONFIG.url}/images/generated/services/couples-room.jpg`,
+      image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       areaServed: 'ישראל',
     },
     {
@@ -39,7 +39,7 @@ const FindingRelationshipPage: React.FC = () => (
         canonical={`${SITE_CONFIG.url}/services/finding-relationship`}
       title="ליווי למציאת זוגיות"
       description="ליווי אישי סביב היכרויות, דייטים, בחירת קשר, תקשורת, גבולות והמעבר מהיכרות לזוגיות — באשדוד ובאונליין."
-      image="/images/generated/services/couples-room.jpg"
+      image="/images/shira-saharoni-about.webp"
     />
     <SchemaOrg data={schemaData} />
 
@@ -57,6 +57,7 @@ const FindingRelationshipPage: React.FC = () => (
           </div>
         </div>
         <aside className={styles.heroPanel} aria-label="נושאים בליווי למציאת זוגיות">
+          <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
           <h2>במה אפשר להתמקד?</h2>
           <ul className={styles.checkList}>
             <li>בחירת דרך היכרות וקצב שמתאים לכם</li>
@@ -68,6 +69,7 @@ const FindingRelationshipPage: React.FC = () => (
       </div>
     </header>
 
+    <section className={styles.section}><div className="container"><div className={styles.sectionHeader}><h2>איך מתרגלים בחירה ותקשורת בתחילת קשר?</h2><p>נניח שאחרי שני דייטים עדיין לא ברור אם יש התאמה. במקום להחליט לפי רשימה קשיחה, אפשר לבדוק מה הרגשתם בשיחה, האם הייתה סקרנות הדדית והאם היה מקום להביע צורך או גבול. אם אחד הצדדים מבקש להיפגש בתדירות שונה, מתרגלים דרך לשוחח על הקצב בלי להעמיד פנים ובלי להפעיל לחץ. בפגישה אפשר להביא דוגמה מהיכרות שהסתיימה או שאלה שעולה בקשר חדש. בוחרים יחד דרך התנסות לשבוע הקרוב, ובודקים מה למדתם ממנה. הליווי מתמקד בכישורי בחירה ותקשורת, ולא בהבטחה לתוצאה או בשידוכים.</p></div></div></section>
     <section className={styles.section}>
       <div className="container">
         <div className={styles.sectionHeader}>

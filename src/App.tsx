@@ -17,6 +17,7 @@ const loadable = (loader: () => Promise<PageModule>) => {
   return { Page: LoadablePage, preload };
 };
 
+const servicesHub = loadable(() => import('./pages/Services/ServicesHub'));
 const home = loadable(() => import('./pages/Home/Home'));
 const couples = loadable(() => import('./pages/Services/Couples/CouplesCounseling'));
 const premarital = loadable(() => import('./pages/Services/Premarital/PremaritalFirstYearPage'));
@@ -64,6 +65,8 @@ const thankYouBooked = loadable(() => import('./pages/ThankYou/ThankYouBookedPag
 const thankYouContact = loadable(() => import('./pages/ThankYou/ThankYouContactPage'));
 const labHub = loadable(() => import('./pages/Tools/ToolsHub'));
 const labConflict = loadable(() => import('./pages/Tools/ConflictPage'));
+const labRegulation = loadable(() => import('./pages/Tools/RegulationPage'));
+const labFamily = loadable(() => import('./pages/Tools/FamilyPage'));
 const notFound = loadable(() => import('./pages/NotFound/NotFound'));
 
 const { Page: ParentingCoordinationPage } = parentingCoordination;
@@ -80,7 +83,8 @@ const { Page: ThankYouBookedPage } = thankYouBooked; const { Page: ThankYouConta
 const { Page: FinancialCouplesLandingPage } = financialCouplesLanding;
 const { Page: FinancialBudgetLandingPage } = financialBudgetLanding;
 const routeLoaders: Array<[RegExp, () => Promise<void>]> = [
-  [/^\/tools\/?$/, labHub.preload], [/^\/tools\/conflict-cycle\/?$/, labConflict.preload],
+  [/^\/services\/?$/, servicesHub.preload],
+  [/^\/tools\/?$/, labHub.preload], [/^\/tools\/conflict-cycle\/?$/, labConflict.preload], [/^\/tools\/emotional-regulation\/?$/, labRegulation.preload], [/^\/tools\/family-connections\/?$/, labFamily.preload],
   [/^\/$/, home.preload], [/^\/services\/family-financial-guidance\/?$/, financialGuidance.preload], [/^\/blog\/category\/family-finances\/?$/, familyFinances.preload], [/^\/financial-guidance-couples\/?$/, financialCouplesLanding.preload], [/^\/family-budget-guidance\/?$/, financialBudgetLanding.preload], [/^\/couples-counseling-ashdod\/?$/, couplesCounselingAshdod.preload], [/^\/parenting-guidance-ashdod\/?$/, parentingGuidanceAshdod.preload], [/^\/couples-mediation-ashdod\/?$/, couplesMediationAshdod.preload], [/^\/couples-crisis-ashdod\/?$/, couplesCrisisAshdod.preload], [/^\/parenting-adhd-ashdod\/?$/, parentingAdhdAshdod.preload], [/^\/couples-counseling-gan-yavne\/?$/, couplesCounselingGanYavne.preload],
   [/^\/couples-counseling-after-infidelity\/?$/, couplesAfterInfidelity.preload], [/^\/parenting-guidance-divorce\/?$/, parentingDivorce.preload], [/^\/parenting-guidance-early-childhood\/?$/, parentingEarlyChildhood.preload], [/^\/couples-adhd\/?$/, couplesAdhd.preload], [/^\/couples-second-chapter\/?$/, couplesSecondChapter.preload],
   [/^\/services\/couples\/ashdod\/?$/, couplesCounselingAshdod.preload], [/^\/services\/couples\/crisis\/?$/, couplesCrisis.preload], [/^\/services\/couples\/before-separation\/?$/, couplesBeforeSeparation.preload], [/^\/thank-you-booked\/?$/, thankYouBooked.preload], [/^\/thank-you-contact\/?$/, thankYouContact.preload], [/^\/about\/?$/, about.preload], [/^\/now\/?$/, now.preload], [/^\/friends\/?$/, friends.preload], [/^\/links\/?$/, links.preload], [/^\/lectures\/?$/, lectures.preload], [/^\/services\/couples\/?$/, couples.preload], [/^\/services\/premarital-first-year\/?$/, premarital.preload], [/^\/services\/parenting\/?$/, parenting.preload], [/^\/services\/mediation\/?$/, mediation.preload], [/^\/services\/parenting-coordination\/?$/, parentingCoordination.preload], [/^\/services\/gifted-parenting\/?$/, gifted.preload], [/^\/services\/aliyah-families\/?$/, aliyah.preload], [/^\/services\/couples-aliyah-relocation\/?$/, relocation.preload], [/^\/services\/late-singleness\/?$/, lateSingleness.preload], [/^\/services\/finding-relationship\/?$/, findingRelationship.preload], [/^\/blog\/category\/parenting-coordination\/?$/, parentingCoordinationCategory.preload], [/^\/blog\/?$/, blogList.preload], [/^\/blog\/[^/]+\/?$/, blogPost.preload], [/^\/faq\/?$/, faq.preload], [/^\/faq\/[^/]+\/?$/, faqDetail.preload], [/^\/contact\/parenting-coordination\/?$/, contact.preload], [/^\/contact\/?$/, contact.preload], [/^\/appointment\/?$/, appointment.preload], [/^\/accessibility\/?$/, accessibility.preload], [/^\/privacy\/?$/, privacy.preload], [/^\/terms\/?$/, terms.preload],
@@ -92,8 +96,11 @@ export const preloadRoute = (pathname: string) => (routeLoaders.find(([pattern])
 function App() {
   return <Router><ScrollToTop /><Layout><Routes>
     <Route path="/" element={<Home />} />
+    <Route path="/services" element={<servicesHub.Page />} />
     <Route path="/tools" element={<labHub.Page />} />
     <Route path="/tools/conflict-cycle" element={<labConflict.Page />} />
+    <Route path="/tools/emotional-regulation" element={<labRegulation.Page />} />
+    <Route path="/tools/family-connections" element={<labFamily.Page />} />
     <Route path="/services/family-financial-guidance" element={<FinancialGuidancePage />} />
     <Route path="/blog/category/family-finances" element={<FamilyFinancesCategory />} />
     <Route path="/financial-guidance-couples" element={<FinancialCouplesLandingPage />} />

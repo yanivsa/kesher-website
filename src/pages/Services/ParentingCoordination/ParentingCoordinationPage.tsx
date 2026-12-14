@@ -40,7 +40,7 @@ const ParentingCoordinationPage: React.FC = () => (
       title="תיאום הורי באשדוד | הורות משותפת לאחר פרידה | שירה סהרוני"
       description="מהו תיאום הורי, למי התהליך יכול להתאים ואיך מתמודדים עם מחלוקות מתמשכות סביב הילדים? מידע ובירור התאמה באשדוד עם שירה סהרוני."
       canonical={url}
-      image="/images/generated/services/parenting-room.jpg"
+      image="/images/shira-saharoni-about.webp"
     />
     <SchemaOrg data={schemaData} />
 
@@ -50,7 +50,7 @@ const ParentingCoordinationPage: React.FC = () => (
           <span className={styles.eyebrow}>הורות משותפת לאחר פרידה</span>
           <h1>תיאום הורי באשדוד — כשהזוגיות מסתיימת, ההורות ממשיכה</h1>
           <p className={styles.lead}>
-            כשכל החלטה בנוגע לילדים הופכת לוויכוח, קשה לנהל שגרה יציבה. תיאום הורי הוא
+            תיאום הורי נועד למצבים שבהם החלטות בנוגע לילדים הופכות לוויכוחים שמקשים על שגרה יציבה. זהו
             תהליך מובנה שמטרתו לסייע להורים פרודים או גרושים להתמודד עם מחלוקות הקשורות
             לילדיהם, להפחית את עוצמת הקונפליקט וליישם הסדרי הורות קיימים. לפני שמתחילים
             חשוב לבדוק את התאמת המשפחה ואת מסגרת התהליך.
@@ -61,6 +61,7 @@ const ParentingCoordinationPage: React.FC = () => (
           </div>
         </div>
         <aside className={styles.heroPanel} aria-label="מטרות התהליך">
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
           <h2>במה מתמקדים?</h2>
           <ul className={styles.checkList}>
             <li>צרכי הילדים וטובתם במרכז השיח</li>

@@ -1,3 +1,4 @@
+import Footer from '../../components/Layout/Footer';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -174,7 +175,7 @@ const schemaData = {
           }
         }
       ],
-      "image": `${SITE_CONFIG.url}/images/generated/site/home-hero.jpg`,
+      "image": `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       "priceRange": "$$",
       "potentialAction": {
         "@type": "ReserveAction",
@@ -443,7 +444,7 @@ const Home: React.FC = () => {
           </a>
 
           <nav className={styles.desktopNav} aria-label="ניווט ראשי">
-            <a href="#services">איך אוכל לעזור</a>
+            <Link to="/services">כל השירותים</Link>
             <a href="#about">אודות</a>
             <a href="#process">איך זה עובד</a>
             <Link to="/blog">מאמרים</Link>
@@ -469,7 +470,7 @@ const Home: React.FC = () => {
 
         {menuOpen && (
           <nav id="main-mobile-menu" className={styles.mobileNav} aria-label="ניווט ראשי">
-            <a href="#services" onClick={() => setMenuOpen(false)}>איך אוכל לעזור</a>
+            <Link to="/services" onClick={() => setMenuOpen(false)}>כל השירותים</Link>
             <a href="#about" onClick={() => setMenuOpen(false)}>אודות</a>
             <a href="#process" onClick={() => setMenuOpen(false)}>איך זה עובד</a>
             <Link to="/blog" onClick={() => setMenuOpen(false)}>מאמרים</Link>
@@ -610,10 +611,10 @@ const Home: React.FC = () => {
           <div className={styles.aboutVisual}>
             <div className={styles.aboutImage}>
               <img
-                src="/images/generated/site/home-hero.jpg"
-                alt="חדר הייעוץ של שירה סהרוני באשדוד"
-                width="1600"
-                height="900"
+                src="/images/shira-saharoni-about.webp"
+                alt="שירה סהרוני, יועצת זוגית ומנחת הורים"
+                width="477"
+                height="1024"
                 loading="lazy"
               />
             </div>
@@ -735,26 +736,7 @@ const Home: React.FC = () => {
         </a>
       </aside>
 
-      <footer className={styles.footer}>
-        <div className={styles.footerBrand}>
-          <span className={styles.brandMark}>ש</span>
-          <div>
-            <strong>שירה סהרוני</strong>
-            <small>ייעוץ זוגי · הדרכת הורים · גישור</small>
-          </div>
-        </div>
-        <div className={styles.footerLinks}>
-          <Link to="/contact">יצירת קשר</Link>
-          <Link to="/blog">מאמרים</Link>
-          <Link to="/services/family-financial-guidance">ליווי כלכלי למשפחה</Link>
-          <Link to="/blog/category/family-finances">כלכלת המשפחה — מאמרים</Link>
-          <Link to="/privacy">פרטיות</Link>
-          <Link to="/accessibility">נגישות</Link>
-        </div>
-        <div className={styles.footerSecondary}>
-          <a href="http://www.kartiv.co.il">אינדקס אתרים</a>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
