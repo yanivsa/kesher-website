@@ -9,6 +9,7 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -21,6 +22,8 @@ from .state import timestamp
 from .verification import SITE_URL
 
 MANIFEST_URL = SITE_URL + '/.well-known/kesher-publication.json'
+SITEMAP_URL = SITE_URL + '/sitemap.xml'
+SITEMAP_NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 
 
 class ArticleVerificationError(ValueError):
@@ -83,6 +86,7 @@ class ArticleHTML(HTMLParser):
         self.stack = []
         self.fields = {'title': [], 'h1': [], 'body': [], 'date': [], 'jsonld': []}
         self.hero = []
+        self.body_links = []
         self.date_values = []
         try:
             self.feed(content.decode('utf-8', errors='strict'))
@@ -110,6 +114,9 @@ class ArticleHTML(HTMLParser):
             self.date_values.append(values.get('data-kesher-article-date'))
         elif tag == 'script' and values.get('type') == 'application/ld+json':
             field = 'jsonld'
+        if tag == 'a' and any(row[1] == 'body' for row in self.stack) and not any(row[0] in {'script','style','template'} or 'hidden' in row[3] or row[3].get('aria-hidden') == 'true' for row in self.stack):
+            if 'href' in values and 'hidden' not in values and values.get('aria-hidden') != 'true':
+                self.body_links.append(values['href'])
         if tag == 'img' and 'data-kesher-article-hero' in values:
             self.hero.append(values)
         if field:
@@ -178,6 +185,62 @@ def validate_rendered_html(content: bytes, post: dict, *, deploy_sha: str | None
         reject('ARTICLE_CONTENT_MISMATCH', 'Structured article body differs from source')
 
 
+def _internal_links(links):
+    """Canonicalize only first-party links; retain query/fragment semantics."""
+    result = []
+    for link in links:
+        if not isinstance(link, str):
+            continue
+        url = urllib.parse.urlsplit(urllib.parse.urljoin(SITE_URL + '/', link))
+        if url.hostname == urllib.parse.urlsplit(SITE_URL).hostname:
+            if url.scheme != 'https' or url.netloc != urllib.parse.urlsplit(SITE_URL).netloc:
+                reject('ARTICLE_CONTENT_MISMATCH', 'Unsafe first-party article link')
+            result.append((urllib.parse.unquote(url.path, errors='strict'), url.query, url.fragment))
+    return result
+
+
+def verify_public_sitemap(post, article, sitemap):
+    """Reject missing/ambiguous publication dates and changed internal anchors."""
+    _response(sitemap, SITEMAP_URL, code='ARTICLE_SITEMAP_MISMATCH')
+    try:
+        # XML entities/DTDs are not part of the static generated Sitemap.
+        if re.search(rb'<!\s*(?:DOCTYPE|ENTITY)', sitemap.body, re.I):
+            raise ValueError('XML declarations forbidden')
+        root = ET.fromstring(sitemap.body.decode('utf-8', errors='strict'))
+        if root.tag != SITEMAP_NS + 'urlset':
+            raise ValueError('Unexpected sitemap root')
+        entries = {}
+        for row in root:
+            locs = row.findall(SITEMAP_NS + 'loc')
+            dates = row.findall(SITEMAP_NS + 'lastmod')
+            if row.tag != SITEMAP_NS + 'url' or len(locs) != 1 or len(dates) > 1 or not locs[0].text:
+                raise ValueError('Ambiguous sitemap record')
+            url = urllib.parse.urlsplit(locs[0].text)
+            if url.scheme != 'https' or url.netloc != urllib.parse.urlsplit(SITE_URL).netloc or url.query or url.fragment:
+                raise ValueError('Foreign or noncanonical sitemap URL')
+            path = urllib.parse.unquote(url.path, errors='strict') or '/'
+            # Treat slash aliases as duplicate route identities, not independent records.
+            key = path.rstrip('/') or '/'
+            if key in entries:
+                raise ValueError('Duplicate sitemap URL')
+            entries[key] = (path, dates[0].text if dates else None)
+        source = source_metadata(post)
+        expected_path = urllib.parse.urlsplit(source['canonical_url']).path
+        expected_date = post.get('updatedAt') or post['date']
+        if entries.get(expected_path.rstrip('/') or '/') != (expected_path, expected_date):
+            raise ValueError('Exact article route or lastmod missing')
+    except (ET.ParseError, ValueError, TypeError, UnicodeError):
+        reject('ARTICLE_SITEMAP_MISMATCH', 'Public Sitemap does not match canonical article metadata')
+    expected = ArticleHTML(('<div data-kesher-article-body>' + post['content'] + '</div>').encode('utf-8'))
+    links = _internal_links(ArticleHTML(article.body).body_links)
+    if links != _internal_links(expected.body_links):
+        reject('ARTICLE_CONTENT_MISMATCH', 'Visible internal article links differ from source')
+    for path, _, _ in links:
+        if path.startswith('/blog/') and (path.rstrip('/') or '/') not in entries:
+            reject('ARTICLE_SITEMAP_MISMATCH', 'Internal blog link target absent from public Sitemap')
+    return hashlib.sha256(sitemap.body).hexdigest()
+
+
 def validate_source_hero(post: dict, hero_bytes: bytes) -> None:
     path = str(post.get('image') or '')
     if (not path.startswith('/images/generated/blog/') or any(part in {'', '.', '..'} for part in path.split('/')[1:])
@@ -193,7 +256,7 @@ def validate_source_hero(post: dict, hero_bytes: bytes) -> None:
 
 def verify_article_publication(identity: SourceIdentity, expected_sha: str, *, source: SourceSnapshot,
                                deployment: dict, manifest: FetchResult, article: FetchResult,
-                               hero: FetchResult | None, verified_at: str) -> dict:
+                               hero: FetchResult | None, sitemap: FetchResult, verified_at: str) -> dict:
     require_sha(expected_sha, 40)
     timestamp(verified_at)
     try:
@@ -238,7 +301,9 @@ def verify_article_publication(identity: SourceIdentity, expected_sha: str, *, s
     _response(hero, SITE_URL + source.post['image'], code='ARTICLE_HERO_MISMATCH')
     if hashlib.sha256(hero.body).hexdigest() != image_sha:
         reject('ARTICLE_HERO_MISMATCH', 'Public hero bytes differ from approved source')
+    sitemap_sha = verify_public_sitemap(source.post, article, sitemap)
     return {'identity': identity.to_dict(), 'verifier_version': 2, 'verified_at': verified_at,
+            'sitemap_sha256': sitemap_sha,
             'deploy_sha': expected_sha, 'public_url': metadata['canonical_url'], 'hero_sha256': image_sha,
             'post_sha256': digest(source.post), 'html_sha256': html_sha, 'deployment_url': deployment['html_url'],
             'deployment_id': deployment['deployment_id'], 'build_sha256': deployment['build_sha256'],
@@ -279,10 +344,11 @@ class ArticlePublicVerifier:
             manifest = self.transport(MANIFEST_URL, timeout=20, max_bytes=4*1024*1024)
             article = self.transport(transport_url(SITE_URL + '/blog/' + identity.slug), timeout=20, max_bytes=4*1024*1024)
             hero = self.transport(transport_url(SITE_URL + source.post['image']), timeout=20, max_bytes=20*1024*1024)
+            sitemap = self.transport(SITEMAP_URL, timeout=20, max_bytes=4*1024*1024)
         except (TimeoutError, OSError, urllib.error.URLError):
             reject('ARTICLE_PUBLIC_TRANSIENT', 'Read-only public observation temporarily unavailable')
         return verify_article_publication(identity, expected_sha, source=source, deployment=deployment,
-                                           manifest=manifest, article=article, hero=hero, verified_at=verified_at)
+                                           manifest=manifest, article=article, hero=hero, sitemap=sitemap, verified_at=verified_at)
 
 
 class GitHubArticleReader:

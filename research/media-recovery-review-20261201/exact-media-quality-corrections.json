@@ -1,0 +1,258 @@
+{
+  "schema": "kesher-exact-media-quality-corrections-v1",
+  "review_only": true,
+  "source_policy": "Re-read the exact publicly deployed canonical source and matching current identity before any authorized replacement. If the source changed, invalidate this brief. Preserve held originals and reconcile all native tasks; no resend of ambiguous request.",
+  "common_prompt_he": "הפק סרטון NotebookLM עצמאי במבנה ובאורך הנדרשים. קריינות נשית בעברית ישראלית טבעית לכל אורך הסרטון, ללא קריין נוסף. הסתמך רק על גוף המאמר המדויק והמקורות המצוטטים בו. סצנות טבעיות ומובחנות, טקסט עברי קצר וקריא מימין לשמאל, ללא מצגות חוזרות, ללא נתונים מומצאים או הבטחת תוצאה. בשורט פעולה מעשית אחת, ולא גזירה מהווידאו הארוך.",
+  "uncertain_prior_task": {
+    "slug": "returning-to-routine-after-infidelity",
+    "kind": "short",
+    "source_sha256": "819e2e9860a09c124e5d8b636909d1eef17214a68dbf3bda604be5ee80c57b2f",
+    "disposition": "DO_NOT_RESEND_UNTIL_AUTHENTICATED_NATIVE_RECONCILIATION"
+  },
+  "rows": [
+    {
+      "pr": 1506,
+      "candidate_head": "d183532d5e48d30fa74252f7c8a224ac58c71d7b",
+      "slug": "adhd-homework-after-divorce",
+      "slot": "2026-11-26",
+      "source_sha256": "e905444116d072b3d52f877a7970bc5f6c925c10992f4d36a7b41b7097b05230",
+      "held_file_sha256": "0f75b2b4271f386a7ebe0d998bb8bf250af264482eb5df594fa77e4fb5b46cb1",
+      "kind": "short",
+      "provider": "NotebookLM",
+      "native_format": "9:16",
+      "duration_seconds_target": [
+        45,
+        60
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "פתיחה: גם בשני בתים אפשר לנסות לבנות נקודת התחלה מוכרת לשיעורי הבית. הצג דוגמה אחת בלבד: שני הורים מתאמים שעה או סימן התחלה גמיש, והילד בוחר משימה קטנה. הצג לוח פשוט פעם אחת בלבד, ולא טבלה חוזרת. אמור שהשגרה עשויה להקל, לא שהיא מבטיחה ערב בלי ויכוח.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1532,
+      "candidate_head": "6ec875b8740bf2fd001e986c6c7e6433dceaca24",
+      "slug": "marital-satisfaction-choosing-your-partner",
+      "slot": "2026-11-29",
+      "source_sha256": "20b362cc045b2908cc292251fbacb7f3f50d5734477eac1ca5e005465254f539",
+      "held_file_sha256": "25c2c9634c6e6f59d6abe6ad7b1fd1280530d4d8b8045c36b6648bed11626cd1",
+      "kind": "overview",
+      "provider": "NotebookLM",
+      "native_format": "16:9",
+      "duration_seconds_target": [
+        90,
+        180
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "התחל בשאלה האם הייתם בוחרים שוב זה בזה כיום. הצג שינויים אפשריים לאורך שנות הזוגיות בלי לטעון שכל הזוגות עוברים אותו מסלול. אם מציינים ממצא או מספר, יש להביא את הקשר המחקר המדויק שבמאמר. תרגיל השיחה בן חמש הדקות הוא הצעה מעשית שלנו ולא התערבות שנבדקה במחקר. השתמש בסצנות שיחה והתבוננות ולא בשקופיות ציר זמן חוזרות.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1524,
+      "candidate_head": "f6847b4b9fe16f27e5f62588e98e6e19e4be931e",
+      "slug": "parenting-clothing-boundaries-by-age",
+      "slot": "2026-11-29",
+      "source_sha256": "6b76ea995981a0f761952b8401a5a3b31f72b636e5bebb7e2cb0d0e9433ff98b",
+      "held_file_sha256": "4505aaffeca4f82182897f177db895bbf01ea7ef4d8362ff71ad73e3d76988a3",
+      "kind": "short",
+      "provider": "NotebookLM",
+      "native_format": "9:16",
+      "duration_seconds_target": [
+        45,
+        60
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "הצג שלושה מצבים קצרים ונבדלים: לבוש הקשור לבטיחות, מסגרת שבה מתאמים מראש, ובחירה אישית שבה אפשר לשחרר. בחר דוגמה התואמת לגיל. בלי חזרה על כרטיסי שלושת האזורים ובלי להציג ציור מופשט במקום סצנה. אין הבטחה למניעת כל ויכוח.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1509,
+      "candidate_head": "9774d6a3da8b9c7c4763553a55ef2a140951a58c",
+      "slug": "returning-to-routine-after-infidelity",
+      "slot": "2026-11-26",
+      "source_sha256": "819e2e9860a09c124e5d8b636909d1eef17214a68dbf3bda604be5ee80c57b2f",
+      "held_file_sha256": "464a33f987a55d0f1d2048e4295e5700f91a578e335f73882ee7c31869a31c22",
+      "kind": "overview",
+      "provider": "NotebookLM",
+      "native_format": "16:9",
+      "duration_seconds_target": [
+        90,
+        180
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "הפרד בין חזרה לתפקוד יומיומי לבין שיקום אמון. הצג שיחה רגועה, חלוקת אחריות והסכמות מדורגות תוך כבוד לגבולות; אל תציג חזרה לשגרה כחובה או כסימן לסליחה. הסר ניסוח בלעדי מסוג רק כך חוזר אמון. אל תציג לוח זמנים אוניברסלי או הצלחה מובטחת. הימנע מטבלאות צפופות ומטקסט חופף. כל מחקר ומספר חייבים להופיע במקור.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1545,
+      "candidate_head": "8d7e979581402230d64cb789d9295f2bea6bce1c",
+      "slug": "family-gathering-conflict-children",
+      "slot": "2026-11-30",
+      "source_sha256": "d32dc4ff9228c6ce1c9e3c8d1293bc6cb0778fb2011edc90c8b7cbb0507f5c56",
+      "held_file_sha256": "656485162a3deaee945d1e67d665db5c2dbb4bdf8cc172dd0db2b3992473010c",
+      "kind": "overview",
+      "provider": "NotebookLM",
+      "native_format": "16:9",
+      "duration_seconds_target": [
+        90,
+        180
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "הצג התכנסות משפחתית, חילוקי דעות ענייניים, מעבר לשיחה פרטית ותיקון רגוע שאפשר להסביר לילדים באופן מותאם לגיל. אין להסיק שהיעדר ראיה לנזק מוכיח שאין נזק, או שילדים תמיד שומעים ריב ולעולם אינם רואים פיוס. הבחנה מפורשת בין ויכוח מכבד לבין איומים, אלימות או השפלה. במצבי סכנה בטיחות קודמת. בלי כרטיסים וטבלאות חוזרים.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1537,
+      "candidate_head": "63c593f1b918f51c4be5736fc45b8a34cd1c5394",
+      "slug": "black-friday-kids-shopping-boundaries",
+      "slot": "2026-11-29",
+      "source_sha256": "259de36a46a2edfad3594e822275cea221b9e8581ed9a061d9b7024d067825d3",
+      "held_file_sha256": "6d9d7fab78de15f1d95d4bf98ae5b50017586b300c86a46282e5e9b2b728549e",
+      "kind": "short",
+      "provider": "NotebookLM",
+      "native_format": "9:16",
+      "duration_seconds_target": [
+        45,
+        60
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "פתח בבקשת קנייה של ילד והצג גבול אחד שנקבע מראש: בודקים רשימה ותקציב לפני קנייה. אפשר להכיר באכזבה בלי לשנות מיד את ההסכמה. אל תאמר שהילד בהכרח ילמד או שהבטחה מסוימת תמיד שקרית. הצג בחירה מציאותית ולא איור מוגזם או רשימה חוזרת.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1545,
+      "candidate_head": "8d7e979581402230d64cb789d9295f2bea6bce1c",
+      "slug": "family-gathering-conflict-children",
+      "slot": "2026-11-30",
+      "source_sha256": "d32dc4ff9228c6ce1c9e3c8d1293bc6cb0778fb2011edc90c8b7cbb0507f5c56",
+      "held_file_sha256": "817916d18e3b1d5a2d7508767cf84eb3b876429c74143a2a2a4abbb4ff14f9cb",
+      "kind": "short",
+      "provider": "NotebookLM",
+      "native_format": "9:16",
+      "duration_seconds_target": [
+        45,
+        60
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "הצג רגע של אי-הסכמה ליד שולחן ואז פעולה אחת: מבוגר מציע לעצור את השיחה ולחזור אליה בפרטיות. לאחר מכן משפט רגוע לילד, אם נדרש: זה לא באחריותך. אין להבטיח שהילד ירגיש בטוח; זו דרך אפשרית לתמיכה. שלוש סצנות ברורות, לא תרשימי נקודות חוזרים.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1537,
+      "candidate_head": "63c593f1b918f51c4be5736fc45b8a34cd1c5394",
+      "slug": "black-friday-kids-shopping-boundaries",
+      "slot": "2026-11-29",
+      "source_sha256": "259de36a46a2edfad3594e822275cea221b9e8581ed9a061d9b7024d067825d3",
+      "held_file_sha256": "a0a3e5dc7dbb05d8b60a4b717331a62002a2b928dff164070f0e107a9154bee1",
+      "kind": "overview",
+      "provider": "NotebookLM",
+      "native_format": "16:9",
+      "duration_seconds_target": [
+        90,
+        180
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "הצג שיחה על תקציב, הבחנה בין רצון לצורך ובחירה לפני חשיפה למבצע. שמור על ההבחנה בין מתאם לסיבתיות. כל מספר מחקרי, לרבות 529 אם הוא מופיע, חייב הקשר ומקור מדויקים; אם אינו חיוני או מאומת, השמט אותו. בלי אינפוגרפיקה חוזרת, כרטיסים צפופים או ציטוטים חוזרים.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1532,
+      "candidate_head": "6ec875b8740bf2fd001e986c6c7e6433dceaca24",
+      "slug": "marital-satisfaction-choosing-your-partner",
+      "slot": "2026-11-29",
+      "source_sha256": "20b362cc045b2908cc292251fbacb7f3f50d5734477eac1ca5e005465254f539",
+      "held_file_sha256": "b2432e2998f5e751d9e7cba77b5cb6b93c92961ea3b2d3624ec56993d63971d1",
+      "kind": "short",
+      "provider": "NotebookLM",
+      "native_format": "9:16",
+      "duration_seconds_target": [
+        45,
+        60
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "פתח בשאלה אחת: מה השתנה בנו ומה עדיין מחבר בינינו? הצע שיחה קצרה שבה כל אחד משתף בדבר אחד שלמד על האחר. אל תבטיח שהתרגיל יגשר על ריחוק. הצג זוג בשיחה טבעית, טקסט עברי קצר וקריא ולא עיגולים ממוספרים קטנים.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1524,
+      "candidate_head": "f6847b4b9fe16f27e5f62588e98e6e19e4be931e",
+      "slug": "parenting-clothing-boundaries-by-age",
+      "slot": "2026-11-29",
+      "source_sha256": "6b76ea995981a0f761952b8401a5a3b31f72b636e5bebb7e2cb0d0e9433ff98b",
+      "held_file_sha256": "e2727030b9b6f42a9db67cd0d7e0bc5691c6e92f819f79da0cafb3ae98e06960",
+      "kind": "overview",
+      "provider": "NotebookLM",
+      "native_format": "16:9",
+      "duration_seconds_target": [
+        90,
+        180
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "הצג התאמת גבולות הלבוש לגיל הילד, תוך הבחנה בין בטיחות, הקשר חברתי ובחירה אישית. השתמש בסצנות בחירת בגדים לפי גיל, ללא החפצה או ביוש. השאר את כל הכיתוב בעברית, בלי תוויות באנגלית וטבלאות צפופות. הצג הפחתת מתח כאפשרות לניסוי משפחתי ולא כתוצאה מוכחת של השיטה.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    },
+    {
+      "pr": 1506,
+      "candidate_head": "d183532d5e48d30fa74252f7c8a224ac58c71d7b",
+      "slug": "adhd-homework-after-divorce",
+      "slot": "2026-11-26",
+      "source_sha256": "e905444116d072b3d52f877a7970bc5f6c925c10992f4d36a7b41b7097b05230",
+      "held_file_sha256": "e9d7068897bbe2d01b140b498b0d5379f0f4f70db4f133e25e8440706ae49853",
+      "kind": "overview",
+      "provider": "NotebookLM",
+      "native_format": "16:9",
+      "duration_seconds_target": [
+        90,
+        180
+      ],
+      "narration": "female Hebrew throughout",
+      "correction_prompt_he": "הצג מעבר בין שני בתים, פתיחת מחברת ותיאום קצר בין הורים באמצעות סצנות נפרדות. הסבר הבדל בין עקביות לגמישות. אין לומר שרק סביבה ללא קונפליקט מגינה על ילדים; אפשר לצמצם חשיפה למתח ולשמור על תמיכה. בלי טבלאות קטנות, ארבעה כרטיסים חוזרים או הבטחת תוצאה.",
+      "disposition": "REPLACEMENT_BRIEF_ONLY_HOLD",
+      "prior_generation_reconciled": false,
+      "female_narration_verified": false,
+      "full_playback_verified": false,
+      "publication_authorized": false
+    }
+  ],
+  "publication_authorized": false,
+  "contract_complete": false
+}

@@ -63,6 +63,11 @@ const AliyahFamiliesPage: React.FC = () => {
             <p className={styles.lead}>
               עלייה או חזרה לישראל היא שינוי של מדינה, שפה, מסגרת ולעיתים גם זהות משפחתית. גם כשהמעבר רצוי, הוא יכול להעמיס על הזוגיות, ההורות והילדים.
             </p>
+            <div className={styles.note} role="region" aria-label="תמצית מענה למשפחות עולים ותושבים חוזרים">
+              <p>
+                <strong>מענה ישיר:</strong> עלייה או חזרה לישראל מפגישות זוגות וילדים עם פערי הסתגלות, שינויי תפקידים ואתגרי שפה ומסגרות. ליווי המשלב ייעוץ זוגי והנחיית הורים מאפשר לבסס שגרה משפחתית, לחלק מחדש עומסים ולחזק תחושת שייכות בבית החדש.
+              </p>
+            </div>
             <div className={styles.heroActions}>
               <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>קביעת פגישת ייעוץ</Link>
               <Link to="/services/couples-aliyah-relocation" className={styles.secondaryButton}>ייעוץ זוגי סביב עלייה ורילוקיישן</Link>
@@ -164,6 +169,26 @@ const AliyahFamiliesPage: React.FC = () => {
               <h3>בונים שגרה חדשה</h3>
               <p>מפתחים כלים שמתאימים לחיים בישראל ומחזקים בהדרגה ביטחון, שייכות ועצמאות.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className="container">
+          <div className={styles.sectionHeader}>
+            <h2>מאמרים רלוונטיים למשפחות עולים ותושבים חוזרים</h2>
+            <p>קריאה נוספת על זוגיות, קריירה והסתגלות משפחתית בתקופת מעבר.</p>
+          </div>
+          <div className={styles.articleLinks}>
+            <Link to="/blog/returning-to-israel-after-relocation-relationship" className={styles.articleLink}>
+              חזרה לישראל אחרי רילוקיישן
+            </Link>
+            <Link to="/blog/relocation-career-loss-and-dependence" className={styles.articleLink}>
+              כשבן הזוג מאבד את הקריירה ברילוקיישן
+            </Link>
+            <Link to="/blog/aliyah-partners-different-adjustment-pace" className={styles.articleLink}>
+              אחד כבר בבית והשני עדיין אורח
+            </Link>
           </div>
         </div>
       </section>

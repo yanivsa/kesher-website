@@ -4,12 +4,10 @@ import MetaTags from '../../../components/SEO/MetaTags';
 import SchemaOrg from '../../../components/SEO/SchemaOrg';
 import ServiceFAQ from '../../../components/FAQ/ServiceFAQ';
 import TherapistBio from '../../../components/TherapistBio/TherapistBio';
-import faqs from '../../../data/faqs';
 import { FiTarget, FiZap, FiSmile } from 'react-icons/fi';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
 import styles from './ParentingGuidance.module.css';
 
-const parentingFaqs = faqs.filter(f => f.category === "הדרכת הורים");
 
 const schemaData = {
   "@context": "https://schema.org",
@@ -55,18 +53,6 @@ const schemaData = {
         }
       ]
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_CONFIG.url}/services/parenting#faq`,
-      "mainEntity": parentingFaqs.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    }
   ]
 };
 

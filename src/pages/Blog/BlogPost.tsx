@@ -54,7 +54,7 @@ const BlogPost: React.FC = () => {
   const post = posts.find((candidate) => candidate.id === id);
   const canonicalRouteKey = post?.id || '';
   const articleVideo = post
-    ? (articleVideos as Record<string, { youtubeId: string; title?: string }>)[post.id]
+    ? (articleVideos as Record<string, { youtubeId?: string; youtubeShortId?: string; shortYoutubeId?: string; title?: string }>)[post.id]
     : undefined;
 
   const schemaData = useMemo(() => ({
@@ -283,7 +283,7 @@ const BlogPost: React.FC = () => {
               </ul>
             </section>
           )}
-          {articleVideo && (
+          {articleVideo?.youtubeId && (
             <ArticleVideoCard
               youtubeId={articleVideo.youtubeId}
               title={articleVideo.title || post.title}

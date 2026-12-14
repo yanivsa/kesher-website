@@ -1,6 +1,6 @@
 {
   "schema": "kesher-editorial-backlog-v1",
-  "policy": "Candidate headlines only; no verified search volume or commercial relationship. Daily live trend research takes precedence; before use verify search intent, sources, actual claims and distinct topic against live catalog and open requests. Revise headline responsibly. No generic synthesis, no direct publish. KESHER is not a general-interest or product-review site: every headline is assigned an existing couples or parenting category and a family-focused editorial lens. Financial and mediation lenses remain tied to relationship or parenting outcomes; the publication category must match the catalog and live service. Reject any topic whose commercial angle displaces the core problem.",
+  "policy": "Candidate headlines only; no verified search volume or commercial relationship. Daily live trend research takes precedence; before use verify search intent, sources, actual claims and distinct topic against live catalog and open requests. Revise headline responsibly. No generic synthesis, no direct publish. KESHER is not a general-interest or product-review site: every headline is assigned a couples, parenting, or family mediation category with a family-focused editorial lens. Financial and mediation lenses remain tied to relationship, parenting, family agreements and safety outcomes; the publication category must match the catalog and live service. Mediation seeds are not approved articles and do not replace independent legal and safety review. Reject any topic whose commercial angle displaces the core problem.",
   "entries": [
     {
       "id": "KB-001",
@@ -3121,6 +3121,57 @@
       "core_focus": "מגע בהסכמה, קרבה רגשית, קשב וטקסים זוגיים קצרים",
       "editorial_requirement": "להתמקד בבעיה המשפחתית, לתת כלי מעשי מבוסס מחקר; לא להציג הבטחה, אבחון או סף רפואי לא מאומת. לבדוק כוונת חיפוש מול מאמרים קיימים ולשקול עדכון מאמר קודם במקום כפילות.",
       "selection_signal": "owner_supplied_search_console_2026-10-28_to_2026-11-24"
+    },
+    {
+      "id": "KB-281",
+      "domain": "גישור משפחתי ובניית הסכמות",
+      "title": "איך להתכונן לגישור משפחתי כשיש מחלוקת על זמני שהות?",
+      "keyword_seed": "הכנה לגישור משפחתי",
+      "partner_types": "מגשרים ומרכזי גישור משפחתי",
+      "status": "candidate_requires_research",
+      "core_category": "גישור",
+      "core_focus": "הכנה לשיחה על אינטרסים וצרכים, ולא בחירה בהסדר משמורת מסוים",
+      "editorial_requirement": "תוכן כללי ומעשי, הבחנה בין מידע לבין ייעוץ משפטי, בדיקת בטיחות ומניעת כפילות כוונת חיפוש לפני כתיבה. אין פרסום ללא מחקר עדכני.",
+      "research_seed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/11393609/",
+        "https://pubmed.ncbi.nlm.nih.gov/8034814/"
+      ],
+      "research_limits": "מחקרי מעקב בניסויים מוקדמים בארה״ב; לא הכללה לכל משפחה או ראיה להכרעה משפטית.",
+      "selection_note": "מקורות מחקר ראשוניים; לא טענה לטרנד ולא מאמר מוכן"
+    },
+    {
+      "id": "KB-282",
+      "domain": "גישור משפחתי ובניית הסכמות",
+      "title": "איך לבנות הסכמה על העברת מידע בין הורים שנפרדו בלי להפוך את הילד לשליח?",
+      "keyword_seed": "העברת מידע בין הורים",
+      "partner_types": "מגשרים ומרכזי גישור משפחתי",
+      "status": "candidate_requires_research",
+      "core_category": "גישור",
+      "core_focus": "הסכמות בגישור על ערוץ ותדירות עדכונים, ללא העמסת תפקיד המבוגר על הילד",
+      "editorial_requirement": "תוכן כללי ומעשי, הבחנה בין מידע לבין ייעוץ משפטי, בדיקת בטיחות ומניעת כפילות כוונת חיפוש לפני כתיבה. אין פרסום ללא מחקר עדכני.",
+      "research_seed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/32512420/",
+        "https://pubmed.ncbi.nlm.nih.gov/27215765/"
+      ],
+      "research_limits": "סקירות על קשר בין קונפליקט הורי, הורות והסתגלות ילדים; לא הוכחה שפורמט תקשורת מסוים לבדו גורם לשיפור.",
+      "selection_note": "מקורות מחקר ראשוניים; לא טענה לטרנד ולא מאמר מוכן"
+    },
+    {
+      "id": "KB-283",
+      "domain": "גישור משפחתי ובניית הסכמות",
+      "title": "מתי גישור משפחתי אינו מתאים בלי הערכת בטיחות מוקדמת?",
+      "keyword_seed": "בטיחות בגישור משפחתי",
+      "partner_types": "מגשרים ומרכזי גישור משפחתי",
+      "status": "candidate_requires_research",
+      "core_category": "גישור",
+      "core_focus": "בחינת פחד, כפייה ויכולת להביע עמדה באופן חופשי; לא המלצה לגישור משותף במצב מסוכן",
+      "editorial_requirement": "תוכן כללי ומעשי, הבחנה בין מידע לבין ייעוץ משפטי, בדיקת בטיחות ומניעת כפילות כוונת חיפוש לפני כתיבה. אין פרסום ללא מחקר עדכני.",
+      "research_seed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/34151599/",
+        "https://pubmed.ncbi.nlm.nih.gov/24671737/"
+      ],
+      "research_limits": "מחקרי כלי סקר במסגרות גישור; אינם אבחנה עצמית, תחליף להערכת מומחה או הבטחת בטיחות.",
+      "selection_note": "מקורות מחקר ראשוניים; לא טענה לטרנד ולא מאמר מוכן"
     }
   ]
 }
