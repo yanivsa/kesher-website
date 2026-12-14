@@ -175,7 +175,7 @@ const schemaData = {
           }
         }
       ],
-      "image": `${SITE_CONFIG.url}/images/generated/site/home-hero.jpg`,
+      "image": `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       "priceRange": "$$",
       "potentialAction": {
         "@type": "ReserveAction",
@@ -611,10 +611,10 @@ const Home: React.FC = () => {
           <div className={styles.aboutVisual}>
             <div className={styles.aboutImage}>
               <img
-                src="/images/generated/site/home-hero.jpg"
-                alt="חדר הייעוץ של שירה סהרוני באשדוד"
-                width="1600"
-                height="900"
+                src="/images/shira-saharoni-about.webp"
+                alt="שירה סהרוני, יועצת זוגית ומנחת הורים"
+                width="477"
+                height="1024"
                 loading="lazy"
               />
             </div>

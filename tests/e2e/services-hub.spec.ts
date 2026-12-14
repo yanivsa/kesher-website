@@ -49,3 +49,12 @@ test('hub content exists without JavaScript and is in sitemap', async ({browser,
     expect(await sitemap.text()).toContain('<loc>https://kesher.saharoni.com/services</loc>');
   } finally { await context.close(); }
 });
+
+test('GEO service overview links to real FAQ and machine-readable index', async ({page, request}) => {
+  await page.goto('/services');
+  await expect(page.getByRole('heading', {name: 'מה ההבדל בין ייעוץ זוגי, הדרכת הורים וגישור?'})).toBeVisible();
+  await expect(page.locator('main a[href="/faq/do-you-work-online"]')).toBeVisible();
+  const response = await request.get('/llms.txt');
+  expect(response.ok()).toBeTruthy();
+  expect(await response.text()).toContain('https://kesher.saharoni.com/services)');
+});
