@@ -1,1 +1,4 @@
-export const publishedTools = [{ slug: 'conflict-cycle', title: 'איך שוברים את מעגל המריבות?', description: 'חמישה מצבים מוכרים, שלוש תגובות אפשריות ותרגול ניסוח אחר.' }] as const;
+export const publishedTools = [{ slug: 'conflict-cycle', title: 'איך שוברים את מעגל המריבות?', description: 'חמישה מצבים מוכרים, שלוש תגובות אפשריות ותרגול ניסוח אחר.', cta: 'לתרגול מעגל המריבות' },
+  { slug: 'emotional-regulation', title: 'רגע של ויסות רגשי', description: 'תרגול נשימה עדינה בקצב נוח, עם עצירה בכל רגע.', cta: 'לתרגול ויסות רגשי' },
+  { slug: 'family-connections', title: 'מפת הקשרים המשפחתית', description: 'שישה תחומים לחיזוק הקשר בבית, עם רעיונות ומאמרים להעמקה.', cta: 'למפת הקשרים המשפחתית' }
+] as const;
