@@ -1,5 +1,14 @@
 [
   {
+    "id": "adhd-peer-rejection-emotional-regulation",
+    "title": "דחייה חברתית אצל ילדים עם הפרעת קשב: למה הילד חוזר הביתה ומתפרץ?",
+    "date": "2026-12-11",
+    "category": "הדרכת הורים",
+    "subcategory": "קשב, ויסות רגשי וכישורים חברתיים",
+    "excerpt": "הילד חוזר מהגן או מבית הספר כועס ומבקש להישאר בבית? כך קשיי קשב ודחייה חברתית עשויים להזין זה את זה, ומה אפשר לעשות בבית ובמסגרת.",
+    "image": "/images/blog/adhd-peer-rejection-emotional-regulation.jpg"
+  },
+  {
     "id": "conflict-avoidance-emotional-distance-couples",
     "title": "הימנעות מריבים בזוגיות: למה זוגות ש״לא רבים אף פעם״ מתרחקים?",
     "date": "2026-12-10",
@@ -7,6 +16,15 @@
     "subcategory": "תקשורת ופתרון קונפליקטים",
     "excerpt": "אצלכם כמעט לא מרימים את הקול, אבל הלב מרגיש רחוק מתמיד? כך הימנעות מריבים בזוגיות הופכת שקט מדומה לטינה, ואיך מדברים בכנות בלי להפוך כל שיחה לסערה.",
     "image": "/images/blog/conflict-avoidance-emotional-distance-couples.jpg"
+  },
+  {
+    "id": "teen-parental-authority-psychological-reactance",
+    "title": "סמכות הורית בגיל ההתבגרות: למה ״כי אני אמרתי״ מעורר מרד?",
+    "date": "2026-12-09",
+    "category": "הדרכת הורים",
+    "subcategory": "גיל ההתבגרות",
+    "excerpt": "למה המתבגר מתנגד דווקא כשאנחנו מגבירים את הלחץ? בעקבות קמפיין טיקטוק ומוקד 105, הכירו את הריאקטנס הפסיכולוגי ולמדו להציב גבולות בלי לוותר על הקשר.",
+    "image": "/images/blog/teen-parental-authority-psychological-reactance.jpg"
   },
   {
     "id": "picky-eating-children-calm-mealtimes",
@@ -25,6 +43,15 @@
     "subcategory": "גמילה ממוצץ",
     "excerpt": "הילד כבר בן ארבע ועדיין מחפש את המוצץ כשהוא עייף או מוטרד? כך בונים תוכנית פרידה מותאמת לגיל, עם חלופות להרגעה, גבולות עקביים ובדיקת שיניים כשנדרשת.",
     "image": "/images/blog/pacifier-weaning-age-four.jpg"
+  },
+  {
+    "id": "family-mediation-clear-agreements",
+    "title": "הסכמות במשפחה: איך מנהלים שיחה על הסדרים וגבולות בלי לחזור לאותו ויכוח?",
+    "date": "2026-12-07",
+    "category": "גישור משפחתי",
+    "subcategory": "תקשורת והסכמות במשפחה",
+    "excerpt": "כל תיאום משפחתי הופך לוויכוח? כך מפרידים בין מחלוקות, מבררים צרכים ומנסחים הסכמות ברורות שאפשר לקיים גם כשהתוכניות משתנות.",
+    "image": "/images/generated/blog/family-mediation-clear-agreements.jpg"
   },
   {
     "id": "hanukkah-gelt-children-money-choices",

@@ -96,6 +96,61 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         self.assertEqual([c.args[0][:2] for c in git_run.call_args_list],
                          [['git', 'ls-remote'], ['git', 'fetch']])
 
+    def test_run_now_reuses_exact_corrected_candidate_without_duplicate_or_release(self):
+        article = {"slug": self.slug, "title": self.post["title"],
+                   "source_sha256": self.sha, "post": self.post,
+                   "canonical_url": f"https://kesher.saharoni.com/blog/{self.slug}"}
+        self.client.lookup_cloud_candidate.side_effect = [
+            RuntimeError(f"CLOUD_ARTICLE_PR_SOURCE_CONFLICT: {self.slug}"), self.pr]
+        refs = f"{self.head}\trefs/heads/{self.branch}\n"
+
+        def run(args, **kwargs):
+            if args[:2] == ["git", "ls-remote"]:
+                return Mock(returncode=0, stdout=refs)
+            if args[:2] == ["git", "fetch"]:
+                return Mock(returncode=0)
+            raise AssertionError(f"Unexpected mutation: {args}")
+
+        def read(args, **kwargs):
+            if args[:2] == ["git", "rev-parse"]:
+                return self.head
+            if args[:2] == ["git", "show"]:
+                return json.dumps([self.post], ensure_ascii=False)
+            raise AssertionError(f"Unexpected read: {args}")
+
+        with (patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article),
+              patch.object(publisher.subprocess, "run", side_effect=run),
+              patch.object(publisher.subprocess, "check_output", side_effect=read),
+              patch("scripts.kesher_hero_image_engine.ensure_hero_image") as hero):
+            result = publisher.handle_run_now(
+                self.slot, self.client, article_json=self.post, stage_only=False)
+        self.assertEqual(result["action"], "run_now")
+        self.assertEqual(result["pr_number"], self.pr["number"])
+        self.assertEqual(result["pr_head_sha"], self.head)
+        self.assertEqual(result["source_sha256"], self.sha)
+        self.assertEqual(result["status"], "candidate_pr_pending_ci_and_authority")
+        self.assertFalse(result["contract_complete"])
+        hero.assert_not_called()
+        self.client.create_cloud_candidate_pr.assert_not_called()
+        self.client.merge_pr.assert_not_called()
+        self.client.dispatch.assert_not_called()
+
+    def test_run_now_rejects_corrected_candidate_with_wrong_source_binding(self):
+        article = {"slug": self.slug, "title": self.post["title"],
+                   "source_sha256": self.sha, "post": self.post,
+                   "canonical_url": f"https://kesher.saharoni.com/blog/{self.slug}"}
+        self.pr["body"] = self.pr["body"].replace(self.sha, "f" * 64)
+        self.client.lookup_cloud_candidate.side_effect = [
+            RuntimeError(f"CLOUD_ARTICLE_PR_SOURCE_CONFLICT: {self.slug}"), self.pr]
+        with (patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article),
+              patch.object(publisher.subprocess, "run") as shell):
+            with self.assertRaisesRegex(RuntimeError, "RECOVERY_STALE_CANDIDATE_IDENTITY_MISMATCH"):
+                publisher.handle_run_now(self.slot, self.client, article_json=self.post)
+        shell.assert_not_called()
+        self.client.create_cloud_candidate_pr.assert_not_called()
+        self.client.merge_pr.assert_not_called()
+        self.client.dispatch.assert_not_called()
+
     def test_orphan_branch_is_preserved_without_creating_unverified_pr(self):
         self.branch = self.expected_branch
         self.client.lookup_cloud_candidate.return_value = None
