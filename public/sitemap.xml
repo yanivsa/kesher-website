@@ -6,6 +6,26 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://kesher.saharoni.com/tools</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kesher.saharoni.com/tools/conflict-cycle</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kesher.saharoni.com/tools/emotional-regulation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kesher.saharoni.com/tools/family-connections</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://kesher.saharoni.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -715,6 +735,12 @@
   <url>
     <loc>https://kesher.saharoni.com/blog/hanukkah-holiday-children-family-routines</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kesher.saharoni.com/blog/family-mediation-clear-agreements</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
