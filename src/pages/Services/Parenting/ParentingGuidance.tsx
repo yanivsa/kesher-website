@@ -33,7 +33,7 @@ const schemaData = {
         }
       ],
       "description": "הדרכת הורים באשדוד ובאונליין לילדים מחוננים, לילדים עם ADHD ולמשפחות המתכוננות לכיתה א' ולמעברים חינוכיים.",
-      "image": `${SITE_CONFIG.url}/images/generated/services/parenting-room.jpg`
+      "image": `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`
     },
     {
       "@type": "BreadcrumbList",
@@ -62,9 +62,9 @@ const ParentingGuidance: React.FC = () => {
     <div className={styles.page}>
       <MetaTags
         canonical={`${SITE_CONFIG.url}/services/parenting`}
-        title="הדרכת הורים באשדוד ואונליין | ADHD, מחוננים וכיתה א׳"
-        description="הדרכת הורים באשדוד ובאונליין לילדים ומתבגרים, עם התמחות ב-ADHD, מחוננים, גבולות, ויסות והכנה לכיתה א׳. כלים מעשיים להורים שאפשר ליישם בבית."
-        image="/images/generated/services/parenting-room.jpg"
+        title="הדרכת הורים אונליין – ADHD, מחוננים וכיתה א׳"
+        description="הדרכת הורים במפגשי אונליין וגם בקליניקה לילדים ומתבגרים, עם התמחות ב-ADHD, מחוננים, גבולות, ויסות והכנה לכיתה א׳. כלים מעשיים להורים שאפשר ליישם בבית."
+        image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
       
@@ -72,12 +72,12 @@ const ParentingGuidance: React.FC = () => {
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
             <div className={styles.badge}>מחוננים • ADHD • מעברים חינוכיים</div>
-            <h1>הדרכת הורים באשדוד ובאונליין — <br /><span>להבין מה מקשה ולבחור תגובה שעוזרת</span></h1>
-            <p className={styles.subtitle}>הדרכת הורים באשדוד ובאונליין היא תהליך שממקד את העבודה בהורים: מזהים מה מפעיל את החיכוך, בונים גבולות ושגרה ובוחרים תגובות מעשיות שמתאימות לגיל הילד ולבית. בדרך כלל נפגשים עם ההורים, אך בהתאם לצורך ולמטרות הליווי אפשר לשלב גם מפגש עם הילד.</p>
+            <h1>הדרכת הורים — <br /><span>להבין מה מקשה ולבחור תגובה שעוזרת</span></h1>
+            <p className={styles.subtitle}>הדרכת הורים, גם במפגשי אונליין, היא תהליך שממקד את העבודה בהורים: מזהים מה מפעיל את החיכוך, בונים גבולות ושגרה ובוחרים תגובות מעשיות שמתאימות לגיל הילד ולבית. בדרך כלל נפגשים עם ההורים, אך בהתאם לצורך ולמטרות הליווי אפשר לשלב גם מפגש עם הילד.</p>
             <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>קביעת פגישת ייעוץ</Link>
           </div>
           <div className={styles.heroImageWrapper}>
-            <img src="/images/generated/services/parenting-room.jpg" alt="מרחב נעים להדרכת הורים" width="1600" height="900" fetchPriority="high" />
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" fetchPriority="high" />
           </div>
         </div>
       </header>

@@ -1,3 +1,4 @@
+import Footer from '../../../components/Layout/Footer';
 import React, { useEffect, useState } from 'react';
 import { FaPhone, FaWhatsapp } from 'react-icons/fa';
 import {
@@ -104,7 +105,7 @@ const schemaData = {
       name: 'הדרכת הורים באשדוד | שירה סהרוני',
       alternateName: 'קשר - הדרכת הורים באשדוד',
       url: `${SITE_CONFIG.url}/parenting-guidance-ashdod`,
-      image: `${SITE_CONFIG.url}/images/generated/services/parenting-room.jpg`,
+      image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       serviceType: 'הדרכת הורים באשדוד',
       description: 'הדרכת הורים מעשית וממוקדת באשדוד או אונליין. כלים ליצירת סמכות רגועה, הצבת גבולות בלי מאבקים וחיזוק שיתוף הפעולה בבית. פגישה של 50 דקות, 500 ₪.',
       provider: {
@@ -235,7 +236,7 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
         title="הדרכת הורים באשדוד | שירה סהרוני"
         description="הדרכת הורים מעשית וממוקדת באשדוד או אונליין. כלים ליצירת סמכות רגועה, הצבת גבולות בלי מאבקים וחיזוק שיתוף הפעולה בבית. פגישה של 50 דקות, 500 ₪."
         canonical={`${SITE_CONFIG.url}/parenting-guidance-ashdod`}
-        image="/images/generated/services/parenting-room.jpg"
+        image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
 
@@ -330,11 +331,11 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
           </div>
           <div className={styles.heroImageWrapper}>
             <img
-              src="/images/generated/services/parenting-room.jpg"
+              src="/images/shira-saharoni-about.webp"
               alt="שירה סהרוני - הדרכת הורים באשדוד"
               className={styles.heroImage}
-              width="1600"
-              height="900"
+              width="477"
+              height="1024"
               fetchPriority="high"
             />
             <div className={styles.heroImageBadge}>
@@ -469,7 +470,7 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
               alt="שירה סהרוני - מנחת הורים ויועצת זוגית"
               className={styles.aboutImage}
               width="477"
-              height="600"
+              height="1024"
               loading="lazy"
             />
           </div>
@@ -675,31 +676,7 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
       </section>
 
       {/* 12. Footer מצומצם */}
-      <footer className={styles.footer}>
-        <div className={`container ${styles.footerGrid}`}>
-          <div className={styles.footerBrand}>
-            שירה סהרוני — קשר
-          </div>
-          <div className={styles.footerContact}>
-            <a href={`tel:${SITE_CONFIG.contact.phone.replace(/-/g, '')}`} onClick={trackPhoneClick}>
-              טלפון: {SITE_CONFIG.contact.phone}
-            </a>
-            <a href={`mailto:${SITE_CONFIG.contact.email}`}>
-              דוא״ל: {SITE_CONFIG.contact.email}
-            </a>
-            <span>קליניקה באשדוד / אונליין</span>
-          </div>
-          <div className={styles.footerLinks}>
-            <a href="/privacy">מדיניות פרטיות</a>
-            <a href="/accessibility">הצהרת נגישות</a>
-            <a href="/terms">תנאי שימוש</a>
-            <a href="/">לדף הבית של האתר</a>
-          </div>
-          <div className={styles.copyright}>
-            © {new Date().getFullYear()} שירה סהרוני. כל הזכויות שמורות.
-          </div>
-        </div>
-      </footer>
+      <Footer onPhoneClick={trackPhoneClick} />
 
       {/* 13. Mobile Sticky Bar */}
       {!isBookingInView && (
