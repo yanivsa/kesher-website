@@ -20,7 +20,7 @@
     "live_verified_at": "2026-12-15T14:23:58.531944+00:00",
     "quality_status": "passed",
     "quality_content_sha256": "1f5d332162740166eee3644d600575014981eb70a38287af85c346956b57b027",
-    "quality_checked_at": "2026-12-15T14:35:46.713657+00:00",
+    "quality_checked_at": "2026-12-15T14:40:45.684884+00:00",
     "quality_violations": [],
     "normalization_status": "complete",
     "title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
@@ -3332,5 +3332,16 @@
     "Deploy to Cloudflare Pages:49484756312",
     "Deploy to Cloudflare Pages:49508468261"
   ],
-  "pending_dispatches": {}
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-15",
+      "inputs": {},
+      "intent_at": "2026-12-15T14:40:43.187670+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "4a66f1d68f43d7a43331ff0b8c16f13c0036b12a"
+    }
+  }
 }
