@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-16",
-  "status": "blocked",
+  "status": "article_generating",
   "article": {
-    "attempt_count": 2,
+    "attempt_count": 3,
     "status": "running",
     "last_error": null,
     "next_retry_at": null,
@@ -13,9 +13,9 @@
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "attempts": 2,
+    "attempts": 3,
     "deploy_attempts": 0,
-    "last_dispatch_at": "2026-12-15T22:51:18.613024+00:00",
+    "last_dispatch_at": "2026-12-15T23:06:34.890716+00:00",
     "last_run_conclusion": "failure",
     "last_worker_result": {
       "schema_version": 1,
@@ -1809,12 +1809,7 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "JULES_API_ERROR",
-    "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
-    "at": "2026-12-15T23:01:28.241903+00:00"
-  },
+  "last_error": null,
   "history": [
     {
       "at": "2026-12-04T09:15:44.586149+00:00",
@@ -2636,9 +2631,18 @@
       "details": {
         "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
       }
+    },
+    {
+      "at": "2026-12-15T23:06:34.890730+00:00",
+      "from": "blocked",
+      "to": "article_generating",
+      "reason": "single article worker attempt dispatched",
+      "details": {
+        "attempt": 3
+      }
     }
   ],
-  "updated_at": "2026-12-15T23:01:28.241926+00:00",
+  "updated_at": "2026-12-15T23:06:34.890737+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3302,9 +3306,10 @@
         "slot": "2026-12-16"
       },
       "intent_at": "2026-12-15T23:06:09.109807+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 49667606959,
-      "observed_active_run_id": null
+      "observed_active_run_id": null,
+      "dispatched_at": "2026-12-15T23:06:09.109807+00:00"
     }
   },
   "last_child_notification": {
@@ -3316,17 +3321,5 @@
   },
   "processed_child_notifications": [
     "Kesher Article Generation:49664853509"
-  ],
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
-  }
+  ]
 }
