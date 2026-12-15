@@ -80,7 +80,7 @@ const LecturesPage: React.FC = () => {
           <div className={styles.lecturesGrid}>
             
             {/* Lecture 1: Mahut Ashdod - ADHD */}
-            <article className={styles.lectureCard}>
+            <article id="adhd-lecture" className={styles.lectureCard}>
               <div className={styles.mediaContainer}>
                 <div className={styles.mediaBadge}>
                   <FiVideo aria-hidden="true" />
@@ -88,7 +88,7 @@ const LecturesPage: React.FC = () => {
                 </div>
                 <video 
                   controls 
-                  preload="metadata" 
+                  preload="none" 
                   className={styles.videoPlayer}
                   poster="/images/lectures/shira_lecture_ashdod_podium.jpg"
                 >
@@ -101,6 +101,7 @@ const LecturesPage: React.FC = () => {
                   <span className={styles.tag}>הדרכת הורים ו-ADHD</span>
                 </div>
                 <h3 className={styles.lectureTitle}>הורים כזרקור ומגדלור: לגדל ילד עם ADHD</h3>
+                <p><Link to="/parenting-adhd-ashdod">למידע על הדרכת הורים לילדים עם ADHD</Link></p>
                 <div className={styles.metaInfo}>
                   <div className={styles.metaItem}>
                     <FiMapPin aria-hidden="true" />
@@ -127,7 +128,7 @@ const LecturesPage: React.FC = () => {
             </article>
 
             {/* Lecture 2: Parenting Guidance & Family Resilience */}
-            <article className={styles.lectureCard}>
+            <article id="family-lecture" className={styles.lectureCard}>
               <div className={styles.mediaContainer}>
                 <div className={styles.mediaBadge}>
                   <FiVideo aria-hidden="true" />
@@ -135,7 +136,7 @@ const LecturesPage: React.FC = () => {
                 </div>
                 <video 
                   controls 
-                  preload="metadata" 
+                  preload="none" 
                   className={styles.videoPlayer}
                   poster="/images/lectures/shira_lecture_revava_smile.jpg"
                 >
@@ -148,6 +149,7 @@ const LecturesPage: React.FC = () => {
                   <span className={styles.tag}>הדרכת הורים וחוסן משפחתי</span>
                 </div>
                 <h3 className={styles.lectureTitle}>להיות מגדלור בעת סערה: הנחיית הורים וחוסן משפחתי</h3>
+                <p><Link to="/services/parenting">למידע על הדרכת הורים</Link></p>
                 <div className={styles.metaInfo}>
                   <div className={styles.metaItem}>
                     <FiMapPin aria-hidden="true" />
@@ -173,7 +175,7 @@ const LecturesPage: React.FC = () => {
             </article>
 
             {/* Lecture 3: Y.N.R Revava */}
-            <article className={styles.lectureCard}>
+            <article id="couples-workshop" className={styles.lectureCard}>
               <div className={styles.mediaContainer}>
                 <div className={styles.mediaBadge}>
                   <FiCamera aria-hidden="true" />
@@ -191,6 +193,7 @@ const LecturesPage: React.FC = () => {
                   <span className={styles.tag}>הומור, זוגיות והעצמה</span>
                 </div>
                 <h3 className={styles.lectureTitle}>על נישואין בהומור – צחוק והומור לשיפור האווירה המשפחתית והקשר הזוגי</h3>
+                <p><Link to="/services/couples">למידע על ייעוץ זוגי</Link></p>
                 <div className={styles.metaInfo}>
                   <div className={styles.metaItem}>
                     <FiMapPin aria-hidden="true" />
