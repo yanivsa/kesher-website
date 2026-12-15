@@ -26,3 +26,5 @@
 .topicGrid li { border: 1px solid #cbd9ce; border-radius: 12px; padding: 12px; }
 .topicGrid button[aria-pressed="true"] { outline: 2px solid #345b48; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .breathShape { transition: none; } }
+
+.actions button[aria-pressed="true"] { outline: 2px solid #345b48; outline-offset: 3px; }

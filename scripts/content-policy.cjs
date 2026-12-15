@@ -2,7 +2,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const STATIC_ROUTES = [
-  '/', '/tools', '/tools/conflict-cycle', '/tools/emotional-regulation', '/tools/family-connections', '/about', '/now', '/friends', '/links', '/lectures', '/contact', '/contact/parenting-coordination', '/appointment',
+  '/', '/tools', '/tools/conflict-cycle', '/tools/emotional-regulation', '/tools/family-connections', '/tools/couple-balance', '/tools/change-journey', '/about', '/now', '/friends', '/links', '/lectures', '/contact', '/contact/parenting-coordination', '/appointment',
   '/services', '/services/couples', '/services/parenting', '/services/mediation', '/services/parenting-coordination', '/services/gifted-parenting',
   '/services/aliyah-families', '/services/couples-aliyah-relocation', '/services/premarital-first-year',
   '/services/family-financial-guidance', '/blog/category/family-finances', '/financial-guidance-couples', '/family-budget-guidance',
