@@ -20,7 +20,7 @@
     "live_verified_at": "2026-12-15T14:23:58.531944+00:00",
     "quality_status": "passed",
     "quality_content_sha256": "1f5d332162740166eee3644d600575014981eb70a38287af85c346956b57b027",
-    "quality_checked_at": "2026-12-15T15:21:14.603940+00:00",
+    "quality_checked_at": "2026-12-15T15:25:47.628574+00:00",
     "quality_violations": [],
     "normalization_status": "complete",
     "title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
@@ -29,7 +29,7 @@
     "deploy_attempts": 2,
     "last_deploy_dispatch_at": "2026-12-15T15:16:28.370448+00:00",
     "next_deploy_retry_at": "2026-12-15T15:21:16.306431+00:00",
-    "deploy_run_id": 49565891334
+    "deploy_run_id": 49573631959
   },
   "backlog": [
     {
@@ -3344,11 +3344,12 @@
       "cycle": "2026-12-15",
       "inputs": {},
       "intent_at": "2026-12-15T15:16:16.306431+00:00",
-      "status": "dispatched",
+      "status": "completed_success",
       "previous_run_id": 49565891334,
       "observed_active_run_id": 49573631959,
       "dispatch_head_sha": "9f03d25b1a39786c306239107aeb87abfa26933b",
-      "dispatched_at": "2026-12-15T15:16:16.306431+00:00"
+      "dispatched_at": "2026-12-15T15:16:16.306431+00:00",
+      "conclusion": "success"
     }
   },
   "deploy_history": [
