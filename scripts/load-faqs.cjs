@@ -1,7 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const ts = require('typescript');
 
 const ROOT = path.resolve(__dirname, '..');
 const FAQS_FILE = path.join(ROOT, 'src/data/faqs.ts');
@@ -12,23 +11,17 @@ function loadFaqs() {
   if (cachedFaqs) return cachedFaqs;
 
   const source = fs.readFileSync(FAQS_FILE, 'utf8');
-  const transpiled = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2020,
-    },
-    fileName: FAQS_FILE,
-  }).outputText;
+  const startMatch = /const\s+faqs(?:\s*:\s*[^=]+)?\s*=\s*/.exec(source);
+  if (!startMatch) {
+    throw new Error(`Could not locate faqs array in ${FAQS_FILE}`);
+  }
+  const body = source
+    .slice(startMatch.index + startMatch[0].length)
+    .replace(/\bexport\s+default\s+faqs\s*;?\s*$/, '')
+    .trim()
+    .replace(/;\s*$/, '');
 
-  const sandbox = {
-    module: { exports: {} },
-    exports: {},
-    require,
-  };
-  sandbox.exports = sandbox.module.exports;
-
-  vm.runInNewContext(transpiled, sandbox, { filename: FAQS_FILE });
-  const exported = sandbox.module.exports.default || sandbox.module.exports.faqs || [];
+  const exported = vm.runInNewContext(`(${body})`, {}, { filename: FAQS_FILE });
   if (!Array.isArray(exported) || exported.length === 0) {
     throw new Error(`Failed to load FAQs from ${FAQS_FILE}`);
   }
