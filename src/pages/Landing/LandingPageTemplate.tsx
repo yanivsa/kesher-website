@@ -381,6 +381,7 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
               <h2 className={styles.bioName}>{config.bio.name}</h2>
               <div className={styles.bioRole}>{config.bio.role}</div>
               <p className={styles.bioText}>{config.bio.description}</p>
+              <p><a href="/about">עוד על שירה, ההכשרה והגישה המקצועית</a></p>
               <div className={styles.credentialsList}>
                 {config.bio.credentials.map((cred, idx) => (
                   <span key={idx} className={styles.credentialPill}>
