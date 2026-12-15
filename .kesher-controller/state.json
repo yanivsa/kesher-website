@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-15",
-  "status": "article_deploying",
+  "cycle": "2026-12-16",
+  "status": "article_needed",
   "article": {
-    "attempt_count": 1,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -13,160 +13,11 @@
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "slug": "coparenting-information-sharing-child-not-messenger",
-    "source_slug": "coparenting-information-sharing-child-not-messenger",
-    "pr_number": 1630,
-    "live": false,
-    "live_verified_at": "2026-12-15T14:23:58.531944+00:00",
-    "quality_status": "passed",
-    "quality_content_sha256": "1f5d332162740166eee3644d600575014981eb70a38287af85c346956b57b027",
-    "quality_checked_at": "2026-12-15T21:55:51.130352+00:00",
-    "quality_violations": [],
-    "normalization_status": "complete",
-    "title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
-    "url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
-    "published_date": "2026-12-15",
-    "deploy_attempts": 2,
-    "last_deploy_dispatch_at": "2026-12-15T15:16:28.370448+00:00",
-    "next_deploy_retry_at": "2026-12-15T15:21:16.306431+00:00",
-    "deploy_run_id": 49573631959
+    "attempts": 0,
+    "deploy_attempts": 0,
+    "normalization_status": "pending"
   },
   "backlog": [
-    {
-      "cycle": "2026-09-15",
-      "status": "blocked",
-      "article": {
-        "attempt_count": 1,
-        "status": "running",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 34904575492,
-        "processed_run_id": null,
-        "provider_id": null,
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "attempts": 1,
-        "deploy_attempts": 0,
-        "normalization_status": "complete",
-        "last_dispatch_at": "2026-09-14T22:32:02.875797+00:00",
-        "pr_number": 819,
-        "pr_url": "https://github.com/yanivsa/kesher-website/pull/819",
-        "normalization_slot": "2026-09-15",
-        "normalization_dispatched_at": "2026-09-14T23:28:41.913214+00:00",
-        "quality_status": "passed",
-        "quality_content_sha256": "b9e6baa40222a67ad9b00fdff32d2c79c167d004bf4f7bdaeb2dfc064a144fcd",
-        "quality_checked_at": "2026-09-15T20:19:21.735425+00:00",
-        "quality_violations": [],
-        "slug": "returning-to-israel-after-relocation-relationship",
-        "title": "חזרה לארץ אחרי רילוקיישן: כשהבית משתנה והזוגיות מחפשת עוגן",
-        "url": "https://kesher.saharoni.com/blog/returning-to-israel-after-relocation-relationship",
-        "published_date": "2026-09-15",
-        "live": true,
-        "live_verified_at": "2026-09-15T20:24:03.161284+00:00",
-        "next_deploy_retry_at": null
-      },
-      "archived_at": "2026-09-15T22:18:07.866804+00:00",
-      "media": {
-        "source_slug": "returning-to-israel-after-relocation-relationship",
-        "source_content_sha256": "3ca2ce643ca610e89465259704eeb106919bfa0f7b4eec3416d011ef9cb58758",
-        "article_url": "https://kesher.saharoni.com/blog/returning-to-israel-after-relocation-relationship",
-        "article_live": true,
-        "long_status": "complete",
-        "long_resume_count": 2,
-        "long_last_dispatch_at": "2026-09-17T20:02:40.000985+00:00",
-        "long_item_id": "video-20260917-223225-3ca2ce643c",
-        "long_youtube_url": "https://youtu.be/9XijSbUs4cI",
-        "long_youtube_id": "9XijSbUs4cI",
-        "short_status": "complete",
-        "short_item_id": "video-20260917-191459-3ca2ce643c",
-        "short_youtube_url": "https://youtu.be/9fM_SKMpVsY",
-        "short_youtube_id": "9fM_SKMpVsY",
-        "short_width": 1080,
-        "short_height": 1920,
-        "complete": true,
-        "completed_at": "2026-09-18T13:53:27.189112+00:00"
-      }
-    },
-    {
-      "cycle": "2026-09-16",
-      "status": "blocked",
-      "article": {
-        "attempt_count": 2,
-        "status": "running",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 35034357533,
-        "processed_run_id": 35030279608,
-        "provider_id": null,
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {
-          "JULES_TIMEOUT_SESSION_ACTIVE": 1
-        },
-        "attempts": 2,
-        "deploy_attempts": 0,
-        "normalization_status": "pending",
-        "last_dispatch_at": "2026-09-15T23:09:13.086196+00:00",
-        "watchdog": {
-          "identity": "2026-09-16",
-          "session_id": "sessions/12419577459478167122",
-          "last_progress_at": "2026-09-15T23:13:01.954755+00:00",
-          "last_fingerprint": "8dd7173f2430ea9e5358e73388c8d3d8670832c88e2a9be740bd6a97b75a66e1",
-          "last_nudge_at": null,
-          "nudge_count": 0,
-          "worker_restart_count": 0,
-          "last_restart_at": null,
-          "last_restart_run_id": null
-        },
-        "last_run_conclusion": "failure",
-        "last_worker_result": {
-          "schema_version": 1,
-          "slot": "2026-09-16",
-          "outcome": "JULES_TIMEOUT_SESSION_ACTIVE",
-          "retryable": true,
-          "message": "Jules session exceeded the worker timeout and was left active for safe same-session recovery",
-          "session_id": "sessions/1411980193888685833",
-          "pr_url": "",
-          "github_run_id": "35030279608",
-          "completed_at": "2026-09-15T22:56:57.574287+00:00"
-        },
-        "last_jules_session_id": "sessions/1411980193888685833",
-        "last_failed_run_id": 35030279608,
-        "quality_status": "passed",
-        "quality_content_sha256": "28471ea212856f29dba962e80632d90d4cce6d7cf64185f77eb9aeda45432d6b",
-        "quality_checked_at": "2026-09-16T19:42:04.488091+00:00",
-        "quality_violations": [],
-        "slug": "fights-before-wedding",
-        "title": "ריבים לפני החתונה: איך שומרים על הזוגיות בדרך לחופה?",
-        "url": "https://kesher.saharoni.com/blog/fights-before-wedding",
-        "published_date": "2026-09-16",
-        "live": true,
-        "live_verified_at": "2026-09-16T19:43:53.210523+00:00",
-        "next_deploy_retry_at": null
-      },
-      "archived_at": "2026-09-16T22:22:54.518810+00:00",
-      "media": {
-        "source_slug": "fights-before-wedding",
-        "source_content_sha256": "28471ea212856f29dba962e80632d90d4cce6d7cf64185f77eb9aeda45432d6b",
-        "article_url": "https://kesher.saharoni.com/blog/fights-before-wedding",
-        "article_live": true,
-        "long_status": "complete",
-        "long_resume_count": 9,
-        "long_last_dispatch_at": "2026-09-17T17:04:52.102663+00:00",
-        "long_item_id": "video-20260917-195613-28471ea212",
-        "long_youtube_url": "https://youtu.be/6PgUZePAA4g",
-        "long_youtube_id": "6PgUZePAA4g",
-        "short_status": "complete",
-        "short_item_id": "video-20260917-141313-28471ea212",
-        "short_youtube_url": "https://youtu.be/PNUqREu1Vj4",
-        "short_youtube_id": "PNUqREu1Vj4",
-        "short_width": 1080,
-        "short_height": 1920,
-        "complete": true,
-        "completed_at": "2026-09-17T18:56:52.970484+00:00"
-      }
-    },
     {
       "cycle": "2026-09-17",
       "status": "blocked",
@@ -1832,190 +1683,90 @@
       },
       "archived_at": "2026-12-15T14:23:58.531944+00:00",
       "reason": "Owner-approved unblock of stale Dec 5 CONTROLLER_STATE_NOT_LOADED cycle; article live (PR #1580) and Short GgF-nBfS2PM embedded"
+    },
+    {
+      "cycle": "2026-12-15",
+      "status": "article_deploying",
+      "exact_slug": "coparenting-information-sharing-child-not-messenger",
+      "content_sha256": null,
+      "article": {
+        "attempt_count": 1,
+        "status": "complete",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "slug": "coparenting-information-sharing-child-not-messenger",
+        "source_slug": "coparenting-information-sharing-child-not-messenger",
+        "pr_number": 1630,
+        "live": false,
+        "live_verified_at": "2026-12-15T14:23:58.531944+00:00",
+        "quality_status": "passed",
+        "quality_content_sha256": "1f5d332162740166eee3644d600575014981eb70a38287af85c346956b57b027",
+        "quality_checked_at": "2026-12-15T21:55:51.130352+00:00",
+        "quality_violations": [],
+        "normalization_status": "complete",
+        "title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
+        "url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
+        "published_date": "2026-12-15",
+        "deploy_attempts": 2,
+        "last_deploy_dispatch_at": "2026-12-15T15:16:28.370448+00:00",
+        "next_deploy_retry_at": "2026-12-15T15:21:16.306431+00:00",
+        "deploy_run_id": 49573631959
+      },
+      "long_video": {
+        "attempt_count": 1,
+        "status": "complete",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "verified": true,
+        "youtube_id": "vG3gCoMpnvs"
+      },
+      "short": {
+        "attempt_count": 1,
+        "status": "complete",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "verified": true,
+        "youtube_id": "0bdNnXXIg-I"
+      },
+      "media_identities": {
+        "long_video_id": "vG3gCoMpnvs",
+        "short_video_id": "0bdNnXXIg-I"
+      },
+      "counters": {
+        "article_attempts": 0,
+        "article_generation_attempts": 0,
+        "merge_dispatch_count": 0,
+        "deploy_attempts": 2,
+        "long_attempts": 0,
+        "short_attempts": 0
+      },
+      "terminal_state": {
+        "blocked": false,
+        "article_exhausted": false
+      },
+      "archived_at": "2026-12-15T22:00:44.914754+00:00"
     }
   ],
   "last_error": null,
   "history": [
-    {
-      "at": "2026-12-04T07:47:49.925894+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T07:50:45.231325+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T07:55:46.719030+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:01:10.745349+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:04:51.386610+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:06:11.702172+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:10:55.017869+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:13:47.837752+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:15:45.859453+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:20:47.337035+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:25:48.454979+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:30:53.696388+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:35:49.542301+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:40:48.153591+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:45:50.328676+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:50:49.081032+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T08:55:56.328958+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T09:00:57.511771+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T09:05:52.902154+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
-      "at": "2026-12-04T09:10:46.522840+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
     {
       "at": "2026-12-04T09:15:44.586149+00:00",
       "from": "blocked",
@@ -2687,12 +2438,30 @@
         "http_status": 200,
         "attempt": 2
       }
+    },
+    {
+      "at": "2026-12-15T22:00:44.914787+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-15T22:00:44.914791+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-15T22:00:44.915556+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-15T15:21:16.589610+00:00",
+  "updated_at": "2026-12-15T22:00:44.914777+00:00",
   "image": {
-    "attempt_count": 1,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2703,8 +2472,8 @@
     "failure_count_by_type": {}
   },
   "long_video": {
-    "attempt_count": 1,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2712,13 +2481,11 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "verified": true,
-    "youtube_id": "vG3gCoMpnvs"
+    "failure_count_by_type": {}
   },
   "short": {
-    "attempt_count": 1,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2726,9 +2493,7 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "verified": true,
-    "youtube_id": "0bdNnXXIg-I"
+    "failure_count_by_type": {}
   },
   "migration": {
     "v4_short_controller_state": null
@@ -3304,63 +3069,5 @@
       }
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
-  },
-  "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 49508468261,
-    "conclusion": "success",
-    "source_slug": null,
-    "slot": "2026-12-04"
-  },
-  "processed_child_notifications": [
-    "Kesher Daily NotebookLM Video Overview:47276674426",
-    "Kesher Daily NotebookLM Video Overview:47277629108",
-    "Deploy to Cloudflare Pages:47759521018",
-    "Deploy to Cloudflare Pages:47769313849",
-    "Deploy to Cloudflare Pages:47771591392",
-    "Deploy to Cloudflare Pages:47776295799",
-    "Deploy to Cloudflare Pages:48146063139",
-    "Deploy to Cloudflare Pages:48392212388",
-    "Deploy to Cloudflare Pages:48662648613",
-    "Deploy to Cloudflare Pages:49255431806",
-    "Deploy to Cloudflare Pages:49299881069",
-    "Deploy to Cloudflare Pages:49356381308",
-    "Deploy to Cloudflare Pages:49410167323",
-    "Deploy to Cloudflare Pages:49484756312",
-    "Deploy to Cloudflare Pages:49508468261"
-  ],
-  "pending_dispatches": {
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-15",
-      "inputs": {},
-      "intent_at": "2026-12-15T15:16:16.306431+00:00",
-      "status": "completed_success",
-      "previous_run_id": 49565891334,
-      "observed_active_run_id": 49573631959,
-      "dispatch_head_sha": "9f03d25b1a39786c306239107aeb87abfa26933b",
-      "dispatched_at": "2026-12-15T15:16:16.306431+00:00",
-      "conclusion": "success"
-    }
-  },
-  "deploy_history": [
-    {
-      "workflow": "deploy.yml",
-      "superseded_sha": "4a66f1d68f43d7a43331ff0b8c16f13c0036b12a",
-      "current_sha": "9f03d25b1a39786c306239107aeb87abfa26933b",
-      "superseded_at": "2026-12-15T15:16:22.604070+00:00",
-      "superseded_status": "completed_success",
-      "superseded_run_id": 49565891334,
-      "reason": "deploy for SHA 4a66f1d68f43d7a43331ff0b8c16f13c0036b12a superseded by newer main SHA 9f03d25b1a39786c306239107aeb87abfa26933b"
-    }
-  ]
+  "active_idea": null
 }
