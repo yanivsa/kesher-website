@@ -277,6 +277,11 @@ const CouplesCounseling: React.FC = () => {
 
       <TherapistBio />
 
+      <section className="container" style={{ paddingBlock: '1.5rem' }}>
+        <h2>הומור ותקשורת בזוגיות</h2>
+        <p>אפשר להכיר זווית נוספת של הגישה של שירה דרך <a href="/lectures#couples-workshop">תיעוד הסדנה על נישואין בהומור במדרשת רבבה</a>, המוצג בעמוד ההרצאות.</p>
+      </section>
+
       <section className={styles.ctaSection}>
         <div className="container">
           <LeadMagnet />

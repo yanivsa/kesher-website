@@ -1,4 +1,5 @@
 import React from 'react';
+import OriginalLecture from '../../../components/OriginalLecture/OriginalLecture';
 import { Link } from 'react-router-dom';
 import MetaTags from '../../../components/SEO/MetaTags';
 import SchemaOrg from '../../../components/SEO/SchemaOrg';
@@ -236,6 +237,8 @@ const ParentingGuidance: React.FC = () => {
           </Link>
         </div>
       </section>
+
+      <OriginalLecture topic="family" />
 
       <ServiceFAQ category="הדרכת הורים" />
 

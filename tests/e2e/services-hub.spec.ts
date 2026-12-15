@@ -80,3 +80,27 @@ test('service and educational tool hubs link to each other', async ({page}) => {
   await page.goto('/tools');
   await expect(page.locator('main a[href="/services"]')).toBeVisible();
 });
+
+for (const [path, file, anchor] of [['/services/parenting','shira_revava.mp4','family-lecture'],['/parenting-adhd-ashdod','shira_mahut_ashdod.mp4','adhd-lecture']]) {
+  test(`authentic lecture is opt-in and linked: ${path}`, async ({page, request}) => {
+    await page.goto(path);
+    const video = page.locator('main video[data-original-lecture]');
+    await expect(video).toHaveCount(1);
+    await expect(video).toHaveAttribute('preload','none');
+    await expect(video).not.toHaveAttribute('autoplay');
+    await expect(video.locator('source')).toHaveAttribute('src','/videos/'+file);
+    const poster = await video.getAttribute('poster');
+    expect(poster).toBeTruthy();
+    expect((await request.get(poster!)).ok()).toBeTruthy();
+    await expect(page.locator('main a[href="/lectures#'+anchor+'"]')).toBeVisible();
+  });
+}
+test('lecture anchors and original media files resolve', async ({page, request}) => {
+  await page.goto('/lectures');
+  for (const id of ['adhd-lecture','family-lecture','couples-workshop']) await expect(page.locator('#'+id)).toHaveCount(1);
+  for (const file of ['shira_mahut_ashdod.mp4','shira_revava.mp4']) {
+    const response = await request.head('/videos/'+file);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()['content-type']).toContain('video/mp4');
+  }
+});
