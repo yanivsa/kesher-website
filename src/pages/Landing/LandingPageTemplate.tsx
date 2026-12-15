@@ -1,4 +1,5 @@
 import Footer from '../../components/Layout/Footer';
+import OriginalLecture from '../../components/OriginalLecture/OriginalLecture';
 import React, { useEffect, useRef, useState } from 'react';
 import { FaPhone, FaWhatsapp } from 'react-icons/fa';
 import {
@@ -393,6 +394,8 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
           </div>
         </div>
       </section>
+
+      {config.slug === '/parenting-adhd-ashdod' && <OriginalLecture topic="adhd" />}
 
       {/* 7. Pricing Card & Interactive Booking Embed */}
       <section className={styles.section}>
