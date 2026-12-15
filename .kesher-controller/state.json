@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-16",
-  "status": "blocked",
+  "status": "article_generating",
   "article": {
-    "attempt_count": 0,
-    "status": "pending",
+    "attempt_count": 1,
+    "status": "running",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -13,8 +13,9 @@
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "attempts": 0,
-    "deploy_attempts": 0
+    "attempts": 1,
+    "deploy_attempts": 0,
+    "last_dispatch_at": "2026-12-15T22:41:27.517297+00:00"
   },
   "backlog": [
     {
@@ -1785,12 +1786,7 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "PRIMARY_KEYWORD_CONFLICT_NO_REPLACEMENT",
-    "message": "Rejected parenting-p2-child-not-playing-kindergarten because 'ילד לא משחק בגן' already exists; no queued replacement is available",
-    "at": "2026-12-15T22:40:54.477538+00:00"
-  },
+  "last_error": null,
   "history": [
     {
       "at": "2026-12-04T09:15:44.586149+00:00",
@@ -2567,9 +2563,18 @@
         "prior_article_attempts": 0,
         "previous_error": null
       }
+    },
+    {
+      "at": "2026-12-15T22:41:27.517311+00:00",
+      "from": "blocked",
+      "to": "article_generating",
+      "reason": "single article worker attempt dispatched",
+      "details": {
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2026-12-15T22:40:54.477538+00:00",
+  "updated_at": "2026-12-15T22:41:27.517317+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3233,9 +3238,10 @@
         "slot": "2026-12-16"
       },
       "intent_at": "2026-12-15T22:40:52.002710+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": null,
+      "dispatched_at": "2026-12-15T22:40:52.002710+00:00"
     }
   },
   "last_child_notification": {
@@ -3247,17 +3253,5 @@
   },
   "processed_child_notifications": [
     "Kesher Article Generation:49664853509"
-  ],
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
-  }
+  ]
 }
