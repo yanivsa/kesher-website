@@ -1,14 +1,14 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-16",
-  "status": "article_generating",
+  "status": "blocked",
   "article": {
     "attempt_count": 2,
     "status": "running",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 49667606959,
-    "processed_run_id": 49665829514,
+    "processed_run_id": 49667606959,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
@@ -25,8 +25,8 @@
       "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
       "session_id": "",
       "pr_url": "",
-      "github_run_id": "49665829514",
-      "completed_at": "2026-12-15T22:45:36.034145+00:00"
+      "github_run_id": "49667606959",
+      "completed_at": "2026-12-15T22:55:26.157970+00:00"
     },
     "watchdog": {
       "identity": "2026-12-16",
@@ -1809,7 +1809,12 @@
       }
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "stage": "article",
+    "code": "JULES_API_ERROR",
+    "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
+    "at": "2026-12-15T23:01:28.241903+00:00"
+  },
   "history": [
     {
       "at": "2026-12-04T09:15:44.586149+00:00",
@@ -2622,9 +2627,18 @@
       "details": {
         "session_id": null
       }
+    },
+    {
+      "at": "2026-12-15T23:01:28.241922+00:00",
+      "from": "article_generating",
+      "to": "blocked",
+      "reason": "JULES_API_ERROR",
+      "details": {
+        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
+      }
     }
   ],
-  "updated_at": "2026-12-15T22:56:44.339000+00:00",
+  "updated_at": "2026-12-15T23:01:28.241926+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
