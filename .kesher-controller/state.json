@@ -1713,8 +1713,8 @@
         "title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
         "url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
         "published_date": "2026-12-15",
-        "deploy_attempts": 2,
-        "last_deploy_dispatch_at": "2026-12-15T15:16:28.370448+00:00",
+        "deploy_attempts": 3,
+        "last_deploy_dispatch_at": "2026-12-15T22:01:06.372313+00:00",
         "next_deploy_retry_at": "2026-12-15T15:21:16.306431+00:00",
         "deploy_run_id": 49573631959
       },
@@ -1768,7 +1768,10 @@
         "source_content_sha256": "1f5d332162740166eee3644d600575014981eb70a38287af85c346956b57b027",
         "article_title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
         "article_url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
-        "article_live": false
+        "article_live": false,
+        "article_deploy_status": "running",
+        "article_last_deploy_dispatch_at": "2026-12-15T22:01:06.372336+00:00",
+        "last_error": null
       }
     }
   ],
@@ -3098,10 +3101,11 @@
       "cycle": "2026-12-16",
       "inputs": {},
       "intent_at": "2026-12-15T22:00:43.725236+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "9f03d25b1a39786c306239107aeb87abfa26933b"
+      "observed_active_run_id": 49658203787,
+      "dispatch_head_sha": "9f03d25b1a39786c306239107aeb87abfa26933b",
+      "dispatched_at": "2026-12-15T22:00:43.725236+00:00"
     }
   }
 }
