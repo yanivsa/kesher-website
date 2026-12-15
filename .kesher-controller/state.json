@@ -1,61 +1,28 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-04",
-  "status": "blocked",
+  "cycle": "2026-12-15",
+  "status": "complete",
   "article": {
-    "attempt_count": 0,
-    "status": "pending",
+    "attempt_count": 1,
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 47281025244,
-    "processed_run_id": 47281025244,
+    "run_id": null,
+    "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "attempts": 0,
-    "deploy_attempts": 1,
-    "normalization_status": "complete",
-    "last_dispatch_at": "2026-12-04T06:24:07.609192+00:00",
-    "last_run_conclusion": "failure",
-    "last_worker_result": {
-      "schema_version": 1,
-      "slot": "2026-12-04",
-      "outcome": "JULES_API_ERROR",
-      "retryable": false,
-      "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
-      "session_id": "",
-      "pr_url": "",
-      "github_run_id": "47281025244",
-      "completed_at": "2026-12-04T06:28:04.282989+00:00"
-    },
-    "deploy_run_id": 49508468261,
-    "next_deploy_retry_at": null,
-    "pr_number": 1580,
-    "pr_url": "https://github.com/yanivsa/kesher-website/pull/1580",
-    "current_pr_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
-    "jules_head_sha": "0d229b987a899cf7afe0b185da977fcdb94925a6",
-    "normalized_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
-    "image_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
-    "merge_candidate_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
-    "normalization_drift_count": 0,
-    "merge_dispatch_count": 0,
-    "merge_dispatch_at": "2026-12-04T11:16:22.880523+00:00",
-    "merge_run_id": 47323698170,
-    "last_refunded_auto_merge_run_id": 47323698170,
-    "deferred_auto_merge_refund_count": 1,
-    "slug": "couples-caregiving-aging-parents",
-    "title": "טיפול בהורים מבוגרים וזוגיות: איך מחלקים את האחריות בלי להפוך לשני מחנות?",
-    "url": "https://kesher.saharoni.com/blog/couples-caregiving-aging-parents",
-    "published_date": "2026-12-04",
-    "quality_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
-    "reconciled_existing_article": true,
-    "quality_status": "passed",
-    "quality_checked_at": "2026-12-15T14:20:52.542345+00:00",
-    "quality_violations": [],
+    "slug": "coparenting-information-sharing-child-not-messenger",
+    "source_slug": "coparenting-information-sharing-child-not-messenger",
+    "pr_number": 1630,
     "live": true,
-    "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
-    "live_verified_at": "2026-12-15T14:20:54.114910+00:00"
+    "live_verified_at": "2026-12-15T14:23:58.531944+00:00",
+    "quality_status": "passed",
+    "quality_content_sha256": "1f5d332162740166eee3644d600575014981eb70a38287af85c346956b57b027",
+    "quality_checked_at": "2026-12-15T14:23:58.531944+00:00",
+    "quality_violations": [],
+    "normalization_status": "complete"
   },
   "backlog": [
     {
@@ -1763,24 +1730,105 @@
       },
       "quarantined": true,
       "last_error": "BACKLOG_ARTICLE_IDENTITY_AMBIGUOUS: 2026-10-29"
+    },
+    {
+      "cycle": "2026-12-04",
+      "status": "archived_owner_unblock",
+      "exact_slug": "couples-caregiving-aging-parents",
+      "content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
+      "article": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": 47281025244,
+        "processed_run_id": 47281025244,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "attempts": 0,
+        "deploy_attempts": 1,
+        "normalization_status": "complete",
+        "last_dispatch_at": "2026-12-04T06:24:07.609192+00:00",
+        "last_run_conclusion": "failure",
+        "last_worker_result": {
+          "schema_version": 1,
+          "slot": "2026-12-04",
+          "outcome": "JULES_API_ERROR",
+          "retryable": false,
+          "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
+          "session_id": "",
+          "pr_url": "",
+          "github_run_id": "47281025244",
+          "completed_at": "2026-12-04T06:28:04.282989+00:00"
+        },
+        "deploy_run_id": 49508468261,
+        "next_deploy_retry_at": null,
+        "pr_number": 1580,
+        "pr_url": "https://github.com/yanivsa/kesher-website/pull/1580",
+        "current_pr_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
+        "jules_head_sha": "0d229b987a899cf7afe0b185da977fcdb94925a6",
+        "normalized_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
+        "image_head_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
+        "merge_candidate_sha": "36c2b44583f66338e8f1a7ee5324f957bb50579a",
+        "normalization_drift_count": 0,
+        "merge_dispatch_count": 0,
+        "merge_dispatch_at": "2026-12-04T11:16:22.880523+00:00",
+        "merge_run_id": 47323698170,
+        "last_refunded_auto_merge_run_id": 47323698170,
+        "deferred_auto_merge_refund_count": 1,
+        "slug": "couples-caregiving-aging-parents",
+        "title": "טיפול בהורים מבוגרים וזוגיות: איך מחלקים את האחריות בלי להפוך לשני מחנות?",
+        "url": "https://kesher.saharoni.com/blog/couples-caregiving-aging-parents",
+        "published_date": "2026-12-04",
+        "quality_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
+        "reconciled_existing_article": true,
+        "quality_status": "passed",
+        "quality_checked_at": "2026-12-15T14:20:52.542345+00:00",
+        "quality_violations": [],
+        "live": true,
+        "last_deploy_dispatch_at": "2026-12-04T11:21:03.799061+00:00",
+        "live_verified_at": "2026-12-15T14:20:54.114910+00:00"
+      },
+      "long_video": {
+        "attempt_count": 3,
+        "status": "exhausted",
+        "last_error": null,
+        "next_retry_at": "2026-12-04T13:06:22.151800+00:00",
+        "run_id": 47337381827,
+        "processed_run_id": 47337381827,
+        "provider_id": null,
+        "failure_fingerprint": "VIDEO_WORKFLOW_FAILED",
+        "same_failure_streak": 4,
+        "failure_count_by_type": {
+          "VIDEO_WORKFLOW_FAILED": 4
+        },
+        "overview_evidence_required": true,
+        "last_run_conclusion": "failure",
+        "last_failed_run_id": 47337381827,
+        "item_id": "video-20261204-133217-739c273b4c",
+        "last_dispatch_at": "2026-12-04T12:46:34.193804+00:00",
+        "resume_dispatches": 3
+      },
+      "short": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": 47293425201,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "archived_at": "2026-12-15T14:23:58.531944+00:00",
+      "reason": "Owner-approved unblock of stale Dec 5 CONTROLLER_STATE_NOT_LOADED cycle; article live (PR #1580) and Short GgF-nBfS2PM embedded"
     }
   ],
-  "last_error": {
-    "stage": "controller",
-    "code": "CONTROLLER_STATE_NOT_LOADED",
-    "message": "CONTROLLER_STATE_NOT_LOADED",
-    "at": "2026-12-05T21:31:08.859838+00:00"
-  },
+  "last_error": null,
   "history": [
-    {
-      "at": "2026-12-04T07:35:49.929890+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
     {
       "at": "2026-12-04T07:37:41.469215+00:00",
       "from": "blocked",
@@ -2623,55 +2671,58 @@
       "details": {
         "message": "CONTROLLER_STATE_NOT_LOADED"
       }
+    },
+    {
+      "at": "2026-12-15T14:23:58.531944+00:00",
+      "from": "blocked",
+      "to": "complete",
+      "reason": "owner_unblock_20261215",
+      "details": {
+        "archived_cycle": "2026-12-04",
+        "verified_2026_12_15_audit_run": 49489812979
+      }
     }
   ],
-  "updated_at": "2026-12-05T21:31:08.859852+00:00",
+  "updated_at": "2026-12-15T14:23:58.531944+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 47839417502,
-    "processed_run_id": null,
-    "provider_id": "Gemini",
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "artifact_sha256": "588863f11911273bd6c6bf14c71ec167908ef34b10c7207529f7210cb796eb59",
-    "source_id": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image",
-    "image_path": "/images/generated/blog/couples-caregiving-aging-parents.jpg"
-  },
-  "long_video": {
-    "attempt_count": 3,
-    "status": "exhausted",
-    "last_error": null,
-    "next_retry_at": "2026-12-04T13:06:22.151800+00:00",
-    "run_id": 47337381827,
-    "processed_run_id": 47337381827,
-    "provider_id": null,
-    "failure_fingerprint": "VIDEO_WORKFLOW_FAILED",
-    "same_failure_streak": 4,
-    "failure_count_by_type": {
-      "VIDEO_WORKFLOW_FAILED": 4
-    },
-    "overview_evidence_required": true,
-    "last_run_conclusion": "failure",
-    "last_failed_run_id": 47337381827,
-    "item_id": "video-20261204-133217-739c273b4c",
-    "last_dispatch_at": "2026-12-04T12:46:34.193804+00:00",
-    "resume_dispatches": 3
-  },
-  "short": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": 47293425201,
+    "run_id": null,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {}
+  },
+  "long_video": {
+    "attempt_count": 1,
+    "status": "complete",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {},
+    "verified": true,
+    "youtube_id": "vG3gCoMpnvs"
+  },
+  "short": {
+    "attempt_count": 1,
+    "status": "complete",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {},
+    "verified": true,
+    "youtube_id": "0bdNnXXIg-I"
   },
   "migration": {
     "v4_short_controller_state": null
@@ -3247,25 +3298,15 @@
       }
     }
   ],
-  "active_idea": {
-    "idea_id": "couple-caregiving-aging-parents-20261107",
-    "fingerprint": "75f213259de35afd65a0c2ca42dae626fda3ed525c120769adb739e9f05c592a",
-    "topic_brief": "נושא חדש לייעוץ זוגי, 7.11.2026: כשההורים שלנו מזדקנים והזוגיות נשחקת — איך מחלקים את האחריות לטיפול בהורים בלי להפוך לשני מחנות. Primary keyword: טיפול בהורים מבוגרים וזוגיות. השאלה המרכזית: כשבן זוג מטפל בהורה מזדקן ובן/בת הזוג מרגישים שהמשפחה הגרעינית נשארת מאחור, איך מקיימים שיחה הוגנת וקובעים גבולות? לא להציג דוגמת מטופלים כאמיתית ולא להמציא נתונים. מקורות רשמיים/מחקריים: National Institute on Aging caregiver stress, CDC caregiver support and family caregiving; אימות מקורות לפני פרסום. מאמר בעברית ישראלית טבעית 850–1100 מילים, כותרת/SEO ייחודיים, 3 קישורים פנימיים אמיתיים, המלצות מעשיות ושירות ייעוץ זוגי. הבדל ברור בין גבולות לצדקה/כיבוד הורים, אין המלצה להפקיר הורה תלוי. תמונת שער צילום מקורי/מורשה: זוג ישראלי בוגר משוחח ברוגע ליד שולחן, טלפון מהורה מבוגר או ניירות תיאום ביקור, ללא טיפוגרפיה, ללא דמויות מעוותות. שלושתם מאותה identity אחת: Article חי באתר + YouTube Overview ציבורי ומעובד + Short מקורי אנכי 9:16 ציבורי ומעובד; quality/voice/mobile/RTL/SEO/accessibility/security gates, no duplication, no old retired workflows, do not mark completed before three URLs. If older unfinished pipeline cycle occupies slot, queue safely behind it, do not overwrite or reset it.",
-    "required_primary_keyword": "טיפול בהורים מבוגרים וזוגיות",
-    "run_now": true,
-    "status": "claimed",
-    "requested_at": "2026-11-07T17:45:43.872979+00:00",
-    "publication_slot": "2026-12-04",
-    "claimed_at": "2026-12-04T06:04:28.364615+00:00"
-  },
+  "active_idea": null,
   "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/couples-caregiving-aging-parents",
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
+    "article_url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
+    "overview_youtube_url": "https://youtu.be/vG3gCoMpnvs",
+    "short_youtube_url": "https://youtube.com/shorts/0bdNnXXIg-I",
+    "overview_edit_verified": true,
+    "short_portrait_verified": true,
+    "short_signature_verified": true,
+    "short_origin_verified": true
   },
   "last_child_notification": {
     "workflow": "Deploy to Cloudflare Pages",
@@ -3291,34 +3332,5 @@
     "Deploy to Cloudflare Pages:49484756312",
     "Deploy to Cloudflare Pages:49508468261"
   ],
-  "pending_dispatches": {
-    "kesher-article-generation.yml": {
-      "workflow": "kesher-article-generation.yml",
-      "cycle": "2026-12-04",
-      "inputs": {
-        "slot": "2026-12-04",
-        "topic_brief": "נושא חדש לייעוץ זוגי, 7.11.2026: כשההורים שלנו מזדקנים והזוגיות נשחקת — איך מחלקים את האחריות לטיפול בהורים בלי להפוך לשני מחנות. Primary keyword: טיפול בהורים מבוגרים וזוגיות. השאלה המרכזית: כשבן זוג מטפל בהורה מזדקן ובן/בת הזוג מרגישים שהמשפחה הגרעינית נשארת מאחור, איך מקיימים שיחה הוגנת וקובעים גבולות? לא להציג דוגמת מטופלים כאמיתית ולא להמציא נתונים. מקורות רשמיים/מחקריים: National Institute on Aging caregiver stress, CDC caregiver support and family caregiving; אימות מקורות לפני פרסום. מאמר בעברית ישראלית טבעית 850–1100 מילים, כותרת/SEO ייחודיים, 3 קישורים פנימיים אמיתיים, המלצות מעשיות ושירות ייעוץ זוגי. הבדל ברור בין גבולות לצדקה/כיבוד הורים, אין המלצה להפקיר הורה תלוי. תמונת שער צילום מקורי/מורשה: זוג ישראלי בוגר משוחח ברוגע ליד שולחן, טלפון מהורה מבוגר או ניירות תיאום ביקור, ללא טיפוגרפיה, ללא דמויות מעוותות. שלושתם מאותה identity אחת: Article חי באתר + YouTube Overview ציבורי ומעובד + Short מקורי אנכי 9:16 ציבורי ומעובד; quality/voice/mobile/RTL/SEO/accessibility/security gates, no duplication, no old retired workflows, do not mark completed before three URLs. If older unfinished pipeline cycle occupies slot, queue safely behind it, do not overwrite or reset it.\n\nIdea Request ID: couple-caregiving-aging-parents-20261107\nRequired Primary Keyword: טיפול בהורים מבוגרים וזוגיות"
-      },
-      "intent_at": "2026-12-04T06:23:52.383670+00:00",
-      "status": "dispatched",
-      "previous_run_id": 47279715056,
-      "observed_active_run_id": null,
-      "dispatched_at": "2026-12-04T06:23:52.383670+00:00"
-    },
-    "kesher-daily-video.yml": {
-      "workflow": "kesher-daily-video.yml",
-      "cycle": "2026-12-04",
-      "inputs": {
-        "operation": "upload",
-        "target_slug": "couples-caregiving-aging-parents",
-        "target_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
-        "target_item_id": "video-20261204-133217-739c273b4c"
-      },
-      "intent_at": "2026-12-04T12:45:47.105773+00:00",
-      "status": "dispatched",
-      "previous_run_id": 47333460515,
-      "observed_active_run_id": 47337381827,
-      "dispatched_at": "2026-12-04T12:45:47.105773+00:00"
-    }
-  }
+  "pending_dispatches": {}
 }
