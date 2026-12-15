@@ -1682,7 +1682,15 @@
         "failure_count_by_type": {}
       },
       "archived_at": "2026-12-15T14:23:58.531944+00:00",
-      "reason": "Owner-approved unblock of stale Dec 5 CONTROLLER_STATE_NOT_LOADED cycle; article live (PR #1580) and Short GgF-nBfS2PM embedded"
+      "reason": "Owner-approved unblock of stale Dec 5 CONTROLLER_STATE_NOT_LOADED cycle; article live (PR #1580) and Short GgF-nBfS2PM embedded",
+      "media": {
+        "source_slug": "couples-caregiving-aging-parents",
+        "source_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
+        "article_title": "טיפול בהורים מבוגרים וזוגיות: איך מחלקים את האחריות בלי להפוך לשני מחנות?",
+        "article_url": "https://kesher.saharoni.com/blog/couples-caregiving-aging-parents",
+        "article_live": true,
+        "article_deploy_status": "complete"
+      }
     },
     {
       "cycle": "2026-12-15",
@@ -1769,9 +1777,9 @@
         "article_title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
         "article_url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
         "article_live": false,
-        "article_deploy_status": "running",
+        "article_deploy_status": "exhausted",
         "article_last_deploy_dispatch_at": "2026-12-15T22:01:06.372336+00:00",
-        "last_error": null
+        "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
       }
     }
   ],
@@ -3106,6 +3114,20 @@
       "observed_active_run_id": 49658203787,
       "dispatch_head_sha": "9f03d25b1a39786c306239107aeb87abfa26933b",
       "dispatched_at": "2026-12-15T22:00:43.725236+00:00"
+    },
+    "kesher-daily-video.yml": {
+      "workflow": "kesher-daily-video.yml",
+      "cycle": "2026-12-16",
+      "inputs": {
+        "operation": "full",
+        "target_slug": "couples-caregiving-aging-parents",
+        "target_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
+        "target_item_id": "video-20261204-133217-739c273b4c"
+      },
+      "intent_at": "2026-12-15T22:05:44.331436+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null
     }
   }
 }
