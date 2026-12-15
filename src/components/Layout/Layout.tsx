@@ -31,6 +31,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     || cleanPath === '/services/couples/ashdod'
     || cleanPath === '/services/couples/crisis'
     || cleanPath === '/services/couples/before-separation'
+    || cleanPath === '/couples-counseling-after-infidelity'
+    || cleanPath === '/parenting-guidance-divorce'
+    || cleanPath === '/parenting-guidance-early-childhood'
+    || cleanPath === '/couples-adhd'
+    || cleanPath === '/couples-second-chapter'
     || cleanPath === '/thank-you-booked'
     || cleanPath === '/thank-you-contact';
 
