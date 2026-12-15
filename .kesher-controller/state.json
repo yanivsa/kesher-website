@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-16",
-  "status": "article_needed",
+  "status": "blocked",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -1785,7 +1785,12 @@
       }
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "stage": "article",
+    "code": "PRIMARY_KEYWORD_CONFLICT_NO_REPLACEMENT",
+    "message": "Rejected parenting-p2-child-not-playing-kindergarten because 'ילד לא משחק בגן' already exists; no queued replacement is available",
+    "at": "2026-12-15T22:40:54.477538+00:00"
+  },
   "history": [
     {
       "at": "2026-12-04T09:15:44.586149+00:00",
@@ -2547,9 +2552,24 @@
         "replacement_primary_keyword": "ילד לא משחק בגן",
         "publication_slot": "2026-12-16"
       }
+    },
+    {
+      "at": "2026-12-15T22:40:54.477538+00:00",
+      "from": "article_needed",
+      "to": "blocked",
+      "reason": "primary_keyword_conflict_rejected",
+      "details": {
+        "rejected_idea_id": "parenting-p2-child-not-playing-kindergarten",
+        "required_primary_keyword": "ילד לא משחק בגן",
+        "conflicting_slugs": [
+          "child-not-playing-kindergarten"
+        ],
+        "prior_article_attempts": 0,
+        "previous_error": null
+      }
     }
   ],
-  "updated_at": "2026-12-15T22:37:56.361352+00:00",
+  "updated_at": "2026-12-15T22:40:54.477538+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3173,21 +3193,29 @@
         "good-news-response-relationship"
       ],
       "prior_article_attempts": 0
+    },
+    {
+      "idea_id": "parenting-p2-child-not-playing-kindergarten",
+      "fingerprint": "9a501d9e42b839de05d79c5af1f2d5bf6df252fae4f54a2b40fcdda6fa04ab7c",
+      "topic_brief": "נושא הורות ומעבר למסגרת. ילד שיושב בצד, צופה ולא מצטרף למשחק בגן; הורה חושש מבדידות או דחייה. להבחין בין זמן הסתגלות, אופי שקט וקושי מתמשך, ולהציע שאלות לצוות וצעדים בבית בלי לאבחן. אות ביקוש: SERP ושאלות הורים חוזרות. Canonical ID נדרש: child-not-playing-kindergarten. כותרת עבודה: הילד לא משחק בגן ויושב בצד: לתת זמן או להתערב? כתוב בעברית ישראלית טבעית, חמה וישירה ובשפה של הורה מודאג. 800–900 מילים שימושיות. תשובה ישירה בתחילת המאמר, צעדים מעשיים, מה לא לעשות, מה לברר מול הצוות ומתי לפנות להתייעצות. אין להמציא סיפורי מטופלים, ניסיון אישי של שירה, נתונים או מחקרים. העדף מקורות רשמיים ואקדמיים. לפחות 3 קישורים פנימיים ו-CTA להדרכת הורים. שמור intent נפרד מעמודים סמוכים ואל תיצור URL מתחרה.",
+      "required_primary_keyword": "ילד לא משחק בגן",
+      "run_now": false,
+      "status": "rejected",
+      "requested_at": "2026-10-19T10:26:10.994184+00:00",
+      "deferred_reason": "OWNER_TERMINAL_SHORT_HANDOFF",
+      "deferred_at": "2026-11-08T18:45:30.343202+00:00",
+      "publication_slot": "2026-12-16",
+      "claimed_at": "2026-12-15T22:37:56.361352+00:00",
+      "rejected_at": "2026-12-15T22:40:54.477538+00:00",
+      "rejection_code": "PRIMARY_KEYWORD_CONFLICT",
+      "rejection_message": "Primary Keyword already owned by published article(s): child-not-playing-kindergarten",
+      "conflicting_slugs": [
+        "child-not-playing-kindergarten"
+      ],
+      "prior_article_attempts": 0
     }
   ],
-  "active_idea": {
-    "idea_id": "parenting-p2-child-not-playing-kindergarten",
-    "fingerprint": "9a501d9e42b839de05d79c5af1f2d5bf6df252fae4f54a2b40fcdda6fa04ab7c",
-    "topic_brief": "נושא הורות ומעבר למסגרת. ילד שיושב בצד, צופה ולא מצטרף למשחק בגן; הורה חושש מבדידות או דחייה. להבחין בין זמן הסתגלות, אופי שקט וקושי מתמשך, ולהציע שאלות לצוות וצעדים בבית בלי לאבחן. אות ביקוש: SERP ושאלות הורים חוזרות. Canonical ID נדרש: child-not-playing-kindergarten. כותרת עבודה: הילד לא משחק בגן ויושב בצד: לתת זמן או להתערב? כתוב בעברית ישראלית טבעית, חמה וישירה ובשפה של הורה מודאג. 800–900 מילים שימושיות. תשובה ישירה בתחילת המאמר, צעדים מעשיים, מה לא לעשות, מה לברר מול הצוות ומתי לפנות להתייעצות. אין להמציא סיפורי מטופלים, ניסיון אישי של שירה, נתונים או מחקרים. העדף מקורות רשמיים ואקדמיים. לפחות 3 קישורים פנימיים ו-CTA להדרכת הורים. שמור intent נפרד מעמודים סמוכים ואל תיצור URL מתחרה.",
-    "required_primary_keyword": "ילד לא משחק בגן",
-    "run_now": false,
-    "status": "claimed",
-    "requested_at": "2026-10-19T10:26:10.994184+00:00",
-    "deferred_reason": "OWNER_TERMINAL_SHORT_HANDOFF",
-    "deferred_at": "2026-11-08T18:45:30.343202+00:00",
-    "publication_slot": "2026-12-16",
-    "claimed_at": "2026-12-15T22:37:56.361352+00:00"
-  },
+  "active_idea": null,
   "deliverables": {
     "article_url": null,
     "overview_youtube_url": null,
