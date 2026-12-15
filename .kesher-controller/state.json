@@ -1762,7 +1762,14 @@
         "blocked": false,
         "article_exhausted": false
       },
-      "archived_at": "2026-12-15T22:00:44.914754+00:00"
+      "archived_at": "2026-12-15T22:00:44.914754+00:00",
+      "media": {
+        "source_slug": "coparenting-information-sharing-child-not-messenger",
+        "source_content_sha256": "1f5d332162740166eee3644d600575014981eb70a38287af85c346956b57b027",
+        "article_title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
+        "article_url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
+        "article_live": false
+      }
     }
   ],
   "last_error": null,
@@ -3084,5 +3091,17 @@
     "short_portrait_verified": false,
     "short_signature_verified": false,
     "short_origin_verified": false
+  },
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-16",
+      "inputs": {},
+      "intent_at": "2026-12-15T22:00:43.725236+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "9f03d25b1a39786c306239107aeb87abfa26933b"
+    }
   }
 }
