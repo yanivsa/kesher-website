@@ -26,9 +26,9 @@
     "title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
     "url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
     "published_date": "2026-12-15",
-    "deploy_attempts": 1,
-    "last_deploy_dispatch_at": "2026-12-15T14:40:51.865064+00:00",
-    "next_deploy_retry_at": "2026-12-15T14:45:43.187670+00:00",
+    "deploy_attempts": 2,
+    "last_deploy_dispatch_at": "2026-12-15T15:16:28.370448+00:00",
+    "next_deploy_retry_at": "2026-12-15T15:21:16.306431+00:00",
     "deploy_run_id": 49565891334
   },
   "backlog": [
@@ -1837,15 +1837,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T07:45:50.231285+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
       "at": "2026-12-04T07:47:49.925894+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2686,9 +2677,19 @@
         "http_status": 200,
         "attempt": 1
       }
+    },
+    {
+      "at": "2026-12-15T15:16:28.370490+00:00",
+      "from": "article_deploying",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 200,
+        "attempt": 2
+      }
     }
   ],
-  "updated_at": "2026-12-15T15:11:05.203512+00:00",
+  "updated_at": "2026-12-15T15:16:28.370500+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3343,10 +3344,11 @@
       "cycle": "2026-12-15",
       "inputs": {},
       "intent_at": "2026-12-15T15:16:16.306431+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 49565891334,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "9f03d25b1a39786c306239107aeb87abfa26933b"
+      "observed_active_run_id": 49573631959,
+      "dispatch_head_sha": "9f03d25b1a39786c306239107aeb87abfa26933b",
+      "dispatched_at": "2026-12-15T15:16:16.306431+00:00"
     }
   },
   "deploy_history": [
