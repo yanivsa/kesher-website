@@ -20,7 +20,7 @@
     "live_verified_at": "2026-12-15T14:23:58.531944+00:00",
     "quality_status": "passed",
     "quality_content_sha256": "1f5d332162740166eee3644d600575014981eb70a38287af85c346956b57b027",
-    "quality_checked_at": "2026-12-15T15:11:02.706948+00:00",
+    "quality_checked_at": "2026-12-15T15:16:20.073115+00:00",
     "quality_violations": [],
     "normalization_status": "complete",
     "title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
@@ -3337,18 +3337,16 @@
     "Deploy to Cloudflare Pages:49484756312",
     "Deploy to Cloudflare Pages:49508468261"
   ],
-  "pending_dispatches": {
-    "deploy.yml": {
+  "pending_dispatches": {},
+  "deploy_history": [
+    {
       "workflow": "deploy.yml",
-      "cycle": "2026-12-15",
-      "inputs": {},
-      "intent_at": "2026-12-15T14:40:43.187670+00:00",
-      "status": "completed_success",
-      "previous_run_id": null,
-      "observed_active_run_id": 49565891334,
-      "dispatch_head_sha": "4a66f1d68f43d7a43331ff0b8c16f13c0036b12a",
-      "dispatched_at": "2026-12-15T14:40:43.187670+00:00",
-      "conclusion": "success"
+      "superseded_sha": "4a66f1d68f43d7a43331ff0b8c16f13c0036b12a",
+      "current_sha": "9f03d25b1a39786c306239107aeb87abfa26933b",
+      "superseded_at": "2026-12-15T15:16:22.604070+00:00",
+      "superseded_status": "completed_success",
+      "superseded_run_id": 49565891334,
+      "reason": "deploy for SHA 4a66f1d68f43d7a43331ff0b8c16f13c0036b12a superseded by newer main SHA 9f03d25b1a39786c306239107aeb87abfa26933b"
     }
-  }
+  ]
 }
