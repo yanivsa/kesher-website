@@ -1689,7 +1689,10 @@
         "article_title": "טיפול בהורים מבוגרים וזוגיות: איך מחלקים את האחריות בלי להפוך לשני מחנות?",
         "article_url": "https://kesher.saharoni.com/blog/couples-caregiving-aging-parents",
         "article_live": true,
-        "article_deploy_status": "complete"
+        "article_deploy_status": "complete",
+        "long_status": "running",
+        "long_resume_count": 1,
+        "long_last_dispatch_at": "2026-12-15T22:06:08.717461+00:00"
       }
     },
     {
@@ -3125,9 +3128,10 @@
         "target_item_id": "video-20261204-133217-739c273b4c"
       },
       "intent_at": "2026-12-15T22:05:44.331436+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 49659203125,
+      "dispatched_at": "2026-12-15T22:05:44.331436+00:00"
     }
   }
 }
