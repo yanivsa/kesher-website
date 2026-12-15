@@ -27,6 +27,17 @@
       "pr_url": "",
       "github_run_id": "49665829514",
       "completed_at": "2026-12-15T22:45:36.034145+00:00"
+    },
+    "watchdog": {
+      "identity": "2026-12-16",
+      "session_id": null,
+      "last_progress_at": "2026-12-15T22:51:17+00:00",
+      "last_fingerprint": null,
+      "last_nudge_at": null,
+      "nudge_count": 0,
+      "worker_restart_count": 0,
+      "last_restart_at": null,
+      "last_restart_run_id": null
     }
   },
   "backlog": [
@@ -2602,9 +2613,18 @@
       "details": {
         "attempt": 2
       }
+    },
+    {
+      "at": "2026-12-15T22:56:44.338989+00:00",
+      "from": "article_generating",
+      "to": "article_generating",
+      "reason": "article workflow active; watchdog observing progress",
+      "details": {
+        "session_id": null
+      }
     }
   ],
-  "updated_at": "2026-12-15T22:51:18.613041+00:00",
+  "updated_at": "2026-12-15T22:56:44.339000+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
