@@ -480,6 +480,7 @@ def prepare_generation(target_slug: str = "") -> int:
                 rep_item = authorize_defective_replacement(state, target_defective_id)
                 if rep_item is None:
                     workflow_output("skip_generation", "true")
+                    workflow_output("budget_consumed", "true")
                     print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug} lineage_exhausted=yes")
                     return 0
                 export_target(rep_item)
@@ -642,6 +643,7 @@ def prepare_generation(target_slug: str = "") -> int:
                    int(row.get("fresh_generation_attempt") or 0) >= 3
                    for row in active_replacement_items):
                 workflow_output("skip_generation", "true")
+                workflow_output("budget_consumed", "true")
                 print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug} lineage_exhausted=yes")
                 return 0
         else:
@@ -649,6 +651,7 @@ def prepare_generation(target_slug: str = "") -> int:
                    int(row.get("fresh_generation_attempt") or 0) >= 3
                    for row in same_source):
                 workflow_output("skip_generation", "true")
+                workflow_output("budget_consumed", "true")
                 print(f"VIDEO_GENERATION_BUDGET_CONSUMED slug={target_slug}")
                 return 0
         workflow_output("skip_generation", "false")

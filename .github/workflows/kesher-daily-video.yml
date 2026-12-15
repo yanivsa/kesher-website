@@ -611,7 +611,7 @@ jobs:
           python -u scripts/kesher_daily_pipeline.py --remotion-rebuild-item "${{ inputs.rebuild_item_id }}"
 
       - name: Recover missing exact native Overview before upload
-        if: ${{ success() && (inputs.operation == 'full' || inputs.operation == 'recovery' || inputs.operation == 'upload') }}
+        if: ${{ success() && (inputs.operation == 'full' || inputs.operation == 'recovery' || inputs.operation == 'upload') && !(steps.prepare_generation.outputs.budget_consumed == 'true' && inputs.target_item_id == '') }}
         env:
           RECOVER_ITEM_ID: ${{ inputs.target_item_id || env.TARGET_ITEM_ID }}
           RECOVER_SLUG: ${{ inputs.target_slug || env.TARGET_SLUG }}
@@ -693,7 +693,7 @@ jobs:
 
       - name: Prepare technically verified upload
         id: prepare_upload
-        if: ${{ success() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') }}
+        if: ${{ success() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') && !(steps.prepare_generation.outputs.budget_consumed == 'true' && inputs.target_item_id == '') }}
         env:
           KESHER_REQUESTED_TARGET_SLUG: ${{ inputs.target_slug }}
           KESHER_REQUESTED_TARGET_CONTENT_SHA256: ${{ inputs.target_content_sha256 }}

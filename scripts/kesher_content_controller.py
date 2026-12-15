@@ -710,6 +710,9 @@ class GitHubClient:
         self._controller_state_loaded = False
         self._controller_state_sha: str | None = None
         self._controller_state_document: dict[str, Any] | None = None
+        self._superseded_state_shas: set[str] = set()
+        self._last_written_state_sha: str | None = None
+        self._last_written_state_document: dict[str, Any] | None = None
 
     def request(
         self,
@@ -991,7 +994,31 @@ class GitHubClient:
         validate_legacy_read(state)
         if not payload.get("sha"):
             raise ControllerError("CONTROLLER_STATE_REVISION_MISSING")
-        self._controller_state_sha = str(payload["sha"])
+        fetched_sha = str(payload["sha"])
+        if fetched_sha in self._superseded_state_shas and self._last_written_state_sha:
+            time.sleep(1.5)
+            retry_payload = self.request(
+                "GET",
+                f"{self.api}/contents/{quoted}?ref={urllib.parse.quote(STATE_REF, safe='')}",
+                allow_404=True,
+            )
+            if isinstance(retry_payload, dict) and retry_payload.get("encoding") == "base64" and retry_payload.get("sha"):
+                retry_sha = str(retry_payload["sha"])
+                if retry_sha not in self._superseded_state_shas:
+                    retry_state = json.loads(base64.b64decode(retry_payload.get("content") or "").decode("utf-8"))
+                    if not isinstance(retry_state, dict):
+                        raise ControllerError("CONTROLLER_STATE_INVALID")
+                    validate_legacy_read(retry_state)
+                    self._controller_state_sha = retry_sha
+                    self._controller_state_document = copy.deepcopy(retry_state)
+                    self._controller_state_loaded = True
+                    return retry_state
+            if self._last_written_state_document is not None:
+                self._controller_state_sha = self._last_written_state_sha
+                self._controller_state_document = copy.deepcopy(self._last_written_state_document)
+                self._controller_state_loaded = True
+                return copy.deepcopy(self._last_written_state_document)
+        self._controller_state_sha = fetched_sha
         self._controller_state_document = copy.deepcopy(state)
         self._controller_state_loaded = True
         return state
@@ -1003,6 +1030,7 @@ class GitHubClient:
         validate_legacy_read(self._controller_state_document)
         validate_legacy_read(state)
         quoted = urllib.parse.quote(STATE_PATH, safe="/")
+        prior_sha = self._controller_state_sha
         body: dict[str, Any] = {
             "message": f"state: Kesher controller {state.get('cycle')} {state.get('status')}",
             "content": base64.b64encode(
@@ -1010,8 +1038,8 @@ class GitHubClient:
             ).decode("ascii"),
             "branch": STATE_REF,
         }
-        if self._controller_state_sha is not None:
-            body["sha"] = self._controller_state_sha
+        if prior_sha is not None:
+            body["sha"] = prior_sha
         # Use the revision on which this tick was based. On conflict, discard
         # its plan; rebinding this payload to a fresh SHA would lose updates.
         self._controller_state_loaded = False
@@ -1019,7 +1047,12 @@ class GitHubClient:
         written_sha = (receipt.get("content") or {}).get("sha") if isinstance(receipt, dict) else None
         if not written_sha:
             raise ControllerError("CONTROLLER_STATE_WRITE_RECEIPT_MISSING")
-        self._controller_state_sha = str(written_sha)
+        written_sha_str = str(written_sha)
+        if prior_sha and prior_sha != written_sha_str:
+            self._superseded_state_shas.add(prior_sha)
+        self._last_written_state_sha = written_sha_str
+        self._last_written_state_document = copy.deepcopy(state)
+        self._controller_state_sha = written_sha_str
         self._controller_state_document = copy.deepcopy(state)
         self._controller_state_loaded = True
 

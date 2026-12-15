@@ -6,6 +6,8 @@ matching local metadata or finding a URL substring is never enough.
 """
 from __future__ import annotations
 
+import re
+
 from .identity import MediaIdentity, SourceIdentity, digest
 
 SITE_URL = 'https://kesher.saharoni.com'
@@ -18,6 +20,33 @@ APPOINTMENT_URL = SITE_URL + '/appointment'
 
 class VerificationError(ValueError):
     pass
+
+
+def _sanitize_youtube_tags(raw_tags: list[str]) -> list[str]:
+    """Split comma-containing tags so YouTube's comma parser cannot corrupt them."""
+    cleaned: list[str] = []
+    seen: set[str] = set()
+    for raw in raw_tags:
+        for part in str(raw or '').split(','):
+            tag = part.strip().strip('"').strip()
+            if tag and tag not in seen:
+                seen.add(tag)
+                cleaned.append(tag)
+    return cleaned
+
+
+def _youtube_tags_match(remote_tags: list[str], expected_tags: list[str]) -> bool:
+    remote_clean = [str(t).strip() for t in (remote_tags or []) if str(t).strip()]
+    expected_clean = [str(t).strip() for t in (expected_tags or []) if str(t).strip()]
+    if sorted(remote_clean) == sorted(expected_clean):
+        return True
+    if not remote_clean or not expected_clean:
+        return False
+    # YouTube's server-side comma parser merges/splits comma-containing tags from
+    # legacy uploads while preserving the exact word sequence in order.
+    remote_tokens = re.sub(r'[,\s"]+', ' ', ' '.join(remote_clean)).strip()
+    expected_tokens = re.sub(r'[,\s"]+', ' ', ' '.join(expected_clean)).strip()
+    return bool(remote_tokens) and remote_tokens == expected_tokens
 
 
 def publication_metadata(source: dict, kind: str) -> dict:
@@ -82,7 +111,7 @@ def publication_metadata(source: dict, kind: str) -> dict:
         tags = list(dict.fromkeys(str(tag).strip() for tag in supplied['tags'] if str(tag).strip()))
     elif isinstance(source.get('shortTags' if kind == 'short' else 'videoTags'), list):
         tags = list(dict.fromkeys(tags + [str(t).strip() for t in source.get('shortTags' if kind == 'short' else 'videoTags') if str(t).strip()]))
-    return {'title': title, 'description': description, 'tags': [tag for tag in tags if tag]}
+    return {'title': title, 'description': description, 'tags': _sanitize_youtube_tags([tag for tag in tags if tag])}
 
 
 def match_youtube_metadata(item: dict, row: dict) -> dict:
@@ -117,7 +146,7 @@ def match_youtube_metadata(item: dict, row: dict) -> dict:
     if (snippet.get('defaultLanguage') not in HEBREW_LANGUAGE_CODES
             or snippet.get('defaultAudioLanguage') not in HEBREW_LANGUAGE_CODES):
         raise VerificationError('PUBLIC_METADATA_INVALID: remote metadata/audio language is not Hebrew')
-    if sorted(snippet.get('tags') or []) != sorted(expected['tags']):
+    if not _youtube_tags_match(snippet.get('tags') or [], expected['tags']):
         raise VerificationError('PUBLIC_METADATA_INVALID: remote tags differ from source-derived tags')
     return {
         'verifier_version': VERIFIER_VERSION, 'identity': identity.to_dict(),

@@ -688,6 +688,56 @@ jobs:
           retention-days: 14
           compression-level: 9
 
+      - name: Prune terminal Short V4 media blobs before state persistence
+        if: ${{ always() && github.event_name != 'pull_request' && hashFiles('.kesher-short-v4-state/state.json') != '' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          root = Path(os.environ["KESHER_STATE_DIR"])
+          state_file = root / "state.json"
+          state = json.loads(state_file.read_text(encoding="utf-8"))
+          target_id = (os.environ.get("TARGET_ITEM_ID") or "").strip()
+          terminal_statuses = {"uploaded", "superseded", "released_without_short", "released_without_video"}
+          media_exts = {".mp4", ".mov", ".mkv", ".wav", ".mp3", ".m4a", ".png", ".jpg", ".jpeg", ".webp"}
+
+          keep_names = {"state.json", "notebooklm-storage-state.json.enc"}
+          for item in state.get("items") or []:
+              if not isinstance(item, dict):
+                  continue
+              status = str(item.get("status") or "").strip()
+              is_active = (
+                  status not in terminal_statuses
+                  or (item.get("id") and str(item.get("id")).strip() == target_id)
+              )
+              if not is_active:
+                  continue
+              for val in item.values():
+                  if isinstance(val, str) and val:
+                      keep_names.add(Path(val).name)
+                  elif isinstance(val, list):
+                      for entry in val:
+                          if isinstance(entry, str) and entry:
+                              keep_names.add(Path(entry).name)
+
+          removed = 0
+          freed_bytes = 0
+          for child in root.iterdir():
+              if not child.is_file() or child.name.startswith(".") or child.name in keep_names:
+                  continue
+              if child.suffix.lower() not in media_exts:
+                  continue
+              try:
+                  size = child.stat().st_size
+                  child.unlink()
+                  removed += 1
+                  freed_bytes += size
+              except OSError:
+                  pass
+          print(f"PRUNED_TERMINAL_SHORT_MEDIA files={removed} freed_mb={freed_bytes / (1024 * 1024):.1f}")
+          PY
+
       - name: Persist latest Short V4 state and exact recovery evidence
         if: ${{ always() && github.event_name != 'pull_request' && hashFiles('.kesher-short-v4-state/state.json') != '' }}
         id: persist_state
