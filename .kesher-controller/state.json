@@ -25,7 +25,10 @@
     "normalization_status": "complete",
     "title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
     "url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
-    "published_date": "2026-12-15"
+    "published_date": "2026-12-15",
+    "deploy_attempts": 1,
+    "last_deploy_dispatch_at": "2026-12-15T14:40:51.865064+00:00",
+    "next_deploy_retry_at": "2026-12-15T14:45:43.187670+00:00"
   },
   "backlog": [
     {
@@ -1833,15 +1836,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T07:40:50.990873+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
       "at": "2026-12-04T07:45:50.231285+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2681,9 +2675,19 @@
       "from": "complete",
       "to": "article_deploying",
       "reason": "deployment already active"
+    },
+    {
+      "at": "2026-12-15T14:40:51.865108+00:00",
+      "from": "article_deploying",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 200,
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2026-12-15T14:35:48.420609+00:00",
+  "updated_at": "2026-12-15T14:40:51.865115+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3338,10 +3342,11 @@
       "cycle": "2026-12-15",
       "inputs": {},
       "intent_at": "2026-12-15T14:40:43.187670+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "4a66f1d68f43d7a43331ff0b8c16f13c0036b12a"
+      "observed_active_run_id": 49565891334,
+      "dispatch_head_sha": "4a66f1d68f43d7a43331ff0b8c16f13c0036b12a",
+      "dispatched_at": "2026-12-15T14:40:43.187670+00:00"
     }
   }
 }
