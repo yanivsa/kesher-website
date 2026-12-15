@@ -5,13 +5,11 @@ import SchemaOrg from '../../../components/SEO/SchemaOrg';
 import LeadMagnet from '../../../components/LeadMagnet/LeadMagnet';
 import ServiceFAQ from '../../../components/FAQ/ServiceFAQ';
 import TherapistBio from '../../../components/TherapistBio/TherapistBio';
-import faqs from '../../../data/faqs';
 import { FiMessageCircle, FiShield, FiStar, FiCheckCircle } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
 import styles from './CouplesCounseling.module.css';
 
-const couplesFaqs = faqs.filter(f => f.category === "ייעוץ זוגי");
 
 const schemaData = {
   "@context": "https://schema.org",
@@ -32,12 +30,26 @@ const schemaData = {
           "name": "אשדוד"
         },
         {
+          "@type": "City",
+          "name": "אשקלון"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "אזור הדרום והשפלה"
+        },
+        {
           "@type": "Country",
           "name": "ישראל"
         }
       ],
-      "description": "ייעוץ זוגי ממוקד ומעשי באשדוד ובאונליין לזוגות המתמודדים עם קשיי תקשורת, ריבים חוזרים, משברים ורצון בשיפור הקשר.",
-      "image": `${SITE_CONFIG.url}/images/generated/services/couples-room.jpg`
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "ILS",
+        "url": `${SITE_CONFIG.url}/services/couples`
+      },
+      "description": "ייעוץ זוגי ממוקד ומעשי באשדוד, באזור הדרום ובאונליין לזוגות המתמודדים עם קשיי תקשורת, ריבים חוזרים ומשברים. פגישה בת 50 דקות, 500 ₪.",
+      "image": `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`
     },
     {
       "@type": "BreadcrumbList",
@@ -57,18 +69,6 @@ const schemaData = {
         }
       ]
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_CONFIG.url}/services/couples#faq`,
-      "mainEntity": couplesFaqs.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    }
   ]
 };
 
@@ -77,18 +77,18 @@ const CouplesCounseling: React.FC = () => {
   return (
     <div className={styles.page}>
       <MetaTags 
-        title="ייעוץ זוגי באשדוד ואונליין"
-        description="ייעוץ זוגי מקצועי ורגיש באשדוד ובאונליין (Zoom). שיפור תקשורת זוגית, חיזוק האינטימיות, התמודדות עם משברים והכנה לחתונה."
+        title="ייעוץ זוגי אונליין – ליווי זוגות ותקשורת"
+        description="ייעוץ זוגי מקצועי ורגיש גם במפגשי אונליין (Zoom). שיפור תקשורת זוגית, חיזוק האינטימיות, התמודדות עם משברים והכנה לחתונה."
         canonical={`${SITE_CONFIG.url}/services/couples`}
-        image="/images/generated/services/couples-room.jpg"
+        image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
       
       <header className={styles.hero}>
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
-            <Link to="/couples-counseling-ashdod" className={styles.badge}>ייעוץ זוגי באשדוד ובאונליין ←</Link>
-            <h1>לדבר על מה שקורה <br /><span>לפני ששוברים את הכלים</span></h1>
+            <Link to="/couples-counseling-ashdod" className={styles.badge}>לייעוץ זוגי באשדוד ←</Link>
+            <h1>ייעוץ זוגי – לדבר על מה שקורה <br /><span>לפני ששוברים את הכלים</span></h1>
             <p className={styles.subtitle}>ייעוץ זוגי סביב מתחים וקשיי תקשורת בזוגיות. לזהות את מעגל הוויכוחים, לפנות מקום לקרבה ולתרגל דרך אחרת לתקשר. מרחב מכבד שבו אפשר לבחון את הקשר בלי להאשים.</p>
             <div className={styles.heroActions}>
               <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>
@@ -106,7 +106,7 @@ const CouplesCounseling: React.FC = () => {
             </div>
           </div>
           <div className={styles.heroImageWrapper}>
-            <img src="/images/generated/services/couples-room.jpg" alt="מרחב שיחה זוגי נעים" width="1600" height="900" fetchPriority="high" />
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" fetchPriority="high" />
           </div>
         </div>
       </header>
@@ -184,17 +184,17 @@ const CouplesCounseling: React.FC = () => {
           <div className={styles.processSteps}>
             <div className={styles.step}>
               <div className={styles.stepNum}>01</div>
-              <h4>ממפים את התמונה</h4>
+              <h3>ממפים את התמונה</h3>
               <p>נבין את "מעגלי המריבה" שלכם, באילו רגעים קשה במיוחד ואיך כל אחד מגיב כשמתחיל החיכוך.</p>
             </div>
             <div className={styles.step}>
               <div className={styles.stepNum}>02</div>
-              <h4>בוחרים שינוי אפשרי</h4>
+              <h3>בוחרים שינוי אפשרי</h3>
               <p>נזהה מוקד אחד שאפשר להתחיל ממנו ונבחר תגובה או כלים מעשיים לעצירה והקשבה שאפשר לנסות כבר השבוע.</p>
             </div>
             <div className={styles.step}>
               <div className={styles.stepNum}>03</div>
-              <h4>בודקים ומדייקים</h4>
+              <h3>בודקים ומדייקים</h3>
               <p>נבחן בין הפגישות מה עזר בבית, מה עדיין קשה, ונדייק את הדרך עד שנוצרת תחושת ביטחון ושותפות מחודשת.</p>
             </div>
           </div>
@@ -217,6 +217,9 @@ const CouplesCounseling: React.FC = () => {
 
             <h3 style={{ marginTop: '2rem', marginBottom: '0.75rem' }}>מתי ייעוץ זוגי אונליין יכול להתאים?</h3>
             <p>אונליין יכול להיות פתרון מעשי לזוגות שאינם גרים באשדוד, לזוגות שנמצאים בתקופת מעבר או רילוקיישן, או כששגרת החיים מקשה על הגעה קבועה לקליניקה. אם אין בבית מקום שקט ופרטי לשיחה זוגית, כדאי לברר מראש אם פגישה בקליניקה מתאימה יותר.</p>
+
+            <h3 style={{ marginTop: '2rem', marginBottom: '0.75rem' }}>מה ההבדל בין ייעוץ זוגי לטיפול זוגי?</h3>
+            <p>זוגות רבים מחפשים "טיפול זוגי באשדוד" או "טיפול זוגי בדרום" כשהם מרגישים שהתקשורת תקועה, אך חשוב להכיר את ההבדל בין השניים. טיפול זוגי קליני ניתן על ידי מטפלים בעלי רישיון קליני (כגון פסיכולוגים או עובדים סוציאליים קליניים) ומתאים במיוחד כשיש ברקע טראומה מורכבת או מצוקה נפשית קלינית. ייעוץ זוגי — התחום שבו פועלת שירה סהרוני כיועצת זוגית ומנחת הורים — מתמקד בזיהוי דפוסי התקשורת בהווה, בהפחתת מעגלי הוויכוחים ובבניית כלים מעשיים לשיחה, גבולות ושיתוף פעולה בחיי היומיום. המפגשים מתקיימים בקליניקה באשדוד (נגיש גם לזוגות מאשקלון, גן יבנה, השפלה והדרום) או אונליין בזום, באורך 50 דקות ובעלות של 500 ₪ למפגש.</p>
 
             <h3 style={{ marginTop: '2rem', marginBottom: '0.75rem' }}>האם צריך לבחור בין אונליין לקליניקה?</h3>
             <p>לא בהכרח. אפשר לקיים פגישות בקליניקה באשדוד או אונליין, ובמידת הצורך לשלב בין הפורמטים בהתאם לנוחות ולנסיבות.</p>
@@ -273,6 +276,11 @@ const CouplesCounseling: React.FC = () => {
       <ServiceFAQ category="ייעוץ זוגי" />
 
       <TherapistBio />
+
+      <section className="container" style={{ paddingBlock: '1.5rem' }}>
+        <h2>הומור ותקשורת בזוגיות</h2>
+        <p>אפשר להכיר זווית נוספת של הגישה של שירה דרך <a href="/lectures#couples-workshop">תיעוד הסדנה על נישואין בהומור במדרשת רבבה</a>, המוצג בעמוד ההרצאות.</p>
+      </section>
 
       <section className={styles.ctaSection}>
         <div className="container">

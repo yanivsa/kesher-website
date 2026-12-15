@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import posts from '../src/data/parentingCoordinationPosts.json';
+import summaries from '../src/data/postSummaries.json';
 import {
   isParentingCoordinationPath,
   PARENTING_COORDINATION_ARTICLE_IDS,
@@ -20,13 +21,20 @@ describe('Parenting coordination release regression checks', () => {
   });
 
   it('maintains a complete and unique list of published topic articles for route-specific intake', () => {
-    const actualIds = posts.map((post) => post.id).sort();
-    expect([...PARENTING_COORDINATION_ARTICLE_IDS].sort()).toEqual(actualIds);
-    expect(new Set(actualIds).size).toBe(actualIds.length);
-    expect(actualIds.length).toBeGreaterThanOrEqual(5);
+    const foundationalIds = posts.map((post) => post.id).sort();
+    const allCoordinationIds = summaries
+      .filter((post) => post.category === 'תיאום הורי')
+      .map((post) => post.id)
+      .sort();
+    expect([...PARENTING_COORDINATION_ARTICLE_IDS].sort()).toEqual(allCoordinationIds);
+    expect(new Set(allCoordinationIds).size).toBe(allCoordinationIds.length);
+    for (const id of foundationalIds) {
+      expect(allCoordinationIds).toContain(id);
+    }
+    expect(foundationalIds.length).toBeGreaterThanOrEqual(5);
     expect(posts.every((post) => post.category === 'תיאום הורי')).toBe(true);
     for (const foundational of ['what-is-parenting-coordination', 'parenting-coordination-vs-mediation', 'divorced-parents-communication', 'parenting-time-holidays-after-divorce', 'can-one-parent-start-parenting-coordination']) {
-      expect(actualIds).toContain(foundational);
+      expect(foundationalIds).toContain(foundational);
     }
     expect(posts.every((post) => post.relatedPostIds.length >= 2)).toBe(true);
   });

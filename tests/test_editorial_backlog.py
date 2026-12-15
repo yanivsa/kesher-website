@@ -6,12 +6,17 @@ from unittest.mock import patch
 from scripts import kesher_daily_trend as t
 
 class EditorialBacklogTests(unittest.TestCase):
-    def test_catalog_preserves_280_distinct_candidates(self):
+    def test_catalog_preserves_original_and_mediation_candidates(self):
         rows = json.loads((Path(__file__).resolve().parents[1] / "docs/kesher-editorial-backlog.json").read_text())["entries"]
-        self.assertEqual(len(rows), 280)
-        self.assertEqual(len({r["id"] for r in rows}), 280)
-        self.assertEqual(len({r["title"] for r in rows}), 280)
+        self.assertEqual(len(rows), 281)
+        self.assertEqual(len({r["id"] for r in rows}), 281)
+        self.assertEqual(len({r["title"] for r in rows}), 281)
         self.assertTrue(all(r["core_category"] in t.CATEGORIES and r["core_focus"] and r["partner_types"] for r in rows))
+
+    def test_retired_divorce_topics_are_not_active_candidates(self):
+        rows = json.loads((Path(__file__).resolve().parents[1] / "docs/kesher-editorial-backlog.json").read_text())["entries"]
+        self.assertFalse({"KB-281", "KB-282"} & {r["id"] for r in rows})
+        self.assertIn("KB-283", {r["id"] for r in rows})
 
     def fixture(self):
         posts = [{"slug": "existing-article-" + str(i), "serviceUrl": "/services/parenting", "category": "הדרכת הורים"} for i in range(3)]
@@ -58,6 +63,27 @@ class EditorialBacklogTests(unittest.TestCase):
         p["article"]["category"]="ייעוץ זוגי"
         with self.assertRaisesRegex(ValueError,"EDITORIAL_CORE_CATEGORY"):
             self.parse(i,p,posts)
+
+    def test_first_mediation_article_uses_reviewed_service_without_existing_category(self):
+        i,p,posts=self.fixture()
+        p["research"]["backlog_id"]="KB-283"
+        p["article"].update(category="גישור", serviceUrl="/services/mediation")
+        p["article"]["content"]=p["article"]["content"].replace("/services/parenting","/services/mediation")
+        self.assertEqual(self.parse(i,p,posts)["serviceUrl"],"/services/mediation")
+        for wrong in ("/services/parenting","/services/not-a-real-service"):
+            p["article"]["serviceUrl"]=wrong
+            with self.assertRaisesRegex(ValueError,"TREND_SERVICE"):
+                self.parse(i,p,posts)
+
+    def test_mediation_seed_topics_not_articles_or_trend_claims(self):
+        rows=json.loads((Path(__file__).resolve().parents[1]/"docs/kesher-editorial-backlog.json").read_text())["entries"]
+        med=[r for r in rows if r["core_category"]=="גישור"]
+        self.assertEqual(len(med),1)
+        for r in med:
+            self.assertEqual(r["status"],"candidate_requires_research")
+            self.assertEqual(len(set(r["research_seed_urls"])),2)
+            self.assertTrue(all(t.PUBMED_RE.fullmatch(u) for u in r["research_seed_urls"]))
+            self.assertNotIn("content",r)
 
     def test_trend_still_requires_news(self):
         i,p,posts=self.fixture()

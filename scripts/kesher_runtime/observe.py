@@ -94,7 +94,7 @@ class RepositoryObserver:
                 return {'status': 'pending', 'failure_class': 'ARTICLE_NOT_PUBLIC'}
             # A redeploy can repair the public route/build/content, but never
             # bless invalid source or hero policy. Those require code/content repair.
-            repairable = {'ARTICLE_PUBLIC_HTTP', 'ARTICLE_PUBLIC_ROUTE', 'ARTICLE_MANIFEST_MISMATCH', 'ARTICLE_CONTENT_MISMATCH'}
+            repairable = {'ARTICLE_PUBLIC_HTTP', 'ARTICLE_PUBLIC_ROUTE', 'ARTICLE_MANIFEST_MISMATCH', 'ARTICLE_CONTENT_MISMATCH', 'ARTICLE_SITEMAP_MISMATCH'}
             return {'status': 'failed', 'failure_class': 'ARTICLE_NOT_PUBLIC' if code in repairable else code}
         except (GitHubError, OSError):
             return {'status': 'unknown', 'failure_class': 'TRANSIENT_API'}

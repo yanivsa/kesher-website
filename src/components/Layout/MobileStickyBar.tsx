@@ -9,6 +9,7 @@ import styles from './MobileStickyBar.module.css';
 const MobileStickyBar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const { pathname, search } = useLocation();
+  const alwaysVisible = ["/services/parenting", "/services/premarital-first-year"].includes(pathname.replace(/\/$/, ""));
   const coordinationInquiry = isParentingCoordinationPath(pathname, search);
   const contactUrl = coordinationInquiry ? PARENTING_COORDINATION_CONTACT_URL : SITE_CONFIG.links.appointment;
   const whatsappUrl = coordinationInquiry
@@ -25,11 +26,12 @@ const MobileStickyBar: React.FC = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  if (!isVisible) return null;
+  if (!alwaysVisible && !isVisible) return null;
 
   return (
     <div className={styles.stickyBar}>

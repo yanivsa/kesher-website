@@ -54,7 +54,7 @@ const BlogPost: React.FC = () => {
   const post = posts.find((candidate) => candidate.id === id);
   const canonicalRouteKey = post?.id || '';
   const articleVideo = post
-    ? (articleVideos as Record<string, { youtubeId: string; title?: string }>)[post.id]
+    ? (articleVideos as Record<string, { youtubeId?: string; youtubeShortId?: string; shortYoutubeId?: string; title?: string }>)[post.id]
     : undefined;
 
   const schemaData = useMemo(() => ({
@@ -195,7 +195,7 @@ const BlogPost: React.FC = () => {
           <h1 className={styles.title}>{post.title}</h1>
           {articleSummary && (
             <div className={styles.directAnswer} role="region" aria-label="תשובה תמציתית">
-              <div className={styles.directAnswerBadge}>תקציר מעשי</div>
+              <h2 className={styles.directAnswerBadge}>תקציר מעשי</h2>
               <p className={styles.directAnswerText}>{articleSummary}</p>
             </div>
           )}
@@ -283,7 +283,7 @@ const BlogPost: React.FC = () => {
               </ul>
             </section>
           )}
-          {articleVideo && (
+          {articleVideo?.youtubeId && (
             <ArticleVideoCard
               youtubeId={articleVideo.youtubeId}
               title={articleVideo.title || post.title}

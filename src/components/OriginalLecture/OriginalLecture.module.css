@@ -1,0 +1,7 @@
+.section { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; padding: clamp(1rem, 3vw, 2rem); background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); border-radius: 1rem; }
+.copy { min-width: 0; }
+.copy p { line-height: 1.7; margin-block: .5rem; }
+.copy a { text-decoration: underline; text-underline-offset: .2em; }
+.video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: .65rem; background: #171717; }
+@media (max-width: 720px) { .card { grid-template-columns: minmax(0, 1fr); } }

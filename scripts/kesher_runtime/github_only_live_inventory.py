@@ -61,6 +61,58 @@ def _rows(value, key):
     return rows
 
 
+def inspect_auth_probe(*, command=_provider_json):
+    """Read only; counts are diagnostic, never proof of exclusive ownership."""
+    try:
+        auth = command(["auth", "check", "--test"])
+    except (RuntimeError, OSError, ValueError, TypeError, KeyError) as exc:
+        raise StateInvalid("GHONLY_NOTEBOOKLM_AUTH_UNVERIFIED") from exc
+    if (not isinstance(auth, dict) or auth.get("status") != "ok"
+            or not isinstance(auth.get("checks"), dict)
+            or auth["checks"].get("token_fetch") is not True):
+        raise StateInvalid("GHONLY_NOTEBOOKLM_AUTH_UNVERIFIED")
+    counts = {}
+    for label, notebook in (("legacy", NOTEBOOK),
+                            ("new_source", "cb535ed5-e750-4a24-841d-4d225d1be9f3")):
+        try:
+            sources = _rows(command(["source", "list", "--notebook", notebook]), "sources")
+            videos = _rows(command(["artifact", "list", "--type", "video", "--notebook", notebook]), "artifacts")
+        except (RuntimeError, OSError, ValueError, TypeError, KeyError) as exc:
+            raise StateInvalid("GHONLY_NOTEBOOKLM_INVENTORY_UNVERIFIED_AFTER_AUTH") from exc
+        counts[label] = {"sources": len(sources), "videos": len(videos)}
+    return {"notebooklm_authenticated": True, "notebooks": counts,
+            "provider_mutations": False, "video_publication_authorized": False,
+            "exclusive_ownership_verified": False}
+
+
+def auth_probe_main(*, environ=None, command=_provider_json):
+    env = os.environ if environ is None else environ
+    rev = env.get("REVIEWED_REVISION", "")
+    if (env.get("GITHUB_REPOSITORY") != REPOSITORY
+            or env.get("GITHUB_REF") != "refs/heads/main"
+            or env.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            or env.get("GITHUB_WORKFLOW_REF") != REPOSITORY
+              + "/.github/workflows/kesher-controller-liveness.yml@refs/heads/main"
+            or env.get("GITHUB_JOB") != "github_owner_live_inventory"
+            or not re.fullmatch(r"[0-9a-f]{40}", rev)
+            or env.get("GITHUB_SHA") != rev):
+        print("GHONLY_AUTH_PROBE_WRONG_INVOCATION")
+        return 2
+    try:
+        print("KESHER_GHONLY_AUTH_PROBE " + canonical_json(inspect_auth_probe(command=command)))
+        return 0
+    except StateInvalid as exc:
+        # Only fixed codes; never echo authenticated CLI output or exception text.
+        code = str(exc)
+        print(code if code in {"GHONLY_NOTEBOOKLM_AUTH_UNVERIFIED",
+                               "GHONLY_NOTEBOOKLM_INVENTORY_UNVERIFIED_AFTER_AUTH"}
+              else "GHONLY_AUTH_PROBE_BLOCKED")
+        return 2
+    except (RuntimeError, OSError, ValueError, TypeError, KeyError):
+        print("GHONLY_AUTH_PROBE_BLOCKED")
+        return 2
+
+
 def inspect_provider_catalog(*, command=_provider_json):
     auth = command(["auth", "check", "--test"])
     if (not isinstance(auth, dict) or auth.get("status") != "ok"

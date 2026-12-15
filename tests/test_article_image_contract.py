@@ -174,7 +174,7 @@ class ArticleImageContractTests(unittest.TestCase):
         self.post['content'] = '<p>קצר מדי</p>'
         self.pr['body'] = self.proof()
         errors = check(self.pr, self.files, self.base, self.base + [self.post], lambda _: self.image)
-        self.assertTrue(any('700-1100' in error for error in errors))
+        self.assertTrue(any('700-1400' in error for error in errors))
         self.assertTrue(any('five H3' in error for error in errors))
 
     def test_rss_is_not_deleted_as_forbidden_by_cleanup(self):

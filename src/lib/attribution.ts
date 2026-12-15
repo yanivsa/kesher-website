@@ -107,13 +107,13 @@ export const getStoredAttribution = (): AttributionRecord => {
 
 export const getCalendlyUtm = (): CalendlyUtm => {
   const attribution = getStoredAttribution();
-  return {
-    utmSource: attribution.utm_source,
-    utmMedium: attribution.utm_medium,
-    utmCampaign: attribution.utm_campaign,
-    utmTerm: attribution.utm_term,
-    utmContent: attribution.utm_content,
-  };
+  const utm: CalendlyUtm = {};
+  if (attribution.utm_source) utm.utmSource = attribution.utm_source;
+  if (attribution.utm_medium) utm.utmMedium = attribution.utm_medium;
+  if (attribution.utm_campaign) utm.utmCampaign = attribution.utm_campaign;
+  if (attribution.utm_term) utm.utmTerm = attribution.utm_term;
+  if (attribution.utm_content) utm.utmContent = attribution.utm_content;
+  return utm;
 };
 
 export const getAttributionDataLayerFields = (): Record<string, unknown> => {

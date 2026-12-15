@@ -43,7 +43,7 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         self.client.lookup_cloud_candidate.return_value = self.pr
 
     def recover(self, *, post=None, remote_head=None, fetch_head=None, pr=None,
-                candidate_post=None, source_sha=None, explicit_adoption_only=True):
+                candidate_post=None, source_sha=None, explicit_adoption_only=True, execute_finish=False):
         if pr is not None:
             self.client.lookup_cloud_candidate.return_value = pr
         remote_sha = remote_head or self.head
@@ -68,7 +68,7 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         checkpoint = Mock()
         with (patch.object(publisher.subprocess, 'run', side_effect=run) as git_run,
               patch.object(publisher.subprocess, 'check_output', side_effect=check_output),
-              patch.object(publisher, 'finish_candidate') as finish):
+              patch.object(publisher, 'finish_candidate', **({'wraps': publisher.finish_candidate} if execute_finish else {})) as finish):
             result = publisher.recover_candidate(
                 self.slot, self.client, self.slug,
                 source_sha or self.sha, checkpoint=checkpoint,
@@ -92,6 +92,76 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         self.client.create_cloud_candidate_pr.assert_not_called()
         self.client.merge_pr.assert_not_called()
         self.client.dispatch.assert_not_called()
+        finish.assert_not_called()
+        self.assertEqual([c.args[0][:2] for c in git_run.call_args_list],
+                         [['git', 'ls-remote'], ['git', 'fetch']])
+
+    def test_run_now_reuses_exact_corrected_candidate_without_duplicate_or_release(self):
+        article = {"slug": self.slug, "title": self.post["title"],
+                   "source_sha256": self.sha, "post": self.post,
+                   "canonical_url": f"https://kesher.saharoni.com/blog/{self.slug}"}
+        self.client.lookup_cloud_candidate.side_effect = [
+            RuntimeError(f"CLOUD_ARTICLE_PR_SOURCE_CONFLICT: {self.slug}"), self.pr]
+        refs = f"{self.head}\trefs/heads/{self.branch}\n"
+
+        def run(args, **kwargs):
+            if args[:2] == ["git", "ls-remote"]:
+                return Mock(returncode=0, stdout=refs)
+            if args[:2] == ["git", "fetch"]:
+                return Mock(returncode=0)
+            raise AssertionError(f"Unexpected mutation: {args}")
+
+        def read(args, **kwargs):
+            if args[:2] == ["git", "rev-parse"]:
+                return self.head
+            if args[:2] == ["git", "show"]:
+                return json.dumps([self.post], ensure_ascii=False)
+            raise AssertionError(f"Unexpected read: {args}")
+
+        with (patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article),
+              patch.object(publisher.subprocess, "run", side_effect=run),
+              patch.object(publisher.subprocess, "check_output", side_effect=read),
+              patch("scripts.kesher_hero_image_engine.ensure_hero_image") as hero):
+            result = publisher.handle_run_now(
+                self.slot, self.client, article_json=self.post, stage_only=False)
+        self.assertEqual(result["action"], "run_now")
+        self.assertEqual(result["pr_number"], self.pr["number"])
+        self.assertEqual(result["pr_head_sha"], self.head)
+        self.assertEqual(result["source_sha256"], self.sha)
+        self.assertEqual(result["status"], "candidate_pr_pending_ci_and_authority")
+        self.assertFalse(result["contract_complete"])
+        hero.assert_not_called()
+        self.client.create_cloud_candidate_pr.assert_not_called()
+        self.client.merge_pr.assert_not_called()
+        self.client.dispatch.assert_not_called()
+
+    def test_run_now_rejects_corrected_candidate_with_wrong_source_binding(self):
+        article = {"slug": self.slug, "title": self.post["title"],
+                   "source_sha256": self.sha, "post": self.post,
+                   "canonical_url": f"https://kesher.saharoni.com/blog/{self.slug}"}
+        self.pr["body"] = self.pr["body"].replace(self.sha, "f" * 64)
+        self.client.lookup_cloud_candidate.side_effect = [
+            RuntimeError(f"CLOUD_ARTICLE_PR_SOURCE_CONFLICT: {self.slug}"), self.pr]
+        with (patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article),
+              patch.object(publisher.subprocess, "run") as shell):
+            with self.assertRaisesRegex(RuntimeError, "RECOVERY_STALE_CANDIDATE_IDENTITY_MISMATCH"):
+                publisher.handle_run_now(self.slot, self.client, article_json=self.post)
+        shell.assert_not_called()
+        self.client.create_cloud_candidate_pr.assert_not_called()
+        self.client.merge_pr.assert_not_called()
+        self.client.dispatch.assert_not_called()
+
+    def test_orphan_branch_is_preserved_without_creating_unverified_pr(self):
+        self.branch = self.expected_branch
+        self.client.lookup_cloud_candidate.return_value = None
+        result, checkpoint, finish, git_run = self.recover(explicit_adoption_only=False)
+        self.assertEqual(result['status'], 'editorial_candidate_ready_image_authority_required')
+        self.assertEqual(result['preserved_remote_head'], self.head)
+        self.assertEqual(result['candidate_post'], self.post)
+        self.assertFalse(result['publication_authorized'])
+        self.assertFalse(result['contract_complete'])
+        self.assertNotIn('pr_number', result)
+        self.client.create_cloud_candidate_pr.assert_not_called()
         finish.assert_not_called()
         self.assertEqual([c.args[0][:2] for c in git_run.call_args_list],
                          [['git', 'ls-remote'], ['git', 'fetch']])
@@ -124,12 +194,21 @@ class StaleCandidateRecoveryTests(unittest.TestCase):
         self.client.merge_pr.assert_not_called()
         self.client.dispatch.assert_not_called()
 
-    def test_original_trusted_matching_suffix_resume_path_is_unchanged(self):
+    def test_matching_suffix_recovery_is_pending_even_with_green_ci(self):
         self.branch = self.expected_branch
         self.pr['head']['ref'] = self.expected_branch
         self.pr['draft'] = False
-        _, _, finish, _ = self.recover(explicit_adoption_only=False)
+        self.client.get_latest_run.return_value = {'status': 'completed', 'conclusion': 'success', 'head_sha': self.head}
+        # Exercise the real continuation after exact remote identity verification.
+        result, checkpoint, finish, _ = self.recover(explicit_adoption_only=False, execute_finish=True)
         finish.assert_called_once()
+        checkpoint.assert_called_with(stage_only=True, pr_number=1537, phase='candidate_pr')
+        self.assertEqual(result['status'], 'candidate_pr_pending_ci_and_authority')
+        self.assertFalse(result['contract_complete'])
+        self.client.merge_pr.assert_not_called()
+        self.client.dispatch.assert_not_called()
+        self.client.get_latest_run.assert_not_called()
+        self.client.poll_workflow.assert_not_called()
 
     def test_stale_branch_requires_exact_body_and_provenance(self):
         cases = [

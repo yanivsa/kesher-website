@@ -1,0 +1,112 @@
+{
+  "active_manifest": "urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1",
+  "manifests": {
+    "urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1": {
+      "assertions": [
+        {
+          "data": {
+            "actions": [
+              {
+                "action": "c2pa.created",
+                "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+                "parameters": {
+                  "com.adobe.firefly.operation": "text_to_image",
+                  "com.adobe.firefly.version": "image5-main.200238",
+                  "com.adobe.genAiId": "2486bd33-180c-4095-830f-b7b24b79bcc4"
+                },
+                "softwareAgent": {
+                  "name": "Adobe Firefly Image 5"
+                },
+                "when": "2026-12-01T08:06:04.391383Z"
+              }
+            ],
+            "allActionsIncluded": true
+          },
+          "label": "c2pa.actions.v2"
+        },
+        {
+          "data": {},
+          "label": "com.adobe.app-enforced"
+        }
+      ],
+      "claim_generator_info": [
+        {
+          "name": "Adobe Firefly",
+          "org.contentauth.c2pa_rs": "0.91.0"
+        }
+      ],
+      "claim_version": 2,
+      "instance_id": "xmp.iid:be383b87-a223-4c66-aa28-aadd326ba19a",
+      "label": "urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1",
+      "signature_info": {
+        "alg": "Ps256",
+        "cert_serial_number": "66526903033657871118958679079750705322082740819",
+        "common_name": "Adobe Firefly C2PA",
+        "issuer": "Adobe Inc.",
+        "time": "2026-12-01T08:06:04+00:00"
+      }
+    }
+  },
+  "validation_results": {
+    "activeManifest": {
+      "failure": [],
+      "informational": [
+        {
+          "code": "timeStamp.untrusted",
+          "explanation": "timestamp cert untrusted: Adobe SHA256 ECC256 Timestamp Responder 2026 1",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.signature"
+        }
+      ],
+      "success": [
+        {
+          "code": "signingCredential.ocsp.notRevoked",
+          "explanation": "signing cert not revoked: 66526903033657871118958679079750705322082740819",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.signature"
+        },
+        {
+          "code": "timeStamp.validated",
+          "explanation": "timestamp message digest matched: Adobe SHA256 ECC256 Timestamp Responder 2026 1",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.signature"
+        },
+        {
+          "code": "signingCredential.trusted",
+          "explanation": "signing certificate trusted, found in [system_anchors] trust anchors",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.signature"
+        },
+        {
+          "code": "claimSignature.insideValidity",
+          "explanation": "claim signature valid",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.signature"
+        },
+        {
+          "code": "claimSignature.validated",
+          "explanation": "claim signature valid",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.signature"
+        },
+        {
+          "code": "assertion.hashedURI.match",
+          "explanation": "hashed uri matched: self#jumbf=c2pa.assertions/c2pa.hash.data",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.assertions/c2pa.hash.data"
+        },
+        {
+          "code": "assertion.hashedURI.match",
+          "explanation": "hashed uri matched: self#jumbf=c2pa.assertions/c2pa.actions.v2",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.assertions/c2pa.actions.v2"
+        },
+        {
+          "code": "assertion.hashedURI.match",
+          "explanation": "hashed uri matched: self#jumbf=c2pa.assertions/com.adobe.app-enforced",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.assertions/com.adobe.app-enforced"
+        },
+        {
+          "code": "assertion.dataHash.match",
+          "explanation": "data hash valid",
+          "url": "self#jumbf=/c2pa/urn:c2pa:c8a08add-12a5-43b3-9988-f92c9b9d0fd1/c2pa.assertions/c2pa.hash.data"
+        }
+      ]
+    },
+    "specVersion": "2.4.0",
+    "trustListUri": "system_anchors"
+  },
+  "validation_state": "Trusted"
+}

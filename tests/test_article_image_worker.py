@@ -178,6 +178,41 @@ class ArticleImageWorkerTests(unittest.TestCase):
         self.assertIn("verify_pixels(post, data, ext)", source)
         self.assertIn("Do not claim anything not visible", source)
 
+    def test_pre_pr_attachment_uses_existing_image_contract_without_mutation(self):
+        from scripts.kesher_article_contract import image_proof_errors, replace_image_evidence
+        worker = load(WORKER_PATH, "article_image_worker_pre_pr_payload")
+        original = {"id": "hanukkah-family-routines", "slug": "hanukkah-family-routines",
+                    "title": "חנוכה עם ילדים", "content": "<p>תוכן המאמר המקורי</p>",
+                    "excerpt": "תקציר מקורי", "imageCredit": "old", "imageCreditUrl": "old"}
+        before = dict(original)
+        data = fake_png()
+        candidate = worker.core.ImageCandidate("Gemini", data, "png",
+            "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image",
+            "משפחה יושבת ליד שולחן בחדר ביתי מואר בשעת ערב", ["gemini-1"])
+        with mock.patch.object(worker.core, "request_json", side_effect=AssertionError("no network mutation")):
+            post, path, evidence = worker.prepare_image_attachment(original, candidate)
+        self.assertEqual(original, before)
+        self.assertEqual(post["content"], original["content"])
+        self.assertEqual(post["excerpt"], original["excerpt"])
+        self.assertEqual(path, "public/images/generated/blog/hanukkah-family-routines.png")
+        self.assertEqual(post["image"], "/" + path.removeprefix("public/"))
+        self.assertNotIn("imageCredit", post)
+        self.assertNotIn("Image Evidence Head", evidence)
+        body = replace_image_evidence("", evidence)
+        self.assertEqual(image_proof_errors(post, body, "", data, require_head=False), [])
+        self.assertTrue(image_proof_errors(post, body, "a" * 40, data))
+        evidence["Image Evidence Head"] = "a" * 40
+        self.assertEqual(image_proof_errors(post, replace_image_evidence("", evidence), "a" * 40, data), [])
+
+    def test_pre_pr_attachment_rejects_invalid_bytes(self):
+        worker = load(WORKER_PATH, "article_image_worker_pre_pr_invalid")
+        post = {"id": "example", "title": "כותרת"}
+        candidate = worker.core.ImageCandidate("Gemini", b"invalid", "png",
+            "https://example.org/image", "צילום עריכתי מקורי של בני משפחה בשיחה", ["gemini-1"])
+        with self.assertRaises((ValueError, RuntimeError)):
+            worker.prepare_image_attachment(post, candidate)
+        self.assertNotIn("image", post)
+
     def test_partial_github_failure_is_recoverable_by_writing_evidence_before_commit(self):
         worker = load(WORKER_PATH, "article_image_worker_v3_atomicity_test")
         source = inspect.getsource(worker.ensure_image)
