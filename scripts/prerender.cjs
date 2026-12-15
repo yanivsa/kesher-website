@@ -56,6 +56,17 @@ const normalizePreviewOrigins = (html) => previewOrigins.reduce(
 const clientSnapshot = async (page) => {
   await page.evaluate(() => {
     document.getElementById('root')?.setAttribute('data-kesher-render', 'client-snapshot');
+    // Preload the primary hero image in <head> so mobile LCP starts before CSS/JS parsing.
+    const heroImg = document.querySelector('img[fetchpriority="high"]');
+    const heroSrc = heroImg?.getAttribute('src');
+    if (heroSrc && heroSrc.startsWith('/') && !document.querySelector(`link[rel="preload"][href="${heroSrc}"]`)) {
+      const preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.href = heroSrc;
+      preload.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(preload);
+    }
     // React's controlled <select> updates the live value property, but Chromium
     // does not serialize that property as an option[selected] attribute.
     // Persist the specialty selection for the static no-JS source as well.

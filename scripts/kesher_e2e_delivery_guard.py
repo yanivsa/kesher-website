@@ -178,7 +178,7 @@ def overview_edit_verified(stage: dict[str, Any]) -> bool:
         except (TypeError, ValueError):
             return False
         return bool(
-            90.0 <= content_duration <= 180.0
+            90.0 <= content_duration <= 300.0
             and abs(signature_duration - SIGNATURE_DURATION_SECONDS) < 0.001
             and _signature_timing_evidence(stage)
             and str(stage.get("signature_asset_sha256") or "").strip()

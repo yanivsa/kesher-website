@@ -1,3 +1,4 @@
+import Footer from '../../../components/Layout/Footer';
 import React, { useEffect, useState } from 'react';
 import { FaPhone, FaWhatsapp } from 'react-icons/fa';
 import {
@@ -135,8 +136,12 @@ const schemaData = {
           name: 'אשדוד',
         },
         {
+          '@type': 'City',
+          name: 'אשקלון',
+        },
+        {
           '@type': 'AdministrativeArea',
-          name: 'אשדוד והסביבה',
+          name: 'אשדוד, השפלה והדרום',
         },
         {
           '@type': 'Country',
@@ -146,6 +151,7 @@ const schemaData = {
       sameAs: [
         SITE_CONFIG.links.facebook,
         SITE_CONFIG.links.instagram,
+        'https://www.youtube.com/channel/UCx5fEFvdVf28HLAR2dFW64Q',
       ],
     },
     {
@@ -165,18 +171,6 @@ const schemaData = {
           item: `${SITE_CONFIG.url}/couples-counseling-ashdod`,
         },
       ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${SITE_CONFIG.url}/couples-counseling-ashdod#faq`,
-      mainEntity: faqItems.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
     },
   ],
 };
@@ -500,11 +494,11 @@ const CouplesCounselingAshdodPage: React.FC = () => {
         <div className={`container ${styles.aboutGrid}`}>
           <div className={styles.aboutImageWrapper}>
             <img
-              src="/images/generated/services/couples-room.jpg"
-              alt="מרחב שיחה וייעוץ זוגי - שירה סהרוני"
+              src="/images/shira-saharoni-about.webp"
+              alt="שירה סהרוני, יועצת זוגית"
               className={styles.aboutImage}
-              width="1600"
-              height="900"
+              width="477"
+              height="1024"
               loading="lazy"
             />
           </div>
@@ -707,31 +701,7 @@ const CouplesCounselingAshdodPage: React.FC = () => {
       </section>
 
       {/* 12. Footer מצומצם */}
-      <footer className={styles.footer}>
-        <div className={`container ${styles.footerGrid}`}>
-          <div className={styles.footerBrand}>
-            שירה סהרוני — קשר
-          </div>
-          <div className={styles.footerContact}>
-            <a href={`tel:${SITE_CONFIG.contact.phone.replace(/-/g, '')}`} onClick={trackPhoneClick}>
-              טלפון: {SITE_CONFIG.contact.phone}
-            </a>
-            <a href={`mailto:${SITE_CONFIG.contact.email}`}>
-              דוא״ל: {SITE_CONFIG.contact.email}
-            </a>
-            <span>קליניקה באשדוד / אונליין</span>
-          </div>
-          <div className={styles.footerLinks}>
-            <a href="/privacy">מדיניות פרטיות</a>
-            <a href="/accessibility">הצהרת נגישות</a>
-            <a href="/terms">תנאי שימוש</a>
-            <a href="/">לדף הבית של האתר</a>
-          </div>
-          <div className={styles.copyright}>
-            © {new Date().getFullYear()} שירה סהרוני. כל הזכויות שמורות.
-          </div>
-        </div>
-      </footer>
+      <Footer onPhoneClick={trackPhoneClick} />
 
       {/* 13. Mobile Sticky Bar */}
       {!isBookingInView && (

@@ -242,7 +242,7 @@ const BlogList: React.FC = () => {
                         loading="lazy"
                         {...getImageDimensions(post.image)}
                       />
-                      <span className={styles.categoryBadge}>
+                      <span className={styles.categoryBadge} aria-hidden="true">
                         {isParentingCategory(post.category)
                           ? 'הדרכת הורים'
                           : (('subcategory' in post && post.subcategory) ? post.subcategory : normalizeCategory(post.category))}

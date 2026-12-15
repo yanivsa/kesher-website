@@ -12,7 +12,7 @@ from pathlib import Path
 
 from scripts.kesher_primary_keyword_contract import (
     extract_first_paragraph, keyword_in_opening, matches_keyword,
-    normalize_hebrew_text, SEMANTIC_KEYWORD_DICTIONARY, slug_represents_keyword,
+    normalize_hebrew_text, SEMANTIC_KEYWORD_DICTIONARY, BACKLOG_KEYWORD_SLUGS, keyword_in_title, slug_represents_keyword,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,14 +64,14 @@ def metadata_errors(post, *, historical=False):
     if not keyword:
         errors.append("primary_keyword_missing")
     else:
-        if not matches_keyword(title, keyword):
+        if not keyword_in_title(post, keyword):
             errors.append("keyword_missing_h1")
         if not keyword_in_opening(extract_first_paragraph(str(post.get("content") or "")), keyword):
             errors.append("keyword_missing_opening")
         # Reuse trusted semantic dictionary; unknown topics require human
         # semantic review in the existing canonical admission path.
         norm = normalize_hebrew_text(keyword).lower()
-        if norm in SEMANTIC_KEYWORD_DICTIONARY and not slug_represents_keyword(slug, keyword)[0]:
+        if (norm in SEMANTIC_KEYWORD_DICTIONARY or norm in BACKLOG_KEYWORD_SLUGS) and not slug_represents_keyword(slug, keyword)[0]:
             errors.append("slug_keyword_semantic_mismatch")
     if re.search(r"<h1(?:\s|>)", str(post.get("content") or ""), re.I):
         errors.append("extra_h1_in_body")

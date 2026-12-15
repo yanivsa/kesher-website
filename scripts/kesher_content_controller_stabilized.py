@@ -1813,14 +1813,6 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
         if isinstance(state, dict) and isinstance(state.get("article"), dict):
             state["article"].pop("_tick_live_verified", None)
         if hasattr(self, "github") and self.github is not None and hasattr(self.github, "save_controller_state"):
-            if not getattr(self.github, "_controller_state_loaded", False):
-                try:
-                    self.github.load_controller_state()
-                except Exception:
-                    pass
-                if not getattr(self.github, "_controller_state_loaded", False):
-                    self.github._controller_state_loaded = True
-                    self.github._controller_state_document = copy.deepcopy(state)
             self.github.save_controller_state(state)
 
     def _guarded_dispatch(self, state: dict, workflow: str, inputs: dict | None, raw_dispatch) -> None:
@@ -2947,6 +2939,8 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
             self._safe_save_controller_state(self._active_state_ref)
             return self._active_state_ref, v5.core.Action("wait", suppressed.reason)
         except v5.core.ControllerError as exc:
+            if not getattr(self.github, "_controller_state_loaded", True):
+                raise
             code = str(exc).split(":", 1)[0]
             v5.core.block(state, "controller", code, str(exc))
             action = v5.core.Action("blocked", str(exc))

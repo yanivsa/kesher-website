@@ -1039,7 +1039,8 @@ def prepare_upload(
         print("VIDEO_RECONCILED_UPLOAD candidate=none")
         return 0
 
-    item = unresolved[0]
+    ready_items = [u for u in unresolved if technical_publication_ready(u)]
+    item = ready_items[-1] if (target and ready_items) else unresolved[0]
     export_target(item)
     cand_slug = source_slug(item)
     cand_hash = str((item.get("source") or {}).get("content_sha256") or "").strip()

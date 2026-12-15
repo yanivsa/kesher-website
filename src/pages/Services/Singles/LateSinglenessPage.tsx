@@ -19,7 +19,7 @@ const schemaData = {
       url: `${SITE_CONFIG.url}/services/late-singleness`,
       provider: { '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business` },
       description: 'ייעוץ אישי לרווקות ולרווקים המתמודדים עם שחיקה, לחץ מהסביבה, בדידות ודפוסים חוזרים, באשדוד ובאונליין.',
-      image: `${SITE_CONFIG.url}/images/generated/services/couples-room.jpg`,
+      image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       areaServed: 'ישראל',
     },
     {
@@ -39,7 +39,7 @@ const LateSinglenessPage: React.FC = () => (
         canonical={`${SITE_CONFIG.url}/services/late-singleness`}
       title="ייעוץ במצבי רווקות מאוחרת"
       description="ייעוץ אישי לרווקות ולרווקים סביב שחיקה, לחץ מהסביבה, בדידות ודפוסים חוזרים — באשדוד ובאונליין."
-      image="/images/generated/services/couples-room.jpg"
+      image="/images/shira-saharoni-about.webp"
     />
     <SchemaOrg data={schemaData} />
 
@@ -57,6 +57,7 @@ const LateSinglenessPage: React.FC = () => (
           </div>
         </div>
         <aside className={styles.heroPanel} aria-label="נושאים בייעוץ לרווקות מאוחרת">
+          <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
           <h2>אפשר להביא לפגישה</h2>
           <ul className={styles.checkList}>
             <li>שחיקה, בדידות או אובדן תקווה</li>
@@ -68,6 +69,7 @@ const LateSinglenessPage: React.FC = () => (
       </div>
     </header>
 
+    <section className={styles.section}><div className="container"><div className={styles.sectionHeader}><h2>איך נראית פגישה כשמרגישים שחיקה?</h2><p>למשל, אם בכל מפגש משפחתי חוזרת השאלה מתי כבר תהיה חתונה, אפשר להכין מראש משפט שמכבד את הקשר עם המשפחה וגם מציב גבול. אם רצף של דייטים שלא הובילו לקשר יוצר עייפות, בודקים מה אפשר לשנות בקצב ההיכרויות ואיך שומרים על שגרה שמעניקה ערך גם בלי קשר זוגי. בפגישה אפשר לבחור נושא אחד, לזהות מה בשליטתכם ולנסח פעולה קטנה שמתאימה לשבוע הקרוב. אין חובה לשתף פרטים שלא נוח לדבר עליהם. הליווי אינו מבטיח מציאת זוגיות, אלא מאפשר מרחב לחשיבה ולבחירה מתוך בהירות רבה יותר.</p></div></div></section>
     <section className={styles.section}>
       <div className="container">
         <div className={styles.sectionHeader}>

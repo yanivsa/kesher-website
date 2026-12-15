@@ -120,7 +120,7 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
         'עצירת הסלמה זוגית',
         'ייעוץ זוגי דחוף באשדוד'
       ],
-      image: '/images/generated/services/couples-room.jpg'
+      image: '/images/shira-saharoni-about.webp'
     },
     hero: {
       badge: 'מרחב מוגן לעצירת הסלמה וחידוש השיח | אשדוד ובזום',
@@ -273,7 +273,7 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
         'שיתוק ציפייה ילדים',
         'קשיי התארגנות בוקר'
       ],
-      image: '/images/generated/services/parenting-room.jpg'
+      image: '/images/shira-saharoni-about.webp'
     },
     hero: {
       badge: 'כלים מעשיים לאתגרי קשב ושגרה | אשדוד ובזום',
@@ -432,7 +432,7 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
         'ייעוץ זוגי יישובי גדרות',
         'ייעוץ זוגי שפלה ודרום'
       ],
-      image: '/images/generated/services/couples-room.jpg'
+      image: '/images/shira-saharoni-about.webp'
     },
     hero: {
       badge: 'ייעוץ זוגי לתושבי גן יבנה, ביצרון והסביבה | אשדוד ובזום',
@@ -585,12 +585,12 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
         'מגשרת זוגית אשדוד',
         'גישור מחוץ לבית משפט'
       ],
-      image: '/images/generated/services/mediation-room.jpg'
+      image: '/images/shira-saharoni-about.webp'
     },
     hero: {
       badge: 'גישור זוגי והסכמי שלום בית | שירה סהרוני, מגשרת מוסמכת',
-      headline: 'גישור והסכם שלום בית ולחילופין פרידה באשדוד — להגיע להסכמות בכבוד',
-      subheadline: 'כשנמצאים בצומת דרכים מכריע, אפשר לפתור את המחלוקות בהסכמה הדדית ובשיח מכבד, מחוץ לכותלי בית המשפט. מרחב ניטרלי, רגוע ודיסקרטי לבניית הסכמות יציבות לשלום בית או לפרידה מכבדת לטובתכם ולטובת הילדים.',
+      headline: 'גישור זוגי באשדוד — הסכם שלום בית או פרידה בהסכמה',
+      subheadline: 'גישור זוגי באשדוד מאפשר לברר מחלוקות בצומת דרכים ולבחון הסכמות הדדיות בשיח מכבד, מחוץ לכותלי בית המשפט. מרחב ניטרלי, רגוע ודיסקרטי לבניית הסכמות יציבות לשלום בית או לפרידה מכבדת לטובתכם ולטובת הילדים.',
       primaryCtaText: 'קביעת פגישת גישור',
       whatsappCtaText: 'התייעצות מהירה ב-WhatsApp',
       prefilledWhatsappMessage: 'היי שירה, ראיתי את האתר לגבי גישור זוגי והסכם שלום בית באשדוד ואשמח לתאם פגישה.',

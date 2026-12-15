@@ -49,8 +49,29 @@ def publication_metadata(source: dict, kind: str) -> dict:
     available = 5000 - len(suffix.encode('utf-8'))
     if available < 0:
         raise VerificationError('Canonical links exceed YouTube description limit')
-    excerpt = excerpt.encode('utf-8')[:available].decode('utf-8', errors='ignore').rstrip()
-    description = (excerpt + suffix).strip()
+    geo_field = 'short_geo_description' if kind == 'short' else 'video_geo_description'
+    alt_geo_field = 'shortGeoDescription' if kind == 'short' else 'videoGeoDescription'
+    raw_geo_body = str(source.get(geo_field) or source.get(alt_geo_field) or '').strip()
+    if raw_geo_body:
+        from scripts.youtube_description_validator import (
+            YOUTUBE_BODY_MAX_UTF8_BYTES,
+            validate_youtube_geo_aeo_description,
+        )
+        max_geo_bytes = min(available, YOUTUBE_BODY_MAX_UTF8_BYTES)
+        if len(raw_geo_body.encode('utf-8')) > max_geo_bytes:
+            raise VerificationError(f'YouTube GEO/AEO {kind} description body exceeds UTF-8 byte budget')
+        description = (raw_geo_body + suffix).strip()
+        geo_errors = validate_youtube_geo_aeo_description(
+            description,
+            kind=kind,
+            require_geo_structure=True,
+            require_timestamps=False,
+        )
+        if geo_errors:
+            raise VerificationError('YouTube GEO/AEO metadata invalid: ' + '; '.join(geo_errors))
+    else:
+        excerpt = excerpt.encode('utf-8')[:available].decode('utf-8', errors='ignore').rstrip()
+        description = (excerpt + suffix).strip()
     if any(char in title + description for char in '<>'):
         raise VerificationError('YouTube metadata contains unsupported angle brackets')
     tags = list(dict.fromkeys(str(source.get(key) or '').strip() for key in ('category', 'subcategory')))

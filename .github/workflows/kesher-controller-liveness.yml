@@ -20,6 +20,7 @@ on:
           - github_only_probe
           - github_only_prepare
           - github_only_live_probe
+          - github_only_auth_probe
           - github_only_live
           - github_only_rebind
           - github_only_media_canary
@@ -43,6 +44,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  media_tools_smoke:
+    if: ${{ github.event_name == 'pull_request' && github.repository == 'yanivsa/kesher-website' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - name: Checkout candidate without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js for locked media inspection tools
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 22
+      - name: Exercise exact locked binary preparation without provider credentials
+        run: |
+          npm ci --ignore-scripts --include=dev --no-audit --no-fund
+          node -e 'for (const name of ["@ffmpeg-installer/ffmpeg", "@ffprobe-installer/ffprobe"]) { const path = require(name).path; const fs = require("fs"); if (!fs.lstatSync(path).isFile()) throw new Error("Expected regular media binary: " + path); fs.chmodSync(path, fs.statSync(path).mode | 0o100); fs.accessSync(path, fs.constants.X_OK); require("child_process").execFileSync(path, ["-version"], {stdio:"inherit"}); fs.appendFileSync(process.env.GITHUB_PATH, require("path").dirname(path) + "\n"); }'
+      - name: Verify both tools on PATH
+        run: |
+          ffmpeg -version
+          ffprobe -version
+
   github_owner_probe:
     if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && (inputs.route == 'github_only_probe' || inputs.route == 'github_only_prepare') }}
     runs-on: ubuntu-latest
@@ -98,7 +123,7 @@ jobs:
             --epoch "$OWNER_EPOCH"
 
   watchdog:
-    if: ${{ github.repository == 'yanivsa/kesher-website' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request') && (github.event_name != 'workflow_dispatch' || inputs.route != 'github_only_probe' && inputs.route != 'github_only_prepare' && inputs.route != 'github_only_live_probe' && inputs.route != 'github_only_live' && inputs.route != 'github_only_rebind' && inputs.route != 'github_only_media_canary') }}
+    if: ${{ github.repository == 'yanivsa/kesher-website' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request') && (github.event_name != 'workflow_dispatch' || inputs.route != 'github_only_probe' && inputs.route != 'github_only_prepare' && inputs.route != 'github_only_live_probe' && inputs.route != 'github_only_auth_probe' && inputs.route != 'github_only_live' && inputs.route != 'github_only_rebind' && inputs.route != 'github_only_media_canary') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -111,6 +136,10 @@ jobs:
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: "3.12"
+
+      - name: Test private backlog recovery and quality checks
+        if: ${{ github.event_name == 'pull_request' }}
+        run: python -m unittest tests.test_kesher_ghonly_live_readiness.PrivateBacklogCloudReadbackTests -v
 
       - name: Run Kesher Controller Liveness Watchdog
         env:
@@ -152,12 +181,12 @@ jobs:
   github_owner_live_inventory:
     # Read-only independent GitHub+NotebookLM+YouTube reconciliation BEFORE
     # requesting an approval of existing protected environment kesher-cutover.
-    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && inputs.route == 'github_only_live' && inputs.reviewed_revision == github.sha }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' && (inputs.route == 'github_only_live' || inputs.route == 'github_only_auth_probe') && inputs.reviewed_revision == github.sha }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       actions: read
-    timeout-minutes: 15
+    timeout-minutes: 45
     outputs:
       inventory_sha256: ${{ steps.readiness.outputs.inventory_sha256 }}
     env:
@@ -176,6 +205,21 @@ jobs:
         run: |
           python -m pip install -r scripts/requirements-video-cloud.txt
           python -m pip install google-api-python-client==2.181.0 google-auth==2.40.3
+      - name: Set up Node.js for locked media inspection tools
+        if: ${{ inputs.route == 'github_only_auth_probe' }}
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 22
+      - name: Install locked FFmpeg and FFprobe before provider authentication
+        if: ${{ inputs.route == 'github_only_auth_probe' }}
+        run: |
+          npm ci --ignore-scripts --include=dev --no-audit --no-fund
+          node -e 'for (const name of ["@ffmpeg-installer/ffmpeg", "@ffprobe-installer/ffprobe"]) { const path = require(name).path; const fs = require("fs"); if (!fs.lstatSync(path).isFile()) throw new Error("Expected regular media binary: " + path); fs.chmodSync(path, fs.statSync(path).mode | 0o100); fs.accessSync(path, fs.constants.X_OK); require("child_process").execFileSync(path, ["-version"], {stdio:"inherit"}); fs.appendFileSync(process.env.GITHUB_PATH, require("path").dirname(path) + "\n"); }'
+      - name: Check hosted media inspection tools
+        if: ${{ inputs.route == 'github_only_auth_probe' }}
+        run: |
+          ffmpeg -version
+          ffprobe -version
       - name: Materialize authenticated NotebookLM profile without logging credentials
         env:
           NOTEBOOKLM_STORAGE_STATE_SECRET: ${{ secrets.NOTEBOOKLM_AUTH_JSON || secrets.NOTEBOOKLM_STORAGE_STATE_JSON }}
@@ -203,7 +247,19 @@ jobs:
               path.write_text(json.dumps(value,separators=(",",":")),encoding="utf-8")
               path.chmod(0o600)
           PY
+      - name: Diagnose cloud NotebookLM authentication without production effects
+        if: ${{ inputs.route == 'github_only_auth_probe' }}
+        env:
+          REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
+        run: python -c 'from scripts.kesher_runtime.github_only_live_inventory import auth_probe_main; raise SystemExit(auth_probe_main())'
+      - name: Rediscover existing private backlog tasks without mutation
+        if: ${{ inputs.route == 'github_only_auth_probe' }}
+        env:
+          REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
+          BACKLOG_READBACK_ROUTE: ${{ inputs.route }}
+        run: python -m scripts.kesher_runtime.private_backlog_cloud_readback
       - name: Read-only full external task inventory and existing owner
+        if: ${{ inputs.route == 'github_only_live' }}
         id: readiness
         env:
           GH_TOKEN: ${{ github.token }}

@@ -57,11 +57,14 @@ export const homeSchema = {
       sameAs: [
         SITE_CONFIG.links.facebook,
         SITE_CONFIG.links.instagram,
+        'https://www.youtube.com/channel/UCx5fEFvdVf28HLAR2dFW64Q',
       ],
       image: `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
       priceRange: '$$',
       areaServed: [
         { '@type': 'City', name: 'אשדוד' },
+        { '@type': 'City', name: 'אשקלון' },
+        { '@type': 'AdministrativeArea', name: 'אזור הדרום והשפלה' },
         { '@type': 'Country', name: 'ישראל' },
       ],
       availableLanguage: 'he',
@@ -72,7 +75,10 @@ export const homeSchema = {
       },
       knowsAbout: [
         'ייעוץ זוגי',
+        'הדרכת הורים',
         'הנחיית הורים',
+        'תיאום הורי',
+        'גישור זוגי',
         'ילדים מחוננים',
         'ADHD',
         'הכנה לנישואים',
@@ -116,13 +122,16 @@ export const homeSchema = {
       sameAs: [
         SITE_CONFIG.links.facebook,
         SITE_CONFIG.links.instagram,
+        'https://www.youtube.com/channel/UCx5fEFvdVf28HLAR2dFW64Q',
       ],
       image: `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
       jobTitle: ['יועצת זוגית', 'מנחת הורים'],
       worksFor: { '@id': `${SITE_CONFIG.url}/#business` },
       knowsAbout: [
         'ייעוץ זוגי ומשפחתי',
+        'הדרכת הורים',
         'הנחיית הורים קבוצתית ופרטנית',
+        'תיאום הורי',
         'הנחיית הורים עם התמחות ב־ADHD',
       ],
     },

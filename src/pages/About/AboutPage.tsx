@@ -28,13 +28,16 @@ const schemaData = {
         "url": `${SITE_CONFIG.url}/about`,
         "sameAs": [
           SITE_CONFIG.links.facebook,
-          SITE_CONFIG.links.instagram
+          SITE_CONFIG.links.instagram,
+          "https://www.youtube.com/channel/UCx5fEFvdVf28HLAR2dFW64Q"
         ],
         "image": `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
         "knowsAbout": [
           "ייעוץ זוגי",
           "גישור",
+          "הדרכת הורים",
           "הנחיית הורים",
+          "תיאום הורי",
           "ילדים מחוננים",
           "ADHD",
           "מעברים חינוכיים",
@@ -239,6 +242,7 @@ const AboutPage: React.FC = () => {
         </div>
       </section>
 
+      <section className={styles.belief}><div className="container"><div className={styles.beliefContent}><h2>להכיר אותי דרך ההרצאות</h2><p>בעמוד ההרצאות אפשר לצפות בהקלטות קיימות בנושא ADHD וחוסן משפחתי, ולהתרשם מתיעוד של סדנאות והרצאות.</p><Link to="/lectures">לצפייה בהרצאות ובתיעוד מהשטח</Link></div></div></section>
       <section className={styles.belief}>
         <div className="container">
           <div className={styles.beliefContent}>

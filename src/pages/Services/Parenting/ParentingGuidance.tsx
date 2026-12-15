@@ -1,15 +1,14 @@
 import React from 'react';
+import OriginalLecture from '../../../components/OriginalLecture/OriginalLecture';
 import { Link } from 'react-router-dom';
 import MetaTags from '../../../components/SEO/MetaTags';
 import SchemaOrg from '../../../components/SEO/SchemaOrg';
 import ServiceFAQ from '../../../components/FAQ/ServiceFAQ';
 import TherapistBio from '../../../components/TherapistBio/TherapistBio';
-import faqs from '../../../data/faqs';
 import { FiTarget, FiZap, FiSmile } from 'react-icons/fi';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
 import styles from './ParentingGuidance.module.css';
 
-const parentingFaqs = faqs.filter(f => f.category === "הדרכת הורים");
 
 const schemaData = {
   "@context": "https://schema.org",
@@ -30,12 +29,22 @@ const schemaData = {
           "name": "אשדוד"
         },
         {
+          "@type": "City",
+          "name": "אשקלון"
+        },
+        {
           "@type": "Country",
           "name": "ישראל"
         }
       ],
-      "description": "הדרכת הורים באשדוד ובאונליין לילדים מחוננים, לילדים עם ADHD ולמשפחות המתכוננות לכיתה א' ולמעברים חינוכיים.",
-      "image": `${SITE_CONFIG.url}/images/generated/services/parenting-room.jpg`
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "ILS",
+        "url": `${SITE_CONFIG.url}/services/parenting`
+      },
+      "description": "הדרכת הורים באשדוד ובאונליין לגיל הרך, לילדים ולמתבגרים, כולל ADHD, מחוננים והכנה לכיתה א'. פגישה בת 50 דקות, 500 ₪.",
+      "image": `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`
     },
     {
       "@type": "BreadcrumbList",
@@ -55,18 +64,6 @@ const schemaData = {
         }
       ]
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_CONFIG.url}/services/parenting#faq`,
-      "mainEntity": parentingFaqs.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    }
   ]
 };
 
@@ -76,9 +73,9 @@ const ParentingGuidance: React.FC = () => {
     <div className={styles.page}>
       <MetaTags
         canonical={`${SITE_CONFIG.url}/services/parenting`}
-        title="הדרכת הורים באשדוד ואונליין | ADHD, מחוננים וכיתה א׳"
-        description="הדרכת הורים באשדוד ובאונליין לילדים ומתבגרים, עם התמחות ב-ADHD, מחוננים, גבולות, ויסות והכנה לכיתה א׳. כלים מעשיים להורים שאפשר ליישם בבית."
-        image="/images/generated/services/parenting-room.jpg"
+        title="הדרכת הורים אונליין – ADHD, מחוננים וכיתה א׳"
+        description="הדרכת הורים במפגשי אונליין וגם בקליניקה לילדים ומתבגרים, עם התמחות ב-ADHD, מחוננים, גבולות, ויסות והכנה לכיתה א׳. כלים מעשיים להורים שאפשר ליישם בבית."
+        image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
       
@@ -86,18 +83,19 @@ const ParentingGuidance: React.FC = () => {
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
             <div className={styles.badge}>מחוננים • ADHD • מעברים חינוכיים</div>
-            <h1>הדרכת הורים באשדוד ובאונליין — <br /><span>להבין מה מקשה ולבחור תגובה שעוזרת</span></h1>
-            <p className={styles.subtitle}>הדרכת הורים באשדוד ובאונליין היא תהליך שממקד את העבודה בהורים: מזהים מה מפעיל את החיכוך, בונים גבולות ושגרה ובוחרים תגובות מעשיות שמתאימות לגיל הילד ולבית. בדרך כלל נפגשים עם ההורים, אך בהתאם לצורך ולמטרות הליווי אפשר לשלב גם מפגש עם הילד.</p>
+            <h1>הדרכת הורים — <br /><span>להבין מה מקשה ולבחור תגובה שעוזרת</span></h1>
+            <p className={styles.subtitle}>הדרכת הורים, גם במפגשי אונליין, היא תהליך שממקד את העבודה בהורים: מזהים מה מפעיל את החיכוך, בונים גבולות ושגרה ובוחרים תגובות מעשיות שמתאימות לגיל הילד ולבית. בדרך כלל נפגשים עם ההורים, אך בהתאם לצורך ולמטרות הליווי אפשר לשלב גם מפגש עם הילד.</p>
             <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>קביעת פגישת ייעוץ</Link>
           </div>
           <div className={styles.heroImageWrapper}>
-            <img src="/images/generated/services/parenting-room.jpg" alt="מרחב נעים להדרכת הורים" width="1600" height="900" fetchPriority="high" />
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" fetchPriority="high" />
           </div>
         </div>
       </header>
 
       <section className={styles.segments}>
         <div className="container">
+          <h2 style={{ marginBottom: '1.5rem' }}>הדרכת הורים מעשית — מגיל רך ועד גיל ההתבגרות</h2>
           <div className={styles.segmentGrid}>
             <div className={styles.segment}>
               <FiZap className={styles.icon} />
@@ -118,7 +116,7 @@ const ParentingGuidance: React.FC = () => {
             </div>
           </div>
           <p style={{ marginTop: '1.5rem' }}>
-            בתקופות או בגילים שדורשים מענה ממוקד יותר, אפשר לקרוא על <Link to="/parenting-guidance-divorce">הדרכת הורים בזמן פרידה וגירושין</Link> ועל <Link to="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</Link>. כשהמחלוקות נמשכות גם אחרי הפרידה סביב יישום הסדרי ההורות, כדאי להכיר גם את <Link to="/services/parenting-coordination">התיאום ההורי</Link> — תהליך נפרד שמחייב בירור התאמה.
+            ההדרכה מותאמת לשלב ההתפתחותי של הילדים — מהגיל הרך, דרך שנות בית הספר היסודי ועד הדרכת הורים למתבגרים — ומתקיימת באשדוד (נגיש גם למשפחות מאשקלון, גן יבנה והסביבה) או כהדרכת הורים אונליין בזום. בתקופות או בגילים שדורשים מענה ממוקד יותר, אפשר לקרוא על <Link to="/parenting-guidance-divorce">הדרכת הורים בזמן פרידה וגירושין</Link> ועל <Link to="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</Link>. כשהמחלוקות נמשכות גם אחרי הפרידה סביב יישום הסדרי ההורות, כדאי להכיר גם את <Link to="/services/parenting-coordination">התיאום ההורי</Link> — תהליך נפרד שמחייב בירור התאמה.
           </p>
         </div>
       </section>
@@ -142,17 +140,17 @@ const ParentingGuidance: React.FC = () => {
           <div className={styles.processSteps}>
             <div className={styles.step}>
               <div className={styles.stepNum}>01</div>
-              <h4>מכירים את השגרה</h4>
+              <h3>מכירים את השגרה</h3>
               <p>נבין באילו רגעים קשה במיוחד, מה קורה לפני העימות ואיך כל אחד מגיב.</p>
             </div>
             <div className={styles.step}>
               <div className={styles.stepNum}>02</div>
-              <h4>בוחרים שינוי אחד</h4>
+              <h3>בוחרים שינוי אחד</h3>
               <p>נבחר תגובה או הרגל שמתאימים לגיל הילד ולמציאות בבית, ונגדיר איך לנסות אותם.</p>
             </div>
             <div className={styles.step}>
               <div className={styles.stepNum}>03</div>
-              <h4>בודקים ומדייקים</h4>
+              <h3>בודקים ומדייקים</h3>
               <p>בפגישה הבאה נבדוק מה עזר, מה לא היה ישים ומה כדאי לשנות.</p>
             </div>
           </div>
@@ -239,6 +237,8 @@ const ParentingGuidance: React.FC = () => {
           </Link>
         </div>
       </section>
+
+      <OriginalLecture topic="family" />
 
       <ServiceFAQ category="הדרכת הורים" />
 

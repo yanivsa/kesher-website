@@ -20,7 +20,7 @@ const schemaData = {
         '@id': `${SITE_CONFIG.url}/#business`,
       },
       description: 'הנחיית הורים לילדים מחוננים באשדוד ובאונליין, כולל מחוננות לצד ADHD והכנה רגשית וניהולית למסגרת מחוננים.',
-      image: `${SITE_CONFIG.url}/images/generated/services/parenting-room.jpg`,
+      image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       areaServed: 'ישראל',
     },
     {
@@ -51,7 +51,7 @@ const GiftedParentingPage: React.FC = () => {
         canonical={`${SITE_CONFIG.url}/services/gifted-parenting`}
         title="הנחיית הורים לילדים מחוננים"
         description="ליווי הורים לילדים מחוננים: רגישות, פרפקציוניזם, שייכות, מחוננות לצד ADHD והכנה רגשית וניהולית למסגרת מחוננים."
-        image="/images/generated/services/parenting-room.jpg"
+        image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
 
@@ -69,6 +69,7 @@ const GiftedParentingPage: React.FC = () => {
             </div>
           </div>
           <aside className={styles.heroPanel} aria-label="נושאים מרכזיים בליווי">
+            <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
             <h2>במה אפשר להתמקד?</h2>
             <ul className={styles.checkList}>
               <li>פער בין יכולת גבוהה לבשלות רגשית</li>
