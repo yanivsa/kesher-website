@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-15",
-  "status": "complete",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 1,
     "status": "complete",
@@ -16,13 +16,16 @@
     "slug": "coparenting-information-sharing-child-not-messenger",
     "source_slug": "coparenting-information-sharing-child-not-messenger",
     "pr_number": 1630,
-    "live": true,
+    "live": false,
     "live_verified_at": "2026-12-15T14:23:58.531944+00:00",
     "quality_status": "passed",
     "quality_content_sha256": "1f5d332162740166eee3644d600575014981eb70a38287af85c346956b57b027",
-    "quality_checked_at": "2026-12-15T14:23:58.531944+00:00",
+    "quality_checked_at": "2026-12-15T14:25:48.602335+00:00",
     "quality_violations": [],
-    "normalization_status": "complete"
+    "normalization_status": "complete",
+    "title": "העברת מידע בין הורים שנפרדו: איך בונים הסכמה בלי להפוך את הילד לשליח?",
+    "url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
+    "published_date": "2026-12-15"
   },
   "backlog": [
     {
@@ -1830,15 +1833,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T07:37:41.469215+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
       "at": "2026-12-04T07:40:50.990873+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2681,9 +2675,15 @@
         "archived_cycle": "2026-12-04",
         "verified_2026_12_15_audit_run": 49489812979
       }
+    },
+    {
+      "at": "2026-12-15T14:25:50.906368+00:00",
+      "from": "complete",
+      "to": "article_deploying",
+      "reason": "deployment already active"
     }
   ],
-  "updated_at": "2026-12-15T14:23:58.531944+00:00",
+  "updated_at": "2026-12-15T14:25:50.906392+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3301,12 +3301,12 @@
   "active_idea": null,
   "deliverables": {
     "article_url": "https://kesher.saharoni.com/blog/coparenting-information-sharing-child-not-messenger",
-    "overview_youtube_url": "https://youtu.be/vG3gCoMpnvs",
-    "short_youtube_url": "https://youtube.com/shorts/0bdNnXXIg-I",
-    "overview_edit_verified": true,
-    "short_portrait_verified": true,
-    "short_signature_verified": true,
-    "short_origin_verified": true
+    "overview_youtube_url": null,
+    "short_youtube_url": null,
+    "overview_edit_verified": false,
+    "short_portrait_verified": false,
+    "short_signature_verified": false,
+    "short_origin_verified": false
   },
   "last_child_notification": {
     "workflow": "Deploy to Cloudflare Pages",
