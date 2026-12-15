@@ -23,6 +23,7 @@ import SignatureMark from '../../components/Signature/SignatureMark';
 import { SITE_CONFIG } from '../../constants/siteConfig';
 import ContactSection from './ContactSection';
 import BlogPreview from './BlogPreview';
+import BrandRibbon from './BrandRibbon';
 import styles from './Home.module.css';
 
 const schemaData = {
@@ -718,6 +719,7 @@ const Home: React.FC = () => {
           <h2 id="kesher-lab-home-title">מעבדת הקשר</h2>
           <p>תרגול אינטראקטיבי למצבים מוכרים בזוגיות. אפשר לנסות דרך נוספת להגיב, ללא הרשמה.</p>
           <Link to="/tools">לכלים של מעבדת הקשר ←</Link>
+          <BrandRibbon />
         </section>
         <BlogPreview />
 

@@ -1,0 +1,6 @@
+.ribbon { max-width: 560px; margin-block: 1.25rem 0; }
+.visual { display: block; width: 100%; height: clamp(124px, 24vw, 218px); border-radius: 16px; overflow: hidden; background: #e9eee7; }
+.controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.controls button { min-height: 44px; padding: 8px 14px; border: 1px solid #345b48; border-radius: 10px; background: #fff; color: #345b48; font: inherit; cursor: pointer; }
+.controls button:focus-visible { outline: 3px solid #345b48; outline-offset: 3px; }
+.controls p { margin: 0; color: #46564a; }
