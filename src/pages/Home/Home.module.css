@@ -1,8 +1,8 @@
 .page {
-  --beta-ink: #392823;
-  --beta-muted: #75635d;
-  --beta-sage: #9a7454;
-  --beta-sage-dark: #654735;
+  --beta-ink: #2c352f;
+  --beta-muted: #5e6a63;
+  --beta-sage: #5a7a65;
+  --beta-sage-dark: #355b52;
   --beta-rose: #a86f78;
   --beta-sand: #c49a68;
   --beta-cream: #f7f0e8;
@@ -434,8 +434,15 @@
   transform: translateY(-2px);
 }
 
+.heroTerms {
+  margin: 0.55rem 0 0;
+  color: var(--beta-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
 .trustRow {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1.25rem;
@@ -1174,6 +1181,14 @@
   backdrop-filter: blur(22px) saturate(145%);
   -webkit-backdrop-filter: blur(22px) saturate(145%);
   transform: translateX(50%);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+:global(html[data-consent-banner-open='true']) .quickDock,
+.quickDockHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(50%) translateY(18px);
 }
 
 .quickDockLabel {
@@ -1454,30 +1469,31 @@
 
   .hero {
     min-height: auto;
-    padding-top: 0;
-    padding-bottom: calc(10rem + 140px + env(safe-area-inset-bottom, 0px));
+    padding-top: 0.5rem;
+    padding-bottom: 2.25rem;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
   .heroCopy {
     animation: none;
-    }
+  }
 
   .hero h1 {
-    font-size: clamp(2.5rem, 12vw, 4rem);
-    line-height: 0.95;
-    margin-bottom: 0;
+    font-size: clamp(2.25rem, 10.5vw, 3.4rem);
+    line-height: 1.02;
+    margin: 0.85rem 0 0.75rem;
   }
 
   .heroLead {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
+    line-height: 1.65;
     margin-bottom: 0.25rem;
   }
 
   .heroActions {
-    margin-top: 0;
-    gap: 0.5rem;
+    margin-top: 0.85rem;
+    gap: 0.55rem;
     display: grid;
   }
 
@@ -1487,20 +1503,20 @@
   }
 
   .heroWhatsapp {
-    margin-top: 0;
-    margin-bottom: 5.5rem;
+    margin-top: 0.35rem;
+    margin-bottom: 0.5rem;
     position: relative;
-    z-index: 91;
+    z-index: 3;
   }
 
   .trustRow {
-    margin-top: 1rem;
-    padding-bottom: calc(22rem + 450px + env(safe-area-inset-bottom, 0px));
-    gap: 0.65rem 1rem;
+    margin-top: 0.65rem;
+    padding-bottom: 0.25rem;
+    gap: 0.55rem 1rem;
   }
 
   .heroVisualStage {
-    min-height: 540px;
+    min-height: 430px;
   }
 
   .imageFrame {

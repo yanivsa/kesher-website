@@ -90,9 +90,10 @@ const Header: React.FC = () => {
       <header className={styles.header}>
         <div className={`container ${styles.container}`}>
           <Link to="/" className={styles.logoLink} onClick={closeMenu}>
+            <span className={styles.brandMark} aria-hidden="true">ש</span>
             <div className={styles.logo}>
               <span className={styles.brand}>{SITE_CONFIG.brand}</span>
-              <span className={styles.subtitle}>ייעוץ זוגי, הנחיית הורים וגישור</span>
+              <span className={styles.subtitle}>ייעוץ זוגי, הדרכת הורים וגישור</span>
             </div>
           </Link>
 
@@ -139,7 +140,7 @@ const Header: React.FC = () => {
                 <FiX aria-hidden="true" />
               </button>
             </div>
-            <Link to="/about" onClick={closeMenu}>אודות</Link>
+            <Link to="/about" onClick={closeMenu}>אודות שירה</Link>
             <Link to="/now" onClick={closeMenu}>עכשיו</Link>
             <div className={styles.dropdown}>
               <button type="button" className={styles.navLink}>שירותים</button>
@@ -172,7 +173,7 @@ const Header: React.FC = () => {
             <Link to="/lectures" onClick={closeMenu}>הרצאות וסדנאות</Link>
             <Link to="/blog" onClick={closeMenu}>בלוג</Link>
             <Link to="/faq" onClick={closeMenu}>שאלות נפוצות</Link>
-            <Link to={coordinationInquiry ? PARENTING_COORDINATION_CONTACT_URL : SITE_CONFIG.links.appointment} className={styles.cta} onClick={closeMenu}>{coordinationInquiry ? "לבירור התאמה" : "לתיאום פגישה"}</Link>
+            <Link to={coordinationInquiry ? PARENTING_COORDINATION_CONTACT_URL : SITE_CONFIG.links.appointment} className={styles.cta} onClick={closeMenu}>{coordinationInquiry ? "לבירור התאמה" : "קביעת פגישה"}</Link>
           </nav>
         </div>
       </header>

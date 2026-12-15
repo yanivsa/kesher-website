@@ -1,11 +1,13 @@
 export const CONTACT_SERVICE_OPTIONS = [
+  { value: 'general', label: 'במה תרצו עזרה? (פנייה כללית)' },
   { value: 'couples', label: 'ייעוץ זוגי' },
+  { value: 'parenting', label: 'הדרכת הורים' },
+  { value: 'mediation', label: 'גישור' },
   { value: 'family-financial-guidance', label: 'ליווי כלכלי לזוגות ומשפחות' },
   { value: 'premarital-first-year', label: 'הכנה לנישואים וליווי בשנה הראשונה' },
   { value: 'couples-aliyah-relocation', label: 'ייעוץ זוגי בעלייה או ברילוקיישן' },
   { value: 'late-singleness', label: 'ייעוץ במצבי רווקות מאוחרת' },
   { value: 'finding-relationship', label: 'ליווי למציאת זוגיות' },
-  { value: 'parenting', label: 'הדרכת הורים' },
   { value: 'parenting_coordination', label: 'תיאום הורי — בירור התאמה' },
   { value: 'gifted-parenting', label: 'הנחיית הורים לילדים מחוננים' },
   { value: 'first-grade', label: 'הכנה לכיתה א׳ ותפקודים ניהוליים' },
@@ -26,4 +28,4 @@ export const resolveContactService = (
 ): ContactService =>
   value && CONTACT_SERVICE_VALUES.has(value)
     ? (value as ContactService)
-    : 'couples';
+    : 'general';

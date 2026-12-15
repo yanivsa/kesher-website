@@ -79,7 +79,7 @@ const communityResources = [
       {
         name: 'האגודה הישראלית לטיפול זוגי ומשפחתי',
         description: 'עמותה מקצועית המאגדת מטפלים ויועצים זוגיים ומשפחתיים מוסמכים בישראל.',
-        url: 'https://www.mishpacha.org.il'
+        url: 'https://mishpaha.org.il/'
       },
       {
         name: 'לשכת עורכי הדין בישראל',

@@ -17,7 +17,7 @@ const Footer: React.FC<{ onPhoneClick?: () => void }> = ({ onPhoneClick }) => {
         <div className={styles.info}>
           <div className={styles.logo}>
             <span className={styles.brand}>{SITE_CONFIG.brand}</span>
-            <span className={styles.subtitle}>ייעוץ זוגי, הנחיית הורים וגישור</span>
+            <span className={styles.subtitle}>ייעוץ זוגי, הדרכת הורים וגישור</span>
           </div>
           <p>יועצת זוגית, מנחת הורים ומגשרת מוסמכת.</p>
         </div>
@@ -47,9 +47,9 @@ const Footer: React.FC<{ onPhoneClick?: () => void }> = ({ onPhoneClick }) => {
           <p>{`מיקום: ${SITE_CONFIG.contact.location}`}</p>
         </div>
         <div className={styles.legal}>
-          <h2>מידע משפטי ורשת</h2>
+          <h2>מידע משפטי ומקורות</h2>
+          <Link to="/links">מקורות מקצועיים</Link>
           <Link to="/now">עמוד Now</Link>
-          <Link to="/friends">דף שותפים וקישורים</Link>
           <Link to="/accessibility">הצהרת נגישות</Link>
           <Link to="/privacy">מדיניות פרטיות</Link>
           <Link to="/terms">תנאי שימוש</Link>

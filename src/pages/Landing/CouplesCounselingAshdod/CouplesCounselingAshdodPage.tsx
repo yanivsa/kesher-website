@@ -272,9 +272,10 @@ const CouplesCounselingAshdodPage: React.FC = () => {
       <header className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
           <a href="/" className={styles.brand} aria-label="לדף הבית של שירה סהרוני">
+            <span className={styles.brandMark} aria-hidden="true">ש</span>
             <div className={styles.brandText}>
               <span className={styles.brandTitle}>שירה סהרוני</span>
-              <span className={styles.brandSubtitle}>קשר | ייעוץ זוגי באשדוד</span>
+              <span className={styles.brandSubtitle}>ייעוץ זוגי באשדוד ובאונליין</span>
             </div>
           </a>
           <div className={styles.headerActions}>

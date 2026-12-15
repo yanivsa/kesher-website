@@ -7,6 +7,7 @@ import ServiceFAQ from '../../../components/FAQ/ServiceFAQ';
 import TherapistBio from '../../../components/TherapistBio/TherapistBio';
 import { FiTarget, FiZap, FiSmile } from 'react-icons/fi';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
+import { SERVICE_FACTS } from '../../../data/serviceFacts';
 import styles from './ParentingGuidance.module.css';
 
 
@@ -82,10 +83,11 @@ const ParentingGuidance: React.FC = () => {
       <header className={styles.header}>
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
-            <div className={styles.badge}>מחוננים • ADHD • מעברים חינוכיים</div>
+            <div className={styles.badge}>אונליין (Zoom) ובאשדוד • מחוננים • ADHD • מעברים חינוכיים</div>
             <h1>הדרכת הורים — <br /><span>להבין מה מקשה ולבחור תגובה שעוזרת</span></h1>
-            <p className={styles.subtitle}>הדרכת הורים, גם במפגשי אונליין, היא תהליך שממקד את העבודה בהורים: מזהים מה מפעיל את החיכוך, בונים גבולות ושגרה ובוחרים תגובות מעשיות שמתאימות לגיל הילד ולבית. בדרך כלל נפגשים עם ההורים, אך בהתאם לצורך ולמטרות הליווי אפשר לשלב גם מפגש עם הילד.</p>
-            <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>קביעת פגישת ייעוץ</Link>
+            <p className={styles.subtitle}>הדרכת הורים במפגשי אונליין (Zoom) או בקליניקה (<Link to="/parenting-guidance-ashdod" style={{ color: 'inherit', textDecoration: 'underline' }}>להדרכת הורים באשדוד</Link>): מזהים מה מפעיל את החיכוך, בונים גבולות ושגרה ובוחרים תגובות מעשיות שמתאימות לגיל הילד ולבית. בדרך כלל נפגשים עם ההורים, ובהתאם לצורך אפשר לשלב גם מפגש עם הילד.</p>
+            <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>{SERVICE_FACTS.appointmentCtaLabel}</Link>
+            <p style={{ marginTop: '0.65rem', fontSize: '0.92rem', opacity: 0.92 }}>{SERVICE_FACTS.standardSummaryLine}</p>
           </div>
           <div className={styles.heroImageWrapper}>
             <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" fetchPriority="high" />

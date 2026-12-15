@@ -30,6 +30,8 @@ const CANONICAL_PATH_TARGETS: Record<string, string> = {
   '/beta3/': '',
   '/services/singles-guidance': '/services/late-singleness',
   '/services/singles-guidance/': '/services/late-singleness',
+  '/services/parents': '/services/parenting',
+  '/services/parents/': '/services/parenting',
   '/services/couples/ashdod': '/couples-counseling-ashdod',
   '/services/couples/ashdod/': '/couples-counseling-ashdod',
   '/blog/child-starting-school-high': '/blog/child-starting-school-high-cognition',

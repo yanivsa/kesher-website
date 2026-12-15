@@ -12,7 +12,8 @@ const check = (content, relatedPostIds = []) =>
 
 assert.deepEqual(check('<p>No links</p>'), []);
 assert.deepEqual(check('<a href="/blog/target">valid</a><a href="https://kesher.saharoni.com/blog/target?x=1#part">absolute</a><a href="./target">relative</a><a href="/blog/old">redirect</a>', ['target']), []);
-assert.deepEqual(check('<a href="/services/parenting">service</a><a href="/blog/category/parenting">category</a><a href="https://example.com/blog/missing">external</a>'), []);
+assert.deepEqual(check('<a href="/services/parenting">service</a><a href="/blog/category/family-finances">category</a><a href="https://example.com/blog/missing">external</a>'), []);
+assert.equal(check('<a href="/services/parents">broken service</a>').length, 1);
 assert.equal(check('<a href="/blog/missing">broken</a>').length, 1);
 assert.equal(check('<a href="/blog/loop">loop</a>').length, 1);
 assert.equal(check('<a href="/blog/draft">unpublished</a>').length, 1);

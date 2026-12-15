@@ -249,9 +249,10 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
       <header className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
           <a href="/" className={styles.brand} aria-label="לדף הבית של שירה סהרוני">
+            <span className={styles.brandMark} aria-hidden="true">ש</span>
             <div className={styles.brandText}>
               <span className={styles.brandTitle}>שירה סהרוני</span>
-              <span className={styles.brandSubtitle}>קשר | הדרכת הורים באשדוד</span>
+              <span className={styles.brandSubtitle}>הדרכת הורים באשדוד ובאונליין</span>
             </div>
           </a>
           <div className={styles.headerActions}>

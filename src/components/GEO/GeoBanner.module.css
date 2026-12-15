@@ -1,9 +1,14 @@
 .banner {
   background-color: var(--color-primary-dark);
   color: white;
-  padding: 0.5rem 0;
+  padding: 0.38rem 0;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.banner p {
+  margin: 0;
 }
 
 .banner strong {

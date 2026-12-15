@@ -15,6 +15,7 @@ import GooglePreferredSource from '../../components/GooglePreferredSource/Google
 import SignatureMark from '../../components/Signature/SignatureMark';
 import LandingCalloutBanner from '../../components/LandingCalloutBanner/LandingCalloutBanner';
 import { getLandingTargetForPost } from '../../utils/landingCalloutHelper';
+import { getArticleNextStep } from '../../lib/articleNextStep';
 import { SITE_CONFIG } from '../../constants/siteConfig';
 import { PARENTING_COORDINATION_CONTACT_URL, PARENTING_COORDINATION_WHATSAPP_MESSAGE } from '../../lib/parentingCoordination';
 import { getImageDimensions } from '../../data/imageDimensions';
@@ -147,7 +148,9 @@ const BlogPost: React.FC = () => {
   const ctaCopy = articleCtaCopy(post);
   const isCoordinationArticle = post.category === 'תיאום הורי';
   const isFinancialArticle = post.category === 'כלכלת המשפחה';
+  const isEditorialTeamPost = post.author === 'מערכת אתר קשר';
   const landingTarget = getLandingTargetForPost(post);
+  const nextStep = getArticleNextStep(post);
   const displayCategory = post.category === 'הנחיית הורים' ? 'הדרכת הורים' : post.category;
   const postSubcategory = 'subcategory' in post && typeof post.subcategory === 'string' ? post.subcategory : '';
   const giftedPillarId = 'how-to-identify-a-gifted-child-parents-guide';
@@ -291,15 +294,38 @@ const BlogPost: React.FC = () => {
             />
           )}
           {landingTarget && <LandingCalloutBanner target={landingTarget} />}
-          <SignatureMark tone="article" label="שלכם," className={styles.articleSignature} />
+          {!isEditorialTeamPost && (
+            <SignatureMark tone="article" label="שלכם," className={styles.articleSignature} />
+          )}
           <ShareButtons
             title={post.title}
             url={shareUrl}
             itemId={post.id}
             placement="article_bottom"
           />
+          <aside className={styles.nextStepCard} aria-label="המשך מותאם לנושא המאמר">
+            <span className={styles.nextStepEyebrow}>{nextStep.eyebrow}</span>
+            <h3 className={styles.nextStepTitle}>{nextStep.title}</h3>
+            <p className={styles.nextStepDescription}>{nextStep.description}</p>
+            <div className={styles.nextStepActions}>
+              {nextStep.primaryLink.isExternalOrStatic ? (
+                <a href={nextStep.primaryLink.to} className={styles.nextStepPrimary}>
+                  {nextStep.primaryLink.label}
+                </a>
+              ) : (
+                <Link to={nextStep.primaryLink.to} className={styles.nextStepPrimary}>
+                  {nextStep.primaryLink.label}
+                </Link>
+              )}
+              {nextStep.secondaryLink && (
+                <Link to={nextStep.secondaryLink.to} className={styles.nextStepSecondary}>
+                  {nextStep.secondaryLink.label}
+                </Link>
+              )}
+            </div>
+          </aside>
+          {nextStep.showConflictLeadMagnet && <LeadMagnet />}
           <GooglePreferredSource />
-          <LeadMagnet />
           <p className={styles.disclaimer}>המאמר מספק מידע כללי ואינו מחליף ייעוץ מקצועי המותאם למצב האישי או המשפחתי.</p>
         </div>
         <aside className={styles.sidebar}>

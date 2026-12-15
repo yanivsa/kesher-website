@@ -2,25 +2,24 @@ const fs = require('fs');
 const path = require('path');
 
 const llmsPath = path.join(__dirname, '../public/llms.txt');
-const faqPath = path.join(__dirname, '../src/data/faqs.ts');
 const outputPath = path.join(__dirname, '../public/llms-full.txt');
 const { isPublishable } = require('./content-policy.cjs');
 const { loadPosts } = require('./load-posts.cjs');
+const { loadFaqs } = require('./load-faqs.cjs');
 
 // 1. Read llms.txt
 let fullContent = fs.readFileSync(llmsPath, 'utf8');
 
-// 2. Add FAQs
+// 2. Add FAQs (loaded directly from src/data/faqs.ts)
 fullContent += '\n\n## שאלות ותשובות מפורטות (FAQ)\n\n';
-const faqContent = fs.readFileSync(faqPath, 'utf8');
-const faqRegex = /{\s*question:\s*"([^"]+)",\s*answer:\s*"([^"]+)",\s*category:\s*"([^"]+)"\s*}/g;
-
-let match;
-while ((match = faqRegex.exec(faqContent)) !== null) {
-  const question = match[1];
-  const answer = match[2];
-  fullContent += `### ${question}\n${answer}\n\n`;
-}
+const faqs = loadFaqs();
+faqs.forEach((faq) => {
+  const faqUrl = faq.slug ? `https://kesher.saharoni.com/faq/${faq.slug}` : 'https://kesher.saharoni.com/faq';
+  const body = Array.isArray(faq.longAnswer) && faq.longAnswer.length > 0
+    ? faq.longAnswer.join('\n\n')
+    : faq.answer;
+  fullContent += `### [${faq.question}](${faqUrl})\nקטגוריה: ${faq.category}\n\n${body}\n\n`;
+});
 
 
 // Add Service Pages Content
@@ -29,6 +28,8 @@ const services = [
   { name: 'ליווי כלכלי לזוגות ומשפחות', url: '/services/family-financial-guidance', path: path.join(__dirname, '../src/pages/Services/FinancialGuidance/FinancialGuidancePage.tsx') },
   { name: 'ייעוץ זוגי', url: '/services/couples', path: path.join(__dirname, '../src/pages/Services/Couples/CouplesCounseling.tsx') },
   { name: 'הדרכת הורים', url: '/services/parenting', path: path.join(__dirname, '../src/pages/Services/Parenting/ParentingGuidance.tsx') },
+  { name: 'גישור', url: '/services/mediation', path: path.join(__dirname, '../src/pages/Services/Mediation/MediationPage.tsx') },
+  { name: 'גישור זוגי באשדוד', url: '/couples-mediation-ashdod', path: path.join(__dirname, '../src/pages/Landing/CouplesMediationAshdod/CouplesMediationAshdodPage.tsx') },
   { name: 'תיאום הורי', url: '/services/parenting-coordination', path: path.join(__dirname, '../src/pages/Services/ParentingCoordination/ParentingCoordinationPage.tsx') },
   { name: 'הנחיית הורים לילדים מחוננים', url: '/services/gifted-parenting', path: path.join(__dirname, '../src/pages/Services/Gifted/GiftedParentingPage.tsx') },
   { name: 'משפחות עולים ותושבים חוזרים', url: '/services/aliyah-families', path: path.join(__dirname, '../src/pages/Services/Aliyah/AliyahFamiliesPage.tsx') },

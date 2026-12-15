@@ -6,6 +6,7 @@ import CalendlyBookingEmbed from '../../components/Booking/CalendlyBookingEmbed'
 import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import { SITE_CONFIG } from '../../constants/siteConfig';
+import { SERVICE_FACTS } from '../../data/serviceFacts';
 import { resolveContactService } from '../../lib/contactServices';
 import styles from './AppointmentPage.module.css';
 
@@ -89,11 +90,11 @@ const AppointmentPage: React.FC = () => {
               <li>גישור ובניית הסכמות מעשיות</li>
               <li>חינוך פיננסי וליווי להתנהלות כלכלת המשפחה</li>
             </ul>
-            <p>ייעוץ זוגי והדרכת הורים: פגישה של 50 דקות, 500 ₪ כולל מע״מ, לפי המחירים המפורסמים בדפי השירות באשדוד.</p>
-            <p>גישור: פגישה בת 50 דקות, 500 ₪ כולל מע״מ, גם בגישור שאינו משפחתי. ליווי כלכלי: יש לברר מראש את משך הפגישה והעלות.</p>
+            <p>ייעוץ זוגי והדרכת הורים: פגישה של {SERVICE_FACTS.standardDuration}, {SERVICE_FACTS.standardPrice}, לפי המחירים המפורסמים בדפי השירות באשדוד.</p>
+            <p>גישור: פגישה בת {SERVICE_FACTS.standardDuration}, {SERVICE_FACTS.standardPrice}, גם בגישור שאינו משפחתי. {SERVICE_FACTS.financialTermsNote}</p>
             <p><strong>שינוי וביטול:</strong> שינוי או ביטול עד 24 שעות לפני הפגישה — ללא חיוב. בביטול מאוחר או אי־הגעה עשוי לחול חיוב של מחיר הפגישה, בכפוף לדין ולתנאים שנמסרו מראש בעת ההזמנה. אפשר לשנות או לבטל באמצעות הקישור באישור ההזמנה או לפנות אליי ישירות. זכויות הביטול הקבועות בדין נשמרות.</p>
             <div className={styles.help}>
-              <strong>מעדיפים להתייעץ לפני שקובעים?</strong>
+              <strong>יש לכם שאלה לפני שקובעים?</strong>
               <a
                 href={SITE_CONFIG.links.whatsapp}
                 target="_blank"
@@ -106,6 +107,9 @@ const AppointmentPage: React.FC = () => {
           </aside>
 
           <div className={styles.calendlyCard}>
+            <p className={styles.calendarGuide}>
+              <strong>איך קובעים ביומן?</strong> חלק מכפתורי היומן מוצגים באנגלית: בחרו תאריך בלוח (<em>Select a Day</em>), בחרו שעה נוחה, ומלאו שם ומייל לאישור ההזמנה. מעדיפים לתאם בעברית? אפשר לכתוב ישירות בוואטסאפ.
+            </p>
             <CalendlyBookingEmbed
               ariaLabel="לוח זמנים לקביעת פגישת ייעוץ עם שירה סהרוני"
               serviceType={financialInquiry ? "family_financial_guidance" : "general_consultation"}

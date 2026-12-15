@@ -55,6 +55,13 @@ const ConsentBanner: React.FC = () => {
     if (state.choice) updateGoogleConsent(state.choice);
   }, [state.choice]);
 
+  useEffect(() => {
+    document.documentElement.dataset.consentBannerOpen = state.isOpen ? 'true' : 'false';
+    return () => {
+      delete document.documentElement.dataset.consentBannerOpen;
+    };
+  }, [state.isOpen]);
+
   const choose = (nextChoice: ConsentChoice) => {
     persistChoice(nextChoice);
     setState({ choice: nextChoice, isOpen: false });
