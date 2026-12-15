@@ -3337,7 +3337,18 @@
     "Deploy to Cloudflare Pages:49484756312",
     "Deploy to Cloudflare Pages:49508468261"
   ],
-  "pending_dispatches": {},
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-15",
+      "inputs": {},
+      "intent_at": "2026-12-15T15:16:16.306431+00:00",
+      "status": "intent",
+      "previous_run_id": 49565891334,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "9f03d25b1a39786c306239107aeb87abfa26933b"
+    }
+  },
   "deploy_history": [
     {
       "workflow": "deploy.yml",
