@@ -32,6 +32,10 @@ const schemaData = {
         },
         {
           "@type": "City",
+          "name": "גן יבנה"
+        },
+        {
+          "@type": "City",
           "name": "אשקלון"
         },
         {
@@ -79,7 +83,7 @@ const CouplesCounseling: React.FC = () => {
     <div className={styles.page}>
       <MetaTags 
         title="ייעוץ זוגי אונליין – ליווי זוגות ותקשורת"
-        description="ייעוץ זוגי מקצועי ורגיש גם במפגשי אונליין (Zoom). שיפור תקשורת זוגית, חיזוק האינטימיות, התמודדות עם משברים והכנה לחתונה."
+        description="ייעוץ זוגי מעשי באונליין (Zoom) ובקליניקה באשדוד (נגיש גם מגן יבנה, אשקלון והשפלה). שיפור תקשורת, ריבים חוזרים, משברי אמון וקרבה. פגישה בת 50 דקות, 500 ₪."
         canonical={`${SITE_CONFIG.url}/services/couples`}
         image="/images/shira-saharoni-about.webp"
       />

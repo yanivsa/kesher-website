@@ -31,6 +31,10 @@ const schemaData = {
         },
         {
           "@type": "City",
+          "name": "גן יבנה"
+        },
+        {
+          "@type": "City",
           "name": "אשקלון"
         },
         {
@@ -44,7 +48,7 @@ const schemaData = {
         "priceCurrency": "ILS",
         "url": `${SITE_CONFIG.url}/services/parenting`
       },
-      "description": "הדרכת הורים באשדוד ובאונליין לגיל הרך, לילדים ולמתבגרים, כולל ADHD, מחוננים והכנה לכיתה א'. פגישה בת 50 דקות, 500 ₪.",
+      "description": "הדרכת הורים באשדוד ובאונליין לגיל הרך, לילדים ולמתבגרים: סמכות הורית רגועה, גבולות, ויסות, ADHD, מחוננים והכנה לכיתה א'. פגישה בת 50 דקות, 500 ₪.",
       "image": `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`
     },
     {
@@ -75,7 +79,7 @@ const ParentingGuidance: React.FC = () => {
       <MetaTags
         canonical={`${SITE_CONFIG.url}/services/parenting`}
         title="הדרכת הורים אונליין – ADHD, מחוננים וכיתה א׳"
-        description="הדרכת הורים במפגשי אונליין וגם בקליניקה לילדים ומתבגרים, עם התמחות ב-ADHD, מחוננים, גבולות, ויסות והכנה לכיתה א׳. כלים מעשיים להורים שאפשר ליישם בבית."
+        description="הדרכת הורים באשדוד ובאונליין לגיל הרך, לילדים ולמתבגרים: סמכות הורית רגועה, גבולות, ויסות, ADHD, מחוננים והכנה לכיתה א׳. פגישה בת 50 דקות, 500 ₪."
         image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
@@ -108,8 +112,8 @@ const ParentingGuidance: React.FC = () => {
             </div>
             <div className={styles.segment}>
               <FiTarget className={styles.icon} />
-              <h3>גבולות עם פחות חיכוכים</h3>
-              <p>איך להציב גבולות ברורים ועקביים מתוך סמכות שקטה, ולהפחית את רגשות האשמה בסוף היום.</p>
+              <h3>גבולות וסמכות הורית רגועה</h3>
+              <p>איך להציב גבולות ברורים ועקביים מתוך סמכות הורית שקטה, ולהפחית מאבקי כוח ורגשות אשמה בסוף היום.</p>
             </div>
             <div className={styles.segment}>
               <FiSmile className={styles.icon} />
@@ -118,7 +122,7 @@ const ParentingGuidance: React.FC = () => {
             </div>
           </div>
           <p style={{ marginTop: '1.5rem' }}>
-            ההדרכה מותאמת לשלב ההתפתחותי של הילדים — מהגיל הרך, דרך שנות בית הספר היסודי ועד הדרכת הורים למתבגרים — ומתקיימת באשדוד (נגיש גם למשפחות מאשקלון, גן יבנה והסביבה) או כהדרכת הורים אונליין בזום. בתקופות או בגילים שדורשים מענה ממוקד יותר, אפשר לקרוא על <Link to="/parenting-guidance-divorce">הדרכת הורים בזמן פרידה וגירושין</Link> ועל <Link to="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</Link>. כשהמחלוקות נמשכות גם אחרי הפרידה סביב יישום הסדרי ההורות, כדאי להכיר גם את <Link to="/services/parenting-coordination">התיאום ההורי</Link> — תהליך נפרד שמחייב בירור התאמה.
+            ההדרכה מותאמת לשלב ההתפתחותי של הילדים — מהגיל הרך (שגרה, שינה, גמילה מחיתולים, גבולות והתפרצויות), דרך שנות בית הספר היסודי ועד הדרכת הורים למתבגרים — ומתקיימת באשדוד (נגיש גם למשפחות מאשקלון, גן יבנה והסביבה) או כהדרכת הורים אונליין בזום. בתקופות או בגילים שדורשים מענה ממוקד יותר, אפשר לקרוא על <Link to="/parenting-guidance-divorce">הדרכת הורים בזמן פרידה וגירושין</Link>, על <Link to="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</Link>, וכן במדריכי האתר על <Link to="/blog/potty-training-toddlers">גמילה מטיטול</Link>, <Link to="/blog/stool-withholding-potty-training">התאפקות בגמילה</Link> ו<Link to="/blog/teen-parental-authority-psychological-reactance">סמכות הורית בגיל ההתבגרות</Link>. כשהמחלוקות נמשכות גם אחרי הפרידה סביב יישום הסדרי ההורות, כדאי להכיר גם את <Link to="/services/parenting-coordination">התיאום ההורי</Link> — תהליך נפרד שמחייב בירור התאמה.
           </p>
         </div>
       </section>
