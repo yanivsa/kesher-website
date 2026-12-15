@@ -26,9 +26,11 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 POSTS_FILE = ROOT / "src" / "data" / "posts.json"
+RECENT_POSTS_FILE = ROOT / "src" / "data" / "postsRecent.json"
 VIDEOS_FILE = ROOT / "src" / "data" / "articleVideos.json"
 SITE = "https://kesher.saharoni.com"
 REPO = "yanivsa/kesher-website"
+EXHAUSTED_STATUSES = {"released_without_short", "released_without_video"}
 
 
 def _gh_json(args: list[str]) -> Any:
@@ -72,14 +74,16 @@ def _recent_run_cooldown(wf: str, minutes: int = 20) -> bool:
         return False
 
 
-def _controller_uploaded_ids(artifact_name: str) -> dict[str, str]:
-    """Return {slug: youtube_id} for items already uploaded in lightweight controller state."""
+def _controller_media_status(artifact_name: str) -> tuple[dict[str, str], set[str]]:
+    """Return ({slug: youtube_id} uploaded, {slug} budget-exhausted) from controller state."""
     uploaded: dict[str, str] = {}
+    exhausted: set[str] = set()
+    active_replacements: set[str] = set()
     try:
         meta = _gh_json(["api", f"repos/{REPO}/actions/artifacts?name={artifact_name}&per_page=5"])
         artifacts = [a for a in (meta.get("artifacts") or []) if not a.get("expired")]
         if not artifacts:
-            return uploaded
+            return uploaded, exhausted
         artifacts.sort(key=lambda a: str(a.get("created_at") or ""), reverse=True)
         art_id = artifacts[0]["id"]
         raw = subprocess.check_output(
@@ -89,18 +93,53 @@ def _controller_uploaded_ids(artifact_name: str) -> dict[str, str]:
         )
         with zipfile.ZipFile(io.BytesIO(raw)) as zf:
             if "state.json" not in zf.namelist():
-                return uploaded
+                return uploaded, exhausted
             state = json.loads(zf.read("state.json").decode("utf-8"))
         for item in state.get("items") or []:
             if not isinstance(item, dict):
                 continue
-            if item.get("status") == "uploaded" and item.get("youtube_id"):
-                slug = str(item.get("slug") or (item.get("source") or {}).get("slug") or "").strip()
-                if slug:
-                    uploaded[slug] = str(item["youtube_id"]).strip()
+            slug = str(item.get("slug") or (item.get("source") or {}).get("slug") or "").strip()
+            if not slug:
+                continue
+            status = str(item.get("status") or "").strip()
+            if status == "uploaded" and item.get("youtube_id"):
+                uploaded[slug] = str(item["youtube_id"]).strip()
+            elif item.get("replacement_lineage") and status not in {"superseded", *EXHAUSTED_STATUSES}:
+                active_replacements.add(slug)
+            elif status in EXHAUSTED_STATUSES or (
+                not item.get("uploaded")
+                and int(item.get("fresh_generation_attempt") or 0) >= 3
+                and status != "superseded"
+            ):
+                exhausted.add(slug)
     except Exception:
-        return uploaded
+        return uploaded, exhausted
+    exhausted -= set(uploaded)
+    exhausted -= active_replacements
+    return uploaded, exhausted
+
+
+def _controller_uploaded_ids(artifact_name: str) -> dict[str, str]:
+    """Return {slug: youtube_id} for items already uploaded in lightweight controller state."""
+    uploaded, _ = _controller_media_status(artifact_name)
     return uploaded
+
+
+def _load_catalog_posts() -> list[dict[str, Any]]:
+    posts: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for path in (RECENT_POSTS_FILE, POSTS_FILE):
+        if not path.is_file():
+            continue
+        for post in json.loads(path.read_text(encoding="utf-8")):
+            if not isinstance(post, dict):
+                continue
+            slug = str(post.get("slug") or post.get("id") or "").strip()
+            if slug and slug not in seen:
+                seen.add(slug)
+                posts.append(post)
+    posts.sort(key=lambda p: str(p.get("date") or ""), reverse=True)
+    return posts
 
 
 def _issue_blocks_retry(issue: dict[str, Any]) -> bool:
@@ -123,12 +162,12 @@ def _extract_slug(issue: dict[str, Any]) -> str:
 
 
 def main() -> int:
-    posts = json.loads(POSTS_FILE.read_text(encoding="utf-8"))
+    posts = _load_catalog_posts()
     videos = json.loads(VIDEOS_FILE.read_text(encoding="utf-8"))
     video_active = _workflow_active("kesher-daily-video.yml") or _recent_run_cooldown("kesher-daily-video.yml")
     short_active = _workflow_active("kesher-short-v4.yml") or _recent_run_cooldown("kesher-short-v4.yml")
-    uploaded_videos = _controller_uploaded_ids("kesher-video-controller-state")
-    uploaded_shorts = _controller_uploaded_ids("kesher-short-v4-controller-state")
+    uploaded_videos, exhausted_videos = _controller_media_status("kesher-video-controller-state")
+    uploaded_shorts, exhausted_shorts = _controller_media_status("kesher-short-v4-controller-state")
     dispatched_video = False
     dispatched_short = False
     blocked_slugs: set[str] = set()
@@ -173,6 +212,8 @@ def main() -> int:
         if not yt_id and not video_active and not dispatched_video:
             if slug in uploaded_videos:
                 print(f"[reconciler] skipping Overview for issue #{num} ({slug}): already uploaded ({uploaded_videos[slug]}) awaiting embed")
+            elif slug in exhausted_videos:
+                print(f"[reconciler] skipping Overview for issue #{num} ({slug}): generation budget exhausted")
             else:
                 subprocess.run(
                     ["gh", "workflow", "run", "kesher-daily-video.yml", "--ref", "main", "-f", "operation=full", "-f", f"target_slug={slug}"],
@@ -183,6 +224,8 @@ def main() -> int:
         if not short_id and not short_active and not dispatched_short:
             if slug in uploaded_shorts:
                 print(f"[reconciler] skipping Short for issue #{num} ({slug}): already uploaded ({uploaded_shorts[slug]}) awaiting embed")
+            elif slug in exhausted_shorts:
+                print(f"[reconciler] skipping Short for issue #{num} ({slug}): generation budget exhausted")
             else:
                 subprocess.run(
                     ["gh", "workflow", "run", "kesher-short-v4.yml", "--ref", "main", "-f", "operation=full", "-f", f"derive_slug={slug}"],
@@ -202,6 +245,8 @@ def main() -> int:
         if not yt_id and not video_active and not dispatched_video:
             if slug in uploaded_videos:
                 print(f"[reconciler] skipping backfill Overview for {slug}: already uploaded ({uploaded_videos[slug]}) awaiting embed")
+            elif slug in exhausted_videos:
+                print(f"[reconciler] skipping backfill Overview for {slug}: generation budget exhausted")
             elif _http_200(f"{SITE}/blog/{slug}"):
                 subprocess.run(
                     ["gh", "workflow", "run", "kesher-daily-video.yml", "--ref", "main", "-f", "operation=full", "-f", f"target_slug={slug}"],
@@ -212,6 +257,8 @@ def main() -> int:
         if not short_id and not short_active and not dispatched_short:
             if slug in uploaded_shorts:
                 print(f"[reconciler] skipping backfill Short for {slug}: already uploaded ({uploaded_shorts[slug]}) awaiting embed")
+            elif slug in exhausted_shorts:
+                print(f"[reconciler] skipping backfill Short for {slug}: generation budget exhausted")
             elif _http_200(f"{SITE}/blog/{slug}"):
                 subprocess.run(
                     ["gh", "workflow", "run", "kesher-short-v4.yml", "--ref", "main", "-f", "operation=full", "-f", f"derive_slug={slug}"],
