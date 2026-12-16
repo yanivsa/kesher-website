@@ -29,7 +29,8 @@ const schemaData = {
         "sameAs": [
           SITE_CONFIG.links.facebook,
           SITE_CONFIG.links.instagram,
-          "https://www.youtube.com/channel/UCx5fEFvdVf28HLAR2dFW64Q"
+          "https://www.youtube.com/channel/UCx5fEFvdVf28HLAR2dFW64Q",
+          "https://www.bizmakebiz.co.il/Members/834eeffb-4cb4-4e7e-af3e-41470d372ea6/"
         ],
         "image": `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
         "knowsAbout": [
