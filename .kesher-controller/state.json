@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-16",
-  "status": "article_deploying",
+  "status": "blocked",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -46,12 +46,12 @@
     "quality_content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-16T21:25:45.028295+00:00",
+    "quality_checked_at": "2026-12-16T21:28:16.536389+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-16T07:14:44.736456+00:00",
     "next_deploy_retry_at": "2026-12-16T07:29:31.630732+00:00",
-    "deploy_run_id": 49742354229,
+    "deploy_run_id": 49907052423,
     "deploy_status": "exhausted"
   },
   "backlog": [
@@ -1823,17 +1823,13 @@
       }
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "stage": "article",
+    "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
+    "message": "Article deployment exhausted maximum allowed attempts (5)",
+    "at": "2026-12-16T21:28:18.758684+00:00"
+  },
   "history": [
-    {
-      "at": "2026-12-16T13:05:47.500351+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-16T13:11:05.059391+00:00",
       "from": "article_needed",
@@ -2721,9 +2717,18 @@
       "from": "article_needed",
       "to": "article_deploying",
       "reason": "deployment already active"
+    },
+    {
+      "at": "2026-12-16T21:28:18.758696+00:00",
+      "from": "article_deploying",
+      "to": "blocked",
+      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "Article deployment exhausted maximum allowed attempts (5)"
+      }
     }
   ],
-  "updated_at": "2026-12-16T21:25:46.525232+00:00",
+  "updated_at": "2026-12-16T21:28:18.758703+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -3395,8 +3400,8 @@
     }
   },
   "last_child_notification": {
-    "workflow": "Kesher Trusted Article Image",
-    "run_id": 49787007223,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 49907052423,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-16"
