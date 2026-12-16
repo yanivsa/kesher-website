@@ -46,12 +46,12 @@
     "quality_content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-16T07:25:50.611986+00:00",
+    "quality_checked_at": "2026-12-16T07:27:09.504933+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-16T07:14:44.736456+00:00",
     "next_deploy_retry_at": "2026-12-16T07:29:31.630732+00:00",
-    "deploy_run_id": 49740500968
+    "deploy_run_id": 49742354229
   },
   "backlog": [
     {
@@ -1825,15 +1825,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T09:50:45.720921+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
       "at": "2026-12-04T09:56:02.651391+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2697,9 +2688,18 @@
       "details": {
         "retry_at": "2026-12-16T07:29:31.630732+00:00"
       }
+    },
+    {
+      "at": "2026-12-16T07:27:11.700874+00:00",
+      "from": "article_deploy_wait",
+      "to": "article_deploy_wait",
+      "reason": "deploy retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-16T07:29:31.630732+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-16T07:25:55.528820+00:00",
+  "updated_at": "2026-12-16T07:27:11.700885+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -3372,7 +3372,7 @@
   },
   "last_child_notification": {
     "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 49740500968,
+    "run_id": 49742354229,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-16"
