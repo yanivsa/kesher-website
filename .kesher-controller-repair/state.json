@@ -115,6 +115,19 @@
           "slug": "stress-crossover-after-work",
           "source_id": null,
           "task_id": null
+        },
+        {
+          "article_run_id": 49670308908,
+          "article_session_id": null,
+          "artifact_id": null,
+          "content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
+          "cycle": "2026-12-16",
+          "idea_id": null,
+          "item_id": null,
+          "pr_number": null,
+          "slug": "family-mediation-safety-screening-readiness",
+          "source_id": null,
+          "task_id": null
         }
       ],
       "created_at": "2026-11-21T17:37:23.675693+00:00",
