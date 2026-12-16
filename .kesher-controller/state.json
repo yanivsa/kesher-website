@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-17",
-  "status": "blocked",
+  "status": "article_generating",
   "article": {
-    "attempt_count": 1,
+    "attempt_count": 2,
     "status": "running",
     "last_error": null,
     "next_retry_at": null,
@@ -13,10 +13,10 @@
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "attempts": 1,
+    "attempts": 2,
     "deploy_attempts": 0,
     "normalization_status": "pending",
-    "last_dispatch_at": "2026-12-16T22:36:07.815211+00:00",
+    "last_dispatch_at": "2026-12-16T22:51:24.806189+00:00",
     "last_run_conclusion": "failure",
     "last_worker_result": {
       "schema_version": 1,
@@ -1853,12 +1853,7 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "JULES_API_ERROR",
-    "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
-    "at": "2026-12-16T22:46:25.412061+00:00"
-  },
+  "last_error": null,
   "history": [
     {
       "at": "2026-12-16T15:20:57.313521+00:00",
@@ -2618,9 +2613,18 @@
       "details": {
         "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
       }
+    },
+    {
+      "at": "2026-12-16T22:51:24.806204+00:00",
+      "from": "blocked",
+      "to": "article_generating",
+      "reason": "single article worker attempt dispatched",
+      "details": {
+        "attempt": 2
+      }
     }
   ],
-  "updated_at": "2026-12-16T22:46:25.412081+00:00",
+  "updated_at": "2026-12-16T22:51:24.806212+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3299,21 +3303,10 @@
         "slot": "2026-12-17"
       },
       "intent_at": "2026-12-16T22:50:47.272912+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 49922475330,
-      "observed_active_run_id": null
+      "observed_active_run_id": null,
+      "dispatched_at": "2026-12-16T22:50:47.272912+00:00"
     }
-  },
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
   }
 }
