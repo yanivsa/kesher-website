@@ -46,7 +46,7 @@
     "quality_content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-16T13:55:46.959738+00:00",
+    "quality_checked_at": "2026-12-16T14:00:49.753428+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-16T07:14:44.736456+00:00",
@@ -1827,27 +1827,9 @@
     "stage": "article",
     "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
     "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2026-12-16T13:55:49.673366+00:00"
+    "at": "2026-12-16T14:00:51.693425+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-15T22:37:56.361352+00:00",
-      "from": "article_result_wait",
-      "to": "article_needed",
-      "reason": "primary_keyword_conflict_advanced",
-      "details": {
-        "rejected_idea_id": "good-news-relationship-acr",
-        "required_primary_keyword": "תגובה לבשורות טובות בזוגיות",
-        "conflicting_slugs": [
-          "good-news-response-relationship"
-        ],
-        "prior_article_attempts": 0,
-        "previous_error": null,
-        "replacement_idea_id": "parenting-p2-child-not-playing-kindergarten",
-        "replacement_primary_keyword": "ילד לא משחק בגן",
-        "publication_slot": "2026-12-16"
-      }
-    },
     {
       "at": "2026-12-15T22:40:54.477538+00:00",
       "from": "article_needed",
@@ -2743,9 +2725,18 @@
       "details": {
         "message": "Article deployment exhausted maximum allowed attempts (5)"
       }
+    },
+    {
+      "at": "2026-12-16T14:00:51.693441+00:00",
+      "from": "article_needed",
+      "to": "blocked",
+      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "Article deployment exhausted maximum allowed attempts (5)"
+      }
     }
   ],
-  "updated_at": "2026-12-16T13:55:49.673386+00:00",
+  "updated_at": "2026-12-16T14:00:51.693448+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
