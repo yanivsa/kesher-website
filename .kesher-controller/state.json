@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 2,
+    "deploy_attempts": 3,
     "last_dispatch_at": "2026-12-15T23:06:34.890716+00:00",
     "last_run_conclusion": "failure",
     "last_worker_result": {
@@ -49,8 +49,8 @@
     "quality_checked_at": "2026-12-16T03:00:53.915073+00:00",
     "quality_violations": [],
     "live": false,
-    "last_deploy_dispatch_at": "2026-12-16T02:46:11.863264+00:00",
-    "next_deploy_retry_at": "2026-12-16T02:51:01.156435+00:00",
+    "last_deploy_dispatch_at": "2026-12-16T03:01:03.757014+00:00",
+    "next_deploy_retry_at": "2026-12-16T03:05:48.675080+00:00",
     "deploy_run_id": 49704355225
   },
   "backlog": [
@@ -1825,15 +1825,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T09:20:44.975656+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
       "at": "2026-12-04T09:25:55.123914+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2697,9 +2688,19 @@
         "http_status": 200,
         "attempt": 2
       }
+    },
+    {
+      "at": "2026-12-16T03:01:03.757063+00:00",
+      "from": "article_deploying",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 200,
+        "attempt": 3
+      }
     }
   ],
-  "updated_at": "2026-12-16T02:55:48.913025+00:00",
+  "updated_at": "2026-12-16T03:01:03.757071+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -3374,10 +3375,11 @@
       "cycle": "2026-12-16",
       "inputs": {},
       "intent_at": "2026-12-16T03:00:48.675080+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 49704355225,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "bd611a1b862d88a0bcf43adfd2959f1b151a6db4"
+      "observed_active_run_id": 49706384556,
+      "dispatch_head_sha": "bd611a1b862d88a0bcf43adfd2959f1b151a6db4",
+      "dispatched_at": "2026-12-16T03:00:48.675080+00:00"
     }
   },
   "last_child_notification": {
