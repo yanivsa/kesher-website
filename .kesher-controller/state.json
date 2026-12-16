@@ -46,7 +46,7 @@
     "quality_content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-16T02:40:46.024816+00:00",
+    "quality_checked_at": "2026-12-16T02:46:04.521752+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-16T02:20:55.046936+00:00",
@@ -3366,17 +3366,6 @@
       "previous_run_id": 49667606959,
       "observed_active_run_id": null,
       "dispatched_at": "2026-12-15T23:06:09.109807+00:00"
-    },
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-16",
-      "inputs": {},
-      "intent_at": "2026-12-16T02:20:46.606409+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 49700703818,
-      "dispatch_head_sha": "f75ec977b94161e864b4480b7f6e8d89c1acb90f",
-      "dispatched_at": "2026-12-16T02:20:46.606409+00:00"
     }
   },
   "last_child_notification": {
@@ -3388,5 +3377,16 @@
   },
   "processed_child_notifications": [
     "Kesher Article Generation:49664853509"
+  ],
+  "deploy_history": [
+    {
+      "workflow": "deploy.yml",
+      "superseded_sha": "f75ec977b94161e864b4480b7f6e8d89c1acb90f",
+      "current_sha": "bd611a1b862d88a0bcf43adfd2959f1b151a6db4",
+      "superseded_at": "2026-12-16T02:46:06.907054+00:00",
+      "superseded_status": "dispatched",
+      "superseded_run_id": 49700703818,
+      "reason": "deploy for SHA f75ec977b94161e864b4480b7f6e8d89c1acb90f superseded by newer main SHA bd611a1b862d88a0bcf43adfd2959f1b151a6db4"
+    }
   ]
 }
