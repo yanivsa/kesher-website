@@ -46,7 +46,7 @@
     "quality_content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-16T13:40:44.653338+00:00",
+    "quality_checked_at": "2026-12-16T13:45:52.107932+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-16T07:14:44.736456+00:00",
@@ -1827,27 +1827,9 @@
     "stage": "article",
     "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
     "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2026-12-16T13:40:46.381132+00:00"
+    "at": "2026-12-16T13:45:53.740606+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-15T22:36:02.215115Z",
-      "from": "waiting_for_article_window",
-      "to": "article_needed",
-      "reason": "primary_keyword_conflict_advanced",
-      "details": {
-        "rejected_idea_id": "separate-room-transition-20261019-v1",
-        "required_primary_keyword": "מעבר לחדר נפרד",
-        "conflicting_slugs": [
-          "transition-to-separate-room"
-        ],
-        "prior_article_attempts": 0,
-        "previous_error": null,
-        "replacement_idea_id": "parenting-p1-changing-kindergarten-midyear",
-        "replacement_primary_keyword": "מעבר גן באמצע שנה",
-        "publication_slot": "2026-12-16"
-      }
-    },
     {
       "at": "2026-12-15T22:37:29.287255+00:00",
       "from": "article_needed",
@@ -2763,9 +2745,18 @@
       "details": {
         "message": "Article deployment exhausted maximum allowed attempts (5)"
       }
+    },
+    {
+      "at": "2026-12-16T13:45:53.740621+00:00",
+      "from": "article_needed",
+      "to": "blocked",
+      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "Article deployment exhausted maximum allowed attempts (5)"
+      }
     }
   ],
-  "updated_at": "2026-12-16T13:40:46.381152+00:00",
+  "updated_at": "2026-12-16T13:45:53.740627+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
