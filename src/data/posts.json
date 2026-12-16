@@ -654,7 +654,9 @@
     "imageAlt": "צילום מציאותי של זוג צעיר בשיחה ותכנון משותף לקראת חיים זוגיים",
     "imageProvider": "Local",
     "imageIsFallback": true,
-    "imageSourceUrl": "local://public/images/fallback/premarital/premarital_preparation_planning.jpg"
+    "imageSourceUrl": "local://public/images/fallback/premarital/premarital_preparation_planning.jpg",
+    "youtubeVideoId": "FuFceC3y4AI",
+    "youtubeShortId": "2_U7NpH18E0"
   },
   {
     "slug": "hanukkah-gelt-children-money-choices",
