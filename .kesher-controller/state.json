@@ -3250,11 +3250,10 @@
         "target_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
         "target_item_id": "video-20261204-133217-739c273b4c"
       },
-      "intent_at": "2026-12-16T22:00:42.004275+00:00",
-      "status": "dispatched",
+      "intent_at": "2026-12-16T22:05:42.420920+00:00",
+      "status": "intent",
       "previous_run_id": null,
-      "observed_active_run_id": 49915754195,
-      "dispatched_at": "2026-12-16T22:00:42.004275+00:00"
+      "observed_active_run_id": null
     }
   }
 }
