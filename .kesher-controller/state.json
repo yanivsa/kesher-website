@@ -46,7 +46,7 @@
     "quality_content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-16T11:30:48.066114+00:00",
+    "quality_checked_at": "2026-12-16T11:35:51.429409+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-16T07:14:44.736456+00:00",
@@ -1827,15 +1827,9 @@
     "stage": "article",
     "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
     "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2026-12-16T11:30:49.800255+00:00"
+    "at": "2026-12-16T11:35:52.975595+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-04T12:46:25.539943+00:00",
-      "from": "long_video_retry_wait",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
     {
       "at": "2026-12-04T12:46:34.193819+00:00",
       "from": "article_live",
@@ -2738,15 +2732,24 @@
       "details": {
         "message": "Article deployment exhausted maximum allowed attempts (5)"
       }
+    },
+    {
+      "at": "2026-12-16T11:35:52.975607+00:00",
+      "from": "article_needed",
+      "to": "blocked",
+      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "Article deployment exhausted maximum allowed attempts (5)"
+      }
     }
   ],
-  "updated_at": "2026-12-16T11:30:49.800274+00:00",
+  "updated_at": "2026-12-16T11:35:52.975613+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": null,
+    "run_id": 49787007223,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
@@ -3412,8 +3415,8 @@
     }
   },
   "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 49742354229,
+    "workflow": "Kesher Trusted Article Image",
+    "run_id": 49787007223,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-16"
