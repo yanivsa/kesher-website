@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-16",
-  "status": "article_deploy_wait",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -46,7 +46,7 @@
     "quality_content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-16T07:00:56.835371+00:00",
+    "quality_checked_at": "2026-12-16T07:03:59.959251+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-16T06:52:29.520375+00:00",
@@ -1825,15 +1825,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-04T09:35:49.525322+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "ARTICLE_ATTEMPTS_EXHAUSTED: Article exhausted 3 fresh generation attempts"
-      }
-    },
-    {
       "at": "2026-12-04T09:40:51.126263+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2699,9 +2690,15 @@
       "details": {
         "retry_at": "2026-12-16T07:07:20.644098+00:00"
       }
+    },
+    {
+      "at": "2026-12-16T07:04:02.805095+00:00",
+      "from": "article_deploy_wait",
+      "to": "article_deploying",
+      "reason": "deployment already active"
     }
   ],
-  "updated_at": "2026-12-16T07:00:58.962183+00:00",
+  "updated_at": "2026-12-16T07:04:02.805119+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
