@@ -46,7 +46,7 @@
     "quality_content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-16T08:55:49.196350+00:00",
+    "quality_checked_at": "2026-12-16T09:00:49.717904+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-16T07:14:44.736456+00:00",
@@ -1827,19 +1827,9 @@
     "stage": "article",
     "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
     "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2026-12-16T08:55:50.769122+00:00"
+    "at": "2026-12-16T09:00:51.485888+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-04T11:21:03.799099+00:00",
-      "from": "article_pr_open",
-      "to": "article_deploying",
-      "reason": "public article check failed; recovery deploy dispatched",
-      "details": {
-        "http_status": 404,
-        "attempt": 1
-      }
-    },
     {
       "at": "2026-12-04T11:30:54.236721+00:00",
       "from": "article_deploying",
@@ -2705,9 +2695,18 @@
       "details": {
         "message": "Article deployment exhausted maximum allowed attempts (5)"
       }
+    },
+    {
+      "at": "2026-12-16T09:00:51.485901+00:00",
+      "from": "article_needed",
+      "to": "blocked",
+      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "Article deployment exhausted maximum allowed attempts (5)"
+      }
     }
   ],
-  "updated_at": "2026-12-16T08:55:50.769144+00:00",
+  "updated_at": "2026-12-16T09:00:51.485907+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
