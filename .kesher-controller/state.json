@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-16",
-  "status": "blocked",
+  "status": "article_deploying",
   "article": {
-    "attempt_count": 3,
-    "status": "exhausted",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 49670308908,
@@ -13,7 +13,7 @@
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "attempts": 3,
+    "attempts": 0,
     "deploy_attempts": 0,
     "last_dispatch_at": "2026-12-15T23:06:34.890716+00:00",
     "last_run_conclusion": "failure",
@@ -38,7 +38,17 @@
       "worker_restart_count": 0,
       "last_restart_at": null,
       "last_restart_run_id": null
-    }
+    },
+    "slug": "family-mediation-safety-screening-readiness",
+    "title": "בטיחות בגישור משפחתי: מתי גישור משותף אינו מתאים בלי הערכת בטיחות מוקדמת?",
+    "url": "https://kesher.saharoni.com/blog/family-mediation-safety-screening-readiness",
+    "published_date": "2026-12-16",
+    "quality_content_sha256": "6ad385593ffad1e141ac3e39437e19dec7db4d8f8a4765d13d6dceb9400200f8",
+    "reconciled_existing_article": true,
+    "quality_status": "passed",
+    "quality_checked_at": "2026-12-16T02:15:51.831872+00:00",
+    "quality_violations": [],
+    "live": false
   },
   "backlog": [
     {
@@ -1809,12 +1819,7 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
-    "message": "article exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-15T23:26:03.873827+00:00"
-  },
+  "last_error": null,
   "history": [
     {
       "at": "2026-12-04T09:15:44.586149+00:00",
@@ -2672,12 +2677,18 @@
       "details": {
         "message": "article exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-16T02:15:54.134148+00:00",
+      "from": "article_needed",
+      "to": "article_deploying",
+      "reason": "deployment already active"
     }
   ],
-  "updated_at": "2026-12-15T23:26:03.873847+00:00",
+  "updated_at": "2026-12-16T02:15:54.134168+00:00",
   "image": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2685,7 +2696,8 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "image_path": "/images/blog/family-mediation-safety-screening-readiness.jpg"
   },
   "long_video": {
     "attempt_count": 0,
@@ -3322,7 +3334,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/family-mediation-safety-screening-readiness",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
