@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 0,
+    "deploy_attempts": 1,
     "last_dispatch_at": "2026-12-15T23:06:34.890716+00:00",
     "last_run_conclusion": "failure",
     "last_worker_result": {
@@ -48,7 +48,9 @@
     "quality_status": "passed",
     "quality_checked_at": "2026-12-16T02:20:49.605329+00:00",
     "quality_violations": [],
-    "live": false
+    "live": false,
+    "last_deploy_dispatch_at": "2026-12-16T02:20:55.046936+00:00",
+    "next_deploy_retry_at": "2026-12-16T02:25:46.606409+00:00"
   },
   "backlog": [
     {
@@ -2683,9 +2685,19 @@
       "from": "article_needed",
       "to": "article_deploying",
       "reason": "deployment already active"
+    },
+    {
+      "at": "2026-12-16T02:20:55.046981+00:00",
+      "from": "article_deploying",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 200,
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2026-12-16T02:15:54.134168+00:00",
+  "updated_at": "2026-12-16T02:20:55.046988+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -3360,10 +3372,11 @@
       "cycle": "2026-12-16",
       "inputs": {},
       "intent_at": "2026-12-16T02:20:46.606409+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "f75ec977b94161e864b4480b7f6e8d89c1acb90f"
+      "observed_active_run_id": 49700703818,
+      "dispatch_head_sha": "f75ec977b94161e864b4480b7f6e8d89c1acb90f",
+      "dispatched_at": "2026-12-16T02:20:46.606409+00:00"
     }
   },
   "last_child_notification": {
