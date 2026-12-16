@@ -1,4 +1,13 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+
+const posts = JSON.parse(
+  readFileSync(new URL('../../src/data/posts.json', import.meta.url), 'utf8')
+) as Array<{ category?: string }>;
+const expectedMediationCount = Math.min(
+  18,
+  posts.filter((post) => post.category === 'גישור' || post.category === 'גישור משפחתי').length
+);
 
 test.describe('Site review P0/P1/P2 fixes', () => {
   test('mobile homepage has no oversized empty gap before Shira image', async ({ page }) => {
@@ -84,8 +93,10 @@ test.describe('Site review P0/P1/P2 fixes', () => {
     await expect(subRow).toBeVisible();
     await expect(secondSub).toHaveAttribute('aria-selected', 'true');
 
+    await expect(page.getByRole('tab', { name: 'גישור משפחתי', exact: true })).toHaveCount(0);
     await page.getByRole('tab', { name: 'גישור', exact: true }).click();
-    await expect(page.locator('main article')).toHaveCount(2);
+    expect(expectedMediationCount).toBeGreaterThanOrEqual(2);
+    await expect(page.locator('main article')).toHaveCount(expectedMediationCount);
   });
 
   test('pacifier-weaning omits conflict lead magnet and links to relevant tool and age-four guide', async ({ page }) => {
