@@ -4,6 +4,7 @@ import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import { SITE_CONFIG } from '../../constants/siteConfig';
 import faqs from '../../data/faqs';
+import { getRelatedFaqs } from '../../lib/relatedFaqs';
 import NotFound from '../NotFound/NotFound';
 import styles from './FAQ.module.css';
 
@@ -15,7 +16,7 @@ const FaqDetail: React.FC = () => {
 
   const url = `${SITE_CONFIG.url}/faq/${faq.slug}`;
   const paragraphs = faq.longAnswer && faq.longAnswer.length > 0 ? faq.longAnswer : [faq.answer];
-  const others = faqs.filter((item) => item.slug && item.slug !== faq.slug).slice(0, 5);
+  const others = getRelatedFaqs(faq, faqs, 4);
 
   const schema = {
     "@context": "https://schema.org",

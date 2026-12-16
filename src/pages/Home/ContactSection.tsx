@@ -27,13 +27,16 @@ const ContactSection: React.FC<ContactSectionProps> = ({ initialServiceOverride 
   const isLectureInquiry = formData.service === 'lectures';
   const isCoordinationInquiry = formData.service === 'parenting_coordination';
   const isFinancialInquiry = formData.service === 'family-financial-guidance';
+  const isMediationInquiry = formData.service === 'mediation';
   const whatsappHref = isLectureInquiry
     ? `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent('היי שירה, אני מעוניין/ת לקבל פרטים על הזמנת הרצאה או סדנה בנושא זוגיות, הורות או נושא אחר מהאתר.')}`
     : isCoordinationInquiry
       ? `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(PARENTING_COORDINATION_WHATSAPP_MESSAGE)}`
       : isFinancialInquiry
         ? `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent('היי שירה, אשמח לברר התאמה לליווי כלכלי לזוגות ומשפחות.')}`
-        : SITE_CONFIG.links.whatsapp;
+        : isMediationInquiry
+          ? `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent('היי שירה, אשמח לברר התאמה לפגישת גישור.')}`
+          : SITE_CONFIG.links.whatsapp;
   const [company, setCompany] = useState('');
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [turnstileToken, setTurnstileToken] = useState('');

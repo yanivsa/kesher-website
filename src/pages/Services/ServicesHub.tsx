@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import { SITE_CONFIG } from '../../constants/siteConfig';
+import { SERVICE_FACTS } from '../../data/serviceFacts';
 import styles from './ServicesHub.module.css';
 
 const groups = [
@@ -21,11 +22,11 @@ const groups = [
     ['ייעוץ זוגי ברילוקיישן', '/services/couples-aliyah-relocation'], ['משפחות עולים ותושבים חוזרים', '/services/aliyah-families'],
   ] },
   { title: 'כלכלת המשפחה', description: 'שיחות על כסף, תכנון וחלוקת אחריות.', links: [
-    ['ליווי כלכלי לזוגות ומשפחות', '/services/family-financial-guidance'], ['ליווי כלכלי זוגי', '/financial-guidance-couples'], ['תקציב משפחתי', '/family-budget-guidance'],
+    ['ליווי כלכלי לזוגות ומשפחות', '/services/family-financial-guidance'], ['מדריכים על כסף וזוגיות', '/blog/category/family-finances'],
   ] },
 ];
 const local = [
-  ['ייעוץ זוגי באשדוד', '/couples-counseling-ashdod'], ['הדרכת הורים באשדוד', '/parenting-guidance-ashdod'], ['גישור זוגי באשדוד', '/couples-mediation-ashdod'], ['ייעוץ זוגי במשבר באשדוד', '/couples-crisis-ashdod'], ['הדרכת הורים וקשב באשדוד', '/parenting-adhd-ashdod'], ['ייעוץ זוגי לתושבי גן יבנה', '/couples-counseling-gan-yavne'],
+  ['ייעוץ זוגי באשדוד', '/couples-counseling-ashdod'], ['הדרכת הורים באשדוד', '/parenting-guidance-ashdod'], ['גישור זוגי באשדוד', '/couples-mediation-ashdod'], ['הדרכת הורים וקשב באשדוד', '/parenting-adhd-ashdod'],
 ];
 export default function ServicesHub() {
   const url = SITE_CONFIG.url + '/services';
@@ -37,7 +38,7 @@ export default function ServicesHub() {
       <nav className={styles.crumb} aria-label="נתיב ניווט"><Link to="/">דף הבית</Link><span aria-hidden="true"> / </span><span aria-current="page">כל השירותים</span></nav>
       <section className={styles.hero}>
         <div><span className={styles.eyebrow}>קשר | שירה סהרוני</span><h1>ייעוץ זוגי, הדרכת הורים וגישור – לבחור את הליווי המתאים</h1><p>כשהקשר, ההורות או השגרה משתנים, לא תמיד ברור מאיפה להתחיל. כאן אפשר להכיר את תחומי הליווי, להבין במה כל שירות עוסק ולבחור את הצעד המתאים לכם. מפגשים באשדוד ובאונליין בהתאם לסוג השירות.</p>
-        <div className={styles.actions}><Link className={styles.primary} to={SITE_CONFIG.links.appointment}>תיאום שיחת היכרות</Link><a className={styles.secondary} href={SITE_CONFIG.links.whatsapp}>כתבו לי ב־WhatsApp</a></div></div>
+        <div className={styles.actions}><Link className={styles.primary} to={SITE_CONFIG.links.appointment}>{SERVICE_FACTS.appointmentCtaLabel}</Link><a className={styles.secondary} href={SITE_CONFIG.links.whatsapp}>יש לכם שאלה? כתבו ב־WhatsApp</a></div><p className={styles.terms}>{SERVICE_FACTS.standardSummaryLine}</p></div>
         <img className={styles.portrait} src={image} alt="שירה סהרוני, יועצת זוגית ומנחת הורים" width="477" height="1024" fetchPriority="high" />
       </section>
       <section aria-labelledby="services-heading"><h2 id="services-heading">איך אפשר לעזור לכם?</h2><div className={styles.grid}>{groups.map(group => <article key={group.title} className={styles.card}><h3>{group.title}</h3><p>{group.description}</p><ul>{group.links.map(([name,path]) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul></article>)}</div></section>

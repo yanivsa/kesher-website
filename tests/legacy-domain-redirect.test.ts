@@ -81,6 +81,14 @@ describe('canonical route redirects', () => {
     expect(
       canonicalRedirectTarget('https://kesher.saharoni.com/services/singles-guidance/'),
     ).toBe('https://kesher.saharoni.com/services/late-singleness');
+
+    expect(
+      canonicalRedirectTarget('https://kesher.saharoni.com/services/parents'),
+    ).toBe('https://kesher.saharoni.com/services/parenting');
+
+    expect(
+      canonicalRedirectTarget('https://kesher.saharoni.com/services/parents/'),
+    ).toBe('https://kesher.saharoni.com/services/parenting');
   });
 
   it('leaves other primary routes unchanged', () => {

@@ -1,0 +1,152 @@
+export interface ArticleNextStepInput {
+  id: string;
+  title: string;
+  category: string;
+  subcategory?: string;
+  tags?: string[];
+  excerpt?: string;
+}
+
+export interface ArticleNextStep {
+  showConflictLeadMagnet: boolean;
+  eyebrow: string;
+  title: string;
+  description: string;
+  primaryLink: {
+    to: string;
+    label: string;
+    isExternalOrStatic?: boolean;
+  };
+  secondaryLink?: {
+    to: string;
+    label: string;
+  };
+}
+
+const CONFLICT_KEYWORDS = /ריב|מריב|ויכוח|הסלמ|כעס|צעק|שתיקה|הימנעות מריב|ביקורת|התגוננות|מעגל|פיצוץ|תקשורת/;
+const COUPLES_CATEGORY = /^(זוגיות|ייעוץ זוגי)$/;
+const PARENTING_CATEGORY = /^(הדרכת הורים|הנחיית הורים)$/;
+const FAMILY_RELATIONS_KEYWORDS = /אחים|משפחה|משפחתי|סבתא|סבא|חמות|קשרים|מעגל משפחתי|פרק ב/;
+
+export function getArticleNextStep(post: ArticleNextStepInput): ArticleNextStep {
+  const tagsText = Array.isArray(post.tags) ? post.tags.join(' ') : '';
+  const context = `${post.category} ${post.subcategory ?? ''} ${post.title} ${tagsText}`;
+
+  if (post.category === 'תיאום הורי') {
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'המשך מתאים לנושא',
+      title: 'לברר התאמה ומסגרת לתיאום הורי',
+      description: 'לפני תחילת תיאום הורי בודקים התאמה, בטיחות ומסגרת עבודה ברורה. אפשר לקרוא על התהליך או לפנות במסלול הייעודי.',
+      primaryLink: {
+        to: '/services/parenting-coordination',
+        label: 'לעמוד התיאום ההורי',
+      },
+      secondaryLink: {
+        to: '/blog/category/parenting-coordination',
+        label: 'למדריכים נוספים בתיאום הורי',
+      },
+    };
+  }
+
+  if (post.category === 'כלכלת המשפחה') {
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'כלי מעשי להמשך בבית',
+      title: 'להפוך את שיחת הכסף להסכמה רגועה',
+      description: 'אפשר להוריד דף עבודה להדפסה לשיחת הכסף הזוגית או לבחון יחד ליווי כלכלי לזוגות ומשפחות.',
+      primaryLink: {
+        to: '/downloads/financial/money-conversation-worksheet.html',
+        label: 'לדף העבודה: שיחת הכסף הזוגית',
+        isExternalOrStatic: true,
+      },
+      secondaryLink: {
+        to: '/services/family-financial-guidance',
+        label: 'על ליווי כלכלי למשפחה',
+      },
+    };
+  }
+
+  if (post.category === 'גישור' || post.category === 'גישור משפחתי') {
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'המשך מתאים לנושא',
+      title: 'בניית הסכמות במרחב ניטרלי ומכבד',
+      description: 'אפשר לקרוא עוד על אופן עבודת הגישור, או לפנות לבירור קצר אם התהליך מתאים למצב שלכם.',
+      primaryLink: {
+        to: '/services/mediation',
+        label: 'לעמוד הגישור',
+      },
+      secondaryLink: {
+        to: '/contact?service=mediation',
+        label: 'לפנייה בנושא גישור',
+      },
+    };
+  }
+
+  if (PARENTING_CATEGORY.test(post.category)) {
+    if (FAMILY_RELATIONS_KEYWORDS.test(context)) {
+      return {
+        showConflictLeadMagnet: false,
+        eyebrow: 'תרגול קצר במעבדת הקשר',
+        title: 'לראות את מפת הקשרים בבית מזווית רגועה',
+        description: 'תרגיל אינטראקטיבי קצר ללא הרשמה שעוזר לזהות איפה נוצר חיכוך בין בני המשפחה ואיפה יש נקודות חיבור.',
+        primaryLink: {
+          to: '/tools/family-connections',
+          label: 'למפת הקשרים במשפחה',
+        },
+        secondaryLink: {
+          to: '/services/parenting',
+          label: 'עוד על הדרכת הורים',
+        },
+      };
+    }
+
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'תרגול קצר במעבדת הקשר',
+      title: 'תרגול ויסות רגשי לרגעים מאתגרים בבית',
+      description: 'כלי קצר ואינטראקטיבי ללא הרשמה שעוזר לעצור רגע של עומס או התפרצות ולבחור תגובה הורית שקטה וברורה.',
+      primaryLink: {
+        to: '/tools/emotional-regulation',
+        label: 'לתרגול ויסות רגשי',
+      },
+      secondaryLink: {
+        to: '/services/parenting',
+        label: 'עוד על הדרכת הורים',
+      },
+    };
+  }
+
+  if (COUPLES_CATEGORY.test(post.category) && CONFLICT_KEYWORDS.test(context)) {
+    return {
+      showConflictLeadMagnet: true,
+      eyebrow: 'תרגול קצר במעבדת הקשר',
+      title: 'לזהות את מעגל המריבות לפני ההסלמה',
+      description: 'אפשר לנסות את תרגול מעגל המריבות ללא הרשמה, או להוריד את המדריך הקצר לעצירת הסלמה בזמן ריב.',
+      primaryLink: {
+        to: '/tools/conflict-cycle',
+        label: 'לתרגול מעגל המריבות',
+      },
+      secondaryLink: {
+        to: '/services/couples',
+        label: 'עוד על ייעוץ זוגי',
+      },
+    };
+  }
+
+  return {
+    showConflictLeadMagnet: false,
+    eyebrow: 'תרגול קצר במעבדת הקשר',
+    title: 'להכיר את הדפוס שנוצר בזוגיות',
+    description: 'תרגיל אינטראקטיבי קצר ללא הרשמה לזיהוי דפוסי התגובה במצבים חוזרים בקשר, ובחירה בצעד קטן אחר.',
+    primaryLink: {
+      to: '/tools/conflict-cycle',
+      label: 'לתרגול מעגל המריבות',
+    },
+    secondaryLink: {
+      to: '/services/couples',
+      label: 'עוד על ייעוץ זוגי',
+    },
+  };
+}

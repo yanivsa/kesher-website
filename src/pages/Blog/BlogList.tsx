@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import { SITE_CONFIG } from '../../constants/siteConfig';
@@ -9,11 +9,22 @@ import { getImageDimensions } from '../../data/imageDimensions';
 import { spreadParentingCoordinationBatch } from '../../utils/spreadParentingCoordinationBatch';
 import styles from './BlogList.module.css';
 
-const normalizeCategory = (category: string) => category === 'הנחיית הורים' ? 'הדרכת הורים' : category;
+const PAGE_SIZE = 18;
+
+const normalizeCategory = (category: string) => {
+  if (category === 'הנחיית הורים') return 'הדרכת הורים';
+  if (category === 'ייעוץ זוגי') return 'זוגיות';
+  if (category === 'גישור משפחתי') return 'גישור';
+  return category;
+};
 const isParentingCategory = (category: string) => normalizeCategory(category) === 'הדרכת הורים';
 
-// Extract unique categories from actual posts data, while keeping the public label consistent.
-const CATEGORIES = ['הכל', ...Array.from(new Set(posts.map(p => normalizeCategory(p.category))))];
+const PREFERRED_CATEGORY_ORDER = ['הכל', 'זוגיות', 'הדרכת הורים', 'גישור', 'תיאום הורי', 'כלכלת המשפחה'];
+const rawCategories = Array.from(new Set(posts.map(p => normalizeCategory(p.category))));
+const CATEGORIES = [
+  ...PREFERRED_CATEGORY_ORDER.filter(cat => cat === 'הכל' || rawCategories.includes(cat)),
+  ...rawCategories.filter(cat => !PREFERRED_CATEGORY_ORDER.includes(cat)),
+];
 
 
 const schemaData = {
@@ -64,8 +75,41 @@ const schemaData = {
 };
 
 const BlogList: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState('הכל');
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+
+  const resetPageParam = () => {
+    if (searchParams.has('page')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('page');
+      setSearchParams(next, { replace: true });
+    }
+  };
+
+  const handleCategorySelect = (category: string) => {
+    setSelectedCategory(category);
+    setSelectedSubcategory(null);
+    resetPageParam();
+  };
+
+  const handleSubcategorySelect = (sub: string) => {
+    setSelectedSubcategory((current) => (current === sub ? null : sub));
+    resetPageParam();
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    resetPageParam();
+  };
+
+  const handleResetFilters = () => {
+    setSelectedCategory('הכל');
+    setSelectedSubcategory(null);
+    setSearchQuery('');
+    resetPageParam();
+  };
 
   // Combine categories and subcategories for filter tags
   const subcategoriesMap = useMemo(() => {
@@ -85,11 +129,13 @@ const BlogList: React.FC = () => {
   const categoryFilteredPosts = useMemo(() => {
     return selectedCategory === 'הכל'
       ? posts
-      : posts.filter(post =>
-          normalizeCategory(post.category) === selectedCategory ||
-          (('subcategory' in post && post.subcategory) ? post.subcategory === selectedCategory : false)
-        );
-  }, [selectedCategory]);
+      : posts.filter(post => {
+          const matchesPrimary = normalizeCategory(post.category) === selectedCategory;
+          if (!matchesPrimary) return false;
+          if (!selectedSubcategory) return true;
+          return 'subcategory' in post && post.subcategory === selectedSubcategory;
+        });
+  }, [selectedCategory, selectedSubcategory]);
 
   const filteredPosts = useMemo(() => {
     const trimmedQuery = searchQuery.trim().toLowerCase();
@@ -109,18 +155,33 @@ const BlogList: React.FC = () => {
     );
   }, [categoryFilteredPosts, searchQuery]);
 
-  const isUnfilteredOverview = selectedCategory === 'הכל' && searchQuery.trim() === '';
-  const displayedPosts = useMemo(
+  const isUnfilteredOverview = selectedCategory === 'הכל' && !selectedSubcategory && searchQuery.trim() === '';
+  const orderedPosts = useMemo(
     () => isUnfilteredOverview ? spreadParentingCoordinationBatch(filteredPosts) : filteredPosts,
     [filteredPosts, isUnfilteredOverview],
   );
 
+  const totalPages = Math.max(1, Math.ceil(orderedPosts.length / PAGE_SIZE));
+  const parsedPage = Number.parseInt(searchParams.get('page') || '1', 10);
+  const currentPage = Number.isFinite(parsedPage) && parsedPage >= 1
+    ? Math.min(parsedPage, totalPages)
+    : 1;
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const displayedPosts = orderedPosts.slice(startIndex, startIndex + PAGE_SIZE);
+  const pageCanonical = currentPage > 1
+    ? `${SITE_CONFIG.url}/blog?page=${currentPage}`
+    : `${SITE_CONFIG.url}/blog`;
+  const pageHref = (pageNumber: number) => (pageNumber <= 1 ? '/blog' : `/blog?page=${pageNumber}`);
+  const activeSubcategories = selectedCategory !== 'הכל' && subcategoriesMap.has(selectedCategory)
+    ? Array.from(subcategoriesMap.get(selectedCategory)!)
+    : [];
+
   return (
     <div className={styles.page}>
       <MetaTags
-        title="מאמרים וקריאה מעשירה | שירה סהרוני — ייעוץ זוגי והדרכת הורים"
+        title={currentPage > 1 ? `מאמרים וקריאה מעשירה — עמוד ${currentPage} | שירה סהרוני` : 'מאמרים וקריאה מעשירה | שירה סהרוני — ייעוץ זוגי והדרכת הורים'}
         description="מאמרים מקצועיים, תובנות וכלים מעשיים בנושאי ייעוץ זוגי, הדרכת הורים, תקשורת, גבולות ופתרון מחלוקות במשפחה. שירה סהרוני, אשדוד."
-        canonical={`${SITE_CONFIG.url}/blog`}
+        canonical={pageCanonical}
       />
       <SchemaOrg data={schemaData} />
 
@@ -142,16 +203,16 @@ const BlogList: React.FC = () => {
             <input
               type="text"
               className={styles.searchInput}
-              placeholder="חפשי מאמר לפי נושא, מילת מפתח או תחום..."
+              placeholder="חיפוש לפי נושא או שאלה..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               aria-label="חיפוש מאמרים"
             />
             {searchQuery && (
               <button
                 type="button"
                 className={styles.clearSearch}
-                onClick={() => setSearchQuery('')}
+                onClick={() => handleSearchChange('')}
                 aria-label="ניקוי חיפוש"
               >
                 ✕
@@ -166,55 +227,65 @@ const BlogList: React.FC = () => {
         <div className={styles.filterSection}>
           <div className={styles.categoriesContainer} role="tablist" aria-label="סינון לפי נושא">
             {CATEGORIES.map((category) => (
-              <React.Fragment key={category}>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedCategory === category}
-                  className={`${styles.categoryTab} ${selectedCategory === category ? styles.activeTab : ''}`}
-                  onClick={() => setSelectedCategory(category)}
-                >
-                  {category}
-                </button>
-
-                {/* Render subcategories inline if parent category is selected */}
-                {selectedCategory === category && subcategoriesMap.has(category) && (
-                  Array.from(subcategoriesMap.get(category)!).map(sub => (
-                    <button
-                      key={sub}
-                      type="button"
-                      role="tab"
-                      aria-selected={selectedCategory === sub}
-                      className={`${styles.categoryTab} ${styles.subcategoryTab} ${selectedCategory === sub ? styles.activeTab : ''}`}
-                      onClick={() => setSelectedCategory(sub)}
-                    >
-                      {sub}
-                    </button>
-                  ))
-                )}
-              </React.Fragment>
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={selectedCategory === category && !selectedSubcategory}
+                className={`${styles.categoryTab} ${selectedCategory === category ? styles.activeTab : ''}`}
+                onClick={() => handleCategorySelect(category)}
+              >
+                {category}
+              </button>
             ))}
           </div>
+          {activeSubcategories.length > 0 && (
+            <div className={styles.subcategoriesRow} role="tablist" aria-label={`תתי־נושאים ב${selectedCategory}`}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!selectedSubcategory}
+                className={`${styles.categoryTab} ${styles.subcategoryTab} ${!selectedSubcategory ? styles.activeTab : ''}`}
+                onClick={() => {
+                  setSelectedSubcategory(null);
+                  resetPageParam();
+                }}
+              >
+                הכול ב{selectedCategory}
+              </button>
+              {activeSubcategories.map((sub) => (
+                <button
+                  key={sub}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedSubcategory === sub}
+                  className={`${styles.categoryTab} ${styles.subcategoryTab} ${selectedSubcategory === sub ? styles.activeTab : ''}`}
+                  onClick={() => handleSubcategorySelect(sub)}
+                >
+                  {sub}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Articles Grid */}
         <div className={styles.postsSummary}>
           <span>
             {filteredPosts.length === posts.length
-              ? `מציג את כל ${posts.length} המאמרים`
-              : `נמצאו ${filteredPosts.length} מאמרים`}
+              ? `מציג ${startIndex + 1}–${Math.min(startIndex + PAGE_SIZE, orderedPosts.length)} מתוך ${posts.length} מאמרים`
+              : filteredPosts.length === 1
+                ? 'נמצא מאמר אחד'
+                : `נמצאו ${filteredPosts.length} מאמרים`}
           </span>
           {isUnfilteredOverview && (
             <span className={styles.topicMixNote}>תצוגה מגוונת לפי נושאים. תאריכי הפרסום המקוריים נשמרים.</span>
           )}
-          {(selectedCategory !== 'הכל' || searchQuery) && (
+          {(selectedCategory !== 'הכל' || selectedSubcategory || searchQuery) && (
             <button
               type="button"
               className={styles.resetFilters}
-              onClick={() => {
-                setSelectedCategory('הכל');
-                setSearchQuery('');
-              }}
+              onClick={handleResetFilters}
             >
               איפוס סינונים
             </button>
@@ -229,79 +300,104 @@ const BlogList: React.FC = () => {
         )}
 
         {displayedPosts.length > 0 ? (
-          <div className={styles.grid}>
-            {displayedPosts.map((post) => (
-              <article key={post.id} className={styles.card}>
-                {post.image && (
-                  <Link to={`/blog/${post.id}`} className={styles.imageLink} aria-label={post.title}>
-                    <div className={styles.imageWrapper}>
-                      <img
-                        src={post.image}
-                        alt={('imageAlt' in post && typeof post.imageAlt === 'string') ? post.imageAlt : post.title}
-                        className={styles.image}
-                        loading="lazy"
-                        {...getImageDimensions(post.image)}
-                      />
-                      <span className={styles.categoryBadge} aria-hidden="true">
-                        {isParentingCategory(post.category)
-                          ? 'הדרכת הורים'
-                          : (('subcategory' in post && post.subcategory) ? post.subcategory : normalizeCategory(post.category))}
-                      </span>
-                    </div>
-                  </Link>
-                )}
-                <div className={styles.content}>
-                  <div className={styles.meta}>
-                    <time dateTime={post.date}>
-                      {getFinancialArchiveSlot(post.id) ? 'פורסם: ' : ''}
-                      {new Date(post.date).toLocaleDateString('he-IL', {
-                        timeZone: 'UTC',
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })}
-                    </time>
-                    {getFinancialArchiveSlot(post.id) && (
-                      <span className={styles.archiveSlot} data-editorial-archive-slot={getFinancialArchiveSlot(post.id)}>
-                        מיקום בארכיון: {new Date(getFinancialArchiveSlot(post.id)!).toLocaleDateString('he-IL', {
+          <>
+            <div className={styles.grid}>
+              {displayedPosts.map((post) => (
+                <article key={post.id} className={styles.card}>
+                  {post.image && (
+                    <Link to={`/blog/${post.id}`} className={styles.imageLink} aria-label={post.title}>
+                      <div className={styles.imageWrapper}>
+                        <img
+                          src={post.image}
+                          alt={('imageAlt' in post && typeof post.imageAlt === 'string') ? post.imageAlt : post.title}
+                          className={styles.image}
+                          loading="lazy"
+                          {...getImageDimensions(post.image)}
+                        />
+                        <span className={styles.categoryBadge} aria-hidden="true">
+                          {isParentingCategory(post.category)
+                            ? 'הדרכת הורים'
+                            : (('subcategory' in post && post.subcategory) ? post.subcategory : normalizeCategory(post.category))}
+                        </span>
+                      </div>
+                    </Link>
+                  )}
+                  <div className={styles.content}>
+                    <div className={styles.meta}>
+                      <time dateTime={post.date}>
+                        {getFinancialArchiveSlot(post.id) ? 'פורסם: ' : ''}
+                        {new Date(post.date).toLocaleDateString('he-IL', {
                           timeZone: 'UTC',
                           year: 'numeric',
                           month: 'long',
                           day: 'numeric',
                         })}
-                      </span>
-                    )}
+                      </time>
+                      {getFinancialArchiveSlot(post.id) && (
+                        <span className={styles.archiveSlot} data-editorial-archive-slot={getFinancialArchiveSlot(post.id)}>
+                          מיקום בארכיון: {new Date(getFinancialArchiveSlot(post.id)!).toLocaleDateString('he-IL', {
+                            timeZone: 'UTC',
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                          })}
+                        </span>
+                      )}
+                    </div>
+
+                    <h2 className={styles.cardTitle}>
+                      <Link to={`/blog/${post.id}`} className={styles.titleLink}>
+                        {post.title}
+                      </Link>
+                    </h2>
+
+                    <p className={styles.excerpt}>{post.excerpt}</p>
+
+                    <div className={styles.cardFooter}>
+                      <Link to={`/blog/${post.id}`} className={styles.readMore} aria-label={`קרא עוד על ${post.title}`}>
+                        קרא עוד ←
+                      </Link>
+                    </div>
                   </div>
-
-                  <h2 className={styles.cardTitle}>
-                    <Link to={`/blog/${post.id}`} className={styles.titleLink}>
-                      {post.title}
+                </article>
+              ))}
+            </div>
+            {totalPages > 1 && (
+              <nav className={styles.pagination} aria-label="דפדוף בין עמודי המאמרים">
+                {currentPage > 1 && (
+                  <Link to={pageHref(currentPage - 1)} className={styles.pageLink} rel="prev">
+                    → עמוד קודם
+                  </Link>
+                )}
+                <div className={styles.pageNumbers}>
+                  {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+                    <Link
+                      key={pageNumber}
+                      to={pageHref(pageNumber)}
+                      aria-current={pageNumber === currentPage ? 'page' : undefined}
+                      className={`${styles.pageNumber} ${pageNumber === currentPage ? styles.activePageNumber : ''}`}
+                    >
+                      {pageNumber}
                     </Link>
-                  </h2>
-
-                  <p className={styles.excerpt}>{post.excerpt}</p>
-
-                  <div className={styles.cardFooter}>
-                    <Link to={`/blog/${post.id}`} className={styles.readMore} aria-label={`קרא עוד על ${post.title}`}>
-                      קרא עוד ←
-                    </Link>
-                  </div>
+                  ))}
                 </div>
-              </article>
-            ))}
-          </div>
+                {currentPage < totalPages && (
+                  <Link to={pageHref(currentPage + 1)} className={styles.pageLink} rel="next">
+                    עמוד הבא ←
+                  </Link>
+                )}
+              </nav>
+            )}
+          </>
         ) : (
           <div className={styles.emptyState}>
             <div className={styles.emptyIcon}>🔍</div>
             <h3>לא נמצאו מאמרים תואמים</h3>
-            <p>נסה לחפש מילים אחרות או לאפס את הניווט והסינונים.</p>
+            <p>אפשר לנסות מילים אחרות או לאפס את הסינונים.</p>
             <button
               type="button"
               className={styles.emptyButton}
-              onClick={() => {
-                setSelectedCategory('הכל');
-                setSearchQuery('');
-              }}
+              onClick={handleResetFilters}
             >
               הצג את כל המאמרים
             </button>

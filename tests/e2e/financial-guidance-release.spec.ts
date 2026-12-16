@@ -149,7 +149,7 @@ test.describe('Financial guidance release acceptance', () => {
     await page.goto(service, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toContainText('ליווי כלכלי');
     await expect(page.getByRole('link', { name: 'לקריאת מאמרים וכלים' })).toHaveAttribute('href', hub);
-    await expect(page.locator('a[href="/appointment?service=family-financial-guidance"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/contact?service=family-financial-guidance"]').first()).toBeVisible();
     await page.goto(hub, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toContainText('כלכלת המשפחה');
     await expect(page.locator('a[href="/blog/financial-secrecy-couples"]').first()).toBeVisible();

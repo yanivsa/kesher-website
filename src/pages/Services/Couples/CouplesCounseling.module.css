@@ -3,7 +3,7 @@
 }
 
 .hero {
-  padding: 6rem 0;
+  padding: 3rem 0 3.5rem;
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
@@ -55,8 +55,8 @@
   justify-content: center;
   background: var(--color-primary-dark);
   color: white !important;
-  padding: 1.1rem 2.2rem;
-  border-radius: 8px;
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
   font-weight: 800;
   box-shadow: var(--shadow-md);
   transition: all 0.2s;
@@ -76,8 +76,8 @@
   background: white;
   color: var(--color-whatsapp) !important;
   border: 1.5px solid var(--color-whatsapp);
-  padding: 1.1rem 2.2rem;
-  border-radius: 8px;
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
   font-weight: 800;
   box-shadow: var(--shadow-sm);
   transition: all 0.2s;
@@ -384,10 +384,11 @@
 }
 
 @media (max-width: 992px) {
-  .hero, .painPoints, .outcomes, .approach, .howItWorks, .onlineSection, .specializations, .boundaries, .ctaSection { padding: 3rem 0; }
+  .hero { padding: 1.5rem 0 2.25rem; }
+  .painPoints, .outcomes, .approach, .howItWorks, .onlineSection, .specializations, .boundaries, .ctaSection { padding: 3rem 0; }
   .heroContainer { grid-template-columns: minmax(0, 1fr); text-align: center; }
-  .heroContent h1 { font-size: 2.8rem; }
-  .subtitle { margin: 0 auto 2rem; }
+  .heroContent h1 { font-size: 2.2rem; line-height: 1.15; margin-bottom: 0.75rem; }
+  .subtitle { font-size: 1.08rem; line-height: 1.55; margin: 0 auto 1.25rem; }
   .heroActions { justify-content: center; }
   .heroImageWrapper { display: none; }
   .grid, .processSteps, .outcomesGrid { grid-template-columns: minmax(0, 1fr); }

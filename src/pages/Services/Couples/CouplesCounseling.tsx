@@ -8,6 +8,7 @@ import TherapistBio from '../../../components/TherapistBio/TherapistBio';
 import { FiMessageCircle, FiShield, FiStar, FiCheckCircle } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
+import { SERVICE_FACTS } from '../../../data/serviceFacts';
 import styles from './CouplesCounseling.module.css';
 
 
@@ -28,6 +29,10 @@ const schemaData = {
         {
           "@type": "City",
           "name": "אשדוד"
+        },
+        {
+          "@type": "City",
+          "name": "גן יבנה"
         },
         {
           "@type": "City",
@@ -78,7 +83,7 @@ const CouplesCounseling: React.FC = () => {
     <div className={styles.page}>
       <MetaTags 
         title="ייעוץ זוגי אונליין – ליווי זוגות ותקשורת"
-        description="ייעוץ זוגי מקצועי ורגיש גם במפגשי אונליין (Zoom). שיפור תקשורת זוגית, חיזוק האינטימיות, התמודדות עם משברים והכנה לחתונה."
+        description="ייעוץ זוגי מעשי באונליין (Zoom) ובקליניקה באשדוד (נגיש גם מגן יבנה, אשקלון והשפלה). שיפור תקשורת, ריבים חוזרים, משברי אמון וקרבה. פגישה בת 50 דקות, 500 ₪."
         canonical={`${SITE_CONFIG.url}/services/couples`}
         image="/images/shira-saharoni-about.webp"
       />
@@ -89,10 +94,10 @@ const CouplesCounseling: React.FC = () => {
           <div className={styles.heroContent}>
             <Link to="/couples-counseling-ashdod" className={styles.badge}>לייעוץ זוגי באשדוד ←</Link>
             <h1>ייעוץ זוגי – לדבר על מה שקורה <br /><span>לפני ששוברים את הכלים</span></h1>
-            <p className={styles.subtitle}>ייעוץ זוגי סביב מתחים וקשיי תקשורת בזוגיות. לזהות את מעגל הוויכוחים, לפנות מקום לקרבה ולתרגל דרך אחרת לתקשר. מרחב מכבד שבו אפשר לבחון את הקשר בלי להאשים.</p>
+            <p className={styles.subtitle}>ייעוץ זוגי באונליין (Zoom) ובקליניקה באשדוד, סביב מתחים וקשיי תקשורת בזוגיות. מזהים יחד את מעגל הוויכוחים, מפנים מקום לקרבה ומתרגלים דרך אחרת לתקשר — בלי להאשים.</p>
             <div className={styles.heroActions}>
               <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>
-                קביעת פגישת ייעוץ
+                {SERVICE_FACTS.appointmentCtaLabel}
               </Link>
               <a
                 href={SITE_CONFIG.links.whatsapp}
@@ -101,9 +106,10 @@ const CouplesCounseling: React.FC = () => {
                 className={styles.whatsappBtn}
               >
                 <FaWhatsapp aria-hidden="true" />
-                <span>פנייה ב-WhatsApp</span>
+                <span>יש לכם שאלה? כתבו ב־WhatsApp</span>
               </a>
             </div>
+            <p style={{ marginTop: '0.65rem', fontSize: '0.92rem', opacity: 0.92 }}>{SERVICE_FACTS.standardSummaryLine}</p>
           </div>
           <div className={styles.heroImageWrapper}>
             <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" fetchPriority="high" />

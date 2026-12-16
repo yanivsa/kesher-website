@@ -6,7 +6,7 @@ const GeoBanner: React.FC = () => {
     <div className={styles.banner}>
       <div className="container">
         <p>
-          📍 ייעוץ זוגי, הנחיית הורים וגישור באזור <strong>אשדוד והסביבה</strong> ובפריסה ארצית (אונליין).
+          📍 <strong>באשדוד ובאונליין</strong> · ייעוץ זוגי, הדרכת הורים וגישור
         </p>
       </div>
     </div>

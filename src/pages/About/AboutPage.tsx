@@ -242,7 +242,7 @@ const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <section className={styles.belief}><div className="container"><div className={styles.beliefContent}><h2>להכיר אותי דרך ההרצאות</h2><p>בעמוד ההרצאות אפשר לצפות בהקלטות קיימות בנושא ADHD וחוסן משפחתי, ולהתרשם מתיעוד של סדנאות והרצאות.</p><Link to="/lectures">לצפייה בהרצאות ובתיעוד מהשטח</Link></div></div></section>
+      <section className={styles.belief}><div className="container"><div className={styles.beliefContent}><h2>להכיר אותי דרך ההרצאות והקריאה שלי</h2><p>בעמוד ההרצאות אפשר לצפות בהקלטות קיימות בנושא ADHD וחוסן משפחתי, ולהתרשם מתיעוד של סדנאות והרצאות. אפשר גם להכיר את <Link to="/friends">האנשים והאתרים שאני קוראת ועוקבת אחריהם</Link> ואת <Link to="/links">המקורות המקצועיים המרכזיים בתחום</Link>.</p><Link to="/lectures">לצפייה בהרצאות ובתיעוד מהשטח</Link></div></div></section>
       <section className={styles.belief}>
         <div className="container">
           <div className={styles.beliefContent}>

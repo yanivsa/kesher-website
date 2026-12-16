@@ -10,8 +10,16 @@ describe('contact service selection', () => {
     expect(resolveContactService('lectures')).toBe('lectures');
   });
 
-  it('falls back to couples counseling for unknown or missing service values', () => {
-    expect(resolveContactService('unknown')).toBe('couples');
-    expect(resolveContactService(null)).toBe('couples');
+  it('supports mediation as a first-class contact service option', () => {
+    expect(CONTACT_SERVICE_OPTIONS).toContainEqual({
+      value: 'mediation',
+      label: 'גישור',
+    });
+    expect(resolveContactService('mediation')).toBe('mediation');
+  });
+
+  it('falls back to a neutral general option for unknown or missing service values', () => {
+    expect(resolveContactService('unknown')).toBe('general');
+    expect(resolveContactService(null)).toBe('general');
   });
 });

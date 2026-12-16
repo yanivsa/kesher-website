@@ -5,6 +5,7 @@ import MetaTags from '../../../components/SEO/MetaTags';
 import SchemaOrg from '../../../components/SEO/SchemaOrg';
 import TherapistBio from '../../../components/TherapistBio/TherapistBio';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
+import { SERVICE_FACTS } from '../../../data/serviceFacts';
 import styles from '../shared/SpecialtyServicePage.module.css';
 
 const schemaData = {
@@ -21,9 +22,20 @@ const schemaData = {
         '@type': 'LocalBusiness',
         '@id': `${SITE_CONFIG.url}/#business`,
       },
-      description: 'גישור באשדוד ובאונליין לבני זוג, משפחות והורים, כולל גישור גירושין והגעה להסכמות בנושאי הורות, אחריות, כסף והתנהלות משותפת.',
+      description: 'גישור באשדוד, בשפלה ובאונליין לבני זוג, משפחות והורים, כולל גישור גירושין והגעה להסכמות בנושאי הורות, אחריות, כסף והתנהלות משותפת. פגישה בת 50 דקות, 500 ₪.',
       image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
-      areaServed: 'ישראל',
+      offers: {
+        '@type': 'Offer',
+        price: '500',
+        priceCurrency: 'ILS',
+        url: `${SITE_CONFIG.url}/services/mediation`,
+      },
+      areaServed: [
+        { '@type': 'City', name: 'אשדוד' },
+        { '@type': 'City', name: 'גן יבנה' },
+        { '@type': 'AdministrativeArea', name: 'אזור השפלה והדרום' },
+        { '@type': 'Country', name: 'ישראל' },
+      ],
     },
     {
       '@type': 'BreadcrumbList',
@@ -52,7 +64,7 @@ const MediationPage: React.FC = () => {
       <MetaTags
         canonical={`${SITE_CONFIG.url}/services/mediation`}
         title="גישור זוגי ומשפחתי – בניית הסכמות"
-        description="גישור זוגי ומשפחתי, גם במפגשי אונליין: בירור מחלוקות והגעה להסכמות בנושאי הורות ואחריות. באתר גם הסבר על ההבדל בין גישור לייעוץ זוגי."
+        description="גישור זוגי, משפחתי וגישור גירושין באשדוד, בשפלה ובאונליין עם מגשרת מוסמכת (עורכת דין בהכשרתה, ללא ייעוץ משפטי או ניסוח הסכמים). פגישה בת 50 דקות, 500 ₪."
         image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
@@ -69,6 +81,9 @@ const MediationPage: React.FC = () => {
               <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>קביעת פגישת ייעוץ</Link>
               <Link to="/about" className={styles.secondaryButton}>אודות שירה</Link>
             </div>
+            <p style={{ marginTop: '0.75rem', fontSize: '0.92rem', opacity: 0.92 }}>
+              {SERVICE_FACTS.standardSummaryLine} · מגשרת מוסמכת ועורכת דין בהכשרתה (ללא ייעוץ משפטי או ניסוח הסכמים).
+            </p>
           </div>
           <aside className={styles.heroPanel} aria-label="עקרונות הגישור">
             <img src="/images/shira-saharoni-about.webp" alt="שירה סהרוני" width="477" height="1024" style={{ width: '100%', maxWidth: '180px', maxHeight: '280px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '1rem', marginBlockEnd: '1rem' }} fetchPriority="high" />
@@ -190,7 +205,7 @@ const MediationPage: React.FC = () => {
       <section className={styles.cta}>
         <div className="container">
           <h2>איך מתחילים?</h2>
-          <p>אפשר לשלוח לי הודעה קצרה ולברר אם גישור מתאים לכם. אם אתם כבר יודעים שתרצו לקבוע פגישה, אפשר לבחור מועד ביומן האתר. בגישור זוגי באשדוד מוצעת פגישה בת 50 דקות בעלות 500 ₪ כולל מע״מ, כפי שמפורט בדף הגישור הזוגי. אותם משך ומחיר חלים גם על גישור בין שכנים, במקום העבודה ובין שותפים עסקיים. את מבנה המפגשים וחלוקת התשלום בין המשתתפים מבררים מראש.</p>
+          <p>אפשר לשלוח לי הודעה קצרה ולברר אם גישור מתאים לכם. אם אתם כבר יודעים שתרצו לקבוע פגישה, אפשר לבחור מועד ביומן האתר. בגישור זוגי באשדוד (נגיש גם לזוגות ולמשפחות מגן יבנה, אשקלון והשפלה) או באונליין בזום מוצעת פגישה בת 50 דקות בעלות 500 ₪ כולל מע״מ, כפי שמפורט בדף הגישור הזוגי. אותם משך ומחיר חלים גם על גישור בין שכנים, במקום העבודה ובין שותפים עסקיים. את מבנה המפגשים וחלוקת התשלום בין המשתתפים מבררים מראש.</p>
           <a href={SITE_CONFIG.links.whatsapp} className={styles.primaryButton}>שליחת הודעה לבירור התאמה</a>
           <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>בחירת מועד לפגישה</Link>
         </div>

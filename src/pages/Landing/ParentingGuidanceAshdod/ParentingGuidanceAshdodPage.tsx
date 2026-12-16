@@ -88,7 +88,7 @@ const faqItems = [
   },
   {
     question: 'איפה מתקיימות הפגישות?',
-    answer: 'הפגישות הפרונטליות מתקיימות בקליניקה באשדוד. כמו כן, ניתן לקיים פגישות מקוונות (Zoom) מכל מקום.',
+    answer: 'הפגישות הפרונטליות מתקיימות בקליניקה באשדוד (נגיש גם למשפחות מגן יבנה, אשקלון והסביבה). כמו כן, ניתן לקיים פגישות מקוונות (Zoom) מכל מקום.',
   },
   {
     question: 'האם צריך להתחייב לסדרת פגישות מראש?',
@@ -107,7 +107,7 @@ const schemaData = {
       url: `${SITE_CONFIG.url}/parenting-guidance-ashdod`,
       image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       serviceType: 'הדרכת הורים באשדוד',
-      description: 'הדרכת הורים מעשית וממוקדת באשדוד או אונליין. כלים ליצירת סמכות רגועה, הצבת גבולות בלי מאבקים וחיזוק שיתוף הפעולה בבית. פגישה של 50 דקות, 500 ₪.',
+      description: 'הדרכת הורים מעשית וממוקדת באשדוד או אונליין. כלים ליצירת סמכות הורית רגועה, הצבת גבולות בלי מאבקים וחיזוק שיתוף הפעולה בבית. פגישה של 50 דקות, 500 ₪.',
       provider: {
         '@type': 'LocalBusiness',
         '@id': `${SITE_CONFIG.url}/#business`,
@@ -126,6 +126,10 @@ const schemaData = {
         {
           '@type': 'City',
           name: 'אשדוד',
+        },
+        {
+          '@type': 'City',
+          name: 'גן יבנה',
         },
         {
           '@type': 'City',
@@ -239,7 +243,7 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
     >
       <MetaTags
         title="הדרכת הורים באשדוד | שירה סהרוני"
-        description="הדרכת הורים מעשית וממוקדת באשדוד או אונליין. כלים ליצירת סמכות רגועה, הצבת גבולות בלי מאבקים וחיזוק שיתוף הפעולה בבית. פגישה של 50 דקות, 500 ₪."
+        description="הדרכת הורים מעשית וממוקדת באשדוד או אונליין. כלים ליצירת סמכות הורית רגועה, הצבת גבולות בלי מאבקים וחיזוק שיתוף הפעולה בבית. פגישה של 50 דקות, 500 ₪."
         canonical={`${SITE_CONFIG.url}/parenting-guidance-ashdod`}
         image="/images/shira-saharoni-about.webp"
       />
@@ -249,9 +253,10 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
       <header className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
           <a href="/" className={styles.brand} aria-label="לדף הבית של שירה סהרוני">
+            <span className={styles.brandMark} aria-hidden="true">ש</span>
             <div className={styles.brandText}>
               <span className={styles.brandTitle}>שירה סהרוני</span>
-              <span className={styles.brandSubtitle}>קשר | הדרכת הורים באשדוד</span>
+              <span className={styles.brandSubtitle}>הדרכת הורים באשדוד ובאונליין</span>
             </div>
           </a>
           <div className={styles.headerActions}>
@@ -491,7 +496,7 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
               לצד ליווי משפחות סביב שגרה וגבולות, צברתי ניסיון עשיר בהתמודדות עם אתגרי קשב וריכוז (ADHD), תפקודים ניהוליים, ילדים מחוננים ומעברים חינוכיים משמעותיים.
             </p>
             <p>
-              להורים שמחפשים מענה ממוקד יותר לקשיי קשב והתארגנות, אפשר לקרוא על <a href="/parenting-adhd-ashdod">הדרכת הורים ל-ADHD באשדוד ובזום</a>.
+              להורים שמחפשים מענה ממוקד יותר לקשיי קשב והתארגנות, אפשר לקרוא על <a href="/parenting-adhd-ashdod">הדרכת הורים ל-ADHD באשדוד ובזום</a>. להורים לילדים צעירים סביב שינה, גמילה מחיתולים, התפרצויות וגבולות ראשונים, אפשר לעיין גם בעמוד <a href="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</a> וב<a href="/services/parenting">עמוד הדרכת ההורים המלא</a>.
             </p>
 
             <ul className={styles.trustPointsList}>

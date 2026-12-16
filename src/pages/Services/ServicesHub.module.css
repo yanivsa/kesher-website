@@ -6,7 +6,8 @@
 .hero p { max-width: 62ch; line-height: 1.75; }
 .eyebrow { font-weight: 600; }
 .portrait { width: 100%; max-width: 300px; max-height: 420px; object-fit: cover; object-position: center 25%; border-radius: 1.5rem; justify-self: center; }
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.25rem .55rem; }
+.terms { margin: 0 0 .5rem; font-size: .92rem; color: #4a5e55; font-weight: 600; }
 .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: .8rem; padding: .65rem 1.25rem; font-weight: 600; text-decoration: none; }
 .primary { background: #355b52; color: #fff; }
 .secondary { border: 1px solid #355b52; color: #26463d; background: #fff; }

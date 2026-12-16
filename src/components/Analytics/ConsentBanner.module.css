@@ -106,9 +106,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.35rem 0.45rem;
-    padding: 0.42rem 0.55rem max(0.42rem, env(safe-area-inset-bottom));
+    padding: 0.48rem 0.65rem max(0.48rem, env(safe-area-inset-bottom));
     font-size: 0.76rem;
-    margin-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+    margin-bottom: 0;
   }
 
   .banner p {

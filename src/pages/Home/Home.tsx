@@ -1,5 +1,5 @@
 import Footer from '../../components/Layout/Footer';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   FiArrowLeft,
@@ -21,6 +21,7 @@ import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import SignatureMark from '../../components/Signature/SignatureMark';
 import { SITE_CONFIG } from '../../constants/siteConfig';
+import { SERVICE_FACTS } from '../../data/serviceFacts';
 import ContactSection from './ContactSection';
 import BlogPreview from './BlogPreview';
 import BrandRibbon from './BrandRibbon';
@@ -403,6 +404,22 @@ const InteractiveHeroVisual = () => {
 
 const Home: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showQuickDock, setShowQuickDock] = useState(false);
+  const heroActionsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const target = heroActionsRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowQuickDock(!entry.isIntersecting && entry.boundingClientRect.bottom < 0);
+      },
+      { threshold: 0 },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -440,20 +457,21 @@ const Home: React.FC = () => {
             <span className={styles.brandMark}>ש</span>
             <span>
               <strong>שירה סהרוני</strong>
-              <small>ייעוץ · הורות · גישור</small>
+              <small>ייעוץ זוגי, הדרכת הורים וגישור</small>
             </span>
           </a>
 
           <nav className={styles.desktopNav} aria-label="ניווט ראשי">
             <Link to="/services">כל השירותים</Link>
-            <a href="#about">אודות</a>
+            <a href="#about">קצת עליי</a>
+            <Link to="/about">אודות שירה</Link>
             <a href="#process">איך זה עובד</a>
             <Link to="/blog">מאמרים</Link>
           </nav>
 
           <div className={styles.headerActions}>
             <Link to={SITE_CONFIG.links.appointment} className={styles.headerCta}>
-              תיאום שיחת היכרות
+              {SERVICE_FACTS.appointmentCtaLabel}
               <FiArrowLeft aria-hidden="true" />
             </Link>
             <button
@@ -472,11 +490,12 @@ const Home: React.FC = () => {
         {menuOpen && (
           <nav id="main-mobile-menu" className={styles.mobileNav} aria-label="ניווט ראשי">
             <Link to="/services" onClick={() => setMenuOpen(false)}>כל השירותים</Link>
-            <a href="#about" onClick={() => setMenuOpen(false)}>אודות</a>
+            <a href="#about" onClick={() => setMenuOpen(false)}>קצת עליי</a>
+            <Link to="/about" onClick={() => setMenuOpen(false)}>אודות שירה</Link>
             <a href="#process" onClick={() => setMenuOpen(false)}>איך זה עובד</a>
             <Link to="/blog" onClick={() => setMenuOpen(false)}>מאמרים</Link>
             <Link to="/tools" onClick={() => setMenuOpen(false)}>מעבדת הקשר</Link>
-            <Link to={SITE_CONFIG.links.appointment} onClick={() => setMenuOpen(false)}>תיאום שיחת היכרות</Link>
+            <Link to={SITE_CONFIG.links.appointment} onClick={() => setMenuOpen(false)}>{SERVICE_FACTS.appointmentCtaLabel}</Link>
           </nav>
         )}
       </header>
@@ -486,34 +505,35 @@ const Home: React.FC = () => {
           <div className={styles.heroCopy}>
             <div className={styles.eyebrow}>
               <span className={styles.pulse} aria-hidden="true" />
-              פגישות באשדוד ובאונליין
+              פגישות {SERVICE_FACTS.locationShort}
             </div>
             <h1>
               אפשר לבחור לבנות
               <span> את הקשר אחרת. יחד.</span>
             </h1>
             <p className={styles.heroLead}>
-              שירה סהרוני היא יועצת זוגית, מנחת הורים ומגשרת מוסמכת באשדוד ובאונליין, שמלווה זוגות והורים כשהתקשורת נתקעת, הקונפליקטים חוזרים או הבית עובר שינוי.
-              הליווי מתמקד בזיהוי הדפוס שחוזר ובבחירת צעדים מעשיים שאפשר ליישם בזוגיות ובבית.
+              אני שירה סהרוני — יועצת זוגית, מנחת הורים ומגשרת מוסמכת {SERVICE_FACTS.locationShort}.
+              אני מלווה זוגות והורים כשהתקשורת נתקעת, הקונפליקטים חוזרים או הבית עובר שינוי, כדי לזהות את הדפוס ולבחור צעדים מעשיים.
             </p>
-            <div className={styles.heroActions}>
+            <div ref={heroActionsRef} className={styles.heroActions}>
               <Link to={SITE_CONFIG.links.appointment} className={styles.primaryCta}>
                 <FiCalendar aria-hidden="true" />
-                תיאום שיחת היכרות
+                {SERVICE_FACTS.appointmentCtaLabel}
               </Link>
               <a href="#services" className={styles.secondaryCta}>
                 למצוא את הליווי המתאים
                 <FiChevronDown aria-hidden="true" />
               </a>
             </div>
+            <p className={styles.heroTerms}>{SERVICE_FACTS.standardSummaryLine}</p>
             <a href={SITE_CONFIG.links.whatsapp} className={styles.heroWhatsapp}>
               <FiMessageCircle aria-hidden="true" />
-              מעדיפים להתחיל בהודעה? כתבו לי ב־WhatsApp
+              יש לכם שאלה לפני שקובעים? כתבו לי ב־WhatsApp
               <FiArrowLeft aria-hidden="true" />
             </a>
             <div className={styles.trustRow} aria-label="פרטי השירות">
-              <span><FiMapPin aria-hidden="true" /> אשדוד</span>
-              <span><FiMonitor aria-hidden="true" /> אונליין</span>
+              <span><FiMapPin aria-hidden="true" /> {SERVICE_FACTS.locationShort}</span>
+              <span><FiMonitor aria-hidden="true" /> ייעוץ זוגי, הדרכת הורים וגישור</span>
               <span><FiShield aria-hidden="true" /> מרחב אישי ומכבד</span>
             </div>
           </div>
@@ -726,17 +746,22 @@ const Home: React.FC = () => {
         <ContactSection />
       </main>
 
-      <aside className={styles.quickDock} aria-label="אפשרויות ליצירת קשר">
-        <span className={styles.quickDockLabel}>אפשר להתחיל בדרך שנוחה לכם</span>
-        <Link to={SITE_CONFIG.links.appointment}>
-          <FiCalendar aria-hidden="true" />
-          <span>פגישה</span>
-        </Link>
-        <a href={SITE_CONFIG.links.whatsapp}>
-          <FiMessageCircle aria-hidden="true" />
-          <span>WhatsApp</span>
-        </a>
-      </aside>
+      {showQuickDock && (
+        <aside
+          className={styles.quickDock}
+          aria-label="אפשרויות ליצירת קשר"
+        >
+          <span className={styles.quickDockLabel}>אפשר להתחיל בדרך שנוחה לכם</span>
+          <Link to={SITE_CONFIG.links.appointment}>
+            <FiCalendar aria-hidden="true" />
+            <span>פגישה</span>
+          </Link>
+          <a href={SITE_CONFIG.links.whatsapp}>
+            <FiMessageCircle aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+        </aside>
+      )}
 
       <Footer />
     </div>

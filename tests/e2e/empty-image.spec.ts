@@ -24,6 +24,7 @@ test.describe('Article image rendering', () => {
 
   test('blog list renders the card image', async ({ page }) => {
     await page.goto('/blog');
+    await page.getByRole('textbox', { name: 'חיפוש מאמרים' }).fill(title);
     const article = page.locator('article', { has: page.locator('h2', { hasText: title }) });
     await expect(article).toHaveCount(1);
     await expect(article.locator('img').first()).toBeVisible();

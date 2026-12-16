@@ -189,16 +189,10 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
       <header className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
           <a href="/" className={styles.brand} aria-label="מעבר לדף הבית של שירה סהרוני">
-            <img
-              src="/apple-touch-icon.png"
-              alt="קשר - שירה סהרוני"
-              className={styles.brandLogo}
-              width="40"
-              height="40"
-            />
+            <span className={styles.brandMark} aria-hidden="true">ש</span>
             <div className={styles.brandText}>
               <span className={styles.brandTitle}>שירה סהרוני</span>
-              <span className={styles.brandSubtitle}>קשר | ייעוץ זוגי והנחיית הורים</span>
+              <span className={styles.brandSubtitle}>ייעוץ זוגי, הדרכת הורים וגישור</span>
             </div>
           </a>
 
