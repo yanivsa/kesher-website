@@ -1,89 +1,23 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-17",
-  "status": "blocked",
+  "cycle": "2026-12-18",
+  "status": "article_needed",
   "article": {
-    "attempt_count": 3,
-    "status": "exhausted",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 49927004688,
-    "processed_run_id": 49927004688,
+    "run_id": null,
+    "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "attempts": 3,
+    "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "pending",
-    "last_dispatch_at": "2026-12-16T23:01:16.831623+00:00",
-    "last_run_conclusion": "failure",
-    "last_worker_result": {
-      "schema_version": 1,
-      "slot": "2026-12-17",
-      "outcome": "JULES_API_ERROR",
-      "retryable": false,
-      "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
-      "session_id": "",
-      "pr_url": "",
-      "github_run_id": "49927004688",
-      "completed_at": "2026-12-16T23:05:45.188749+00:00"
-    }
+    "normalization_status": "pending"
   },
   "backlog": [
-    {
-      "cycle": "2026-09-21",
-      "status": "article_deploying",
-      "article": {
-        "attempt_count": 1,
-        "status": "running",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 35543442102,
-        "processed_run_id": null,
-        "provider_id": null,
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "attempts": 1,
-        "deploy_attempts": 1,
-        "normalization_status": "complete",
-        "last_dispatch_at": "2026-09-20T23:02:29.156018+00:00",
-        "pr_number": 894,
-        "pr_url": "https://github.com/yanivsa/kesher-website/pull/894",
-        "normalization_slot": "2026-09-21",
-        "normalization_dispatched_at": "2026-09-21T01:02:38.870619+00:00",
-        "quality_status": "passed",
-        "quality_content_sha256": "f0947af980ea7388123580d6d128b70a330ce5dd014391a5d9b23a762bddbc40",
-        "quality_checked_at": "2026-09-21T20:58:14.434275+00:00",
-        "quality_violations": [],
-        "slug": "how-to-identify-a-gifted-child-parents-guide",
-        "title": "איך מזהים ילד מחונן? המדריך להורים",
-        "url": "https://kesher.saharoni.com/blog/how-to-identify-a-gifted-child-parents-guide",
-        "published_date": "2026-09-21",
-        "last_deploy_dispatch_at": "2026-09-21T18:42:40.119799+00:00",
-        "next_deploy_retry_at": "2026-09-21T18:47:40.119814+00:00"
-      },
-      "archived_at": "2026-09-21T21:02:19.999735+00:00",
-      "media": {
-        "source_slug": "how-to-identify-a-gifted-child-parents-guide",
-        "source_content_sha256": "f0947af980ea7388123580d6d128b70a330ce5dd014391a5d9b23a762bddbc40",
-        "article_url": "https://kesher.saharoni.com/blog/how-to-identify-a-gifted-child-parents-guide",
-        "article_live": true,
-        "long_status": "complete",
-        "long_item_id": "video-20260921-223822-f0947af980",
-        "long_youtube_url": "https://youtu.be/IU213USwun8",
-        "long_youtube_id": "IU213USwun8",
-        "short_status": "complete",
-        "short_item_id": "video-20260921-234335-f0947af980",
-        "short_youtube_url": "https://youtu.be/aBqNZqcP3mM",
-        "short_youtube_id": "aBqNZqcP3mM",
-        "short_width": 1080,
-        "short_height": 1920,
-        "complete": true,
-        "completed_at": "2026-09-22T10:50:03.072724+00:00"
-      }
-    },
     {
       "cycle": "2026-09-24",
       "status": "blocked",
@@ -1851,114 +1785,85 @@
         "article_deploy_status": "exhausted",
         "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
       }
+    },
+    {
+      "cycle": "2026-12-17",
+      "status": "blocked",
+      "exact_slug": null,
+      "content_sha256": null,
+      "article": {
+        "attempt_count": 3,
+        "status": "exhausted",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": 49927004688,
+        "processed_run_id": 49927004688,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "attempts": 3,
+        "deploy_attempts": 0,
+        "normalization_status": "pending",
+        "last_dispatch_at": "2026-12-16T23:01:16.831623+00:00",
+        "last_run_conclusion": "failure",
+        "last_worker_result": {
+          "schema_version": 1,
+          "slot": "2026-12-17",
+          "outcome": "JULES_API_ERROR",
+          "retryable": false,
+          "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
+          "session_id": "",
+          "pr_url": "",
+          "github_run_id": "49927004688",
+          "completed_at": "2026-12-16T23:05:45.188749+00:00"
+        }
+      },
+      "long_video": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "short": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "media_identities": {
+        "long_video_id": null,
+        "short_video_id": null
+      },
+      "counters": {
+        "article_attempts": 3,
+        "article_generation_attempts": 0,
+        "merge_dispatch_count": 0,
+        "deploy_attempts": 0,
+        "long_attempts": 0,
+        "short_attempts": 0
+      },
+      "terminal_state": {
+        "blocked": true,
+        "article_exhausted": true
+      },
+      "archived_at": "2026-12-17T22:01:05.416276+00:00"
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
-    "message": "article exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-16T23:11:31.205590+00:00"
-  },
+  "last_error": null,
   "history": [
-    {
-      "at": "2026-12-16T15:20:57.313521+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T15:25:49.351049+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T15:30:52.241555+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T15:35:48.247919+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T15:40:52.067440+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T15:45:59.348485+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T15:50:56.194992+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T15:55:46.726619+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:00:51.409416+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:05:53.525154+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:11:23.529162+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-16T16:15:51.514068+00:00",
       "from": "article_needed",
@@ -2663,9 +2568,27 @@
       "details": {
         "message": "article exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-17T22:01:05.416305+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-17T22:01:05.416309+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-17T22:01:05.417155+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-16T23:11:31.205609+00:00",
+  "updated_at": "2026-12-17T22:01:05.416294+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3311,43 +3234,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": null,
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
-  },
-  "pending_dispatches": {
-    "kesher-daily-video.yml": {
-      "workflow": "kesher-daily-video.yml",
-      "cycle": "2026-12-17",
-      "inputs": {
-        "operation": "full",
-        "target_slug": "couples-caregiving-aging-parents",
-        "target_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
-        "target_item_id": "video-20261204-133217-739c273b4c"
-      },
-      "intent_at": "2026-12-16T22:30:41.564158+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 49921523368,
-      "dispatched_at": "2026-12-16T22:30:41.564158+00:00"
-    },
-    "kesher-article-generation.yml": {
-      "workflow": "kesher-article-generation.yml",
-      "cycle": "2026-12-17",
-      "inputs": {
-        "slot": "2026-12-17"
-      },
-      "intent_at": "2026-12-16T23:00:48.537550+00:00",
-      "status": "dispatched",
-      "previous_run_id": 49925258755,
-      "observed_active_run_id": null,
-      "dispatched_at": "2026-12-16T23:00:48.537550+00:00"
-    }
-  }
+  "active_idea": null
 }
