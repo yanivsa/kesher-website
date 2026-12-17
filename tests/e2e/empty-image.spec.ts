@@ -10,16 +10,25 @@ test.describe('Article image rendering', () => {
     await expect(article).toHaveCount(1);
     await expect(article.locator('img').first()).toBeVisible();
 
-    const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
-    const nodes = schemas.flatMap((content) => {
-      const schema = JSON.parse(content);
-      return Array.isArray(schema?.['@graph']) ? schema['@graph'] : [schema];
-    });
-    const articleSchema = nodes.find((node: Record<string, unknown>) =>
-      node['@type'] === 'Article' && String(node.headline || '').includes(title)
-    );
-    expect(articleSchema).toBeDefined();
-    expect(articleSchema).toHaveProperty('image');
+    await expect
+      .poll(async () => {
+        const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+        const nodes: Record<string, unknown>[] = schemas.flatMap((content) => {
+          try {
+            const schema = JSON.parse(content);
+            return Array.isArray(schema?.['@graph']) ? schema['@graph'] : [schema];
+          } catch {
+            return [];
+          }
+        });
+        return nodes.find(
+          (node) =>
+            node &&
+            node['@type'] === 'Article' &&
+            String(node.headline || '').includes(title)
+        );
+      })
+      .toEqual(expect.objectContaining({ image: expect.anything() }));
   });
 
   test('blog list renders the card image', async ({ page }) => {
