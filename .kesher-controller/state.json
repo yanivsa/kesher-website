@@ -1859,7 +1859,8 @@
         "blocked": true,
         "article_exhausted": true
       },
-      "archived_at": "2026-12-17T22:01:05.416276+00:00"
+      "archived_at": "2026-12-17T22:01:05.416276+00:00",
+      "media": {}
     }
   ],
   "last_error": null,
@@ -3249,5 +3250,21 @@
     "short_portrait_verified": false,
     "short_signature_verified": false,
     "short_origin_verified": false
+  },
+  "pending_dispatches": {
+    "kesher-daily-video.yml": {
+      "workflow": "kesher-daily-video.yml",
+      "cycle": "2026-12-18",
+      "inputs": {
+        "operation": "full",
+        "target_slug": "couples-caregiving-aging-parents",
+        "target_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
+        "target_item_id": "video-20261204-133217-739c273b4c"
+      },
+      "intent_at": "2026-12-17T22:01:04.315646+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null
+    }
   }
 }
