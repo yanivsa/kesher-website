@@ -1584,8 +1584,8 @@
         "article_live": true,
         "article_deploy_status": "complete",
         "long_status": "running",
-        "long_resume_count": 61,
-        "long_last_dispatch_at": "2026-12-18T02:01:22.505287+00:00"
+        "long_resume_count": 62,
+        "long_last_dispatch_at": "2026-12-18T02:06:48.312227+00:00"
       }
     },
     {
@@ -3262,9 +3262,10 @@
         "target_item_id": "video-20261204-133217-739c273b4c"
       },
       "intent_at": "2026-12-18T02:06:11.695982+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 50206707886,
+      "dispatched_at": "2026-12-18T02:06:11.695982+00:00"
     }
   }
 }
