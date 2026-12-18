@@ -3266,6 +3266,29 @@
       "previous_run_id": null,
       "observed_active_run_id": 50236071372,
       "dispatched_at": "2026-12-18T05:56:16.105111+00:00"
+    },
+    "kesher-article-generation.yml": {
+      "workflow": "kesher-article-generation.yml",
+      "cycle": "2026-12-18",
+      "inputs": {
+        "slot": "2026-12-18"
+      },
+      "intent_at": "2026-12-18T06:00:47.806084+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null
     }
+  },
+  "video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
   }
 }
