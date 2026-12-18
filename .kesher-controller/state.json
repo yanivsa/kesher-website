@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-18",
-  "status": "blocked",
+  "status": "article_deploying",
   "article": {
-    "attempt_count": 3,
-    "status": "exhausted",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 50240655972,
@@ -13,7 +13,7 @@
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "attempts": 3,
+    "attempts": 0,
     "deploy_attempts": 0,
     "normalization_status": "pending",
     "last_dispatch_at": "2026-12-18T06:31:25.713086+00:00",
@@ -39,7 +39,14 @@
       "worker_restart_count": 0,
       "last_restart_at": null,
       "last_restart_run_id": null
-    }
+    },
+    "slug": "couples-longing-novelty-shared-routine",
+    "title": "געגוע בזוגיות: איך חוזרים להתגעגע גם כשנמצאים יחד כל יום?",
+    "url": "https://kesher.saharoni.com/blog/couples-longing-novelty-shared-routine",
+    "published_date": "2026-12-18",
+    "quality_content_sha256": "ea1b17d58200d82a03c4f797f67965094cf7498b4f56eda9322da31dbc7a3a7b",
+    "reconciled_existing_article": true,
+    "live": false
   },
   "backlog": [
     {
@@ -1887,12 +1894,7 @@
       "media": {}
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
-    "message": "article exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-18T06:46:22.899877+00:00"
-  },
+  "last_error": null,
   "history": [
     {
       "at": "2026-12-16T16:15:51.514068+00:00",
@@ -2694,12 +2696,18 @@
       "details": {
         "message": "article exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-18T13:06:37.161566+00:00",
+      "from": "article_needed",
+      "to": "article_deploying",
+      "reason": "deployment already active"
     }
   ],
-  "updated_at": "2026-12-18T06:46:22.899895+00:00",
+  "updated_at": "2026-12-18T13:06:37.161616+00:00",
   "image": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2707,7 +2715,8 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "image_path": "/images/blog/couples-longing-novelty-shared-routine.jpg"
   },
   "long_video": {
     "attempt_count": 0,
