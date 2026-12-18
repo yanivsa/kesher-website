@@ -1,116 +1,23 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-18",
-  "status": "article_deploying",
+  "cycle": "2026-12-19",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
     "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 50240655972,
-    "processed_run_id": 50240655972,
+    "run_id": null,
+    "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 2,
-    "normalization_status": "pending",
-    "last_dispatch_at": "2026-12-18T06:31:25.713086+00:00",
-    "last_run_conclusion": "failure",
-    "last_worker_result": {
-      "schema_version": 1,
-      "slot": "2026-12-18",
-      "outcome": "JULES_API_ERROR",
-      "retryable": false,
-      "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
-      "session_id": "",
-      "pr_url": "",
-      "github_run_id": "50240655972",
-      "completed_at": "2026-12-18T06:34:40.067547+00:00"
-    },
-    "watchdog": {
-      "identity": "2026-12-18",
-      "session_id": null,
-      "last_progress_at": "2026-12-18T06:16:49+00:00",
-      "last_fingerprint": null,
-      "last_nudge_at": null,
-      "nudge_count": 0,
-      "worker_restart_count": 0,
-      "last_restart_at": null,
-      "last_restart_run_id": null
-    },
-    "slug": "couples-longing-novelty-shared-routine",
-    "title": "געגוע בזוגיות: איך חוזרים להתגעגע גם כשנמצאים יחד כל יום?",
-    "url": "https://kesher.saharoni.com/blog/couples-longing-novelty-shared-routine",
-    "published_date": "2026-12-18",
-    "quality_content_sha256": "ea1b17d58200d82a03c4f797f67965094cf7498b4f56eda9322da31dbc7a3a7b",
-    "reconciled_existing_article": true,
-    "live": false,
-    "quality_status": "passed",
-    "quality_checked_at": "2026-12-18T21:56:19.088318+00:00",
-    "quality_violations": [],
-    "last_deploy_dispatch_at": "2026-12-18T13:37:20.404627+00:00",
-    "next_deploy_retry_at": "2026-12-18T13:42:11.256056+00:00",
-    "deploy_run_id": 50306609134
+    "deploy_attempts": 0,
+    "normalization_status": "pending"
   },
   "backlog": [
-    {
-      "cycle": "2026-09-24",
-      "status": "blocked",
-      "article": {
-        "attempt_count": 1,
-        "status": "complete",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 35927220224,
-        "processed_run_id": null,
-        "provider_id": null,
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "attempts": 1,
-        "deploy_attempts": 0,
-        "normalization_status": "complete",
-        "last_dispatch_at": "2026-09-23T22:14:32.492025+00:00",
-        "pr_number": 920,
-        "pr_url": "https://github.com/yanivsa/kesher-website/pull/920",
-        "merge_dispatch_at": "2026-09-24T11:37:09.470589+00:00",
-        "merge_dispatch_count": 6,
-        "quality_status": "passed",
-        "quality_content_sha256": "ebad62daad07875f16bde821321c85d0aefac085e248e1cb5ad97659413f28a8",
-        "quality_checked_at": "2026-09-24T20:50:29.041903+00:00",
-        "quality_violations": [],
-        "slug": "pre-wedding-stress-and-anxiety",
-        "title": "לחץ לפני החתונה: כשההתרגשות מתחלפת במועקה ואיך מתמודדים",
-        "url": "https://kesher.saharoni.com/blog/pre-wedding-stress-and-anxiety",
-        "published_date": "2026-09-24",
-        "live": true,
-        "live_verified_at": "2026-09-24T18:32:41.861966+00:00",
-        "next_deploy_retry_at": null
-      },
-      "archived_at": "2026-09-24T21:29:03.318918+00:00",
-      "media": {
-        "source_slug": "pre-wedding-stress-and-anxiety",
-        "source_content_sha256": "ebad62daad07875f16bde821321c85d0aefac085e248e1cb5ad97659413f28a8",
-        "article_url": "https://kesher.saharoni.com/blog/pre-wedding-stress-and-anxiety",
-        "article_live": true,
-        "long_status": "complete",
-        "long_resume_count": 1,
-        "long_last_dispatch_at": "2026-09-24T21:33:46.750234+00:00",
-        "long_item_id": "video-20260924-213534-ebad62daad",
-        "long_youtube_url": "https://youtu.be/XO0L4Xo36iI",
-        "long_youtube_id": "XO0L4Xo36iI",
-        "short_status": "complete",
-        "short_item_id": "video-20260924-154958-ebad62daad",
-        "short_youtube_url": "https://youtu.be/3tfnaRGdfkM",
-        "short_youtube_id": "3tfnaRGdfkM",
-        "short_width": 1080,
-        "short_height": 1920,
-        "complete": true,
-        "completed_at": "2026-09-24T22:47:23.063094+00:00"
-      }
-    },
     {
       "cycle": "2026-09-27",
       "status": "blocked",
@@ -1898,145 +1805,109 @@
       },
       "archived_at": "2026-12-17T22:01:05.416276+00:00",
       "media": {}
+    },
+    {
+      "cycle": "2026-12-18",
+      "status": "article_deploying",
+      "exact_slug": "couples-longing-novelty-shared-routine",
+      "content_sha256": null,
+      "article": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": 50240655972,
+        "processed_run_id": 50240655972,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "attempts": 0,
+        "deploy_attempts": 2,
+        "normalization_status": "pending",
+        "last_dispatch_at": "2026-12-18T06:31:25.713086+00:00",
+        "last_run_conclusion": "failure",
+        "last_worker_result": {
+          "schema_version": 1,
+          "slot": "2026-12-18",
+          "outcome": "JULES_API_ERROR",
+          "retryable": false,
+          "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n",
+          "session_id": "",
+          "pr_url": "",
+          "github_run_id": "50240655972",
+          "completed_at": "2026-12-18T06:34:40.067547+00:00"
+        },
+        "watchdog": {
+          "identity": "2026-12-18",
+          "session_id": null,
+          "last_progress_at": "2026-12-18T06:16:49+00:00",
+          "last_fingerprint": null,
+          "last_nudge_at": null,
+          "nudge_count": 0,
+          "worker_restart_count": 0,
+          "last_restart_at": null,
+          "last_restart_run_id": null
+        },
+        "slug": "couples-longing-novelty-shared-routine",
+        "title": "געגוע בזוגיות: איך חוזרים להתגעגע גם כשנמצאים יחד כל יום?",
+        "url": "https://kesher.saharoni.com/blog/couples-longing-novelty-shared-routine",
+        "published_date": "2026-12-18",
+        "quality_content_sha256": "ea1b17d58200d82a03c4f797f67965094cf7498b4f56eda9322da31dbc7a3a7b",
+        "reconciled_existing_article": true,
+        "live": false,
+        "quality_status": "passed",
+        "quality_checked_at": "2026-12-18T21:56:19.088318+00:00",
+        "quality_violations": [],
+        "last_deploy_dispatch_at": "2026-12-18T13:37:20.404627+00:00",
+        "next_deploy_retry_at": "2026-12-18T13:42:11.256056+00:00",
+        "deploy_run_id": 50306609134
+      },
+      "long_video": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "short": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "media_identities": {
+        "long_video_id": null,
+        "short_video_id": null
+      },
+      "counters": {
+        "article_attempts": 0,
+        "article_generation_attempts": 0,
+        "merge_dispatch_count": 0,
+        "deploy_attempts": 2,
+        "long_attempts": 0,
+        "short_attempts": 0
+      },
+      "terminal_state": {
+        "blocked": false,
+        "article_exhausted": false
+      },
+      "archived_at": "2026-12-18T22:00:49.653639+00:00"
     }
   ],
   "last_error": null,
   "history": [
-    {
-      "at": "2026-12-16T16:15:51.514068+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:21:12.188126+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:26:20.717199+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:30:52.682340+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:35:46.124410+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:40:48.851542+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:46:00.348667+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:50:51.983779+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T16:56:01.009858+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T17:00:50.860071+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T17:05:57.135394+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T17:11:06.850621+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T17:16:10.289560+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T17:20:45.691993+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-16T17:25:48.926531+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-16T17:30:51.480090+00:00",
       "from": "article_needed",
@@ -2728,12 +2599,30 @@
         "http_status": 200,
         "attempt": 2
       }
+    },
+    {
+      "at": "2026-12-18T22:00:49.653667+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-18T22:00:49.653671+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-18T22:00:49.655025+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-18T13:40:43.161239+00:00",
+  "updated_at": "2026-12-18T22:00:49.653655+00:00",
   "image": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2741,8 +2630,7 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "image_path": "/images/blog/couples-longing-novelty-shared-routine.jpg"
+    "failure_count_by_type": {}
   },
   "long_video": {
     "attempt_count": 0,
@@ -3377,62 +3265,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/couples-longing-novelty-shared-routine",
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
-  },
-  "pending_dispatches": {
-    "kesher-daily-video.yml": {
-      "workflow": "kesher-daily-video.yml",
-      "cycle": "2026-12-18",
-      "inputs": {
-        "operation": "full",
-        "target_slug": "couples-caregiving-aging-parents",
-        "target_content_sha256": "739c273b4c2f4ec0b622fbba055b0d1bd33f760974424ad9515133eb0fcd8a48",
-        "target_item_id": "video-20261204-133217-739c273b4c"
-      },
-      "intent_at": "2026-12-18T05:56:16.105111+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 50236071372,
-      "dispatched_at": "2026-12-18T05:56:16.105111+00:00"
-    },
-    "kesher-article-generation.yml": {
-      "workflow": "kesher-article-generation.yml",
-      "cycle": "2026-12-18",
-      "inputs": {
-        "slot": "2026-12-18"
-      },
-      "intent_at": "2026-12-18T06:30:45.371315+00:00",
-      "status": "dispatched",
-      "previous_run_id": 50238690714,
-      "observed_active_run_id": null,
-      "dispatched_at": "2026-12-18T06:30:45.371315+00:00"
-    },
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-18",
-      "inputs": {},
-      "intent_at": "2026-12-18T13:37:11.256056+00:00",
-      "status": "completed_success",
-      "previous_run_id": 50304696058,
-      "observed_active_run_id": 50306609134,
-      "dispatch_head_sha": "ec49ab679a709533f8224523eba151c9c1584414",
-      "dispatched_at": "2026-12-18T13:37:11.256056+00:00",
-      "conclusion": "success"
-    }
-  },
-  "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 50304696058,
-    "conclusion": "success",
-    "source_slug": null,
-    "slot": "2026-12-18"
-  }
+  "active_idea": null
 }
