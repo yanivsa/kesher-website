@@ -48,7 +48,7 @@
     "reconciled_existing_article": true,
     "live": false,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-18T13:37:14.783789+00:00",
+    "quality_checked_at": "2026-12-18T13:40:41.639026+00:00",
     "quality_violations": [],
     "last_deploy_dispatch_at": "2026-12-18T13:37:20.404627+00:00",
     "next_deploy_retry_at": "2026-12-18T13:42:11.256056+00:00",
@@ -2730,7 +2730,7 @@
       }
     }
   ],
-  "updated_at": "2026-12-18T13:37:20.404679+00:00",
+  "updated_at": "2026-12-18T13:40:43.161239+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
