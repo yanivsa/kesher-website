@@ -48,7 +48,7 @@
     "reconciled_existing_article": true,
     "live": false,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-18T13:10:50.069216+00:00",
+    "quality_checked_at": "2026-12-18T13:20:52.570587+00:00",
     "quality_violations": []
   },
   "backlog": [
@@ -3391,6 +3391,16 @@
       "previous_run_id": 50238690714,
       "observed_active_run_id": null,
       "dispatched_at": "2026-12-18T06:30:45.371315+00:00"
+    },
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-18",
+      "inputs": {},
+      "intent_at": "2026-12-18T13:20:50.144973+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "20cb08ab5f94fcae6292e7bb4732e16e8288d773"
     }
   }
 }
