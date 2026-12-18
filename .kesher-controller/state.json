@@ -1527,9 +1527,20 @@
         "article_url": "https://kesher.saharoni.com/blog/couples-caregiving-aging-parents",
         "article_live": true,
         "article_deploy_status": "complete",
-        "long_status": "running",
+        "long_status": "complete",
         "long_resume_count": 110,
-        "long_last_dispatch_at": "2026-12-18T22:06:14.117925+00:00"
+        "long_last_dispatch_at": "2026-12-18T22:06:14.117925+00:00",
+        "long_item_id": "video-20261204-133217-739c273b4c",
+        "long_youtube_url": "https://youtu.be/BzeDKRRhaAQ",
+        "long_youtube_id": "BzeDKRRhaAQ",
+        "short_status": "complete",
+        "short_item_id": "video-20261204-140129-739c273b4c",
+        "short_youtube_url": "https://youtu.be/GgF-nBfS2PM",
+        "short_youtube_id": "GgF-nBfS2PM",
+        "short_width": 720,
+        "short_height": 1280,
+        "complete": true,
+        "completed_at": "2026-12-18T22:09:48.113041+00:00"
       }
     },
     {
@@ -2633,9 +2644,19 @@
       "from": "article_needed",
       "to": "waiting_for_article_window",
       "reason": "publication slot has not opened"
+    },
+    {
+      "at": "2026-12-18T22:09:48.113066+00:00",
+      "from": "waiting_for_article_window",
+      "to": "waiting_for_article_window",
+      "reason": "prior-cycle article media delivery verified without disturbing current cycle",
+      "details": {
+        "backlog_cycle": "2026-12-04",
+        "source_slug": "couples-caregiving-aging-parents"
+      }
     }
   ],
-  "updated_at": "2026-12-18T22:09:35.729881+00:00",
+  "updated_at": "2026-12-18T22:09:48.113070+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
