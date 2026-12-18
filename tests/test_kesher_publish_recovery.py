@@ -283,5 +283,15 @@ class RecoveryTest(unittest.TestCase):
             for effect in (deploy, update, verify, run):
                 effect.assert_not_called()
 
+
+    def test_stale_queued_ghost_run_does_not_block_active_check(self):
+        now = datetime(2026, 12, 18, 23, 20, tzinfo=timezone.utc)
+        ghost = {'id': 47900189915, 'status': 'queued', 'created_at': '2026-12-07T19:21:34Z', 'updated_at': '2026-12-07T19:21:34Z'}
+        fresh_queued = {'id': 50409341728, 'status': 'queued', 'created_at': '2026-12-18T23:18:00Z', 'updated_at': '2026-12-18T23:18:00Z'}
+        running = {'id': 50409341729, 'status': 'in_progress', 'created_at': '2026-12-07T19:21:34Z', 'updated_at': '2026-12-07T19:21:34Z'}
+        self.assertFalse(r.is_active_run(ghost, now=now))
+        self.assertTrue(r.is_active_run(fresh_queued, now=now))
+        self.assertTrue(r.is_active_run(running, now=now))
+
 if __name__=='__main__':
     unittest.main()
