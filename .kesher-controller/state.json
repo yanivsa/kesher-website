@@ -1903,7 +1903,14 @@
         "blocked": false,
         "article_exhausted": false
       },
-      "archived_at": "2026-12-18T22:00:49.653639+00:00"
+      "archived_at": "2026-12-18T22:00:49.653639+00:00",
+      "media": {
+        "source_slug": "couples-longing-novelty-shared-routine",
+        "source_content_sha256": "ea1b17d58200d82a03c4f797f67965094cf7498b4f56eda9322da31dbc7a3a7b",
+        "article_title": "געגוע בזוגיות: איך חוזרים להתגעגע גם כשנמצאים יחד כל יום?",
+        "article_url": "https://kesher.saharoni.com/blog/couples-longing-novelty-shared-routine",
+        "article_live": false
+      }
     }
   ],
   "last_error": null,
@@ -3280,5 +3287,17 @@
     "short_portrait_verified": false,
     "short_signature_verified": false,
     "short_origin_verified": false
+  },
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-19",
+      "inputs": {},
+      "intent_at": "2026-12-18T22:00:48.461711+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "ec49ab679a709533f8224523eba151c9c1584414"
+    }
   }
 }
