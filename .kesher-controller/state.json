@@ -3345,17 +3345,5 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {}
   },
-  "pending_dispatches": {
-    "kesher-article-generation.yml": {
-      "workflow": "kesher-article-generation.yml",
-      "cycle": "2026-12-20",
-      "inputs": {
-        "slot": "2026-12-20"
-      },
-      "intent_at": "2026-12-19T22:35:50.793471+00:00",
-      "status": "intent",
-      "previous_run_id": null,
-      "observed_active_run_id": null
-    }
-  }
+  "pending_dispatches": {}
 }
