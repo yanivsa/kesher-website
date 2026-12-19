@@ -71,9 +71,10 @@
       "failure_class": "GITHUB_HTTP_422",
       "fingerprint": "9acaf6f799c0b6c3a5807ffc636bc754c47b5c66125c4033882ca2916c7b12b0",
       "last_reconcile_error_type": "ArticleRunnerError",
+      "reason": "uncertain_create_not_discoverable",
       "reconcile_failure_count": 1,
       "stage": "controller",
-      "status": "uncertain"
+      "status": "human_blocker"
     },
     "21735f775244b0291f23212923b7542c79f7219b3c3c818e18fba312abd69d09": {
       "acquisition_started_at": "2026-11-04T09:36:01.602244+00:00",
