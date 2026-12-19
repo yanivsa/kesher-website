@@ -24,7 +24,7 @@
     "quality_content_sha256": "52b71b790bbeb5161895fadf8ef82b2a803b678cf9d36a3bcef79ec99ae5d639",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-19T16:47:55.785161+00:00",
+    "quality_checked_at": "2026-12-19T16:50:52.111116+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-19T16:40:54.789931+00:00",
@@ -2765,7 +2765,7 @@
       }
     }
   ],
-  "updated_at": "2026-12-19T16:47:57.155782+00:00",
+  "updated_at": "2026-12-19T16:50:54.320789+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
