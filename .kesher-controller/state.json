@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-19",
-  "status": "article_generating",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 0,
+    "deploy_attempts": 1,
     "normalization_status": "pending",
     "last_dispatch_at": "2026-12-19T15:41:09.469923+00:00",
     "slug": "teaching-children-assertiveness-without-aggression",
@@ -26,7 +26,9 @@
     "quality_status": "passed",
     "quality_checked_at": "2026-12-19T15:50:48.923587+00:00",
     "quality_violations": [],
-    "live": false
+    "live": false,
+    "last_deploy_dispatch_at": "2026-12-19T15:50:54.648522+00:00",
+    "next_deploy_retry_at": "2026-12-19T15:55:46.505286+00:00"
   },
   "backlog": [
     {
@@ -2674,9 +2676,19 @@
       "details": {
         "attempt": 1
       }
+    },
+    {
+      "at": "2026-12-19T15:50:54.648557+00:00",
+      "from": "article_generating",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 404,
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2026-12-19T15:41:09.469942+00:00",
+  "updated_at": "2026-12-19T15:50:54.648586+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -3325,7 +3337,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/teaching-children-assertiveness-without-aggression",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
@@ -3351,10 +3363,11 @@
       "cycle": "2026-12-19",
       "inputs": {},
       "intent_at": "2026-12-19T15:50:46.505286+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "99522760d8bbdbe68b2411da112602892fdaf39b"
+      "observed_active_run_id": 50507272622,
+      "dispatch_head_sha": "99522760d8bbdbe68b2411da112602892fdaf39b",
+      "dispatched_at": "2026-12-19T15:50:46.505286+00:00"
     }
   },
   "last_child_notification": {
