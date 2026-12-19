@@ -1,114 +1,23 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-19",
-  "status": "blocked",
+  "cycle": "2026-12-20",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
     "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 50506285092,
+    "run_id": null,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 5,
-    "normalization_status": "pending",
-    "last_dispatch_at": "2026-12-19T15:41:09.469923+00:00",
-    "slug": "teaching-children-assertiveness-without-aggression",
-    "title": "אסרטיביות אצל ילדים: איך מלמדים ילד שתמיד מוותר לחברים לעמוד על שלו?",
-    "url": "https://kesher.saharoni.com/blog/teaching-children-assertiveness-without-aggression",
-    "published_date": "2026-12-19",
-    "quality_content_sha256": "52b71b790bbeb5161895fadf8ef82b2a803b678cf9d36a3bcef79ec99ae5d639",
-    "reconciled_existing_article": true,
-    "quality_status": "passed",
-    "quality_checked_at": "2026-12-19T21:55:47.097293+00:00",
-    "quality_violations": [],
-    "live": false,
-    "last_deploy_dispatch_at": "2026-12-19T16:40:54.789931+00:00",
-    "next_deploy_retry_at": "2026-12-19T16:55:46.459170+00:00",
-    "deploy_run_id": 50513415694,
-    "deploy_status": "exhausted"
+    "deploy_attempts": 0,
+    "normalization_status": "pending"
   },
   "backlog": [
-    {
-      "cycle": "2026-09-27",
-      "status": "blocked",
-      "article": {
-        "attempt_count": 3,
-        "status": "running",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 36321659947,
-        "processed_run_id": 36312996133,
-        "provider_id": null,
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "attempts": 3,
-        "deploy_attempts": 0,
-        "normalization_status": "complete",
-        "last_dispatch_at": "2026-09-27T13:13:39.294482+00:00",
-        "quality_status": "passed",
-        "quality_content_sha256": "1db6d9749e5d56f6b1e2b7ec88665e4c0823ed496b2dc2b8e3ff8c395c9b3fef",
-        "quality_checked_at": "2026-09-27T19:42:34.064589+00:00",
-        "quality_violations": [],
-        "pr_number": 953,
-        "pr_url": "https://github.com/yanivsa/kesher-website/pull/953",
-        "normalization_slot": "2026-09-27",
-        "normalization_dispatched_at": "2026-09-27T15:05:53.557080+00:00",
-        "last_run_conclusion": "success",
-        "last_worker_result": {
-          "schema_version": 1,
-          "slot": "2026-09-27",
-          "outcome": "PR_CREATED",
-          "retryable": false,
-          "message": "",
-          "session_id": "sessions/11998653828802116650",
-          "pr_url": "https://github.com/yanivsa/kesher-website/pull/952",
-          "github_run_id": "36312996133",
-          "completed_at": "2026-09-27T11:03:20.641862+00:00"
-        },
-        "last_jules_session_id": "sessions/11998653828802116650",
-        "watchdog": {
-          "identity": "2026-09-27",
-          "session_id": null,
-          "last_progress_at": "2026-09-27T10:35:02+00:00",
-          "last_fingerprint": null,
-          "last_nudge_at": null,
-          "nudge_count": 0,
-          "worker_restart_count": 0,
-          "last_restart_at": null,
-          "last_restart_run_id": null
-        },
-        "merge_dispatch_at": "2026-09-27T15:09:49.502262+00:00",
-        "merge_dispatch_count": 1,
-        "slug": "siblings-fairness-vs-equality",
-        "title": "מריבות אחים: למה הוא קיבל יותר? (ולמה שווה בשווה זה לא תמיד הוגן)",
-        "url": "https://kesher.saharoni.com/blog/siblings-fairness-vs-equality",
-        "published_date": "2026-09-27",
-        "live": true,
-        "live_verified_at": "2026-09-27T19:47:44.654470+00:00",
-        "next_deploy_retry_at": null
-      },
-      "archived_at": "2026-09-27T22:03:26.232163+00:00",
-      "media": {
-        "source_slug": "siblings-fairness-vs-equality",
-        "source_content_sha256": "1db6d9749e5d56f6b1e2b7ec88665e4c0823ed496b2dc2b8e3ff8c395c9b3fef",
-        "article_url": "https://kesher.saharoni.com/blog/siblings-fairness-vs-equality",
-        "article_live": true,
-        "long_status": "complete",
-        "long_item_id": "video-20261002-021537-1db6d9749e",
-        "long_youtube_url": "https://youtu.be/IU8_1QIa4fw",
-        "long_youtube_id": "IU8_1QIa4fw",
-        "short_status": "exhausted",
-        "short_dispatch_count": 4,
-        "short_last_dispatch_at": "2026-10-03T21:23:46.002241+00:00",
-        "last_error": "BACKLOG_SHORT_ATTEMPTS_EXHAUSTED"
-      }
-    },
     {
       "cycle": "2026-10-01",
       "status": "long_video_running",
@@ -1940,180 +1849,87 @@
         "article_last_deploy_dispatch_at": "2026-12-18T22:01:17.552873+00:00",
         "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
       }
+    },
+    {
+      "cycle": "2026-12-19",
+      "status": "blocked",
+      "exact_slug": "teaching-children-assertiveness-without-aggression",
+      "content_sha256": null,
+      "article": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": 50506285092,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "attempts": 0,
+        "deploy_attempts": 5,
+        "normalization_status": "pending",
+        "last_dispatch_at": "2026-12-19T15:41:09.469923+00:00",
+        "slug": "teaching-children-assertiveness-without-aggression",
+        "title": "אסרטיביות אצל ילדים: איך מלמדים ילד שתמיד מוותר לחברים לעמוד על שלו?",
+        "url": "https://kesher.saharoni.com/blog/teaching-children-assertiveness-without-aggression",
+        "published_date": "2026-12-19",
+        "quality_content_sha256": "52b71b790bbeb5161895fadf8ef82b2a803b678cf9d36a3bcef79ec99ae5d639",
+        "reconciled_existing_article": true,
+        "quality_status": "passed",
+        "quality_checked_at": "2026-12-19T21:55:47.097293+00:00",
+        "quality_violations": [],
+        "live": false,
+        "last_deploy_dispatch_at": "2026-12-19T16:40:54.789931+00:00",
+        "next_deploy_retry_at": "2026-12-19T16:55:46.459170+00:00",
+        "deploy_run_id": 50513415694,
+        "deploy_status": "exhausted"
+      },
+      "long_video": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": "2026-12-18T22:13:53.191691+00:00",
+        "run_id": 50398247984,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "short": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": 50510901014,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "media_identities": {
+        "long_video_id": null,
+        "short_video_id": null
+      },
+      "counters": {
+        "article_attempts": 0,
+        "article_generation_attempts": 0,
+        "merge_dispatch_count": 0,
+        "deploy_attempts": 5,
+        "long_attempts": 0,
+        "short_attempts": 0
+      },
+      "terminal_state": {
+        "blocked": true,
+        "article_exhausted": false
+      },
+      "archived_at": "2026-12-19T22:01:01.799252+00:00"
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
-    "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2026-12-19T21:55:49.262037+00:00"
-  },
+  "last_error": null,
   "history": [
-    {
-      "at": "2026-12-16T22:01:11.001404+00:00",
-      "from": "article_needed",
-      "to": "waiting_for_article_window",
-      "reason": "publication slot has not opened"
-    },
-    {
-      "at": "2026-12-16T22:36:07.815224+00:00",
-      "from": "waiting_for_article_window",
-      "to": "article_generating",
-      "reason": "single article worker attempt dispatched",
-      "details": {
-        "attempt": 1
-      }
-    },
-    {
-      "at": "2026-12-16T22:46:25.412076+00:00",
-      "from": "article_generating",
-      "to": "blocked",
-      "reason": "JULES_API_ERROR",
-      "details": {
-        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
-      }
-    },
-    {
-      "at": "2026-12-16T22:51:24.806204+00:00",
-      "from": "blocked",
-      "to": "article_generating",
-      "reason": "single article worker attempt dispatched",
-      "details": {
-        "attempt": 2
-      }
-    },
-    {
-      "at": "2026-12-16T22:56:34.781126+00:00",
-      "from": "article_generating",
-      "to": "blocked",
-      "reason": "JULES_API_ERROR",
-      "details": {
-        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
-      }
-    },
-    {
-      "at": "2026-12-16T23:01:16.831638+00:00",
-      "from": "blocked",
-      "to": "article_generating",
-      "reason": "single article worker attempt dispatched",
-      "details": {
-        "attempt": 3
-      }
-    },
-    {
-      "at": "2026-12-16T23:06:42.190591+00:00",
-      "from": "article_generating",
-      "to": "blocked",
-      "reason": "JULES_API_ERROR",
-      "details": {
-        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
-      }
-    },
-    {
-      "at": "2026-12-16T23:11:31.205603+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "article exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-17T22:01:05.416305+00:00",
-      "from": null,
-      "to": "article_needed",
-      "reason": "controller state initialized at schema v3"
-    },
-    {
-      "at": "2026-12-17T22:01:05.416309+00:00",
-      "from": "article_needed",
-      "to": "article_needed",
-      "reason": "controller state migrated from schema 3 to schema v4"
-    },
-    {
-      "at": "2026-12-17T22:01:05.417155+00:00",
-      "from": "article_needed",
-      "to": "v5_migrated",
-      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
-    },
-    {
-      "at": "2026-12-17T22:01:20.562273+00:00",
-      "from": "article_needed",
-      "to": "waiting_for_article_window",
-      "reason": "publication slot has not opened"
-    },
-    {
-      "at": "2026-12-18T06:01:32.086340+00:00",
-      "from": "waiting_for_article_window",
-      "to": "article_generating",
-      "reason": "single article worker attempt dispatched",
-      "details": {
-        "attempt": 1
-      }
-    },
-    {
-      "at": "2026-12-18T06:11:56.690428+00:00",
-      "from": "article_generating",
-      "to": "blocked",
-      "reason": "JULES_API_ERROR",
-      "details": {
-        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
-      }
-    },
-    {
-      "at": "2026-12-18T06:16:49.787983+00:00",
-      "from": "blocked",
-      "to": "article_generating",
-      "reason": "single article worker attempt dispatched",
-      "details": {
-        "attempt": 2
-      }
-    },
-    {
-      "at": "2026-12-18T06:23:27.002849+00:00",
-      "from": "article_generating",
-      "to": "article_generating",
-      "reason": "article workflow active; watchdog observing progress",
-      "details": {
-        "session_id": null
-      }
-    },
-    {
-      "at": "2026-12-18T06:26:27.496849+00:00",
-      "from": "article_generating",
-      "to": "blocked",
-      "reason": "JULES_API_ERROR",
-      "details": {
-        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
-      }
-    },
-    {
-      "at": "2026-12-18T06:31:25.713099+00:00",
-      "from": "blocked",
-      "to": "article_generating",
-      "reason": "single article worker attempt dispatched",
-      "details": {
-        "attempt": 3
-      }
-    },
-    {
-      "at": "2026-12-18T06:41:41.563582+00:00",
-      "from": "article_generating",
-      "to": "blocked",
-      "reason": "JULES_API_ERROR",
-      "details": {
-        "message": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Precondition check failed.\",\n    \"status\": \"FAILED_PRECONDITION\"\n  }\n}\n"
-      }
-    },
-    {
-      "at": "2026-12-18T06:46:22.899889+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "article exhausted 3 total controller dispatch attempts"
-      }
-    },
     {
       "at": "2026-12-18T13:06:37.161566+00:00",
       "from": "article_needed",
@@ -2826,12 +2642,30 @@
       "details": {
         "message": "Article deployment exhausted maximum allowed attempts (5)"
       }
+    },
+    {
+      "at": "2026-12-19T22:01:01.799294+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-19T22:01:01.799298+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-19T22:01:01.800164+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-19T21:55:49.262059+00:00",
+  "updated_at": "2026-12-19T22:01:01.799272+00:00",
   "image": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2839,15 +2673,14 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "image_path": "/images/blog/teaching-children-assertiveness-without-aggression.jpg"
+    "failure_count_by_type": {}
   },
   "long_video": {
     "attempt_count": 0,
     "status": "pending",
     "last_error": null,
-    "next_retry_at": "2026-12-18T22:13:53.191691+00:00",
-    "run_id": 50398247984,
+    "next_retry_at": null,
+    "run_id": null,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
@@ -2859,7 +2692,7 @@
     "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 50510901014,
+    "run_id": null,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
@@ -3475,67 +3308,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/teaching-children-assertiveness-without-aggression",
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
-  },
-  "pending_dispatches": {
-    "kesher-article-generation.yml": {
-      "workflow": "kesher-article-generation.yml",
-      "cycle": "2026-12-19",
-      "inputs": {
-        "slot": "2026-12-19"
-      },
-      "intent_at": "2026-12-19T15:40:46.051517+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatched_at": "2026-12-19T15:40:46.051517+00:00"
-    }
-  },
-  "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 50513415694,
-    "conclusion": "success",
-    "source_slug": null,
-    "slot": "2026-12-19"
-  },
-  "processed_child_notifications": [
-    "Kesher Daily NotebookLM Video Overview:50398247984"
-  ],
-  "deploy_history": [
-    {
-      "workflow": "deploy.yml",
-      "superseded_sha": "ec49ab679a709533f8224523eba151c9c1584414",
-      "current_sha": "99522760d8bbdbe68b2411da112602892fdaf39b",
-      "superseded_at": "2026-12-19T15:50:50.614136+00:00",
-      "superseded_status": "dispatched",
-      "superseded_run_id": null,
-      "reason": "deploy for SHA ec49ab679a709533f8224523eba151c9c1584414 superseded by newer main SHA 99522760d8bbdbe68b2411da112602892fdaf39b"
-    },
-    {
-      "workflow": "deploy.yml",
-      "superseded_sha": "99522760d8bbdbe68b2411da112602892fdaf39b",
-      "current_sha": "50c7f44239c5be82d2a221d07deffdce591ef5dc",
-      "superseded_at": "2026-12-19T16:21:15.428394+00:00",
-      "superseded_status": "dispatched",
-      "superseded_run_id": 50508856252,
-      "reason": "deploy for SHA 99522760d8bbdbe68b2411da112602892fdaf39b superseded by newer main SHA 50c7f44239c5be82d2a221d07deffdce591ef5dc"
-    },
-    {
-      "workflow": "deploy.yml",
-      "superseded_sha": "50c7f44239c5be82d2a221d07deffdce591ef5dc",
-      "current_sha": "3a0abb41f7f48abb1a4dd34b1d8e5f5ade5ed142",
-      "superseded_at": "2026-12-19T17:01:18.056108+00:00",
-      "superseded_status": "dispatched",
-      "superseded_run_id": 50512449456,
-      "reason": "deploy for SHA 50c7f44239c5be82d2a221d07deffdce591ef5dc superseded by newer main SHA 3a0abb41f7f48abb1a4dd34b1d8e5f5ade5ed142"
-    }
-  ]
+  "active_idea": null
 }
