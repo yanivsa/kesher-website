@@ -574,6 +574,78 @@ class V5BacklogMediaRecoveryTests(unittest.TestCase):
         self.assertEqual(saved["items"][0]["status"], "downloaded")
         self.assertEqual(len(saved["items"]), 2)
 
+    def test_backlog_long_resume_exhausts_at_cap_and_stops_redispatching(self):
+        gh = FakeGitHub()
+        post = prior_article()
+        post["controllerManaged"] = True
+        source = v5.article_source_identity(post)
+        gh.posts = [post]
+        gh.long_state = {
+            "version": 1,
+            "items": [{
+                "id": "video-20260819-000001-exact",
+                "type": "video_overview",
+                "status": "approved",
+                "uploaded": False,
+                "technical_verified": True,
+                "manifest_sha256": "a" * 64,
+                "transcript_sha256": "b" * 64,
+                "source_file_sha256": "c" * 64,
+                "visual_review_sha256": "d" * 64,
+                "source": {
+                    "slug": source["slug"],
+                    "content_sha256": source["content_sha256"],
+                },
+            }],
+        }
+
+        class LiveSite:
+            def get(self, _url):
+                return 200, (
+                    "<html><head>"
+                    f'<link rel="canonical" href="https://kesher.saharoni.com/blog/{source["slug"]}">'
+                    f'<meta property="og:url" content="https://kesher.saharoni.com/blog/{source["slug"]}">'
+                    f'<meta name="kesher:content-sha256" content="{source["content_sha256"]}">'
+                    "</head>"
+                    f"<body><h1>{post['title']}</h1></body></html>"
+                )
+
+        state = {
+            "status": "waiting_for_article_window",
+            "backlog": [{
+                "cycle": "2026-08-19",
+                "status": "archived_owner_unblock",
+                "article": {
+                    "slug": source["slug"],
+                    "quality_content_sha256": source["content_sha256"],
+                    "live": True,
+                },
+                "media": {
+                    "article_live": True,
+                    "article_deploy_status": "complete",
+                    "long_status": "running",
+                    "long_resume_count": runtime.MAX_BACKLOG_LONG_RESUME_DISPATCHES,
+                },
+            }],
+            "history": [],
+        }
+        controller = runtime.RuntimeV5Controller(
+            gh,
+            LiveSite(),
+            now=datetime(2026, 8, 20, 0, 40, tzinfo=TZ),
+        )
+
+        action = controller._backlog_media_preflight(state)
+
+        self.assertEqual(action.kind, "blocked")
+        self.assertEqual(state["backlog"][0]["media"]["long_status"], "exhausted")
+        self.assertEqual(
+            state["backlog"][0]["media"]["last_error"],
+            "BACKLOG_LONG_RESUME_ATTEMPTS_EXHAUSTED",
+        )
+        self.assertEqual(gh.dispatches, [])
+        self.assertEqual(runtime.recoverable_backlog_rows(state["backlog"]), [])
+
     def test_recovery_workflow_is_exact_handoff_into_canonical_pipeline(self):
         workflow = RECOVERY_WORKFLOW_PATH.read_text(encoding="utf-8")
         self.assertIn("target_slug:", workflow)
