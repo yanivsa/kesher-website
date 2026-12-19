@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-19",
-  "status": "article_deploy_wait",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 2,
+    "deploy_attempts": 3,
     "normalization_status": "pending",
     "last_dispatch_at": "2026-12-19T15:41:09.469923+00:00",
     "slug": "teaching-children-assertiveness-without-aggression",
@@ -27,8 +27,8 @@
     "quality_checked_at": "2026-12-19T16:06:10.315641+00:00",
     "quality_violations": [],
     "live": false,
-    "last_deploy_dispatch_at": "2026-12-19T15:56:17.771480+00:00",
-    "next_deploy_retry_at": "2026-12-19T16:01:06.421072+00:00",
+    "last_deploy_dispatch_at": "2026-12-19T16:06:18.522972+00:00",
+    "next_deploy_retry_at": "2026-12-19T16:11:06.717568+00:00",
     "deploy_run_id": 50507822530
   },
   "backlog": [
@@ -2706,9 +2706,19 @@
       "details": {
         "retry_at": "2026-12-19T16:01:06.421072+00:00"
       }
+    },
+    {
+      "at": "2026-12-19T16:06:18.523018+00:00",
+      "from": "article_deploy_wait",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 404,
+        "attempt": 3
+      }
     }
   ],
-  "updated_at": "2026-12-19T16:00:59.167923+00:00",
+  "updated_at": "2026-12-19T16:06:18.523025+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -3383,10 +3393,11 @@
       "cycle": "2026-12-19",
       "inputs": {},
       "intent_at": "2026-12-19T16:06:06.717568+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 50507822530,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "99522760d8bbdbe68b2411da112602892fdaf39b"
+      "observed_active_run_id": 50508856252,
+      "dispatch_head_sha": "99522760d8bbdbe68b2411da112602892fdaf39b",
+      "dispatched_at": "2026-12-19T16:06:06.717568+00:00"
     }
   },
   "last_child_notification": {
