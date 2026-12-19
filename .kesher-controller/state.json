@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-19",
-  "status": "article_deploying",
+  "status": "article_deploy_wait",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -24,7 +24,7 @@
     "quality_content_sha256": "52b71b790bbeb5161895fadf8ef82b2a803b678cf9d36a3bcef79ec99ae5d639",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-19T16:21:13.354808+00:00",
+    "quality_checked_at": "2026-12-19T16:29:52.885091+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-19T16:21:20.313153+00:00",
@@ -2735,9 +2735,18 @@
         "http_status": 404,
         "attempt": 4
       }
+    },
+    {
+      "at": "2026-12-19T16:29:54.680888+00:00",
+      "from": "article_deploying",
+      "to": "article_deploy_wait",
+      "reason": "deploy retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-19T16:36:09.976329+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-19T16:21:20.313219+00:00",
+  "updated_at": "2026-12-19T16:29:54.680897+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -2768,7 +2777,7 @@
     "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": null,
+    "run_id": 50510901014,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
@@ -3420,10 +3429,10 @@
     }
   },
   "last_child_notification": {
-    "workflow": "Kesher Daily NotebookLM Video Overview",
-    "run_id": 50398247984,
+    "workflow": "Kesher Daily Article Short V4",
+    "run_id": 50510901014,
     "conclusion": "success",
-    "source_slug": "couples-caregiving-aging-parents",
+    "source_slug": "teaching-children-assertiveness-without-aggression",
     "slot": "2026-12-19"
   },
   "processed_child_notifications": [
