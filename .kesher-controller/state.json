@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-19",
-  "status": "article_deploying",
+  "status": "article_deploy_wait",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -24,7 +24,7 @@
     "quality_content_sha256": "52b71b790bbeb5161895fadf8ef82b2a803b678cf9d36a3bcef79ec99ae5d639",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-19T16:06:10.315641+00:00",
+    "quality_checked_at": "2026-12-19T16:11:08.805011+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-19T16:06:18.522972+00:00",
@@ -2716,9 +2716,18 @@
         "http_status": 404,
         "attempt": 3
       }
+    },
+    {
+      "at": "2026-12-19T16:11:11.070245+00:00",
+      "from": "article_deploying",
+      "to": "article_deploy_wait",
+      "reason": "deploy retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-19T16:11:06.717568+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-19T16:06:18.523025+00:00",
+  "updated_at": "2026-12-19T16:11:11.070253+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
