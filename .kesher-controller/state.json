@@ -24,12 +24,12 @@
     "quality_content_sha256": "52b71b790bbeb5161895fadf8ef82b2a803b678cf9d36a3bcef79ec99ae5d639",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-19T17:01:15.629870+00:00",
+    "quality_checked_at": "2026-12-19T17:02:22.192190+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-19T16:40:54.789931+00:00",
     "next_deploy_retry_at": "2026-12-19T16:55:46.459170+00:00",
-    "deploy_run_id": 50510432821,
+    "deploy_run_id": 50513415694,
     "deploy_status": "exhausted"
   },
   "backlog": [
@@ -1946,7 +1946,7 @@
     "stage": "article",
     "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
     "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2026-12-19T17:01:19.409431+00:00"
+    "at": "2026-12-19T17:02:23.684803+00:00"
   },
   "history": [
     {
@@ -2778,9 +2778,18 @@
       "details": {
         "message": "Article deployment exhausted maximum allowed attempts (5)"
       }
+    },
+    {
+      "at": "2026-12-19T17:02:23.684817+00:00",
+      "from": "article_needed",
+      "to": "blocked",
+      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "Article deployment exhausted maximum allowed attempts (5)"
+      }
     }
   ],
-  "updated_at": "2026-12-19T17:01:19.409448+00:00",
+  "updated_at": "2026-12-19T17:02:23.684824+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -3452,10 +3461,10 @@
     }
   },
   "last_child_notification": {
-    "workflow": "Kesher Daily Article Short V4",
-    "run_id": 50510901014,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 50513415694,
     "conclusion": "success",
-    "source_slug": "teaching-children-assertiveness-without-aggression",
+    "source_slug": null,
     "slot": "2026-12-19"
   },
   "processed_child_notifications": [
