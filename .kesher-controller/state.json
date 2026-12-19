@@ -24,7 +24,7 @@
     "quality_content_sha256": "52b71b790bbeb5161895fadf8ef82b2a803b678cf9d36a3bcef79ec99ae5d639",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-19T16:55:55.147087+00:00",
+    "quality_checked_at": "2026-12-19T17:01:15.629870+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-19T16:40:54.789931+00:00",
@@ -3434,17 +3434,6 @@
       "previous_run_id": null,
       "observed_active_run_id": null,
       "dispatched_at": "2026-12-19T15:40:46.051517+00:00"
-    },
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-19",
-      "inputs": {},
-      "intent_at": "2026-12-19T16:40:46.459170+00:00",
-      "status": "dispatched",
-      "previous_run_id": 50510432821,
-      "observed_active_run_id": 50512449456,
-      "dispatch_head_sha": "50c7f44239c5be82d2a221d07deffdce591ef5dc",
-      "dispatched_at": "2026-12-19T16:40:46.459170+00:00"
     }
   },
   "last_child_notification": {
@@ -3475,6 +3464,15 @@
       "superseded_status": "dispatched",
       "superseded_run_id": 50508856252,
       "reason": "deploy for SHA 99522760d8bbdbe68b2411da112602892fdaf39b superseded by newer main SHA 50c7f44239c5be82d2a221d07deffdce591ef5dc"
+    },
+    {
+      "workflow": "deploy.yml",
+      "superseded_sha": "50c7f44239c5be82d2a221d07deffdce591ef5dc",
+      "current_sha": "3a0abb41f7f48abb1a4dd34b1d8e5f5ade5ed142",
+      "superseded_at": "2026-12-19T17:01:18.056108+00:00",
+      "superseded_status": "dispatched",
+      "superseded_run_id": 50512449456,
+      "reason": "deploy for SHA 50c7f44239c5be82d2a221d07deffdce591ef5dc superseded by newer main SHA 3a0abb41f7f48abb1a4dd34b1d8e5f5ade5ed142"
     }
   ]
 }
