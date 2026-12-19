@@ -200,6 +200,9 @@ def send_jules_repair_v3(
     github_token: str,
     jules_key: str,
 ) -> bool:
+    if os.environ.get("KESHER_JULES_RETIRED") == "true":
+        print("LEGACY_JULES_RETIRED: invalid article requires owner repair", file=sys.stderr)
+        return False
     if image_only_errors(errors):
         print(
             f"PR #{pr['number']} failed image gate; "
@@ -319,7 +322,7 @@ def main() -> int:
     jules_key = os.environ.get("JULES_API_KEY", "")
     if not github_token:
         raise RuntimeError("GITHUB_TOKEN is required")
-    if not jules_key:
+    if not jules_key and os.environ.get("KESHER_JULES_RETIRED") != "true":
         raise RuntimeError("JULES_API_KEY is required")
 
     core.MAX_REPAIRS = MAX_REPAIRS
