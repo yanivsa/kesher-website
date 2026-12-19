@@ -70,6 +70,8 @@
       },
       "failure_class": "GITHUB_HTTP_422",
       "fingerprint": "9acaf6f799c0b6c3a5807ffc636bc754c47b5c66125c4033882ca2916c7b12b0",
+      "last_reconcile_error_type": "ArticleRunnerError",
+      "reconcile_failure_count": 1,
       "stage": "controller",
       "status": "uncertain"
     },
