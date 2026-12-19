@@ -1925,7 +1925,16 @@
         "blocked": true,
         "article_exhausted": false
       },
-      "archived_at": "2026-12-19T22:01:01.799252+00:00"
+      "archived_at": "2026-12-19T22:01:01.799252+00:00",
+      "media": {
+        "source_slug": "teaching-children-assertiveness-without-aggression",
+        "source_content_sha256": "52b71b790bbeb5161895fadf8ef82b2a803b678cf9d36a3bcef79ec99ae5d639",
+        "article_title": "אסרטיביות אצל ילדים: איך מלמדים ילד שתמיד מוותר לחברים לעמוד על שלו?",
+        "article_url": "https://kesher.saharoni.com/blog/teaching-children-assertiveness-without-aggression",
+        "article_live": false,
+        "article_deploy_status": "exhausted",
+        "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
+      }
     }
   ],
   "last_error": null,
