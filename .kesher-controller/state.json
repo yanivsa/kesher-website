@@ -24,11 +24,12 @@
     "quality_content_sha256": "52b71b790bbeb5161895fadf8ef82b2a803b678cf9d36a3bcef79ec99ae5d639",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-19T15:50:48.923587+00:00",
+    "quality_checked_at": "2026-12-19T15:56:10.221146+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-19T15:50:54.648522+00:00",
-    "next_deploy_retry_at": "2026-12-19T15:55:46.505286+00:00"
+    "next_deploy_retry_at": "2026-12-19T15:55:46.505286+00:00",
+    "deploy_run_id": 50507272622
   },
   "backlog": [
     {
@@ -3357,17 +3358,6 @@
       "previous_run_id": null,
       "observed_active_run_id": null,
       "dispatched_at": "2026-12-19T15:40:46.051517+00:00"
-    },
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-19",
-      "inputs": {},
-      "intent_at": "2026-12-19T15:50:46.505286+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 50507272622,
-      "dispatch_head_sha": "99522760d8bbdbe68b2411da112602892fdaf39b",
-      "dispatched_at": "2026-12-19T15:50:46.505286+00:00"
     }
   },
   "last_child_notification": {
