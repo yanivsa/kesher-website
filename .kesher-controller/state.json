@@ -1638,7 +1638,13 @@
         "article_exhausted": true
       },
       "archived_at": "2026-12-17T22:01:05.416276+00:00",
-      "media": {}
+      "media": {
+        "source_slug": "child-quitting-sports-when-to-insist",
+        "source_content_sha256": "f11b49fa3e4b1a4f45a600bfb15fe94a70b24da8674eb1efd4771b241f84c69b",
+        "article_title": "הילד רוצה לפרוש מחוג ספורט: מתי להתעקש על התמדה ומתי עדיף לשחרר?",
+        "article_url": "https://kesher.saharoni.com/blog/child-quitting-sports-when-to-insist",
+        "article_live": false
+      }
     },
     {
       "cycle": "2026-12-18",
@@ -1908,7 +1914,16 @@
         "blocked": false,
         "article_exhausted": false
       },
-      "archived_at": "2026-12-20T22:00:54.319406+00:00"
+      "archived_at": "2026-12-20T22:00:54.319406+00:00",
+      "media": {
+        "source_slug": "couples-rough-patch-or-real-crisis",
+        "source_content_sha256": "e4d783a620cd56dda760b68381ce20d33a6eb2ed1555416d126170b143674e25",
+        "article_title": "תקופה קשה בזוגיות או משבר עמוק: איך מבדילים בין עומס חולף לבעיה בקשר?",
+        "article_url": "https://kesher.saharoni.com/blog/couples-rough-patch-or-real-crisis",
+        "article_live": false,
+        "article_deploy_status": "exhausted",
+        "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
+      }
     }
   ],
   "last_error": null,
@@ -3314,5 +3329,17 @@
     "short_portrait_verified": false,
     "short_signature_verified": false,
     "short_origin_verified": false
+  },
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-21",
+      "inputs": {},
+      "intent_at": "2026-12-20T22:00:53.278740+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "3badcc21a756bbec7acc5f594cd110df1a1d8340"
+    }
   }
 }
