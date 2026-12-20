@@ -611,6 +611,42 @@
       "stage": "controller",
       "status": "human_blocker"
     },
+    "8d99ceeac34bf2a1d7a2fba6e6c071d4d1b610477df844cb5648fcaddfecfaff": {
+      "acquisition_started_at": "2026-12-20T11:21:48.582633+00:00",
+      "affected": [
+        {
+          "article_run_id": null,
+          "article_session_id": null,
+          "artifact_id": null,
+          "content_sha256": null,
+          "cycle": "2026-12-20",
+          "idea_id": null,
+          "item_id": null,
+          "pr_number": null,
+          "slug": null,
+          "source_id": null,
+          "task_id": null
+        }
+      ],
+      "created_at": "2026-12-20T11:21:48.582633+00:00",
+      "exact": {
+        "article_run_id": null,
+        "article_session_id": null,
+        "artifact_id": null,
+        "content_sha256": null,
+        "cycle": "2026-12-20",
+        "idea_id": null,
+        "item_id": null,
+        "pr_number": null,
+        "slug": null,
+        "source_id": null,
+        "task_id": null
+      },
+      "failure_class": "GITHUB_TRANSIENT_FAILURE",
+      "fingerprint": "eb6f33292971b6f72fc2ebd32c0422903b85d6630a4eb99b88db2826d14d87a1",
+      "stage": "controller",
+      "status": "uncertain"
+    },
     "a55e72df1cc6537a972077115734392a28b2dd15eb9fd5f051adf8639bae9fb0": {
       "acquisition_started_at": "2026-10-29T15:20:53.070156+00:00",
       "affected": [
