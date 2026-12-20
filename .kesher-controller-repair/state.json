@@ -644,6 +644,8 @@
       },
       "failure_class": "GITHUB_TRANSIENT_FAILURE",
       "fingerprint": "eb6f33292971b6f72fc2ebd32c0422903b85d6630a4eb99b88db2826d14d87a1",
+      "last_reconcile_error_type": "ArticleRunnerError",
+      "reconcile_failure_count": 1,
       "stage": "controller",
       "status": "uncertain"
     },
