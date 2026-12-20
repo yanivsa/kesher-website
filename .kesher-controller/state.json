@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-21",
-  "status": "waiting_for_article_window",
+  "status": "blocked",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -1931,7 +1931,12 @@
       }
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "stage": "controller",
+    "code": "GITHUB_HTTP_422",
+    "message": "GITHUB_HTTP_422: POST https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-article-generation.yml/dispatches failed: {\"message\":\"Cannot trigger a 'workflow_dispatch' on a disabled workflow\",\"documentation_url\":\"https://docs.github.com/rest/actions/workflows#create-a-workflow-dispatch-event\",\"status\":\"422\"}",
+    "at": "2026-12-20T23:03:13.422813+00:00"
+  },
   "history": [
     {
       "at": "2026-12-20T10:11:45.193792+00:00",
@@ -2677,9 +2682,18 @@
       "from": "article_needed",
       "to": "waiting_for_article_window",
       "reason": "publication slot has not opened"
+    },
+    {
+      "at": "2026-12-20T23:03:13.422828+00:00",
+      "from": "waiting_for_article_window",
+      "to": "blocked",
+      "reason": "GITHUB_HTTP_422",
+      "details": {
+        "message": "GITHUB_HTTP_422: POST https://api.github.com/repos/yanivsa/kesher-website/actions/workflows/kesher-article-generation.yml/dispatches failed: {\"message\":\"Cannot trigger a 'workflow_dispatch' on a disabled workflow\",\"documentation_url\":\"https://docs.github.com/rest/actions/workflows#create-a-workflow-dispatch-event\",\"status\":\"422\"}"
+      }
     }
   ],
-  "updated_at": "2026-12-20T22:21:26.960333+00:00",
+  "updated_at": "2026-12-20T23:03:13.422833+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3348,17 +3362,5 @@
       "dispatched_at": "2026-12-20T22:00:53.278740+00:00",
       "conclusion": "success"
     }
-  },
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
   }
 }
