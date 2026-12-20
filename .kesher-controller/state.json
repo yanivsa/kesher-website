@@ -23,11 +23,12 @@
     "quality_content_sha256": "e4d783a620cd56dda760b68381ce20d33a6eb2ed1555416d126170b143674e25",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-20T18:15:54.012794+00:00",
+    "quality_checked_at": "2026-12-20T18:18:17.408259+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-20T18:06:15.200665+00:00",
-    "next_deploy_retry_at": "2026-12-20T18:11:05.368690+00:00"
+    "next_deploy_retry_at": "2026-12-20T18:11:05.368690+00:00",
+    "deploy_run_id": 50661136435
   },
   "backlog": [
     {
@@ -3514,12 +3515,11 @@
       "workflow": "deploy.yml",
       "cycle": "2026-12-20",
       "inputs": {},
-      "intent_at": "2026-12-20T18:06:05.368690+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 50660845186,
-      "dispatch_head_sha": "7f44369e5814d95f30c2cde848b615df4980bf1d",
-      "dispatched_at": "2026-12-20T18:06:05.368690+00:00"
+      "intent_at": "2026-12-20T18:18:13.378535+00:00",
+      "status": "intent",
+      "previous_run_id": 50661136435,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "3badcc21a756bbec7acc5f594cd110df1a1d8340"
     }
   },
   "deploy_history": [
@@ -3541,5 +3541,12 @@
       "superseded_run_id": 50658734167,
       "reason": "deploy for SHA e6442fc8a06777abe6051741e17f22d13c578ae4 superseded by newer main SHA 7f44369e5814d95f30c2cde848b615df4980bf1d"
     }
-  ]
+  ],
+  "last_child_notification": {
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 50661136435,
+    "conclusion": "success",
+    "source_slug": null,
+    "slot": "2026-12-20"
+  }
 }
