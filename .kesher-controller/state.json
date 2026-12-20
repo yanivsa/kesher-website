@@ -23,7 +23,7 @@
     "quality_content_sha256": "e4d783a620cd56dda760b68381ce20d33a6eb2ed1555416d126170b143674e25",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-20T17:34:58.340513+00:00",
+    "quality_checked_at": "2026-12-20T17:46:19.160337+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2026-12-20T16:55:50.926479+00:00",
@@ -3507,17 +3507,16 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "deploy.yml": {
+  "pending_dispatches": {},
+  "deploy_history": [
+    {
       "workflow": "deploy.yml",
-      "cycle": "2026-12-20",
-      "inputs": {},
-      "intent_at": "2026-12-20T16:55:43.830769+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 50653319044,
-      "dispatch_head_sha": "917ffa7ae7f75dca5d77ab2ab71095be56ebe14c",
-      "dispatched_at": "2026-12-20T16:55:43.830769+00:00"
+      "superseded_sha": "917ffa7ae7f75dca5d77ab2ab71095be56ebe14c",
+      "current_sha": "e6442fc8a06777abe6051741e17f22d13c578ae4",
+      "superseded_at": "2026-12-20T17:46:21.201388+00:00",
+      "superseded_status": "dispatched",
+      "superseded_run_id": 50653319044,
+      "reason": "deploy for SHA 917ffa7ae7f75dca5d77ab2ab71095be56ebe14c superseded by newer main SHA e6442fc8a06777abe6051741e17f22d13c578ae4"
     }
-  }
+  ]
 }
