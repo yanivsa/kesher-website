@@ -1581,7 +1581,7 @@
         "same_failure_streak": 0,
         "failure_count_by_type": {},
         "attempts": 3,
-        "deploy_attempts": 0,
+        "deploy_attempts": 1,
         "normalization_status": "pending",
         "last_dispatch_at": "2026-12-16T23:01:16.831623+00:00",
         "last_run_conclusion": "failure",
@@ -1595,7 +1595,8 @@
           "pr_url": "",
           "github_run_id": "49927004688",
           "completed_at": "2026-12-16T23:05:45.188749+00:00"
-        }
+        },
+        "last_deploy_dispatch_at": "2026-12-20T22:01:19.046281+00:00"
       },
       "long_video": {
         "attempt_count": 0,
@@ -1643,7 +1644,10 @@
         "source_content_sha256": "f11b49fa3e4b1a4f45a600bfb15fe94a70b24da8674eb1efd4771b241f84c69b",
         "article_title": "הילד רוצה לפרוש מחוג ספורט: מתי להתעקש על התמדה ומתי עדיף לשחרר?",
         "article_url": "https://kesher.saharoni.com/blog/child-quitting-sports-when-to-insist",
-        "article_live": false
+        "article_live": false,
+        "article_deploy_status": "running",
+        "article_last_deploy_dispatch_at": "2026-12-20T22:01:19.046302+00:00",
+        "last_error": null
       }
     },
     {
@@ -3336,10 +3340,11 @@
       "cycle": "2026-12-21",
       "inputs": {},
       "intent_at": "2026-12-20T22:00:53.278740+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "3badcc21a756bbec7acc5f594cd110df1a1d8340"
+      "observed_active_run_id": 50685738024,
+      "dispatch_head_sha": "3badcc21a756bbec7acc5f594cd110df1a1d8340",
+      "dispatched_at": "2026-12-20T22:00:53.278740+00:00"
     }
   }
 }
