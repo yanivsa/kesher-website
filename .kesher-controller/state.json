@@ -3501,19 +3501,7 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "kesher-article-generation.yml": {
-      "workflow": "kesher-article-generation.yml",
-      "cycle": "2026-12-20",
-      "inputs": {
-        "slot": "2026-12-20"
-      },
-      "intent_at": "2026-12-20T11:30:59.933338+00:00",
-      "status": "intent",
-      "previous_run_id": null,
-      "observed_active_run_id": null
-    }
-  },
+  "pending_dispatches": {},
   "video": {
     "attempt_count": 0,
     "status": "pending",
