@@ -23,7 +23,7 @@
     "quality_content_sha256": "e4d783a620cd56dda760b68381ce20d33a6eb2ed1555416d126170b143674e25",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-20T16:50:58.785223+00:00",
+    "quality_checked_at": "2026-12-20T16:55:45.888736+00:00",
     "quality_violations": [],
     "live": false
   },
@@ -3504,5 +3504,16 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {}
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-20",
+      "inputs": {},
+      "intent_at": "2026-12-20T16:55:43.830769+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "917ffa7ae7f75dca5d77ab2ab71095be56ebe14c"
+    }
+  }
 }
