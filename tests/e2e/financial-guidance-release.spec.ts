@@ -83,7 +83,7 @@ test.describe('Financial guidance release acceptance', () => {
     for (const [id, title, expectedCount] of topics) {
       await expect(page.locator('nav[aria-label="קפיצה לנושאים"] a[href="#' + id + '"]')).toBeVisible();
       await expect(page.locator('#' + id + ' h2')).toHaveText(title);
-      expect(await page.locator('#' + id + ' article').count()).toBeGreaterThanOrEqual(expectedCount);
+      await expect.poll(async () => page.locator('#' + id + ' article').count()).toBeGreaterThanOrEqual(expectedCount);
     }
     const uniqueLinks = await page.locator('section[id^="finance-"] article h3 a').evaluateAll(
       anchors => anchors.map(anchor => anchor.getAttribute('href')),
