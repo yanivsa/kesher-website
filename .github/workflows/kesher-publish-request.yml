@@ -382,6 +382,8 @@ jobs:
       - name: Execute QA-gated organic social distribution
         if: ${{ steps.params.outputs.action == 'social_publish' }}
         env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           META_FB_PAGE_ACCESS_TOKEN: ${{ secrets.META_FB_PAGE_ACCESS_TOKEN }}
           META_FB_PAGE_ID: ${{ vars.META_FB_PAGE_ID }}
           META_IG_BUSINESS_ACCOUNT_ID: ${{ vars.META_IG_BUSINESS_ACCOUNT_ID }}
