@@ -1974,7 +1974,16 @@
         "blocked": true,
         "article_exhausted": false
       },
-      "archived_at": "2026-12-21T22:00:50.665069+00:00"
+      "archived_at": "2026-12-21T22:00:50.665069+00:00",
+      "media": {
+        "source_slug": "child-first-smartphone-age-readiness",
+        "source_content_sha256": "5bf5f3aa091beee66fc6f746c6e8fbf1fdea5a999b047de25a55040908da403f",
+        "article_title": "טלפון ראשון לילדים: מתי קונים סמארטפון בלי להיכנע ללחץ חברתי?",
+        "article_url": "https://kesher.saharoni.com/blog/child-first-smartphone-age-readiness",
+        "article_live": false,
+        "article_deploy_status": "exhausted",
+        "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
+      }
     }
   ],
   "last_error": null,
@@ -3370,5 +3379,17 @@
     "short_portrait_verified": false,
     "short_signature_verified": false,
     "short_origin_verified": false
+  },
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-22",
+      "inputs": {},
+      "intent_at": "2026-12-21T22:00:49.049274+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "4ae65a1c31c9020c06bdf7227933093d2853148a"
+    }
   }
 }
