@@ -4471,7 +4471,7 @@
         "read",
         "workflow_dispatch"
       ],
-      "definition_sha256": "be7a93e06d6ed6a5a2ebe8d051eca8b905a58a04cf06fa9c7770e6d7c05ca0f5",
+      "definition_sha256": "eb913e7a7b0742b0ed491fa3baee1cdebb869a1ee546cbe5944e243e519a7c4b",
       "resources": [
         "github.dispatch",
         "github.issues",
@@ -4491,7 +4491,8 @@
           "scripts/kesher_daily_trend.py": "302d37c7120bfd696b57d1818aea9f09b74298c84514b91a72c5c2c4bf9db49d",
           "scripts/kesher_editorial_quality.py": "a4fd48e3771649f37c0a1371ee9141dbd5b41f3e8ec13dcd0485cca4548ae6ca",
           "scripts/kesher_primary_keyword_contract.py": "3e21efa1e47cc6fd347692d15de9263425c76da15e33d79742e6fecd1d076112",
-          "scripts/load-posts.cjs": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b"
+          "scripts/load-posts.cjs": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b",
+          "scripts/kesher_social_plan.py": "beab8b9e6851855a3939cc011f3eebfa043cd1a6475c0e5a0536c3ef67ac48d5"
         },
         "credential_services": {
           "GITHUB_TOKEN": "github"
@@ -4500,7 +4501,7 @@
           "GITHUB_TOKEN"
         ],
         "dispatches": [],
-        "note": "Authoritative remote publishing gateway for ChatGPT and automated execution."
+        "note": "Authoritative remote publishing gateway for ChatGPT and automated execution. Draft social planning step only: validates canonical receipt and writes QA-pending artifact; no access to Meta credentials, network, posts, dispatches, or new schedule. Existing artifact_write capability covers this output. Independent review required before release."
       }
     },
     ".github/workflows/kesher-youtube-geo-backfill.yml": {
