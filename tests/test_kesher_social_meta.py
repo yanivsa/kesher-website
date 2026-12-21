@@ -1,0 +1,354 @@
+"""Comprehensive hermetic QA & integration tests for KESHER Meta Graph API organic social distribution."""
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+from PIL import Image
+
+from scripts import kesher_social_media_assets as assets
+from scripts import kesher_social_meta as meta
+from scripts import kesher_social_plan as social_plan
+
+VALID_RECEIPT = {
+    "contract_complete": True,
+    "status": "success",
+    "action": "daily",
+    "stage_only": False,
+    "dry_run": False,
+    "slug": "couples-rough-patch-or-real-crisis",
+    "source_sha256": "a" * 64,
+    "article_url": "https://kesher.saharoni.com/blog/couples-rough-patch-or-real-crisis",
+    "long_video_url": "https://www.youtube.com/watch?v=HXXalSEebqQ",
+    "short_video_url": "https://www.youtube.com/shorts/6JrupQqHTPg",
+}
+
+SAMPLE_POST = {
+    "slug": "couples-rough-patch-or-real-crisis",
+    "title": "תקופה קשה בזוגיות או משבר עמוק: איך מבדילים בין עומס חולף לבעיה בקשר?",
+    "excerpt": "המריבות התרבו והקרבה ירדה, וקשה לדעת אם זו רק תקופה קשה בזוגיות או משבר עמוק? ארבעה סימנים מבחינים ומה עושים עכשיו.",
+    "shortHook": "כשלחץ חיצוני שוחק את הסבלנות, קל להתבלבל בין עייפות זמנית לבין שבר עמוק בקשר.",
+    "category": "ייעוץ זוגי",
+}
+
+
+class FakeMetaClient:
+    def __init__(self, *, me_payload=None, ig_publish_error=None, feed_post_error=None, existing_feed=None):
+        self._token = "EAAG_FAKE_SECRET_TOKEN_1234567890"
+        self.me_payload = me_payload if me_payload is not None else {
+            "id": "1436293349576707",
+            "name": "קשר שירה סהרוני ייעוץ זוגי והדרכת הורים",
+            "category": "Counselor",
+            "link": "https://www.facebook.com/profile.php?id=61597872869915",
+            "tasks": ["CREATE_CONTENT", "MANAGE"],
+            "instagram_business_account": {
+                "id": "17841400000000001",
+                "username": "kesher.saharoni",
+                "name": "שירה סהרוני יועצת זוגית",
+            },
+        }
+        self.ig_publish_error = ig_publish_error
+        self.feed_post_error = feed_post_error
+        self.existing_feed = existing_feed or []
+        self.calls: list[tuple[str, str, dict]] = []
+
+    def get(self, path, *, params=None, timeout=30):
+        meta.assert_organic_endpoint(path)
+        self.calls.append(("GET", path, dict(params or {})))
+        if path == "me":
+            return self.me_payload
+        if path.endswith("/feed"):
+            return {"data": self.existing_feed}
+        if path.endswith("/video_reels"):
+            return {"data": []}
+        if path == "17841400000000001":
+            return {"id": "17841400000000001", "username": "kesher.saharoni", "media_count": 3}
+        if path.endswith("/content_publishing_limit"):
+            if self.ig_publish_error:
+                raise self.ig_publish_error
+            return {"data": [{"config": {"quota_total": 50}, "quota_usage": 1}]}
+        if path.startswith("fb_post_"):
+            return {"id": path, "permalink_url": f"https://www.facebook.com/{path}", "is_published": True}
+        if path.startswith("fb_reel_"):
+            return {"id": path, "permalink_url": f"https://www.facebook.com/reel/{path}", "status": {"video_status": "ready"}}
+        if path.startswith("ig_container_"):
+            return {"id": path, "status_code": "FINISHED"}
+        if path.startswith("ig_media_"):
+            return {"id": path, "permalink": f"https://www.instagram.com/p/{path}/", "media_type": "IMAGE"}
+        if path.endswith("/media"):
+            return {"data": []}
+        return {}
+
+    def post(self, path, *, form=None, timeout=45):
+        meta.assert_organic_endpoint(path)
+        self.calls.append(("POST", path, dict(form or {})))
+        if path.endswith("/feed"):
+            if self.feed_post_error:
+                raise self.feed_post_error
+            return {"id": "fb_post_123"}
+        if path.endswith("/video_reels"):
+            if (form or {}).get("upload_phase") == "start":
+                return {"video_id": "fb_reel_456", "upload_url": "https://rupload.facebook.com/video-upload/v22.0/fb_reel_456"}
+            return {"success": True}
+        if path.endswith("/media"):
+            if (form or {}).get("media_type") == "REELS":
+                return {"id": "ig_container_reel_789", "uri": "https://rupload.facebook.com/ig-api-upload/v22.0/ig_container_reel_789"}
+            return {"id": "ig_container_img_111"}
+        if path.endswith("/media_publish"):
+            cid = (form or {}).get("creation_id", "")
+            return {"id": f"ig_media_{cid}"}
+        return {}
+
+    def upload_binary(self, upload_url, mp4_path, *, timeout=180):
+        meta.assert_organic_endpoint(upload_url)
+        self.calls.append(("UPLOAD", upload_url, {"bytes": mp4_path.stat().st_size}))
+        return {"success": True}
+
+
+class KesherSocialMetaTests(unittest.TestCase):
+    def test_rejects_paid_ad_endpoints(self):
+        for forbidden in ("act_123/campaigns", "123/adaccounts", "123/ads", "123/boost", "123/promotions"):
+            with self.assertRaisesRegex(ValueError, "FORBIDDEN_PAID_API_ENDPOINT"):
+                meta.assert_organic_endpoint(forbidden)
+        source = Path("scripts/kesher_social_meta.py").read_text(encoding="utf-8")
+        self.assertNotIn("graph.facebook.com/v22.0/act_", source)
+
+    def test_sanitizer_never_leaks_secret_token(self):
+        secret = "EAAG_SUPER_SECRET_TOKEN_XYZ987654321"
+        cleaned = meta.sanitize_text(f"Error with {secret} and access_token={secret}&x=1", secret)
+        self.assertNotIn(secret, cleaned)
+        self.assertIn("[REDACTED]", cleaned)
+
+    def test_verify_connection_accepts_official_page_and_kesher_instagram(self):
+        client = FakeMetaClient()
+        res = meta.verify_meta_connection(client, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["facebook_ready"])
+        self.assertTrue(res["instagram_ready"])
+        self.assertEqual(res["facebook_page"]["id"], "1436293349576707")
+        self.assertEqual(res["instagram_business"]["username"], "kesher.saharoni")
+        self.assertNotIn(client._token, json.dumps(res))
+
+    def test_verify_connection_rejects_personal_facebook_profile(self):
+        personal = FakeMetaClient(me_payload={"id": "10000123456", "name": "Yaniv Personal"})
+        res = meta.verify_meta_connection(personal, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
+        self.assertFalse(res["ok"])
+        self.assertFalse(res["facebook_ready"])
+        self.assertTrue(any("personal_account_or_non_page_token_rejected" in e for e in res["errors"]))
+
+    def test_verify_connection_rejects_wrong_instagram_handle_and_reports_missing_permission(self):
+        bad_ig = FakeMetaClient(
+            me_payload={
+                "id": "1436293349576707",
+                "name": "קשר שירה סהרוני",
+                "category": "Counselor",
+                "tasks": ["CREATE_CONTENT"],
+                "instagram_business_account": {"id": "999", "username": "personal_user"},
+            }
+        )
+        res = meta.verify_meta_connection(bad_ig, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
+        self.assertFalse(res["ok"])
+        self.assertTrue(res["facebook_ready"])
+        self.assertFalse(res["instagram_ready"])
+
+        missing_perm = FakeMetaClient(
+            ig_publish_error=meta.MetaGraphError(403, "Missing instagram_content_publish", code=10)
+        )
+        res2 = meta.verify_meta_connection(missing_perm, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
+        self.assertFalse(res2["ok"])
+        self.assertIn("instagram_content_publish", res2["missing_permissions"])
+
+    def test_instagram_4x5_image_builder_and_qa(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "hero.jpg"
+            dst = Path(tmp) / "ig-4x5.jpg"
+            # Generate a realistic textured 1200x675 JPEG >12KB
+            img = Image.effect_noise((1200, 675), 60).convert("RGB")
+            img.save(src, "JPEG", quality=92)
+            qa = assets.build_instagram_4x5_image(src, dst)
+            self.assertTrue(qa["ok"], qa)
+            self.assertEqual((qa["width"], qa["height"]), (1080, 1350))
+            self.assertEqual(qa["aspect_ratio"], "4:5")
+
+            # Reject wrong 16:9 image
+            bad_qa = assets.verify_instagram_4x5_image(src)
+            self.assertFalse(bad_qa["ok"])
+            self.assertTrue(any("unexpected_dimensions" in e for e in bad_qa["errors"]))
+
+    def test_reel_mp4_qa_enforces_original_notebooklm_audio_and_9_16(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mp4 = Path(tmp) / "short.mp4"
+            mp4.write_bytes(b"FAKE_MP4_DATA" * 1000)
+            sha = assets.sha256_file(mp4)
+            manifest = {
+                "slug": VALID_RECEIPT["slug"],
+                "source_sha256": VALID_RECEIPT["source_sha256"],
+                "mp4_sha256": sha,
+                "audio": "original_hebrew_notebooklm_only",
+                "no_landscape_crop": True,
+                "readable_rtl_verified": True,
+            }
+            good_probe = lambda _p: {"width": 1080, "height": 1920, "duration_sec": 42.0, "video_streams": 1, "audio_streams": 1}
+            ok = assets.verify_reel_mp4_qa(
+                mp4, manifest, expected_slug=VALID_RECEIPT["slug"], expected_source_sha256=VALID_RECEIPT["source_sha256"], probe_fn=good_probe
+            )
+            self.assertTrue(ok["ok"], ok)
+
+            # Reject synthesized/new voiceover
+            bad_audio = assets.verify_reel_mp4_qa(
+                mp4, {**manifest, "audio": "tts_generated"}, expected_slug=VALID_RECEIPT["slug"], expected_source_sha256=VALID_RECEIPT["source_sha256"], probe_fn=good_probe
+            )
+            self.assertFalse(bad_audio["ok"])
+
+            # Reject 16:9 landscape video
+            bad_probe = lambda _p: {"width": 1920, "height": 1080, "duration_sec": 42.0, "video_streams": 1, "audio_streams": 1}
+            bad_dim = assets.verify_reel_mp4_qa(
+                mp4, manifest, expected_slug=VALID_RECEIPT["slug"], expected_source_sha256=VALID_RECEIPT["source_sha256"], probe_fn=bad_probe
+            )
+            self.assertFalse(bad_dim["ok"])
+
+    def test_dry_run_makes_zero_post_calls(self):
+        client = FakeMetaClient()
+        ledger = {"schema": "kesher-social-ledger-v1", "slots": {}}
+        res = meta.execute_social_distribution(
+            receipt=VALID_RECEIPT,
+            post=SAMPLE_POST,
+            ledger=ledger,
+            client=client,
+            dry_run=True,
+            ignore_schedule=True,
+            fetch_ig_image_fn=lambda _u: {"ok": True, "width": 1080, "height": 1350},
+        )
+        self.assertEqual(res["status"], "dry_run_ok")
+        self.assertFalse(any(m == "POST" for m, _, _ in client.calls))
+        self.assertEqual(res["published"], [])
+
+    def test_full_publish_all_four_slots_and_idempotent_second_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger_path = Path(tmp) / "ledger.json"
+            mp4 = Path(tmp) / "short.mp4"
+            mp4.write_bytes(b"SHORT_REEL_MP4" * 1000)
+            manifest = {
+                "slug": VALID_RECEIPT["slug"],
+                "source_sha256": VALID_RECEIPT["source_sha256"],
+                "mp4_sha256": assets.sha256_file(mp4),
+                "audio": "original_hebrew_notebooklm_only",
+                "no_landscape_crop": True,
+                "readable_rtl_verified": True,
+            }
+            client = FakeMetaClient()
+            ledger = meta.load_ledger(ledger_path)
+            with mock.patch.object(meta.time, "sleep", return_value=None):
+                res = meta.execute_social_distribution(
+                    receipt=VALID_RECEIPT,
+                    post=SAMPLE_POST,
+                    ledger=ledger,
+                    ledger_path=ledger_path,
+                    client=client,
+                    reel_mp4_path=mp4,
+                    reel_manifest=manifest,
+                    ignore_schedule=True,
+                    fetch_ig_image_fn=lambda _u: {"ok": True, "width": 1080, "height": 1350},
+                    verify_public_url_fn=lambda _u: True,
+                    probe_video_fn=lambda _p: {"width": 1080, "height": 1920, "duration_sec": 35.0, "video_streams": 1, "audio_streams": 1},
+                )
+            self.assertEqual(res["status"], "published_verified")
+            self.assertEqual(len(res["published"]), 4)
+
+            # Second run must skip all 4 verified slots (zero duplicate POSTs!)
+            client2 = FakeMetaClient()
+            ledger2 = meta.load_ledger(ledger_path)
+            res2 = meta.execute_social_distribution(
+                receipt=VALID_RECEIPT,
+                post=SAMPLE_POST,
+                ledger=ledger2,
+                ledger_path=ledger_path,
+                client=client2,
+                reel_mp4_path=mp4,
+                reel_manifest=manifest,
+                ignore_schedule=True,
+                fetch_ig_image_fn=lambda _u: {"ok": True, "width": 1080, "height": 1350},
+                verify_public_url_fn=lambda _u: True,
+                probe_video_fn=lambda _p: {"width": 1080, "height": 1920, "duration_sec": 35.0, "video_streams": 1, "audio_streams": 1},
+            )
+            self.assertEqual(res2["published"], [])
+            self.assertFalse(any(m == "POST" for m, _, _ in client2.calls))
+
+    def test_partial_failure_recovery_and_unknown_submission_reconciliation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger_path = Path(tmp) / "ledger.json"
+            # Run 1: FB article_post fails with HTTP 429/400, IG article_post succeeds
+            client1 = FakeMetaClient(feed_post_error=meta.MetaGraphError(400, "Temp rate limit", code=4))
+            ledger = meta.load_ledger(ledger_path)
+            with mock.patch.object(meta.time, "sleep", return_value=None):
+                res1 = meta.execute_social_distribution(
+                    receipt=VALID_RECEIPT,
+                    post=SAMPLE_POST,
+                    ledger=ledger,
+                    ledger_path=ledger_path,
+                    client=client1,
+                    slot_kind_filter="article_post",
+                    ignore_schedule=True,
+                    fetch_ig_image_fn=lambda _u: {"ok": True, "width": 1080, "height": 1350},
+                    verify_public_url_fn=lambda _u: True,
+                )
+            self.assertEqual(res1["status"], "partial_failure")
+            self.assertEqual(len(res1["published"]), 1)
+            self.assertEqual(len(res1["failed"]), 1)
+
+            # Run 2: FB succeeds, IG is skipped as already public_verified!
+            client2 = FakeMetaClient()
+            ledger2 = meta.load_ledger(ledger_path)
+            res2 = meta.execute_social_distribution(
+                receipt=VALID_RECEIPT,
+                post=SAMPLE_POST,
+                ledger=ledger2,
+                ledger_path=ledger_path,
+                client=client2,
+                slot_kind_filter="article_post",
+                ignore_schedule=True,
+                fetch_ig_image_fn=lambda _u: {"ok": True, "width": 1080, "height": 1350},
+                verify_public_url_fn=lambda _u: True,
+            )
+            self.assertEqual(res2["status"], "published_verified")
+            self.assertEqual(len(res2["published"]), 1)
+            self.assertEqual(res2["published"][0]["platform"], "facebook")
+
+            # Test submission_unknown reconciliation adopts existing post without double-posting
+            fb_key = f"facebook:1436293349576707:{VALID_RECEIPT['slug']}:article_post"
+            ledger2["slots"][fb_key]["state"] = "submission_unknown"
+            meta.save_ledger(ledger_path, ledger2)
+            client3 = FakeMetaClient(existing_feed=[{"id": "fb_existing_99", "link": VALID_RECEIPT["article_url"], "permalink_url": "https://www.facebook.com/fb_existing_99"}])
+            res3 = meta.execute_social_distribution(
+                receipt=VALID_RECEIPT,
+                post=SAMPLE_POST,
+                ledger=meta.load_ledger(ledger_path),
+                ledger_path=ledger_path,
+                client=client3,
+                slot_kind_filter="article_post",
+                ignore_schedule=True,
+            )
+            self.assertEqual(len(res3["reconciled"]), 1)
+            self.assertEqual(res3["reconciled"][0]["post_id"], "fb_existing_99")
+            self.assertFalse(any(m == "POST" for m, _, _ in client3.calls))
+
+    def test_scheduling_respects_israel_daytime_stagger(self):
+        night_utc = datetime(2026, 12, 21, 0, 30, tzinfo=timezone.utc)  # 02:30 Asia/Jerusalem
+        sched = social_plan.compute_schedule_slots(night_utc)
+        fb_due = datetime.fromisoformat(sched[("facebook", "article_post")].replace("Z", "+00:00"))
+        ig_due = datetime.fromisoformat(sched[("instagram", "article_post")].replace("Z", "+00:00"))
+        self.assertEqual(fb_due.astimezone(social_plan.ISRAEL_TZ).hour, 8)
+        self.assertEqual(fb_due.astimezone(social_plan.ISRAEL_TZ).minute, 30)
+        self.assertEqual((ig_due - fb_due), timedelta(hours=2))
+
+        due_before, reason = social_plan.is_slot_due({"state": "qa_pending", "scheduled_for_utc": sched[("instagram", "article_post")]}, now_utc=fb_due)
+        self.assertFalse(due_before)
+        self.assertIn("scheduled_for", reason)
+
+
+if __name__ == "__main__":
+    unittest.main()

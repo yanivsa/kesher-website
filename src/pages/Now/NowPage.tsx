@@ -29,7 +29,8 @@ const schemaData = {
         "url": `${SITE_CONFIG.url}/about`,
         "sameAs": [
           SITE_CONFIG.links.facebook,
-          SITE_CONFIG.links.instagram
+          SITE_CONFIG.links.instagram,
+          SITE_CONFIG.links.youtube
         ]
       }
     },
