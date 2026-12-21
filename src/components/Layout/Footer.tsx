@@ -45,6 +45,10 @@ const Footer: React.FC<{ onPhoneClick?: () => void }> = ({ onPhoneClick }) => {
           <a href={SITE_CONFIG.links.whatsapp}>WhatsApp – שליחת הודעה</a>
           <a href={`mailto:${SITE_CONFIG.contact.email}`}>אימייל: <bdi>{SITE_CONFIG.contact.email}</bdi></a>
           <p>{`מיקום: ${SITE_CONFIG.contact.location}`}</p>
+          <h2>עקבו אחרי קשר</h2>
+          <a href={SITE_CONFIG.links.facebook}>קשר בפייסבוק</a>
+          <a href={SITE_CONFIG.links.instagram}>קשר באינסטגרם</a>
+          <a href={SITE_CONFIG.links.youtube}>ערוץ קשר ביוטיוב</a>
         </div>
         <div className={styles.legal}>
           <h2>מידע משפטי ומקורות</h2>
