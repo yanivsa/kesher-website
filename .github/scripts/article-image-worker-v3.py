@@ -309,6 +309,15 @@ def summaries(posts: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def trusted_image_present(repo: str, pr: dict[str, Any], post: dict[str, Any], token: str,
                           *, require_head: bool = True) -> bool:
+    # A byte-valid child ADHD bank photo is not valid evidence for an adult
+    # couples ADHD article. Reject it in both current and historical recovery.
+    source = str(post.get("imageSourceUrl") or "")
+    if core.is_couples_adhd(post) and source.startswith((
+        "local://public/images/fallback/adhd/",
+        "local://public/images/fallback/parenting/",
+        "local://public/images/fallback/gifted/",
+    )):
+        return False
     body = str(pr.get("body") or "")
     head_sha = str((pr.get("head") or {}).get("sha") or "")
     if image_proof_errors(post, body, head_sha, require_head=require_head):
