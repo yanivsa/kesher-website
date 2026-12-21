@@ -237,24 +237,36 @@ def verify_meta_connection(
         return report
 
     # 1. Verify /me is the official KESHER Facebook Page (never a personal profile)
+    # Note: `tasks` exists on User->/accounts edges, not directly on Page /me in Graph v22.0.
     try:
         me = client.get(
             "me",
-            params={"fields": "id,name,category,link,tasks,instagram_business_account{id,username,name}"},
+            params={"fields": "id,name,category,link"},
         )
     except MetaGraphError as exc:
         report["errors"].append(f"meta_me_failed:{exc}")
         return report
 
-    page_ok, page_reason = _is_official_kesher_page(me, expected_page_id=expected_page_id)
     page_id = str(me.get("id") or "").strip()
-    ig_node = me.get("instagram_business_account") if isinstance(me.get("instagram_business_account"), dict) else None
+    ig_node = None
+    if page_id and me.get("category"):
+        try:
+            ig_lookup = client.get(
+                page_id,
+                params={"fields": "instagram_business_account{id,username,name}"},
+            )
+            if isinstance(ig_lookup.get("instagram_business_account"), dict):
+                ig_node = ig_lookup["instagram_business_account"]
+                me = {**me, "instagram_business_account": ig_node}
+        except MetaGraphError as exc:
+            report["errors"].append(f"ig_link_probe_failed:{exc}")
+
+    page_ok, page_reason = _is_official_kesher_page(me, expected_page_id=expected_page_id)
     report["facebook_page"] = {
         "id": page_id,
         "name": str(me.get("name") or ""),
         "category": str(me.get("category") or ""),
         "link": str(me.get("link") or ""),
-        "tasks": list(me.get("tasks") or []) if isinstance(me.get("tasks"), list) else [],
         "verified": page_ok,
         "verification_reason": page_reason,
     }
@@ -305,18 +317,10 @@ def verify_meta_connection(
         report["permissions"]["fb_video_reels_read"] = False
         report["errors"].append(f"fb_reels_probe_failed:{exc}")
 
-    tasks = set(report["facebook_page"]["tasks"])
-    if tasks:
-        has_create = bool({"CREATE_CONTENT", "MANAGE"} & tasks)
-        report["permissions"]["fb_page_create_content_task"] = has_create
-        if not has_create:
-            report["missing_permissions"].append("page_task:CREATE_CONTENT")
-
     report["facebook_ready"] = bool(
         page_ok
         and report["permissions"].get("pages_read_engagement") is True
         and "pages_manage_posts" not in report["missing_permissions"]
-        and "page_task:CREATE_CONTENT" not in report["missing_permissions"]
     )
 
     # 4. Verify connected Instagram Business account `kesher.saharoni` + publishing capability
