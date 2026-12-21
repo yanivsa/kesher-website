@@ -438,3 +438,173 @@ class KesherSocialMetaTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FakeUnifiedInstagramClient(FakeMetaClient):
+    """Simulates a Business Integration System User Access Token (Unified Login) scoped to IG."""
+
+    def __init__(
+        self,
+        *,
+        assigned_accounts=None,
+        assigned_error=None,
+        direct_node=None,
+        ig_publish_error=None,
+        existing_media=None,
+    ):
+        super().__init__(ig_publish_error=ig_publish_error)
+        self._token = "EAAG_IG_UNIFIED_SECRET_TOKEN_987654321"
+        self.assigned_accounts = (
+            assigned_accounts
+            if assigned_accounts is not None
+            else [
+                {
+                    "id": "17841480920457824",
+                    "username": "kesher.saharoni",
+                    "name": "שירה סהרוני יועצת זוגית",
+                }
+            ]
+        )
+        self.assigned_error = assigned_error
+        self.direct_node = direct_node
+        self.existing_media = existing_media or []
+
+    def get(self, path, *, params=None, timeout=30):
+        meta.assert_organic_endpoint(path)
+        self.calls.append(("GET", path, dict(params or {})))
+        if path == "me/assigned_instagram_accounts":
+            if self.assigned_error:
+                raise self.assigned_error
+            return {"data": self.assigned_accounts}
+        if path == "17841480920457824":
+            if self.direct_node is not None:
+                return self.direct_node
+            return {"id": "17841480920457824", "username": "kesher.saharoni", "name": "שירה סהרוני", "media_count": 3}
+        if path.endswith("/media"):
+            return {"data": self.existing_media}
+        return super().get(path, params=params, timeout=timeout)
+
+
+class KesherUnifiedInstagramTests(unittest.TestCase):
+    def test_verify_connection_with_separate_unified_login_ig_token_succeeds_without_fb_ig_link(self):
+        # FB Page token has NO linked instagram_business_account, mirroring live run 50868149862
+        fb_client = FakeMetaClient(
+            me_payload={
+                "id": "1436293349576707",
+                "name": "קשר שירה סהרוני ייעוץ זוגי והדרכת הורים",
+                "category": "Counselor",
+                "link": "https://www.facebook.com/profile.php?id=61597872869915",
+            }
+        )
+        ig_client = FakeUnifiedInstagramClient()
+        res = meta.verify_meta_connection(
+            fb_client,
+            ig_client=ig_client,
+            env={"META_FB_PAGE_ACCESS_TOKEN": "present", "META_IG_ACCESS_TOKEN": "present"},
+        )
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["facebook_ready"])
+        self.assertTrue(res["instagram_ready"])
+        self.assertTrue(res["secrets_present"]["META_IG_ACCESS_TOKEN"])
+        self.assertEqual(res["instagram_business"]["id"], "17841480920457824")
+        self.assertEqual(res["instagram_business"]["username"], "kesher.saharoni")
+        self.assertEqual(res["instagram_business"]["auth_mode"], "unified_login_ig_token")
+        # Ensure FB client did not probe IG endpoints and IG client did not leak token
+        self.assertFalse(any("content_publishing_limit" in p for _, p, _ in fb_client.calls))
+        self.assertTrue(any(p == "me/assigned_instagram_accounts" for _, p, _ in ig_client.calls))
+        self.assertTrue(any(p == "17841480920457824/content_publishing_limit" for _, p, _ in ig_client.calls))
+        dumped = json.dumps(res)
+        self.assertNotIn(fb_client._token, dumped)
+        self.assertNotIn(ig_client._token, dumped)
+
+    def test_verify_connection_unified_login_falls_back_to_direct_node_when_assigned_edge_errors(self):
+        fb_client = FakeMetaClient(
+            me_payload={
+                "id": "1436293349576707",
+                "name": "קשר שירה סהרוני",
+                "category": "Counselor",
+                "link": "https://www.facebook.com/1436293349576707",
+            }
+        )
+        ig_client = FakeUnifiedInstagramClient(
+            assigned_error=meta.MetaGraphError(400, "edge unavailable", code=100),
+            direct_node={"id": "17841480920457824", "username": "kesher.saharoni", "name": "KESHER", "media_count": 7},
+        )
+        res = meta.verify_meta_connection(fb_client, ig_client=ig_client, env={})
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["instagram_ready"])
+        self.assertEqual(res["instagram_business"]["media_count"], 7)
+
+    def test_verify_connection_unified_login_rejects_wrong_ig_account_while_fb_stays_ready(self):
+        fb_client = FakeMetaClient(
+            me_payload={
+                "id": "1436293349576707",
+                "name": "קשר שירה סהרוני",
+                "category": "Counselor",
+                "link": "https://www.facebook.com/1436293349576707",
+            }
+        )
+        ig_client = FakeUnifiedInstagramClient(
+            assigned_accounts=[{"id": "999999999999", "username": "other.account", "name": "Other"}]
+        )
+        res = meta.verify_meta_connection(fb_client, ig_client=ig_client, env={})
+        self.assertFalse(res["ok"])
+        self.assertTrue(res["facebook_ready"])
+        self.assertFalse(res["instagram_ready"])
+        self.assertTrue(any("instagram_account_id_mismatch" in e for e in res["errors"]))
+        self.assertTrue(any("instagram_username_mismatch" in e for e in res["errors"]))
+
+    def test_execute_distribution_routes_fb_and_ig_calls_to_separate_clients(self):
+        fb_client = FakeMetaClient(
+            me_payload={
+                "id": "1436293349576707",
+                "name": "קשר שירה סהרוני",
+                "category": "Counselor",
+                "link": "https://www.facebook.com/1436293349576707",
+            }
+        )
+        ig_client = FakeUnifiedInstagramClient()
+        ledger = meta.load_ledger(None)
+        with tempfile.TemporaryDirectory() as td:
+            mp4 = Path(td) / "short.mp4"
+            mp4.write_bytes(b"0" * 500_000)
+            manifest = {
+                "slug": VALID_RECEIPT["slug"],
+                "source_sha256": VALID_RECEIPT["source_sha256"],
+                "mp4_sha256": assets.sha256_file(mp4),
+                "audio": "original_hebrew_notebooklm_only",
+                "no_landscape_crop": True,
+                "readable_rtl_verified": True,
+            }
+            fake_probe = lambda _p: {
+                "width": 1080,
+                "height": 1920,
+                "duration_sec": 35.0,
+                "video_streams": 1,
+                "audio_streams": 1,
+            }
+            res = meta.execute_social_distribution(
+                receipt=VALID_RECEIPT,
+                post=SAMPLE_POST,
+                ledger=ledger,
+                client=fb_client,
+                ig_client=ig_client,
+                reel_mp4_path=mp4,
+                reel_manifest=manifest,
+                ignore_schedule=True,
+                fetch_ig_image_fn=lambda _u: {"ok": True, "width": 1080, "height": 1350},
+                verify_public_url_fn=lambda _u: True,
+                probe_video_fn=fake_probe,
+            )
+            self.assertEqual(res["status"], "published_verified")
+            self.assertEqual(len(res["published"]), 4)
+            # FB client handled only FB endpoints
+            fb_posts = [p for m, p, _ in fb_client.calls if m == "POST"]
+            self.assertIn("1436293349576707/feed", fb_posts)
+            self.assertIn("1436293349576707/video_reels", fb_posts)
+            self.assertFalse(any("17841480920457824" in p for p in fb_posts))
+            # IG client handled only IG endpoints
+            ig_posts = [p for m, p, _ in ig_client.calls if m == "POST"]
+            self.assertIn("17841480920457824/media", ig_posts)
+            self.assertIn("17841480920457824/media_publish", ig_posts)
+            self.assertFalse(any("1436293349576707" in p for p in ig_posts))
