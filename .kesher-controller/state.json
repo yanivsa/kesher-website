@@ -3478,17 +3478,6 @@
       "dispatch_head_sha": "3badcc21a756bbec7acc5f594cd110df1a1d8340",
       "dispatched_at": "2026-12-20T22:00:53.278740+00:00",
       "conclusion": "success"
-    },
-    "kesher-article-generation.yml": {
-      "workflow": "kesher-article-generation.yml",
-      "cycle": "2026-12-21",
-      "inputs": {
-        "slot": "2026-12-21"
-      },
-      "intent_at": "2026-12-21T00:10:55.539566+00:00",
-      "status": "intent",
-      "previous_run_id": null,
-      "observed_active_run_id": null
     }
   },
   "video": {
