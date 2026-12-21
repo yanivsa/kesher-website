@@ -49,7 +49,9 @@ from scripts.kesher_social_plan import (
 GRAPH_API_VERSION = "v22.0"
 GRAPH_BASE = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 RUPLOAD_BASE = f"https://rupload.facebook.com/video-upload/{GRAPH_API_VERSION}"
-KNOWN_KESHER_PAGE_IDS = frozenset({"1436293349576707", "61597872869915"})
+AUTHORIZED_KESHER_PAGE_ID = "1436293349576707"
+PUBLIC_KESHER_PAGE_ID = "61597872869915"
+AUTHORIZED_KESHER_IG_ACCOUNT_ID = "17841480920457824"
 FORBIDDEN_PAID_SEGMENTS = frozenset({
     "adaccounts",
     "campaigns",
@@ -181,18 +183,27 @@ def _is_official_kesher_page(page: dict[str, Any], expected_page_id: str = "") -
     page_id = str(page.get("id") or "").strip()
     name = str(page.get("name") or "").strip()
     category = str(page.get("category") or "").strip()
+    link = str(page.get("link") or "").strip()
     if not page_id:
         return False, "missing_page_id"
     # Personal Facebook user accounts do not have a Page `category` field.
     if not category:
         return False, "personal_account_or_non_page_token_rejected"
-    if expected_page_id and page_id != expected_page_id:
-        return False, f"page_id_mismatch:got_{page_id}_expected_{expected_page_id}"
-    ig_user = str(((page.get("instagram_business_account") or {}).get("username") or "")).strip().lower()
-    name_matches = any(tok in name for tok in ("קשר", "שירה סהרוני", "Kesher", "Saharoni"))
-    if page_id in KNOWN_KESHER_PAGE_IDS or ig_user == INSTAGRAM_USERNAME or name_matches:
+    if expected_page_id and expected_page_id != AUTHORIZED_KESHER_PAGE_ID:
+        return False, f"unauthorized_expected_page_id:{expected_page_id}"
+    if page_id == AUTHORIZED_KESHER_PAGE_ID:
         return True, "verified_official_kesher_page"
-    return False, f"unrecognized_page_identity:{page_id}:{name}"
+    # Public profile ID 61597872869915 is accepted ONLY when official Meta identity proves equivalence to 1436293349576707.
+    if page_id == PUBLIC_KESHER_PAGE_ID:
+        proves_equiv = (
+            link.rstrip("/").endswith(f"/{AUTHORIZED_KESHER_PAGE_ID}")
+            or f"id={AUTHORIZED_KESHER_PAGE_ID}" in link
+        )
+        if proves_equiv:
+            return True, "verified_official_kesher_page_via_public_id_equivalence"
+        return False, f"public_page_id_without_official_equivalence:{page_id}"
+    # Never accept unrelated Page IDs based on name substring matches (e.g. 'Saharoni' or 'קשר').
+    return False, f"unauthorized_page_id:{page_id}:{name}"
 
 
 def verify_meta_connection(
@@ -200,6 +211,7 @@ def verify_meta_connection(
     *,
     expected_page_id: str = "",
     expected_ig_username: str = INSTAGRAM_USERNAME,
+    expected_ig_account_id: str = AUTHORIZED_KESHER_IG_ACCOUNT_ID,
     env: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Read-only verification of Facebook Page, Instagram Business account, and permissions."""
@@ -301,14 +313,16 @@ def verify_meta_connection(
         except MetaGraphError as exc:
             report["permissions"]["debug_token_error"] = str(exc)
 
-    # 3. Probe Facebook Page feed & Reels read permissions (read-only)
+    # 3. Probe own-Page published posts & Reels read permissions (read-only, avoids visitor-content /feed scope)
     try:
-        client.get(f"{page_id}/feed", params={"fields": "id", "limit": "1"})
+        client.get(f"{page_id}/published_posts", params={"fields": "id,permalink_url,created_time", "limit": "1"})
+        report["permissions"]["fb_published_posts_read"] = True
         report["permissions"]["pages_read_engagement"] = True
     except MetaGraphError as exc:
+        report["permissions"]["fb_published_posts_read"] = False
         report["permissions"]["pages_read_engagement"] = False
         report["missing_permissions"].append("pages_read_engagement")
-        report["errors"].append(f"fb_feed_probe_failed:{exc}")
+        report["errors"].append(f"fb_published_posts_probe_failed:{exc}")
 
     try:
         client.get(f"{page_id}/video_reels", params={"fields": "id", "limit": "1"})
@@ -319,29 +333,41 @@ def verify_meta_connection(
 
     report["facebook_ready"] = bool(
         page_ok
+        and report["permissions"].get("fb_published_posts_read") is True
         and report["permissions"].get("pages_read_engagement") is True
         and "pages_manage_posts" not in report["missing_permissions"]
     )
 
-    # 4. Verify connected Instagram Business account `kesher.saharoni` + publishing capability
-    if not ig_node or not ig_node.get("id"):
+    # 4. Verify connected Instagram Business account `kesher.saharoni` + exact account ID + publishing capability
+    configured_ig_id = (environ.get("META_IG_BUSINESS_ACCOUNT_ID") or "").strip()
+    if configured_ig_id and configured_ig_id != AUTHORIZED_KESHER_IG_ACCOUNT_ID:
+        report["errors"].append(f"unauthorized_expected_ig_account_id:{configured_ig_id}")
+    elif expected_ig_account_id != AUTHORIZED_KESHER_IG_ACCOUNT_ID:
+        report["errors"].append(f"unauthorized_expected_ig_account_id:{expected_ig_account_id}")
+    elif not ig_node or not ig_node.get("id"):
         report["errors"].append("instagram_business_account_not_linked_to_facebook_page")
         report["missing_permissions"].append("instagram_basic")
     else:
         ig_id = str(ig_node["id"]).strip()
         ig_username = str(ig_node.get("username") or "").strip()
-        ig_match = ig_username.lower() == expected_ig_username.lower()
+        ig_handle_match = ig_username.lower() == expected_ig_username.lower()
+        ig_id_match = ig_id == expected_ig_account_id
+        ig_match = bool(ig_handle_match and ig_id_match)
         report["instagram_business"] = {
             "id": ig_id,
             "username": ig_username,
             "name": str(ig_node.get("name") or ""),
             "verified": ig_match,
         }
-        if not ig_match:
+        if not ig_handle_match:
             report["errors"].append(
                 f"instagram_username_mismatch:got_{ig_username}_expected_{expected_ig_username}"
             )
-        else:
+        if not ig_id_match:
+            report["errors"].append(
+                f"instagram_account_id_mismatch:got_{ig_id}_expected_{expected_ig_account_id}"
+            )
+        if ig_match:
             try:
                 ig_info = client.get(ig_id, params={"fields": "id,username,name,media_count"})
                 report["instagram_business"]["media_count"] = ig_info.get("media_count")
@@ -416,9 +442,25 @@ def reconcile_unknown_submission(
     needle = (caption_prefix or "")[:40].strip()
     try:
         if platform == "facebook" and kind == "article_post":
-            rows = (client.get(f"{destination_id}/feed", params={"fields": "id,message,link,permalink_url", "limit": "15"})).get("data") or []
+            rows = (
+                client.get(
+                    f"{destination_id}/published_posts",
+                    params={"fields": "id,message,permalink_url,attachments{unshimmed_url,url}", "limit": "15"},
+                )
+            ).get("data") or []
             for row in rows:
-                if row.get("link") == article_url or (needle and needle in str(row.get("message") or "")):
+                att_urls = [
+                    str(a.get("unshimmed_url") or a.get("url") or "")
+                    for a in ((row.get("attachments") or {}).get("data") or [])
+                    if isinstance(a, dict)
+                ]
+                msg = str(row.get("message") or "")
+                if (
+                    row.get("link") == article_url
+                    or article_url in att_urls
+                    or article_url in msg
+                    or (needle and needle in msg)
+                ):
                     return {"post_id": str(row["id"]), "permalink_url": str(row.get("permalink_url") or "")}
         elif platform == "facebook" and kind == "reel":
             rows = (client.get(f"{destination_id}/video_reels", params={"fields": "id,description,permalink_url", "limit": "15"})).get("data") or []

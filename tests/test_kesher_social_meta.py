@@ -46,7 +46,7 @@ class FakeMetaClient:
             "link": "https://www.facebook.com/profile.php?id=61597872869915",
             "tasks": ["CREATE_CONTENT", "MANAGE"],
             "instagram_business_account": {
-                "id": "17841400000000001",
+                "id": "17841480920457824",
                 "username": "kesher.saharoni",
                 "name": "שירה סהרוני יועצת זוגית",
             },
@@ -64,12 +64,14 @@ class FakeMetaClient:
         if path == str(self.me_payload.get("id") or "") and "instagram_business_account" in str((params or {}).get("fields") or ""):
             ig = self.me_payload.get("instagram_business_account")
             return {"id": path, **({"instagram_business_account": ig} if ig else {})}
-        if path.endswith("/feed"):
+        if path.endswith("/published_posts"):
             return {"data": self.existing_feed}
+        if path.endswith("/feed"):
+            raise AssertionError(f"Must not read broad visitor /feed edge: {path}")
         if path.endswith("/video_reels"):
             return {"data": []}
-        if path == "17841400000000001":
-            return {"id": "17841400000000001", "username": "kesher.saharoni", "media_count": 3}
+        if path == "17841480920457824":
+            return {"id": "17841480920457824", "username": "kesher.saharoni", "media_count": 3}
         if path.endswith("/content_publishing_limit"):
             if self.ig_publish_error:
                 raise self.ig_publish_error
@@ -133,36 +135,98 @@ class KesherSocialMetaTests(unittest.TestCase):
         self.assertTrue(res["facebook_ready"])
         self.assertTrue(res["instagram_ready"])
         self.assertEqual(res["facebook_page"]["id"], "1436293349576707")
+        self.assertEqual(res["instagram_business"]["id"], "17841480920457824")
         self.assertEqual(res["instagram_business"]["username"], "kesher.saharoni")
+        self.assertTrue(res["permissions"]["fb_published_posts_read"])
+        self.assertTrue(any(m == "GET" and p == "1436293349576707/published_posts" for m, p, _ in client.calls))
+        self.assertFalse(any(m == "GET" and p.endswith("/feed") for m, p, _ in client.calls))
         self.assertNotIn(client._token, json.dumps(res))
 
+    def test_verify_connection_rejects_unrelated_same_name_page_and_unproven_public_id(self):
+        # Unrelated Page that happens to contain 'קשר' / 'Saharoni' must be rejected!
+        impostor = FakeMetaClient(
+            me_payload={
+                "id": "999888777666",
+                "name": "קשר שירה סהרוני - Saharoni",
+                "category": "Counselor",
+                "link": "https://www.facebook.com/999888777666",
+            }
+        )
+        res = meta.verify_meta_connection(impostor, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
+        self.assertFalse(res["ok"])
+        self.assertFalse(res["facebook_ready"])
+        self.assertFalse(res["facebook_page"]["verified"])
+        self.assertTrue(any("unauthorized_page_id:999888777666" in e for e in res["errors"]))
+
+        # Public ID 61597872869915 without official equivalence to 1436293349576707 must be rejected!
+        unproven = FakeMetaClient(
+            me_payload={
+                "id": "61597872869915",
+                "name": "קשר שירה סהרוני",
+                "category": "Counselor",
+                "link": "https://www.facebook.com/profile.php?id=61597872869915",
+            }
+        )
+        res2 = meta.verify_meta_connection(unproven, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
+        self.assertFalse(res2["facebook_ready"])
+        self.assertTrue(any("public_page_id_without_official_equivalence" in e for e in res2["errors"]))
+
+        # Public ID 61597872869915 WITH official equivalence link to 1436293349576707 is accepted
+        proven = FakeMetaClient(
+            me_payload={
+                "id": "61597872869915",
+                "name": "קשר שירה סהרוני",
+                "category": "Counselor",
+                "link": "https://www.facebook.com/1436293349576707",
+            }
+        )
+        res3 = meta.verify_meta_connection(proven, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
+        self.assertTrue(res3["facebook_ready"])
+        self.assertFalse(res3["instagram_ready"])
+        self.assertFalse(res3["ok"])
+
     def test_verify_connection_rejects_personal_facebook_profile(self):
-        personal = FakeMetaClient(me_payload={"id": "10000123456", "name": "Yaniv Personal"})
+        personal = FakeMetaClient(me_payload={"id": "10000123456", "name": "קשר שירה סהרוני Personal"})
         res = meta.verify_meta_connection(personal, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
         self.assertFalse(res["ok"])
         self.assertFalse(res["facebook_ready"])
         self.assertTrue(any("personal_account_or_non_page_token_rejected" in e for e in res["errors"]))
 
-    def test_verify_connection_rejects_wrong_instagram_handle_and_reports_missing_permission(self):
-        bad_ig = FakeMetaClient(
+    def test_verify_connection_rejects_wrong_instagram_id_or_handle_while_reporting_fb_ready(self):
+        bad_ig_handle = FakeMetaClient(
             me_payload={
                 "id": "1436293349576707",
                 "name": "קשר שירה סהרוני",
                 "category": "Counselor",
-                "tasks": ["CREATE_CONTENT"],
-                "instagram_business_account": {"id": "999", "username": "personal_user"},
+                "instagram_business_account": {"id": "17841480920457824", "username": "personal_user"},
             }
         )
-        res = meta.verify_meta_connection(bad_ig, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
+        res = meta.verify_meta_connection(bad_ig_handle, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
         self.assertFalse(res["ok"])
         self.assertTrue(res["facebook_ready"])
         self.assertFalse(res["instagram_ready"])
+        self.assertTrue(any("instagram_username_mismatch" in e for e in res["errors"]))
+
+        bad_ig_id = FakeMetaClient(
+            me_payload={
+                "id": "1436293349576707",
+                "name": "קשר שירה סהרוני",
+                "category": "Counselor",
+                "instagram_business_account": {"id": "17841400000000001", "username": "kesher.saharoni"},
+            }
+        )
+        res_id = meta.verify_meta_connection(bad_ig_id, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
+        self.assertFalse(res_id["ok"])
+        self.assertTrue(res_id["facebook_ready"])
+        self.assertFalse(res_id["instagram_ready"])
+        self.assertTrue(any("instagram_account_id_mismatch" in e for e in res_id["errors"]))
 
         missing_perm = FakeMetaClient(
             ig_publish_error=meta.MetaGraphError(403, "Missing instagram_content_publish", code=10)
         )
         res2 = meta.verify_meta_connection(missing_perm, env={"META_FB_PAGE_ACCESS_TOKEN": "present"})
         self.assertFalse(res2["ok"])
+        self.assertTrue(res2["facebook_ready"])
         self.assertIn("instagram_content_publish", res2["missing_permissions"])
 
     def test_instagram_4x5_image_builder_and_qa(self):

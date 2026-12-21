@@ -17,6 +17,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import io
 import json
+import os
 import re
 import subprocess
 import urllib.request
@@ -161,6 +162,18 @@ def _extract_slug(issue: dict[str, Any]) -> str:
     return m.group(1) if m else ""
 
 
+def _social_auto_publish_enabled() -> bool:
+    """Fail-closed owner opt-in gate: scheduled organic social publish stays off until explicitly enabled."""
+    env_val = (os.environ.get("META_SOCIAL_AUTO_PUBLISH_ENABLED") or "").strip().lower()
+    if env_val:
+        return env_val == "true"
+    try:
+        var_data = _gh_json(["api", f"repos/{REPO}/actions/variables/META_SOCIAL_AUTO_PUBLISH_ENABLED"])
+        return str((var_data or {}).get("value") or "").strip().lower() == "true"
+    except Exception:
+        return False
+
+
 def main() -> int:
     posts = _load_catalog_posts()
     videos = json.loads(VIDEOS_FILE.read_text(encoding="utf-8"))
@@ -269,52 +282,55 @@ def main() -> int:
         if dispatched_video and dispatched_short:
             break
 
-    # 3. Organic social distribution scheduling & partial-failure recovery (single existing 3h schedule, non-blocking)
+    # 3. Organic social distribution scheduling & partial-failure recovery (single existing 3h schedule, owner opt-in)
     dispatched_social = False
     try:
-        social_ledger_slots: dict[str, Any] = {}
-        try:
-            meta = _gh_json(["api", f"repos/{REPO}/actions/artifacts?name=kesher-social-distribution-state&per_page=5"])
-            arts = [a for a in (meta.get("artifacts") or []) if not a.get("expired")]
-            if arts:
-                arts.sort(key=lambda a: str(a.get("created_at") or ""), reverse=True)
-                raw = subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/artifacts/{arts[0]['id']}/zip"], cwd=ROOT, timeout=45)
-                with zipfile.ZipFile(io.BytesIO(raw)) as zf:
-                    if "ledger.json" in zf.namelist():
-                        loaded = json.loads(zf.read("ledger.json").decode("utf-8"))
-                        social_ledger_slots = loaded.get("slots") if isinstance(loaded.get("slots"), dict) else {}
-        except Exception:
-            social_ledger_slots = {}
+        if not _social_auto_publish_enabled():
+            print("[reconciler] organic social auto-publish held until vars.META_SOCIAL_AUTO_PUBLISH_ENABLED=true")
+        else:
+            social_ledger_slots: dict[str, Any] = {}
+            try:
+                meta = _gh_json(["api", f"repos/{REPO}/actions/artifacts?name=kesher-social-distribution-state&per_page=5"])
+                arts = [a for a in (meta.get("artifacts") or []) if not a.get("expired")]
+                if arts:
+                    arts.sort(key=lambda a: str(a.get("created_at") or ""), reverse=True)
+                    raw = subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/artifacts/{arts[0]['id']}/zip"], cwd=ROOT, timeout=45)
+                    with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+                        if "ledger.json" in zf.namelist():
+                            loaded = json.loads(zf.read("ledger.json").decode("utf-8"))
+                            social_ledger_slots = loaded.get("slots") if isinstance(loaded.get("slots"), dict) else {}
+            except Exception:
+                social_ledger_slots = {}
 
-        if not _workflow_active("kesher-publish-request.yml") and not _recent_run_cooldown("kesher-publish-request.yml", minutes=30):
-            for post in posts[:5]:
-                slug = str(post.get("slug") or post.get("id") or "").strip()
-                if not slug or slug in blocked_slugs:
-                    continue
-                v = videos.get(slug) or {}
-                yt_id = str(v.get("youtubeId") or "").strip()
-                short_id = str(v.get("youtubeShortId") or v.get("shortYoutubeId") or "").strip()
-                if not (yt_id and short_id and yt_id != short_id):
-                    continue
-                verified_for_slug = sum(
-                    1
-                    for k, row in social_ledger_slots.items()
-                    if f":{slug}:" in k and isinstance(row, dict) and row.get("state") == "public_verified"
-                )
-                if verified_for_slug >= 4:
-                    continue
-                if _http_200(f"{SITE}/blog/{slug}"):
-                    subprocess.run(
-                        [
-                            "gh", "workflow", "run", "kesher-publish-request.yml", "--ref", "main",
-                            "-f", "action=social_publish",
-                            "-f", f"target_slug={slug}",
-                        ],
-                        cwd=ROOT, check=False,
+            if not _workflow_active("kesher-publish-request.yml") and not _recent_run_cooldown("kesher-publish-request.yml", minutes=30):
+                for post in posts[:5]:
+                    slug = str(post.get("slug") or post.get("id") or "").strip()
+                    if not slug or slug in blocked_slugs:
+                        continue
+                    v = videos.get(slug) or {}
+                    yt_id = str(v.get("youtubeId") or "").strip()
+                    short_id = str(v.get("youtubeShortId") or v.get("shortYoutubeId") or "").strip()
+                    if not (yt_id and short_id and yt_id != short_id):
+                        continue
+                    verified_for_slug = sum(
+                        1
+                        for k, row in social_ledger_slots.items()
+                        if f":{slug}:" in k and isinstance(row, dict) and row.get("state") == "public_verified"
                     )
-                    dispatched_social = True
-                    print(f"[reconciler] dispatched organic social_publish for completed triad {slug}")
-                    break
+                    if verified_for_slug >= 4:
+                        continue
+                    if _http_200(f"{SITE}/blog/{slug}"):
+                        subprocess.run(
+                            [
+                                "gh", "workflow", "run", "kesher-publish-request.yml", "--ref", "main",
+                                "-f", "action=social_publish",
+                                "-f", f"target_slug={slug}",
+                            ],
+                            cwd=ROOT, check=False,
+                        )
+                        dispatched_social = True
+                        print(f"[reconciler] dispatched organic social_publish for completed triad {slug}")
+                        break
     except Exception as exc:
         print(f"[reconciler] non-blocking social reconciliation error: {exc}")
 
