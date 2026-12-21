@@ -20,6 +20,30 @@ const schemaData = {
       "inLanguage": "he-IL"
     },
     {
+      "@type": "VideoObject",
+      "@id": `${SITE_CONFIG.url}/lectures#adhd-lecture-video`,
+      "name": "הורים כזרקור ומגדלור: לגדל ילד עם ADHD",
+      "description": "הרצאה של שירה סהרוני במרכז מהו\"ת אשדוד על הפרעת קשב וריכוז (ADHD) כיתרון וככוח מניע, ועל תפקיד ההורים להאיר חוזקות ולכוון את הילד מול אתגרי היומיום.",
+      "thumbnailUrl": `${SITE_CONFIG.url}/images/lectures/shira_lecture_ashdod_podium.jpg`,
+      "uploadDate": "2026-12-16",
+      "embedUrl": "https://www.youtube.com/embed/kIMnnrSOEQE",
+      "contentUrl": `${SITE_CONFIG.url}/videos/shira_mahut_ashdod.mp4`,
+      "sameAs": "https://youtu.be/kIMnnrSOEQE",
+      "inLanguage": "he-IL"
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${SITE_CONFIG.url}/lectures#family-lecture-video`,
+      "name": "להיות מגדלור בעת סערה: הנחיית הורים וחוסן משפחתי",
+      "description": "שירה סהרוני מציגה את מהות השליחות של הנחיית הורים: מתן מענה, ביטחון וכלים מעשיים למשפחות בשגרה ובמשבר.",
+      "thumbnailUrl": `${SITE_CONFIG.url}/images/lectures/shira_lecture_revava_smile.jpg`,
+      "uploadDate": "2026-12-16",
+      "embedUrl": "https://www.youtube.com/embed/zd3xEtMxock",
+      "contentUrl": `${SITE_CONFIG.url}/videos/shira_revava.mp4`,
+      "sameAs": "https://youtu.be/zd3xEtMxock",
+      "inLanguage": "he-IL"
+    },
+    {
       "@type": "BreadcrumbList",
       "@id": `${SITE_CONFIG.url}/lectures#breadcrumb`,
       "itemListElement": [
