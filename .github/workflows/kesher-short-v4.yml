@@ -579,6 +579,64 @@ jobs:
             python3 scripts/kesher_embed_video.py --slug "$TARGET_SLUG" --short-id "$SHORT_ID" --commit-and-deploy
           fi
 
+      - name: Stage verified original 9:16 Short MP4 for organic Reels
+        id: stage_social_reel
+        if: ${{ github.event_name != 'pull_request' && success() && env.TARGET_SLUG != '' && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'derive' || inputs.operation == 'historical') }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+
+          slug = (os.environ.get("TARGET_SLUG") or "").strip()
+          state_dir = Path(os.environ["KESHER_STATE_DIR"])
+          state = json.loads((state_dir / "state.json").read_text(encoding="utf-8"))
+          out_dir = Path(os.environ["RUNNER_TEMP"]) / "kesher-social-reel-stage"
+          out_dir.mkdir(parents=True, exist_ok=True)
+          for item in reversed(state.get("items") or []):
+              if not isinstance(item, dict):
+                  continue
+              src = item.get("source") or {}
+              if src.get("slug") != slug or not item.get("youtube_id"):
+                  continue
+              mp4_rel = str(item.get("final_mp4") or item.get("rendered_mp4") or item.get("mp4_path") or "").strip()
+              mp4_path = Path(mp4_rel) if mp4_rel else None
+              if mp4_path and not mp4_path.is_absolute():
+                  mp4_path = state_dir / mp4_path
+              if not mp4_path or not mp4_path.is_file():
+                  candidates = sorted(state_dir.rglob(f"*{item.get('id', '')}*.mp4"))
+                  mp4_path = candidates[-1] if candidates else None
+              if mp4_path and mp4_path.is_file():
+                  dst_mp4 = out_dir / "short.mp4"
+                  shutil.copy2(mp4_path, dst_mp4)
+                  sha = hashlib.sha256(dst_mp4.read_bytes()).hexdigest()
+                  manifest = {
+                      "slug": slug,
+                      "source_sha256": str(src.get("content_sha256") or ""),
+                      "youtube_short_id": str(item.get("youtube_id") or ""),
+                      "item_id": str(item.get("id") or ""),
+                      "mp4_sha256": sha,
+                      "audio": "original_hebrew_notebooklm_only",
+                      "no_landscape_crop": True,
+                      "readable_rtl_verified": bool(item.get("technical_verified") is True),
+                  }
+                  (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                  print(f"STAGED_SOCIAL_REEL_MP4 slug={slug} sha={sha[:12]}")
+                  break
+          PY
+
+      - name: Upload verified original 9:16 Short MP4 artifact for Reels
+        if: ${{ github.event_name != 'pull_request' && success() && env.TARGET_SLUG != '' && hashFiles(format('{0}/kesher-social-reel-stage/manifest.json', runner.temp)) != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kesher-social-reel-source-${{ env.TARGET_SLUG }}
+          path: |
+            ${{ runner.temp }}/kesher-social-reel-stage/short.mp4
+            ${{ runner.temp }}/kesher-social-reel-stage/manifest.json
+          retention-days: 7
+
       - name: Remove uploaded media after public verification
         if: ${{ github.event_name != 'pull_request' && success() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'derive' || inputs.operation == 'historical') }}
         run: python -u scripts/kesher_short_pipeline_v4.py --prune-uploaded-media

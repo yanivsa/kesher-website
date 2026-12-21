@@ -17,6 +17,8 @@ run-name: >-
           - audit_candidate
           - audit
           - repair
+          - social_verify
+          - social_publish
       slot:
         description: Publication slot (YYYY-MM-DD, defaults to today in Israel)
         required: false
@@ -64,6 +66,29 @@ run-name: >-
         type: string
       dry_run:
         description: Validate without mutating repository, deploying, or creating media
+        required: false
+        default: false
+        type: boolean
+      social_platform:
+        description: Organic social platform filter (all, facebook, instagram)
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - facebook
+          - instagram
+      social_slot_kind:
+        description: Organic social slot filter (all, article_post, reel)
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - article_post
+          - reel
+      ignore_schedule:
+        description: Override organic schedule stagger for controlled manual publish verification
         required: false
         default: false
         type: boolean
@@ -244,6 +269,7 @@ jobs:
 
       - name: Execute Kesher Cloud Publisher
         id: publisher
+        if: ${{ steps.params.outputs.action != 'social_verify' && steps.params.outputs.action != 'social_publish' }}
         # Preserve time for the always() checkpoint upload and issue reporting.
         timeout-minutes: 105
         env:
@@ -291,6 +317,123 @@ jobs:
           path: ${{ runner.temp }}/kesher-publish-result.json
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Prepare QA-pending KESHER social distribution plan (no publication)
+        if: ${{ always() && steps.params.outputs.action != 'social_verify' && steps.params.outputs.action != 'social_publish' }}
+        continue-on-error: true
+        run: |
+          python3 -m scripts.kesher_social_plan \
+            --receipt "$RUNNER_TEMP/kesher-publish-result.json" \
+            --output "$RUNNER_TEMP/kesher-social-plan.json"
+
+      - name: Upload QA-pending social plan artifact
+        if: ${{ always() && steps.params.outputs.action != 'social_verify' && steps.params.outputs.action != 'social_publish' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kesher-social-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/kesher-social-plan.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Restore durable KESHER social ledger and verified Reel source
+        if: ${{ steps.params.outputs.action == 'social_publish' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SLUG: ${{ steps.params.outputs.target_slug }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/social-state" "$RUNNER_TEMP/social-reel"
+          python3 - <<'PY'
+          import io, json, os, subprocess, zipfile
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def download_newest(name: str, dest: Path) -> bool:
+              raw = subprocess.check_output(["gh", "api", f"repos/{repo}/actions/artifacts?name={name}&per_page=10"], text=True)
+              arts = [a for a in (json.loads(raw).get("artifacts") or []) if not a.get("expired")]
+              if not arts:
+                  return False
+              arts.sort(key=lambda a: str(a.get("created_at") or ""), reverse=True)
+              blob = subprocess.check_output(["gh", "api", f"repos/{repo}/actions/artifacts/{arts[0]['id']}/zip"])
+              with zipfile.ZipFile(io.BytesIO(blob)) as zf:
+                  zf.extractall(dest)
+              print(f"Restored artifact {name} (id={arts[0]['id']}) -> {dest}")
+              return True
+
+          download_newest("kesher-social-distribution-state", Path(os.environ["RUNNER_TEMP"]) / "social-state")
+          slug = (os.environ.get("TARGET_SLUG") or "").strip()
+          if slug:
+              download_newest(f"kesher-social-reel-source-{slug}", Path(os.environ["RUNNER_TEMP"]) / "social-reel")
+          PY
+
+      - name: Verify Meta Graph API connection and permissions (read-only)
+        if: ${{ steps.params.outputs.action == 'social_verify' }}
+        env:
+          META_FB_PAGE_ACCESS_TOKEN: ${{ secrets.META_FB_PAGE_ACCESS_TOKEN }}
+          META_FB_PAGE_ID: ${{ vars.META_FB_PAGE_ID }}
+          META_IG_BUSINESS_ACCOUNT_ID: ${{ vars.META_IG_BUSINESS_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          python3 -m scripts.kesher_social_meta verify \
+            --output "$RUNNER_TEMP/kesher-social-report.json"
+
+      - name: Execute QA-gated organic social distribution
+        if: ${{ steps.params.outputs.action == 'social_publish' }}
+        env:
+          META_FB_PAGE_ACCESS_TOKEN: ${{ secrets.META_FB_PAGE_ACCESS_TOKEN }}
+          META_FB_PAGE_ID: ${{ vars.META_FB_PAGE_ID }}
+          META_IG_BUSINESS_ACCOUNT_ID: ${{ vars.META_IG_BUSINESS_ACCOUNT_ID }}
+          TARGET_SLUG: ${{ steps.params.outputs.target_slug }}
+          DRY_RUN: ${{ steps.params.outputs.dry_run }}
+          SOCIAL_PLATFORM: ${{ inputs.social_platform }}
+          SOCIAL_SLOT_KIND: ${{ inputs.social_slot_kind }}
+          IGNORE_SCHEDULE: ${{ inputs.ignore_schedule }}
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ -n "$TARGET_SLUG" ]; then extra+=(--slug "$TARGET_SLUG"); fi
+          if [ "$DRY_RUN" = "true" ]; then extra+=(--dry-run); fi
+          if [ "$IGNORE_SCHEDULE" = "true" ]; then extra+=(--ignore-schedule); fi
+          if [ -f "$RUNNER_TEMP/social-reel/short.mp4" ] && [ -f "$RUNNER_TEMP/social-reel/manifest.json" ]; then
+            extra+=(--reel-mp4 "$RUNNER_TEMP/social-reel/short.mp4" --reel-manifest "$RUNNER_TEMP/social-reel/manifest.json")
+          fi
+          python3 -m scripts.kesher_social_meta publish \
+            "${extra[@]}" \
+            --platform "${SOCIAL_PLATFORM:-all}" \
+            --slot-kind "${SOCIAL_SLOT_KIND:-all}" \
+            --ledger "$RUNNER_TEMP/social-state/ledger.json" \
+            --output "$RUNNER_TEMP/kesher-social-report.json"
+
+      - name: Persist durable KESHER social ledger state
+        if: ${{ always() && steps.params.outputs.action == 'social_publish' && hashFiles(format('{0}/social-state/ledger.json', runner.temp)) != '' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kesher-social-distribution-state
+          path: ${{ runner.temp }}/social-state/ledger.json
+          retention-days: 90
+
+      - name: Keep newest three KESHER social ledger artifacts
+        if: ${{ always() && steps.params.outputs.action == 'social_publish' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=kesher-social-distribution-state&per_page=30" \
+            --jq '.artifacts | sort_by(.created_at) | reverse | .[3:] | .[].id' | while read -r aid; do
+              [ -n "$aid" ] && gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${aid}" || true
+            done
+
+      - name: Upload KESHER social report artifact
+        if: ${{ always() && (steps.params.outputs.action == 'social_verify' || steps.params.outputs.action == 'social_publish') }}
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kesher-social-report-${{ github.run_id }}
+          path: ${{ runner.temp }}/kesher-social-report.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Report verified contract or retain open issue
         if: ${{ always() && steps.params.outputs.issue_number != '' }}
