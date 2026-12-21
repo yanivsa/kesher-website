@@ -3369,6 +3369,126 @@
       "core_focus": "וויסות, השתתפות וגמישות; לא לתייג את הילד ולא להציג טרנד לא מאומת.",
       "editorial_requirement": "מחקר עצמאי, בדיקת כוונת חיפוש מול כל הקטלוג והמועמדים, מקור אקדמי אמיתי וכלי מעשי; וויסות, השתתפות וגמישות; לא לתייג את הילד ולא להציג טרנד לא מאומת.",
       "selection_note": "Owner editorial planning 2026-12-19; candidate only; no verified trend or approved article."
+    },
+    {
+      "id": "KB-303",
+      "domain": "בינה מלאכותית",
+      "title": "סוכן אישי בזוגיות עם הפרעת קשב: איך מחליפים תזכורות חוזרות בשותפות?",
+      "keyword_seed": "סוכן אישי בזוגיות עם הפרעת קשב",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "תזכורות ביוזמת האדם האחראי, הסכמות על התראות, בדיקה שבועית; לא טיפול בהפרעת קשב; נושא ראשון, 21.12.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. תזכורות ביוזמת האדם האחראי, הסכמות על התראות, בדיקה שבועית; לא טיפול בהפרעת קשב; נושא ראשון, 21.12."
+    },
+    {
+      "id": "KB-304",
+      "domain": "בינה מלאכותית",
+      "title": "סוכן אישי להורים: איך מפנים זמן לילדים בלי להפוך את הסוכן להורה?",
+      "keyword_seed": "סוכן AI להורים",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "האצלת תיאום טכני בלבד, נוכחות הורית, פרטיות ילדים; להבחין מ-KB-046 ומ-KB-006; יעד 23.12.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. האצלת תיאום טכני בלבד, נוכחות הורית, פרטיות ילדים; להבחין מ-KB-046 ומ-KB-006; יעד 23.12."
+    },
+    {
+      "id": "KB-305",
+      "domain": "בינה מלאכותית",
+      "title": "סוכן AI ברילוקיישן: איך מתכננים מעבר בלי שאחד מבני הזוג נשאר לבד?",
+      "keyword_seed": "סוכן AI ברילוקיישן",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "שיתוף אחריות, משימות מעבר, שפה, יצירת קהילה וקשר; לא ייעוץ הגירה; יעד 25.12.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. שיתוף אחריות, משימות מעבר, שפה, יצירת קהילה וקשר; לא ייעוץ הגירה; יעד 25.12."
+    },
+    {
+      "id": "KB-306",
+      "domain": "בינה מלאכותית",
+      "title": "סוכן אישי לילד עם קשיי קשב: איך בונים שגרת בוקר בלי תלות בתזכורות?",
+      "keyword_seed": "סוכן AI לילדים עם ADHD",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "שימוש הורי במעקב מדורג, בחירת הילד, דעיכת פיגומים; לא חשבון עצמאי לילד או טיפול. עיבוד ממוקד של KB-119, לא לפרסם את שניהם; יעד 27.12.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. שימוש הורי במעקב מדורג, בחירת הילד, דעיכת פיגומים; לא חשבון עצמאי לילד או טיפול. עיבוד ממוקד של KB-119, לא לפרסם את שניהם; יעד 27.12."
+    },
+    {
+      "id": "KB-307",
+      "domain": "בינה מלאכותית",
+      "title": "הכנה לכיתה א עם סוכן אישי: מה מתכננים ההורים ומה הילד צריך לתרגל בעצמו?",
+      "keyword_seed": "סוכן AI הכנה לכיתה א",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "תרגול משחקי ושגרה ללא מסך, תכנון להורה, לא אבחון בשלות; יעד 29.12.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. תרגול משחקי ושגרה ללא מסך, תכנון להורה, לא אבחון בשלות; יעד 29.12."
+    },
+    {
+      "id": "KB-308",
+      "domain": "בינה מלאכותית",
+      "title": "סוכן אישי שמדבר בשמנו: איך שומרים על קול אישי ותקשורת אמיתית בזוגיות?",
+      "keyword_seed": "סוכן אישי ותקשורת זוגית",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "הבדל בין ניסוח טיוטה לבין שליחה בשם בן זוג, הסכמה ואותנטיות; לא כפילות KB-005/050/112; יעד 31.12.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. הבדל בין ניסוח טיוטה לבין שליחה בשם בן זוג, הסכמה ואותנטיות; לא כפילות KB-005/050/112; יעד 31.12."
+    },
+    {
+      "id": "KB-309",
+      "domain": "בינה מלאכותית",
+      "title": "סוכני AI וילדים מחוננים: איך מטפחים פרויקט חקר בלי שהסוכן יעשה אותו במקום הילד?",
+      "keyword_seed": "סוכני AI לילדים מחוננים",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "פרויקט רב-שלבי, שאלות, מקור ובדיקת תוצאה; להבחין מ-KB-048 ו-KB-114; יעד 2.1.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. פרויקט רב-שלבי, שאלות, מקור ובדיקת תוצאה; להבחין מ-KB-048 ו-KB-114; יעד 2.1."
+    },
+    {
+      "id": "KB-310",
+      "domain": "בינה מלאכותית",
+      "title": "סוכני AI במחלוקת משפחתית: איך מארגנים חלופות בלי לתת לאלגוריתם להכריע?",
+      "keyword_seed": "סוכן AI בגישור משפחתי",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "גישור משפחתי",
+      "core_focus": "מחלוקת כללית שאינה פרידה או גירושין; הסכמה, פרטיות, ניסוח נושאים, הכרעה אנושית; יעד 4.1.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. מחלוקת כללית שאינה פרידה או גירושין; הסכמה, פרטיות, ניסוח נושאים, הכרעה אנושית; יעד 4.1."
+    },
+    {
+      "id": "KB-311",
+      "domain": "בינה מלאכותית",
+      "title": "מתבגרים וסוכן AI אישי: אילו הרשאות נותנים ואיך שומרים על שיחה עם ההורים?",
+      "keyword_seed": "סוכן AI למתבגרים",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "הדרכת הורים",
+      "core_focus": "גישה ליומן, פעולות, הרשאות ושיקול דעת; להבחין מצ'אט כבן שיח; גיל ותנאי שימוש; יעד 6.1.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. גישה ליומן, פעולות, הרשאות ושיקול דעת; להבחין מצ'אט כבן שיח; גיל ותנאי שימוש; יעד 6.1."
+    },
+    {
+      "id": "KB-312",
+      "domain": "בינה מלאכותית",
+      "title": "סוכן AI וכלכלת המשפחה: מי מאשר קניות ומנויים אוטומטיים?",
+      "keyword_seed": "סוכן AI לניהול תקציב משפחתי",
+      "partner_types": "ללא הנחת שיתוף פעולה מסחרי",
+      "status": "candidate_requires_research",
+      "core_category": "ייעוץ זוגי",
+      "core_focus": "הסכמה על תקציב, אישור רכישות, ביטול מנויים, לא ייעוץ השקעות; יעד 8.1.",
+      "editorial_requirement": "סוכנים אישיים מתמשכים ומבצעי פעולות, לא צ'אט רגיל. אימות מקורות עדכניים על Muse, Instinct, Dots, Claude Duet ו-Gemini לפי רלוונטיות וזמינות; ללא טענת זמינות בישראל ללא מקור. שני מקורות מחקריים, קישורים פנימיים מאומתים, דוגמה מעשית, פרטיות והסכמה. אין קטגוריה חדשה, אין דף אשכול חדש, אין כפילות. מאמר מאושר עולה לפני מדיה; אחריו Overview ו-Short מקוריים ב-NotebookLM.",
+      "selection_note": "Owner request 2026-12-21: editorial preference every other day alongside regular/seasonal/trending content; dates are targets only, not new scheduler or approved articles. הסכמה על תקציב, אישור רכישות, ביטול מנויים, לא ייעוץ השקעות; יעד 8.1."
     }
   ]
 }
