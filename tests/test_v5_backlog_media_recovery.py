@@ -592,6 +592,7 @@ class V5BacklogMediaRecoveryTests(unittest.TestCase):
                 "transcript_sha256": "b" * 64,
                 "source_file_sha256": "c" * 64,
                 "visual_review_sha256": "d" * 64,
+                "frame_sha256": {"00:00": "e" * 64},
                 "source": {
                     "slug": source["slug"],
                     "content_sha256": source["content_sha256"],
