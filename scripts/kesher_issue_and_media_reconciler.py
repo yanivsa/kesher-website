@@ -75,6 +75,50 @@ def _recent_run_cooldown(wf: str, minutes: int = 20) -> bool:
         return False
 
 
+def _youtube_upload_limit_hold(minutes: int = 120) -> bool:
+    """Derive a shared, bounded retry hold from durable Actions failures.
+
+    YouTube's channel upload limit affects both media kinds. The hold is a
+    conservative retry interval, not a claim about the provider's reset time.
+    A fresh exact limit response renews it; unrelated failures keep the
+    normal per-workflow cooldown. No credentials or log contents are printed.
+    """
+    now = datetime.now(timezone.utc)
+    for workflow in ("kesher-daily-video.yml", "kesher-short-v4.yml"):
+        try:
+            runs = _gh_json([
+                "run", "list", "--workflow", workflow, "--limit", "8",
+                "--json", "databaseId,status,conclusion,createdAt,updatedAt",
+            ])
+        except Exception:
+            print(f"[reconciler] media quota history unavailable: {workflow}")
+            return True
+        for run in runs:
+            if run.get("status") != "completed" or run.get("conclusion") != "failure":
+                continue
+            try:
+                stamp = datetime.fromisoformat(
+                    str(run.get("updatedAt") or run.get("createdAt") or "").replace("Z", "+00:00")
+                )
+                if (now - stamp).total_seconds() >= minutes * 60:
+                    continue
+                run_id = int(run["databaseId"])
+                logs = subprocess.check_output(
+                    ["gh", "run", "view", str(run_id), "--log-failed"],
+                    cwd=ROOT, text=True, timeout=30, stderr=subprocess.DEVNULL,
+                )
+            except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError):
+                print(f"[reconciler] recent failed media run could not be classified: {workflow}")
+                return True
+            if re.search(
+                r"\b(?:SHORT_PIPELINE_V4_BLOCKED|PIPELINE_BLOCKED) YouTube resumable session creation failed[^\n]*\breason=uploadLimitExceeded(?:;|\))",
+                logs,
+            ):
+                print(f"[reconciler] shared YouTube upload-limit hold: run {run_id}; retry after bounded cooldown")
+                return True
+    return False
+
+
 def _controller_media_status(artifact_name: str) -> tuple[dict[str, str], set[str]]:
     """Return ({slug: youtube_id} uploaded, {slug} budget-exhausted) from controller state."""
     uploaded: dict[str, str] = {}
@@ -177,8 +221,9 @@ def _social_auto_publish_enabled() -> bool:
 def main() -> int:
     posts = _load_catalog_posts()
     videos = json.loads(VIDEOS_FILE.read_text(encoding="utf-8"))
-    video_active = _workflow_active("kesher-daily-video.yml") or _recent_run_cooldown("kesher-daily-video.yml")
-    short_active = _workflow_active("kesher-short-v4.yml") or _recent_run_cooldown("kesher-short-v4.yml")
+    quota_hold = _youtube_upload_limit_hold()
+    video_active = quota_hold or _workflow_active("kesher-daily-video.yml") or _recent_run_cooldown("kesher-daily-video.yml")
+    short_active = quota_hold or _workflow_active("kesher-short-v4.yml") or _recent_run_cooldown("kesher-short-v4.yml")
     uploaded_videos, exhausted_videos = _controller_media_status("kesher-video-controller-state")
     uploaded_shorts, exhausted_shorts = _controller_media_status("kesher-short-v4-controller-state")
     dispatched_video = False
@@ -340,3 +385,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

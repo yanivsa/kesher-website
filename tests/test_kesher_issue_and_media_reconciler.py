@@ -41,14 +41,15 @@ class KesherReconcilerAndEmbedTests(unittest.TestCase):
             with (
                 mock.patch.object(reconciler, "POSTS_FILE", root / "src/data/posts.json"),
                 mock.patch.object(reconciler, "VIDEOS_FILE", root / "src/data/articleVideos.json"),
+                mock.patch.object(reconciler, "_youtube_upload_limit_hold", return_value=False),
                 mock.patch.object(reconciler, "_workflow_active", return_value=False),
                 mock.patch.object(reconciler, "_recent_run_cooldown", return_value=False),
                 mock.patch.object(
                     reconciler,
-                    "_controller_uploaded_ids",
+                    "_controller_media_status",
                     side_effect=[
-                        {"picky-eating-children-calm-mealtimes": "JalUTSsWJAo"},
-                        {"picky-eating-children-calm-mealtimes": "ox2TwcO6osc"},
+                        ({"picky-eating-children-calm-mealtimes": "JalUTSsWJAo"}, set()),
+                        ({"picky-eating-children-calm-mealtimes": "ox2TwcO6osc"}, set()),
                     ],
                 ),
                 mock.patch.object(reconciler, "_gh_json", return_value=[]),
@@ -77,6 +78,7 @@ class KesherReconcilerAndEmbedTests(unittest.TestCase):
                 mock.patch.object(reconciler, "POSTS_FILE", root / "src/data/posts.json"),
                 mock.patch.object(reconciler, "RECENT_POSTS_FILE", root / "src/data/postsRecent.json"),
                 mock.patch.object(reconciler, "VIDEOS_FILE", root / "src/data/articleVideos.json"),
+                mock.patch.object(reconciler, "_youtube_upload_limit_hold", return_value=False),
                 mock.patch.object(reconciler, "_workflow_active", return_value=False),
                 mock.patch.object(reconciler, "_recent_run_cooldown", return_value=False),
                 mock.patch.object(reconciler, "_controller_media_status", return_value=({}, set())),
@@ -94,6 +96,7 @@ class KesherReconcilerAndEmbedTests(unittest.TestCase):
                 mock.patch.object(reconciler, "POSTS_FILE", root / "src/data/posts.json"),
                 mock.patch.object(reconciler, "RECENT_POSTS_FILE", root / "src/data/postsRecent.json"),
                 mock.patch.object(reconciler, "VIDEOS_FILE", root / "src/data/articleVideos.json"),
+                mock.patch.object(reconciler, "_youtube_upload_limit_hold", return_value=False),
                 mock.patch.object(reconciler, "_workflow_active", return_value=False),
                 mock.patch.object(reconciler, "_recent_run_cooldown", return_value=False),
                 mock.patch.object(reconciler, "_controller_media_status", return_value=({}, set())),
@@ -126,3 +129,4 @@ class KesherReconcilerAndEmbedTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
