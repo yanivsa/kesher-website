@@ -353,5 +353,24 @@ class KesherSocialMetaTests(unittest.TestCase):
         self.assertIn("scheduled_for", reason)
 
 
+    def test_cli_publish_slug_dry_run_uses_audit_delivery(self):
+        from scripts import kesher_cloud_supervisor as sup_mod
+        with tempfile.TemporaryDirectory() as tmp:
+            out_path = Path(tmp) / "report.json"
+            with (
+                mock.patch.object(sup_mod, "audit_delivery", return_value={"complete": True}) as audit_mock,
+                mock.patch.object(meta, "MetaGraphClient", return_value=FakeMetaClient()),
+                mock.patch.dict("os.environ", {"META_FB_PAGE_ACCESS_TOKEN": "EAAG_TEST_TOKEN_12345678"}),
+                mock.patch.object(meta, "_fetch_live_ig_image", return_value={"ok": True, "width": 1080, "height": 1350}),
+                mock.patch("sys.argv", ["kesher_social_meta.py", "publish", "--slug", "couples-rough-patch-or-real-crisis", "--dry-run", "--ignore-schedule", "--output", str(out_path)]),
+            ):
+                rc = meta.main()
+            self.assertEqual(rc, 0)
+            audit_mock.assert_called_once_with(target_slug="couples-rough-patch-or-real-crisis")
+            report = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["status"], "dry_run_ok")
+            self.assertEqual(report["published"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

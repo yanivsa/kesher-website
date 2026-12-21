@@ -835,8 +835,8 @@ def main() -> int:
     if args.receipt and args.receipt.is_file():
         receipt = json.loads(args.receipt.read_text(encoding="utf-8"))
     elif args.slug:
-        from scripts.kesher_cloud_supervisor import audit_production
-        sup = audit_production(target_slug=args.slug)
+        from scripts.kesher_cloud_supervisor import audit_delivery
+        sup = audit_delivery(target_slug=args.slug)
         receipt = build_verified_receipt_from_catalog(args.slug, root=repo_root, supervisor_report=sup)
     else:
         raise SystemExit("Either --receipt or --slug is required for publish")
