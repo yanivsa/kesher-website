@@ -28,6 +28,43 @@ from scripts.kesher_article_contract import image_dimensions, image_pixel_sha256
 
 
 class ArticleImageFallbackPoolAndCascadeTests(unittest.TestCase):
+    def test_couples_adhd_uses_adult_relationship_pool_and_queries(self) -> None:
+        post = {
+            "id": "personal-ai-agent-adhd-couples",
+            "category": "ייעוץ זוגי",
+            "title": "סוכן אישי בזוגיות עם הפרעת קשב",
+            "subcategory": "הפרעת קשב ותקשורת זוגית",
+            "excerpt": "תזכורות וחלוקת אחריות בין בני הזוג",
+        }
+        self.assertEqual(worker.core.article_key(post), "couples")
+        queries = worker.core.stock_queries(post)
+        self.assertIn("adult couple", queries[0])
+        self.assertFalse(any(query.startswith("parent ") for query in queries))
+        with mock.patch.object(worker, "_bank_candidates", side_effect=lambda cat, _: [(0, cat)]), mock.patch.object(
+            worker, "_seed_candidates_for_category", return_value=[]
+        ):
+            pool = worker._candidate_pool(post, set())
+        self.assertEqual(pool[0][1], "couples")
+        self.assertNotIn("adhd", [path for _, path in pool])
+        self.assertNotIn("parenting", [path for _, path in pool])
+
+    def test_parenting_adhd_keeps_child_focused_pool(self) -> None:
+        post = {"id": "adhd-school", "category": "הדרכת הורים", "title": "ילד עם קשיי קשב"}
+        self.assertEqual(worker.core.article_key(post), "adhd")
+        self.assertTrue(any(query.startswith("parent ") for query in worker.core.stock_queries(post)))
+
+    def test_wrong_child_bank_photo_cannot_be_rebound_as_trusted_couples_image(self) -> None:
+        post = {
+            "id": "personal-ai-agent-adhd-couples",
+            "category": "ייעוץ זוגי",
+            "title": "זוגיות עם הפרעת קשב",
+            "imageSourceUrl": "local://public/images/fallback/adhd/adhd_morning_routine_support.jpg",
+        }
+        with mock.patch.object(worker.v3, "image_proof_errors", return_value=[]) as proof:
+            self.assertFalse(worker.v3.trusted_image_present("repo", {}, post, "token"))
+            self.assertFalse(worker.v3.trusted_image_present("repo", {}, post, "token", require_head=False))
+            proof.assert_not_called()
+
     def test_bank_manifest_exists_and_covers_required_categories(self) -> None:
         self.assertTrue(BANK_MANIFEST_PATH.is_file(), "Fallback bank manifest.json must exist")
         data = json.loads(BANK_MANIFEST_PATH.read_text(encoding="utf-8"))
