@@ -24,7 +24,7 @@
     "quality_content_sha256": "5bf5f3aa091beee66fc6f746c6e8fbf1fdea5a999b047de25a55040908da403f",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-21T17:46:36.028421+00:00",
+    "quality_checked_at": "2026-12-21T17:50:49.306199+00:00",
     "quality_violations": [],
     "live": false,
     "next_deploy_retry_at": "2026-12-21T07:36:07.877680+00:00",
@@ -2838,7 +2838,7 @@
       "reason": "deployment already active"
     }
   ],
-  "updated_at": "2026-12-21T17:46:38.095445+00:00",
+  "updated_at": "2026-12-21T17:50:50.666175+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
