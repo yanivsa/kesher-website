@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-21",
-  "status": "article_deploying",
+  "status": "article_deploy_wait",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -1946,16 +1946,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-20T16:55:50.926518+00:00",
-      "from": "article_deploying",
-      "to": "article_deploying",
-      "reason": "public article check failed; recovery deploy dispatched",
-      "details": {
-        "http_status": 200,
-        "attempt": 1
-      }
-    },
-    {
       "at": "2026-12-20T17:46:25.799123+00:00",
       "from": "article_deploying",
       "to": "article_deploying",
@@ -2838,9 +2828,18 @@
         "http_status": 200,
         "attempt": 5
       }
+    },
+    {
+      "at": "2026-12-21T07:36:07.390751+00:00",
+      "from": "article_deploying",
+      "to": "article_deploy_wait",
+      "reason": "deploy retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-21T07:36:07.877680+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-21T07:30:51.213593+00:00",
+  "updated_at": "2026-12-21T07:36:07.390758+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
