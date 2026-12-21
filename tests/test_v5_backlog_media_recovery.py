@@ -645,7 +645,7 @@ class V5BacklogMediaRecoveryTests(unittest.TestCase):
             "BACKLOG_LONG_RESUME_ATTEMPTS_EXHAUSTED",
         )
         self.assertEqual(gh.dispatches, [])
-        self.assertEqual(runtime.recoverable_backlog_rows(state["backlog"]), [])
+        self.assertEqual(runtime.ordered_recoverable_backlog(state["backlog"]), [])
 
     def test_recovery_workflow_is_exact_handoff_into_canonical_pipeline(self):
         workflow = RECOVERY_WORKFLOW_PATH.read_text(encoding="utf-8")
