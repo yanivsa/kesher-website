@@ -1,5 +1,41 @@
 [
   {
+    "id": "couples-rough-patch-or-real-crisis",
+    "title": "תקופה קשה בזוגיות או משבר עמוק: איך מבדילים בין עומס חולף לבעיה בקשר?",
+    "date": "2026-12-20",
+    "category": "ייעוץ זוגי",
+    "subcategory": "משברים ותקשורת זוגית",
+    "excerpt": "המריבות התרבו והקרבה ירדה, וקשה לדעת אם זו רק תקופה קשה בזוגיות או משבר עמוק? ארבעה סימנים מבחינים, מה אומר המחקר על עומס חיצוני, ומה עושים עכשיו.",
+    "image": "/images/blog/couples-rough-patch-or-real-crisis.jpg"
+  },
+  {
+    "id": "teaching-children-assertiveness-without-aggression",
+    "title": "אסרטיביות אצל ילדים: איך מלמדים ילד שתמיד מוותר לחברים לעמוד על שלו?",
+    "date": "2026-12-19",
+    "category": "הדרכת הורים",
+    "subcategory": "כישורים חברתיים וביטחון עצמי",
+    "excerpt": "הילד תמיד מוותר לחברים על התור או המשחק ונשאר מתוסכל בבית? כך מפתחים אסרטיביות אצל ילדים בלי לדחוף אותם לתוקפנות, עם משפטים מעשיים ותרגול ביתי.",
+    "image": "/images/blog/teaching-children-assertiveness-without-aggression.jpg"
+  },
+  {
+    "id": "couples-longing-novelty-shared-routine",
+    "title": "געגוע בזוגיות: איך חוזרים להתגעגע גם כשנמצאים יחד כל יום?",
+    "date": "2026-12-18",
+    "category": "ייעוץ זוגי",
+    "subcategory": "אינטימיות וקרבה זוגית",
+    "excerpt": "נמצאים יחד כל ערב ומרגישים שהסקרנות התחלפה בלוגיסטיקה? כך המחקר על התרחבות עצמית מסביר איך געגוע בזוגיות דועך בשגרה ואיך מחזירים חידוש וקרבה בבית.",
+    "image": "/images/blog/couples-longing-novelty-shared-routine.jpg"
+  },
+  {
+    "id": "child-quitting-sports-when-to-insist",
+    "title": "הילד רוצה לפרוש מחוג ספורט: מתי להתעקש על התמדה ומתי עדיף לשחרר?",
+    "date": "2026-12-17",
+    "category": "הדרכת הורים",
+    "subcategory": "התמדה, מוטיבציה וגבולות",
+    "excerpt": "הילד הפסיק ליהנות מחוג ספורט ומתחנן להישאר בבית? כך מבדילים בין קושי חולף לבין חוסר התאמה אמיתי, ומחליטים מתי לעודד התמדה ומתי לשחרר בלי אשמה.",
+    "image": "/images/blog/child-quitting-sports-when-to-insist.jpg"
+  },
+  {
     "id": "family-mediation-safety-screening-readiness",
     "title": "בטיחות בגישור משפחתי: מתי גישור משותף אינו מתאים בלי הערכת בטיחות מוקדמת?",
     "date": "2026-12-16",
@@ -25,6 +61,24 @@
     "subcategory": "גישור משפחתי והורות משותפת",
     "excerpt": "איך מגדירים אחרי פרידה ערוץ תקשורת ברור, זמני תגובה וגבולות מעשיים, כדי שהעברת המידע תישאר בין המבוגרים והילד לא ישמש שליח.",
     "image": "/images/blog/coparenting-information-sharing-child-not-messenger.jpg"
+  },
+  {
+    "id": "parents-financial-help-couples-boundaries",
+    "title": "עזרה כלכלית מההורים לדירה: איך מונעים מהכסף להפוך להתערבות בזוגיות?",
+    "date": "2026-12-14",
+    "category": "ייעוץ זוגי",
+    "subcategory": "גבולות ומשפחה מורחבת",
+    "excerpt": "ההורים עזרו בכסף לדירה, ופתאום כל החלטה בבית מלווה בהערות וציפיות? כך בונים גבולות מכבדים סביב עזרה כלכלית מההורים ושומרים על עצמאות הזוגיות.",
+    "image": "/images/blog/parents-financial-help-couples-boundaries.jpg"
+  },
+  {
+    "id": "healthy-family-habits-without-guilt",
+    "title": "הרגלים בריאים למשפחה: איך בונים שגרה טובה בלי להפוך כל חריגה למקור אשמה?",
+    "date": "2026-12-13",
+    "category": "הדרכת הורים",
+    "subcategory": "שגרה משפחתית והרגלים",
+    "excerpt": "רוצים לבנות הרגלים בריאים למשפחה בתזונה, תנועה ושינה בלי שיטור סביב הצלחת ובלי אשמה על כל חריגה? מה אומר המחקר ואיך יוצרים איזון רגוע בבית.",
+    "image": "/images/blog/healthy-family-habits-without-guilt.jpg"
   },
   {
     "id": "adhd-peer-rejection-emotional-regulation",
