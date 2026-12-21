@@ -24,7 +24,7 @@
     "quality_content_sha256": "5bf5f3aa091beee66fc6f746c6e8fbf1fdea5a999b047de25a55040908da403f",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-21T07:30:49.930281+00:00",
+    "quality_checked_at": "2026-12-21T07:36:04.555004+00:00",
     "quality_violations": [],
     "live": false,
     "next_deploy_retry_at": "2026-12-21T07:36:07.877680+00:00",
@@ -3497,19 +3497,7 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-21",
-      "inputs": {},
-      "intent_at": "2026-12-21T07:21:07.877680+00:00",
-      "status": "dispatched",
-      "previous_run_id": 50743762815,
-      "observed_active_run_id": 50750473494,
-      "dispatch_head_sha": "e22d3c55d97044b45db39d8226c04041fdb6f183",
-      "dispatched_at": "2026-12-21T07:21:07.877680+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "last_child_notification": {
     "workflow": "Kesher Trusted Article Image",
     "run_id": 50743785648,
@@ -3549,6 +3537,15 @@
       "superseded_status": "dispatched",
       "superseded_run_id": 50748338480,
       "reason": "deploy for SHA bcd3076fda393053958a3c4d7c9041e8036db524 superseded by newer main SHA e22d3c55d97044b45db39d8226c04041fdb6f183"
+    },
+    {
+      "workflow": "deploy.yml",
+      "superseded_sha": "e22d3c55d97044b45db39d8226c04041fdb6f183",
+      "current_sha": "71c72df679ac6678405dd95bf6105dd296d1d0f9",
+      "superseded_at": "2026-12-21T07:36:06.075599+00:00",
+      "superseded_status": "dispatched",
+      "superseded_run_id": 50750473494,
+      "reason": "deploy for SHA e22d3c55d97044b45db39d8226c04041fdb6f183 superseded by newer main SHA 71c72df679ac6678405dd95bf6105dd296d1d0f9"
     }
   ]
 }
