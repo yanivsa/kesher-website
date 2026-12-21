@@ -22,6 +22,7 @@ MEDIA_WATCHDOG_STATUSES = base_runtime.MEDIA_WATCHDOG_STATUSES
 DEFAULT_SIGNATURE_ASSET = "public/images/signature/signature-mask.svg"
 BACKLOG_MEDIA_RECOVERY_WORKFLOW = "kesher-backlog-media-recovery.yml"
 MAX_BACKLOG_SEED_DISPATCHES = 3
+MAX_BACKLOG_LONG_RESUME_DISPATCHES = 4
 MAX_BACKLOG_SHORT_DISPATCHES = 4
 MAX_BACKLOG_EVIDENCE_REBUILDS = 2
 MAX_BACKLOG_DEPLOY_DISPATCHES = 3
@@ -34,6 +35,7 @@ IMMUTABLE_EVIDENCE_HASHES = (
 TERMINAL_BACKLOG_MEDIA_ERRORS = frozenset({
     "BACKLOG_SHORT_ATTEMPTS_EXHAUSTED",
     "BACKLOG_EXACT_SEED_ATTEMPTS_EXHAUSTED",
+    "BACKLOG_LONG_RESUME_ATTEMPTS_EXHAUSTED",
     "BACKLOG_LEGACY_EVIDENCE_REBUILD_EXHAUSTED",
 })
 
@@ -440,6 +442,14 @@ class RuntimeV5Controller(three_strike.ThreeStrikeMediaInterventionMixin, base_r
                     inputs,
                 )
 
+            resume_count = int(media.get("long_resume_count") or 0)
+            if resume_count >= MAX_BACKLOG_LONG_RESUME_DISPATCHES:
+                media["long_status"] = "exhausted"
+                media["last_error"] = "BACKLOG_LONG_RESUME_ATTEMPTS_EXHAUSTED"
+                return v5.core.Action(
+                    "blocked",
+                    "prior-cycle exact long-video resume attempts exhausted",
+                )
             inputs = {"operation": "full", "target_slug": source["slug"],
                       "target_content_sha256": source["content_sha256"],
                       "target_item_id": str(exact_item.get("id") or "")}
@@ -448,7 +458,7 @@ class RuntimeV5Controller(three_strike.ThreeStrikeMediaInterventionMixin, base_r
             self._dispatch_worker(v5.LONG_VIDEO_WORKFLOW, inputs)
             media.update({
                 "long_status": "running",
-                "long_resume_count": int(media.get("long_resume_count") or 0) + 1,
+                "long_resume_count": resume_count + 1,
                 "long_last_dispatch_at": v5.core.utc_now(),
             })
             return v5.core.Action("dispatch_backlog_long_video", "resumed exact prior-cycle long-video identity", inputs)
