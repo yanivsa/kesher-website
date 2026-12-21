@@ -59,6 +59,54 @@ class KesherReconcilerAndEmbedTests(unittest.TestCase):
                 self.assertEqual(rc, 0)
                 run_mock.assert_not_called()
 
+    def test_reconciler_holds_social_auto_publish_without_owner_opt_in(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src/data").mkdir(parents=True)
+            (root / "src/data/posts.json").write_text(
+                json.dumps([{"slug": "couples-rough-patch-or-real-crisis", "title": "Test", "date": "2026-12-20"}]),
+                encoding="utf-8",
+            )
+            (root / "src/data/postsRecent.json").write_text("[]", encoding="utf-8")
+            (root / "src/data/articleVideos.json").write_text(
+                json.dumps({"couples-rough-patch-or-real-crisis": {"youtubeId": "HXXalSEebqQ", "youtubeShortId": "6JrupQqHTPg"}}),
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.dict(os.environ, {"META_SOCIAL_AUTO_PUBLISH_ENABLED": "false"}, clear=False),
+                mock.patch.object(reconciler, "POSTS_FILE", root / "src/data/posts.json"),
+                mock.patch.object(reconciler, "RECENT_POSTS_FILE", root / "src/data/postsRecent.json"),
+                mock.patch.object(reconciler, "VIDEOS_FILE", root / "src/data/articleVideos.json"),
+                mock.patch.object(reconciler, "_workflow_active", return_value=False),
+                mock.patch.object(reconciler, "_recent_run_cooldown", return_value=False),
+                mock.patch.object(reconciler, "_controller_media_status", return_value=({}, set())),
+                mock.patch.object(reconciler, "_gh_json", return_value=[]),
+                mock.patch.object(reconciler, "_http_200", return_value=True),
+                mock.patch.object(reconciler.subprocess, "run") as run_mock,
+            ):
+                self.assertFalse(reconciler._social_auto_publish_enabled())
+                rc = reconciler.main()
+                self.assertEqual(rc, 0)
+                run_mock.assert_not_called()
+
+            with (
+                mock.patch.dict(os.environ, {"META_SOCIAL_AUTO_PUBLISH_ENABLED": "true"}, clear=False),
+                mock.patch.object(reconciler, "POSTS_FILE", root / "src/data/posts.json"),
+                mock.patch.object(reconciler, "RECENT_POSTS_FILE", root / "src/data/postsRecent.json"),
+                mock.patch.object(reconciler, "VIDEOS_FILE", root / "src/data/articleVideos.json"),
+                mock.patch.object(reconciler, "_workflow_active", return_value=False),
+                mock.patch.object(reconciler, "_recent_run_cooldown", return_value=False),
+                mock.patch.object(reconciler, "_controller_media_status", return_value=({}, set())),
+                mock.patch.object(reconciler, "_gh_json", side_effect=[[], {"artifacts": []}]),
+                mock.patch.object(reconciler, "_http_200", return_value=True),
+                mock.patch.object(reconciler.subprocess, "run") as run_mock,
+            ):
+                self.assertTrue(reconciler._social_auto_publish_enabled())
+                rc = reconciler.main()
+                self.assertEqual(rc, 0)
+                run_mock.assert_called_once()
+                self.assertIn("action=social_publish", run_mock.call_args.args[0])
+
     def test_git_auth_args_uses_token_when_no_extraheader(self):
         with (
             mock.patch.dict(os.environ, {"GH_TOKEN": "tok-test-123"}, clear=False),
