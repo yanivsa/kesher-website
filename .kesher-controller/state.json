@@ -16,7 +16,7 @@
     "attempts": 0,
     "deploy_attempts": 3,
     "normalization_status": "pending",
-    "deploy_run_id": 50742415576,
+    "deploy_run_id": 50743762815,
     "slug": "child-first-smartphone-age-readiness",
     "title": "טלפון ראשון לילדים: מתי קונים סמארטפון בלי להיכנע ללחץ חברתי?",
     "url": "https://kesher.saharoni.com/blog/child-first-smartphone-age-readiness",
@@ -24,7 +24,7 @@
     "quality_content_sha256": "5bf5f3aa091beee66fc6f746c6e8fbf1fdea5a999b047de25a55040908da403f",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-21T06:41:20.418269+00:00",
+    "quality_checked_at": "2026-12-21T06:45:51.298120+00:00",
     "quality_violations": [],
     "live": false,
     "next_deploy_retry_at": "2026-12-21T06:37:26.240068+00:00",
@@ -3498,11 +3498,12 @@
       "cycle": "2026-12-21",
       "inputs": {},
       "intent_at": "2026-12-21T06:32:26.240068+00:00",
-      "status": "dispatched",
+      "status": "completed_success",
       "previous_run_id": 50742415576,
       "observed_active_run_id": 50743762815,
       "dispatch_head_sha": "2e1f83dcc2d5a4818eab0c95c443e5dc10d86142",
-      "dispatched_at": "2026-12-21T06:32:26.240068+00:00"
+      "dispatched_at": "2026-12-21T06:32:26.240068+00:00",
+      "conclusion": "success"
     }
   },
   "last_child_notification": {
