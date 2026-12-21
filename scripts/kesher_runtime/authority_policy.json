@@ -4471,7 +4471,7 @@
         "read",
         "workflow_dispatch"
       ],
-      "definition_sha256": "ae755f0cafa978432be0fc192f521e59e49268d778c761b01e5046c116fc2692",
+      "definition_sha256": "39fe790737b6b22f768f1a317385629d35f4c8e77bf7bbef4ef72b7add438ca2",
       "resources": [
         "github.dispatch",
         "github.issues",
