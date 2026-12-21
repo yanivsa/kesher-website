@@ -60,7 +60,10 @@ class FakeMetaClient:
         meta.assert_organic_endpoint(path)
         self.calls.append(("GET", path, dict(params or {})))
         if path == "me":
-            return self.me_payload
+            return {k: v for k, v in self.me_payload.items() if k != "instagram_business_account"}
+        if path == str(self.me_payload.get("id") or "") and "instagram_business_account" in str((params or {}).get("fields") or ""):
+            ig = self.me_payload.get("instagram_business_account")
+            return {"id": path, **({"instagram_business_account": ig} if ig else {})}
         if path.endswith("/feed"):
             return {"data": self.existing_feed}
         if path.endswith("/video_reels"):
