@@ -40,6 +40,7 @@ class KesherReconcilerAndEmbedTests(unittest.TestCase):
             (root / "src/data/articleVideos.json").write_text("{}", encoding="utf-8")
             with (
                 mock.patch.object(reconciler, "POSTS_FILE", root / "src/data/posts.json"),
+                mock.patch.object(reconciler, "RECENT_POSTS_FILE", root / "src/data/none.json"),
                 mock.patch.object(reconciler, "VIDEOS_FILE", root / "src/data/articleVideos.json"),
                 mock.patch.object(reconciler, "_youtube_upload_limit_hold", return_value=False),
                 mock.patch.object(reconciler, "_workflow_active", return_value=False),
@@ -109,6 +110,33 @@ class KesherReconcilerAndEmbedTests(unittest.TestCase):
                 self.assertEqual(rc, 0)
                 run_mock.assert_called_once()
                 self.assertIn("action=social_publish", run_mock.call_args.args[0])
+
+    def test_embed_video_syncs_catalog_cross_links_without_changing_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            videos_path = root / "articleVideos.json"
+            posts_path = root / "posts.json"
+            recent_path = root / "postsRecent.json"
+            videos_path.write_text("{}", encoding="utf-8")
+            sample = [{"id": "child-first-smartphone-age-readiness", "title": "טלפון ראשון", "content": "<p>תוכן מקורי</p>"}]
+            posts_path.write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+            recent_path.write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+            with (
+                mock.patch.object(kesher_embed_video, "VIDEOS_FILE", videos_path),
+                mock.patch.object(kesher_embed_video, "POSTS_FILE", posts_path),
+                mock.patch.object(kesher_embed_video, "RECENT_POSTS_FILE", recent_path),
+            ):
+                changed = kesher_embed_video.embed_video(
+                    "child-first-smartphone-age-readiness",
+                    youtube_id="aAHah2XmrjY",
+                    short_id="BBgQH_miel8",
+                )
+            self.assertTrue(changed)
+            for p in (posts_path, recent_path):
+                row = json.loads(p.read_text(encoding="utf-8"))[0]
+                self.assertEqual(row["youtubeVideoId"], "aAHah2XmrjY")
+                self.assertEqual(row["youtubeShortId"], "BBgQH_miel8")
+                self.assertEqual(row["content"], "<p>תוכן מקורי</p>")
 
     def test_git_auth_args_uses_token_when_no_extraheader(self):
         with (

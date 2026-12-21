@@ -74,7 +74,8 @@
     "imageAlt": "צילום עריכתי הממחיש את הנושא: טלפון ראשון לילדים: מתי קונים סמארטפון בלי להיכנע ללחץ חברתי?",
     "imageProvider": "Gemini",
     "imageIsFallback": false,
-    "youtubeVideoId": "aAHah2XmrjY"
+    "youtubeVideoId": "aAHah2XmrjY",
+    "youtubeShortId": "BBgQH_miel8"
   },
   {
     "slug": "adhd-couples-nagging-cycle",
@@ -115,7 +116,9 @@
     "imageProvider": "Gemini",
     "imageIsFallback": false,
     "imageSourceUrl": "https://api.github.com/repos/yanivsa/kesher-website/git/blobs/32dec1a5e29575face674007bd0eff0909bb0455",
-    "imageCredit": "תמונה להמחשה שנוצרה באמצעות בינה מלאכותית"
+    "imageCredit": "תמונה להמחשה שנוצרה באמצעות בינה מלאכותית",
+    "youtubeVideoId": "j2Dyim7cQOg",
+    "youtubeShortId": "zP4hnfCoZkI"
   },
   {
     "id": "family-emotion-labeling-child-resilience",
@@ -164,7 +167,9 @@
     "image": "/images/blog/family-emotion-labeling-child-resilience.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: חוסן נפשי של ילדים: 5 הרגלים משפחתיים קטנים, ובראשם לתת שם לרגש",
     "imageProvider": "Gemini",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeVideoId": "0upAnfgjmiE",
+    "youtubeShortId": "15VBPSdnV5M"
   },
   {
     "id": "healthy-family-habits-without-guilt",
@@ -950,7 +955,9 @@
     "imageProvider": "Pexels",
     "imageIsFallback": false,
     "imageCredit": "Monstera Production / Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/black-father-talking-to-daughter-using-smartphone-7114082/"
+    "imageSourceUrl": "https://www.pexels.com/photo/black-father-talking-to-daughter-using-smartphone-7114082/",
+    "youtubeVideoId": "sQsvN-Yw4R0",
+    "youtubeShortId": "L6bVw4EJrdk"
   },
   {
     "id": "picky-eating-children-calm-mealtimes",
@@ -998,7 +1005,9 @@
     "image": "/images/blog/picky-eating-children-calm-mealtimes.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: אכילה בררנית אצל ילדים: איך מפסיקים מאבקי כוח סביב השולחן?",
     "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeVideoId": "JalUTSsWJAo",
+    "youtubeShortId": "ox2TwcO6osc"
   },
   {
     "id": "pacifier-weaning-age-four",
@@ -1051,7 +1060,9 @@
     "image": "/images/blog/pacifier-weaning-age-four.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: גמילה ממוצץ בגיל 4: איך נפרדים כשכבר קשה לוותר?",
     "imageProvider": "local-unused:changing-kindergarten-midyear-wide-pickup.jpg",
-    "imageIsFallback": true
+    "imageIsFallback": true,
+    "youtubeVideoId": "N3vCmDTf47Q",
+    "youtubeShortId": "55qv3N1U--g"
   },
   {
     "slug": "hanukkah-gifted-children-curiosity-without-pressure",
@@ -1096,7 +1107,8 @@
     "image": "/images/blog/hanukkah-gifted-children-curiosity-without-pressure.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: חנוכה עם ילדים מחוננים: איך מעודדים סקרנות בלי לחץ להצטיין?",
     "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeShortId": "Fk0ZyzwuaQc"
   },
   {
     "slug": "hanukkah-two-homes-child-loyalty",
@@ -1141,7 +1153,9 @@
     "image": "/images/blog/hanukkah-two-homes-child-loyalty.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: חנוכה בשני בתים: איך חוגגים בלי שהילדים ירגישו שעליהם לבחור צד?",
     "imageProvider": "local-unused:couples-adhd-premarital-planning.jpg",
-    "imageIsFallback": true
+    "imageIsFallback": true,
+    "youtubeVideoId": "Aau_NMs5I0Q",
+    "youtubeShortId": "GQuaaNdK5X4"
   },
   {
     "slug": "hanukkah-holiday-children-family-routines",
@@ -1183,7 +1197,8 @@
     "image": "/images/blog/hanukkah-holiday-children-family-routines.jpg",
     "imageAlt": "צילום עריכתי הממחיש את הנושא: חופשת חנוכה עם ילדים: איך שומרים על שגרה בלי לוותר על השמחה?",
     "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeShortId": "eZs4pzJnNNY"
   },
   {
     "id": "family-mediation-clear-agreements",
@@ -1466,7 +1481,9 @@
     "imageAlt": "בני זוג בוגרים יושבים ליד שולחן עץ ביתי מואר באור יום ומשוחחים ברוגע ליד מחברת, כוסות קפה וניירות תיאום",
     "imageProvider": "Gemini",
     "imageSourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeVideoId": "BzeDKRRhaAQ",
+    "youtubeShortId": "GgF-nBfS2PM"
   },
   {
     "tags": [
@@ -1504,7 +1521,9 @@
     "controllerManaged": true,
     "image": "/images/generated/blog/ai-homework-independent-learning.jpg",
     "imageProvider": "CuratedEditorial",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeVideoId": "tPW-FGNLe3k",
+    "youtubeShortId": "EpswInSPISc"
   },
   {
     "category": "הדרכת הורים",
@@ -1548,7 +1567,9 @@
     "imageProvider": "Adobe Firefly",
     "imageIsFallback": false,
     "imageSourceUrl": "local://public/images/generated/blog/family-gathering-conflict-children.jpg",
-    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly; נובמבר 2026"
+    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly; נובמבר 2026",
+    "youtubeVideoId": "fj9KILvX6iY",
+    "youtubeShortId": "Ghc92cD6Ke4"
   },
   {
     "id": "marital-satisfaction-choosing-your-partner",
@@ -1669,7 +1690,9 @@
     "image": "/images/generated/blog/parenting-clothing-boundaries-by-age.jpg",
     "imageAlt": "אם ובתה בוחרות יחד בגדים ליד ארון פתוח בבית, הילדה מחזיקה שתי אפשרויות והאם מקשיבה, צילום מציאותי",
     "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly, נובמבר 2026",
-    "primaryKeyword": "הורות ולבוש"
+    "primaryKeyword": "הורות ולבוש",
+    "youtubeVideoId": "3PUtyF-mBmI",
+    "youtubeShortId": "6B4lWAykgUA"
   },
   {
     "title": "בלאק פריידי עם ילדים: ״אבל כולם קונים!״ איך מציבים גבול בלי מריבה?",
@@ -1713,7 +1736,9 @@
     "imageProvider": "Adobe Firefly",
     "imageIsFallback": false,
     "imageSourceUrl": "local://public/images/generated/blog/black-friday-kids-shopping-boundaries.jpg",
-    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly, נובמבר 2026"
+    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly, נובמבר 2026",
+    "youtubeVideoId": "Y11GZ4Ih92w",
+    "youtubeShortId": "iRf0-BZETiE"
   },
   {
     "id": "guidance-75a5ccf5-190",
@@ -1813,7 +1838,9 @@
     "image": "/images/generated/blog/children-curiosity-learning-through-discovery.jpg",
     "imageAlt": "ילד שובר ביצה לקערה במטבח, ומבוגר עומד לידו ומשגיח.",
     "primaryKeyword": "סקרנות אצל ילדים",
-    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly; דצמבר 2026"
+    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly; דצמבר 2026",
+    "youtubeVideoId": "uYsDzuVsrsk",
+    "youtubeShortId": "FUYOoQmM-4A"
   },
   {
     "id": "gta-6-parental-boundaries",
@@ -1864,7 +1891,9 @@
     "primaryKeyword": "ג׳י טי איי 6 לילדים",
     "videoTitle": "ג׳י טי איי 6 לילדים: ״לכולם יש, אז למה דווקא לי אסור?״",
     "shortTitle": "ג׳י טי איי 6: לכולם יש, אז למה דווקא לי אסור?",
-    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly; דצמבר 2026"
+    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly; דצמבר 2026",
+    "youtubeVideoId": "4C-EbtybdZI",
+    "youtubeShortId": "gtCh8Rkn3yk"
   },
   {
     "id": "guidance-75a5ccf5-189",
@@ -2004,7 +2033,8 @@
     "image": "/images/generated/blog/adhd-homework-after-divorce.jpg",
     "imageAlt": "אב מלווה את בנו בשיעורי בית ליד שולחן המטבח עם מחברת ותיק בית ספר, בסביבה רגועה ותומכת",
     "primaryKeyword": "שיעורי בית אחרי גירושין",
-    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly, נובמבר 2026"
+    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly, נובמבר 2026",
+    "youtubeVideoId": "Hx8jdrtzmyw"
   },
   {
     "id": "returning-to-routine-after-infidelity",
@@ -2110,7 +2140,8 @@
     "image": "/images/generated/blog/parenting-perfectionism-social-media-pressure.jpg",
     "imageAlt": "אם ובת יוצרות יחד בבית, הטלפון בידי האם והיצירה המשפחתית אינה חייבת להיות מושלמת",
     "primaryKeyword": "הורות מושלמת",
-    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly, נובמבר 2026"
+    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly, נובמבר 2026",
+    "youtubeVideoId": "g7ydGVHzrwg"
   },
   {
     "id": "parents-phone-distraction-child-connection",
@@ -2161,7 +2192,8 @@
     "image": "/images/generated/blog/parents-phone-distraction-child-connection.jpg",
     "imageAlt": "אם מקשיבה לבתה ליד שולחן המטבח כשהטלפון מונח בידה, רגע של קשר ותשומת לב בבית",
     "primaryKeyword": "הורים בטלפון ליד הילדים",
-    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly, נובמבר 2026"
+    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly, נובמבר 2026",
+    "youtubeVideoId": "g_q9kdM3R60"
   },
   {
     "id": "guidance-75a5ccf5-186",
@@ -2616,7 +2648,8 @@
     "image": "/images/generated/blog/child-photo-consent-sharenting-family-privacy.jpg",
     "imageAlt": "אם וילד יושבים יחד על ספה ומתבוננים בתמונה בטלפון.",
     "primaryKeyword": "פרטיות ילדים ברשת",
-    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly; דצמבר 2026"
+    "imageCredit": "תמונת מערכת מקורית שנוצרה עבור KESHER באמצעות Adobe Firefly; דצמבר 2026",
+    "youtubeVideoId": "4DSKyS4NvWk"
   },
   {
     "id": "bedtime-delay-tactics-parenting-boundaries",
@@ -2740,7 +2773,9 @@
     "imageAlt": "צילום מקורי מציאותי של אם מקשיבה לבנה ליד שולחן ביתי לאחר יום לימודים, כאשר ילקוט בית הספר לידו",
     "imageProvider": "Local",
     "imageSourceUrl": "local://public/images/fallback/parenting/parent-listening-after-school-20261115.png",
-    "imageIsFallback": true
+    "imageIsFallback": true,
+    "youtubeVideoId": "AxFKFx1pAWU",
+    "youtubeShortId": "MxY_eaKqk6g"
   },
   {
     "id": "relationship-memory-reconstruction",
@@ -4507,7 +4542,8 @@
     "imageAlt": "צילום מציאותי של זוג בשיחה טבעית המדגישה תקשורת, קרבה והקשבה",
     "imageProvider": "Local",
     "imageSourceUrl": "local://public/images/generated/blog/silent-treatment-relationship.jpg",
-    "imageIsFallback": true
+    "imageIsFallback": true,
+    "youtubeVideoId": "_3xByOwiXog"
   },
   {
     "id": "marshmallow-test-environmental-reliability",
@@ -5122,7 +5158,8 @@
     "excerpt": "דייט שלישי, השיחה זורמת, אבל השאלה באוויר: לאן זה הולך? איך מתאמים ציפיות בתחילת קשר בלי להלחיץ או להישמע כמו ראיון עבודה.",
     "content": "<p>אתם יושבים בדייט שלישי או רביעי, והשיחה זורמת. יש צחוק משותף, חיבור טוב, ולרגע נדמה שאולי הפעם יש כאן פוטנציאל אמיתי. אבל אז, בדרך הביתה, מתגנבת לראש המחשבה המוכרת: מתי כדאי לדבר על מה שאנחנו מחפשים? אם אגיד עכשיו שאני מעדיפה קשר רציני, אולי זה ייתפס כמלחיץ מדי. ואם אשתוק, אולי אמצא את עצמי בעוד חודשיים בתוך קשר שלא באמת מתקדם לשום מקום. ההתלבטות הזו מלווה גברים ונשים בתחילת היכרות, והיא מייצרת לא מעט מתח סביב השאלה כמה נכון לחשוף באיזה שלב.</p>\n\n<p><b>השורה התחתונה:</b> תקשורת על כוונות בתחילת היכרות מתאימה כשיש רצון לבסס תיאום ציפיות ראשוני, לרוב אחרי כמה פגישות מוצלחות. במקום הצהרות דרמטיות, כדאי לשלב בשיחה שאלות פתוחות ולשתף בעדינות בגישה האישית שלכם כלפי זוגיות. גישה כזו מתאימה למי שמרגיש שהקשר מתחיל לקבל צורה, ומעוניין להבין אם שני הצדדים מסתכלים בערך לאותו כיוון, מבלי להפוך את המפגש לראיון עבודה קשוח.</p>\n\n<h3>1. מתי מתאים לפתוח את שיחת תיאום הציפיות?</h3>\n<p>אין נקודת זמן אחת שמתאימה לכולם כשמדובר בבירור כוונות. אצל חלק מהאנשים, הצורך להבין את הכיוון מופיע כבר אחרי דייט או שניים, בעוד שאחרים זקוקים ליותר זמן כדי להרגיש בנוח. עם זאת, כאשר מתחילים להרגיש חיבור או כשמשקיעים זמן משמעותי במפגשים, לרוב עולה צורך טבעי לדעת האם הצד השני נמצא באזור חיוג דומה.</p>\n<p>כדאי לשים לב להקשר שבו השיחה מתקיימת. שיחה על רצון בקשר ארוך טווח לא חייבת להתרחש בשיא הרצינות במסעדה שקטה. אפשר להעלות אותה באגביות במהלך הליכה משותפת או נסיעה. המטרה היא לא להחתים את הצד השני על חוזה, אלא פשוט להבין טוב יותר מה הלך הרוח שלו. כאשר מדברים מתוך סקרנות קלה ולא מתוך לחץ, השיחה נוטה להיות נינוחה יותר.</p>\n<p>במקרים מסוימים, ייתכן שתגלו פערים בתפיסות. זה לא תמיד מעיד על חוסר התאמה מוחלט, אלא על קצבים שונים או על חוויות עבר שונות. מתן מרחב לצד השני להסביר מה הוא מחפש יכול לעזור לכם להחליט אם מתאים לכם להמשיך לבדוק את הקשר יחד.</p>\n\n<h3>2. איך לברר כוונות בלי להישמע חקירתיים?</h3>\n<p>אחת החששות הנפוצים היא ששאלות על עתיד הקשר יתפרשו כדרישה מוגזמת או כביקורת נסתרת. כדי להימנע מכך, כדאי להתחיל משיתוף אישי. למשל, במקום לשאול 'מה אתה מחפש כאן?', אפשר להגיד 'אני מרגישה שאני בתקופה שבה מתאים לי למצוא משהו יציב, מעניין אותי איפה אתה נמצא כרגע'. הניסוח הזה מניח את הכוונות שלכם על השולחן בצורה פשוטה, ומזמין את הצד השני להגיב.</p>\n<p>גישה נוספת היא להתייחס לחוויות כלליות מעולם הדייטים כאמצעי לפתיחת נושא השיחה. אפשר להגיד משהו כמו, 'לפעמים קשה להבין באפליקציות מי מחפש מה, איך זה מרגיש לך?'. שאלות עקיפות כאלו מאפשרות לצד השני לשתף בגישה שלו למערכות יחסים, מבלי להרגיש שהוא חייב לתת הצהרת כוונות מיידית כלפיכם.</p>\n<p>חשוב לזכור שבתחילת ההיכרות, שני הצדדים עדיין לומדים זה את זה. לכן, כדאי להקשיב לא רק למילים, אלא גם לשפת הגוף ולטון הדיבור. תשובה מהוססת לא בהכרח אומרת חוסר עניין, אולי רק חוסר נוחות רגעי מהסיטואציה.</p>\n<p>לפעמים תגלו שהתשובות שונות מאוד ממה שקיוויתם לשמוע. אם אדם מצהיר שהוא כרגע לא בנוי לשום דבר רציני, כדאי להקשיב לו ולא לנסות לשנות את דעתו או לקוות שדווקא איתכם זה יהיה אחרת. קבלת התשובה כפשוטה חוסכת הרבה כאב לב בהמשך.</p>\n\n<h3>3. מה עושים כשיש פערי קצב בהתפתחות הקשר?</h3>\n<p>פערי קצב הם תופעה נפוצה למדי. לעיתים צד אחד מרגיש מוכן להתקדם ולהיפגש בתדירות גבוהה, בעוד השני זקוק לזמן כדי לבטוח ולהיפתח. הפער הזה עלול ליצור תסכול אצל הצד שממהר, ולחץ אצל הצד שזקוק לזמן. כדאי לזכור שקצב איטי לא תמיד מעיד על חוסר עניין, אלא לפעמים נובע מזהירות מובנת.</p>\n<p>התמודדות עם פערי קצב כדאי לעשות דרך תקשורת פשוטה. אם אתם אלו שמרגישים שהקשר מתקדם מהר מדי עבורכם, אפשר לשתף בכך בצורה עדינה: 'ממש נחמד לי איתך, ולוקח לי קצת זמן להתרגל למשהו חדש'. מנגד, אם אתם אלו שמחכים שהצד השני ידביק את הקצב, נסו לשים לב אם יש התקדמות הדרגתית או התעניינות עקבית בין הפגישות.</p>\n<p>עם זאת, יש להבדיל בין קצב זהיר לבין חוסר נכונות להתאמץ. אם אחרי תקופה אתם מרגישים שרק אתם יוזמים ואין התפתחות הדדית של הקשר, ייתכן שמדובר בחוסר התאמה. במצבים כאלו, כדאי לשאול את עצמכם אם הקשר הנוכחי עונה על הצרכים הבסיסיים שלכם בשלב זה.</p>\n\n<h3>4. איך מתמודדים עם חוסר הוודאות של ההתחלה?</h3>\n<p>חוסר ודאות הוא החלק המאתגר ביותר בתחילת היכרות. אנחנו לא יודעים לאן הדברים מתפתחים והאם הצד השני מעוניין באותה מידה. התחושות הללו מעוררות לעיתים קרובות פחד מדחייה, שעשוי להוביל לניתוח יתר של כל הודעת טקסט או לניסיון לנהל את הקצב בצורה נוקשה.</p>\n<p>דרך טובה להתמודד עם התקופה הזו היא להזכיר לעצמכם שחוסר ודאות הוא מצב זמני. תהליך ההיכרות נועד בדיוק כדי לגלות את התשובות לשאלות הללו בהדרגה. במקום להתמקד כל הזמן בעתיד הקשר, כדאי לנסות לשים לב לרגעים עצמם: האם נעים לי בפגישה הזו? האם השיחה זורמת?</p>\n<p>לפעמים אנחנו משליכים חוויות לא נעימות מהעבר על הקשר החדש. ייתכן שהחשש שפתאום ייעלמו לכם מגיע מקשר קודם ולא ממה שקורה עכשיו. כאשר מזהים שהחששות מגיעים מהעבר, קל יותר להפריד אותם מהאדם שיושב מולכם ולתת לו הזדמנות אמיתית.</p>\n<p>בסופו של דבר, מידה מסוימת של חשיפה רגשית היא הכרחית. אי אפשר להתקרב באמת מבלי לקחת סיכון קטן שניפגע. ככל שמשלימים עם חוסר הוודאות כחלק אינטגרלי מהדרך, כך קל יותר לחוות את הדייטים בצורה פחות לחוצה ויותר סקרנית.</p>\n\n<h3>5. מתי רצוי להציב גבולות ברורים יותר?</h3>\n<p>למרות הרצון לתת לדברים להתפתח בטבעיות, יש מצבים שבהם כדאי להגדיר גבולות גם בשלב מוקדם. גבולות לא נועדו להרחיק, אלא לשמור על מה שמרגיש לכם נכון ונוח. אם למשל אתם מרגישים שהצד השני מתעקש על פגישות בשעות שפחות מתאימות לכם, או שואל שאלות פרטיות מדי מוקדם מדי, אפשר להגיד זאת בפשטות ובכבוד.</p>\n<p>הבהרת הגבולות מאפשרת לצד השני להבין מה נעים לכם. מי שמעוניין בקשר בריא יקבל את ההעדפות שלכם בהבנה, ויראה בהן סימן לכך שאתם מודעים לעצמכם. אם אתם נתקלים בחוסר כבוד או בניסיונות ללחוץ עליכם לשנות את דעתכם בנושאים שחשובים לכם, זו נקודה שכדאי לשים אליה לב.</p>\n<p>כאשר מדברים בצורה ברורה על מה שמתאים לכם מבחינת זמנים, סגנון תקשורת או קצב ההיכרות, זה עוזר לבנות בסיס יציב יותר. זה מונע אי-הבנות מיותרות ומשדר שאתם מכבדים את הזמן והמרחב של שניכם.</p>\n\n<p>תהליך של מציאת זוגיות ובניית קשר חדש יכול להיות מעניין ומרגש, אך לעיתים הוא מציף גם התלבטויות וחששות. אם אתם מרגישים שקשה לכם לנווט את התקשורת בתחילת היכרות או שהדייטים הופכים למתישים, אפשר למצוא לכך מקום להתייעצות. אצלי בקליניקה באשדוד אפשר לעבד את החוויות האלו ולחשוב יחד איך לייצר תקשורת בהירה יותר, שמתאימה למי שאתם היום.</p>\n<p>למי שמחפש ליווי מעשי בדרך לקשר זוגי מיטיב, מידע נוסף זמין בעמוד <a href=\"/services/finding-relationship\">ליווי למציאת זוגיות</a>.</p>",
     "image": "/images/generated/blog/new-relationship-initial-intentions.jpg",
-    "imageAlt": "גבר ואישה בשיחה כנה ורגועה בבית קפה בשלבי היכרות ובניית קשר זוגי"
+    "imageAlt": "גבר ואישה בשיחה כנה ורגועה בבית קפה בשלבי היכרות ובניית קשר זוגי",
+    "youtubeVideoId": "T6HRcvZ_39g"
   },
   {
     "id": "dating-emotional-needs-vs-checklists",
