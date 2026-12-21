@@ -24,7 +24,7 @@
     "quality_content_sha256": "5bf5f3aa091beee66fc6f746c6e8fbf1fdea5a999b047de25a55040908da403f",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-21T06:50:48.971906+00:00",
+    "quality_checked_at": "2026-12-21T06:55:50.693188+00:00",
     "quality_violations": [],
     "live": false,
     "next_deploy_retry_at": "2026-12-21T06:37:26.240068+00:00",
