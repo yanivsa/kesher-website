@@ -292,6 +292,24 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      - name: Prepare QA-pending KESHER social distribution plan (no publication)
+        if: always()
+        continue-on-error: true
+        run: |
+          python3 -m scripts.kesher_social_plan \
+            --receipt "$RUNNER_TEMP/kesher-publish-result.json" \
+            --output "$RUNNER_TEMP/kesher-social-plan.json"
+
+      - name: Upload QA-pending social plan artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: kesher-social-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/kesher-social-plan.json
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Report verified contract or retain open issue
         if: ${{ always() && steps.params.outputs.issue_number != '' }}
         env:
