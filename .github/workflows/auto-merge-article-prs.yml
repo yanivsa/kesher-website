@@ -105,12 +105,12 @@ jobs:
       - name: Sync, clean, repair, validate and publish article PRs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          KESHER_JULES_RETIRED: "true"
           REPO: ${{ github.repository }}
           TARGET_SLOT: ${{ inputs.slot }}
         run: |
           set -euo pipefail
-          test -n "${JULES_API_KEY:-}"
+          # Invalid candidates remain blocked for owner repair; no provider key.
 
           dispatch_ci() {
             local ref="$1"

@@ -217,7 +217,7 @@ jobs:
         timeout-minutes: 6
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          KESHER_JULES_RETIRED: "true"
           KESHER_PRE_CUTOVER_DAILY_AUTHORITY: "true"
           KESHER_TRIGGER_EVENT: ${{ github.event_name }}
           KESHER_CHILD_WORKFLOW: ${{ github.event.workflow_run.name || inputs.child_workflow || '' }}
@@ -237,7 +237,7 @@ jobs:
         timeout-minutes: 3
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          KESHER_JULES_RETIRED: "true"
           KESHER_PRE_CUTOVER_DAILY_AUTHORITY: "true"
           KESHER_CHILD_WORKFLOW: ${{ github.event.workflow_run.name || inputs.child_workflow || '' }}
           KESHER_CONTROLLER_OUTCOME: ${{ steps.content_controller.outcome }}

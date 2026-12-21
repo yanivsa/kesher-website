@@ -622,7 +622,8 @@ jobs:
             --item-id "$RECOVER_ITEM_ID" --slug "$RECOVER_SLUG" --content-sha256 "$RECOVER_SOURCE_SHA"
 
       - name: Detect pending advisory Jules review
-        if: ${{ (inputs.operation == 'full' || inputs.operation == 'generate' || inputs.operation == 'rebuild' || inputs.operation == 'recovery' || inputs.operation == 'replace-defective') && inputs.skip_jules_advisory != true }}
+        # Retired owner policy: never prepare or dispatch external Jules advisory.
+        if: ${{ false }}
         id: pending
         continue-on-error: true
         run: |
