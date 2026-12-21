@@ -4,6 +4,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -64,6 +65,38 @@ class ArticleImageFallbackPoolAndCascadeTests(unittest.TestCase):
             self.assertFalse(worker.v3.trusted_image_present("repo", {}, post, "token"))
             self.assertFalse(worker.v3.trusted_image_present("repo", {}, post, "token", require_head=False))
             proof.assert_not_called()
+
+    def test_banned_paths_include_used_local_sources_in_both_catalogs(self) -> None:
+        with tempfile.TemporaryDirectory() as root:
+            data = Path(root) / "src" / "data"
+            data.mkdir(parents=True)
+            paths = [
+                "public/images/fallback/couples/used.jpg",
+                "public/images/fallback/adhd/recent.jpg",
+            ]
+            for catalog, path in zip(("posts.json", "postsRecent.json"), paths):
+                (data / catalog).write_text(json.dumps([{
+                    "id": catalog,
+                    "image": "/images/generated/blog/recompressed.jpg",
+                    "imageSourceUrl": "local://" + path,
+                }]), encoding="utf-8")
+            self.assertTrue(set(paths).issubset(worker.collect_banned_paths(Path(root))))
+
+    def test_existing_source_reuse_skips_trusted_and_recovery_paths(self) -> None:
+        source = "local://public/images/fallback/couples/used.jpg"
+        prior = {"id": "published", "imageSourceUrl": source}
+        candidate = {"id": "candidate", "imageSourceUrl": source}
+        pr = {"state": "open", "base": {"ref": "main", "sha": "base"},
+              "head": {"repo": {"full_name": "repo"}, "sha": "head"}}
+        with mock.patch.object(worker.core, "posts_at", side_effect=[[prior], [prior, candidate]]), \
+             mock.patch.object(worker.v3, "trusted_image_present", return_value=True) as trusted, \
+             mock.patch.object(worker.v3, "restore_prior_trusted_image", return_value=True) as restore, \
+             mock.patch.object(worker.v3, "choose_candidate", return_value=None) as choose, \
+             mock.patch.dict("os.environ", {"KESHER_IMAGE_RECOVERY_ONLY": "false"}):
+            self.assertFalse(worker.v3.ensure_image("repo", pr, "token"))
+            trusted.assert_not_called()
+            restore.assert_not_called()
+            choose.assert_called_once()
 
     def test_bank_manifest_exists_and_covers_required_categories(self) -> None:
         self.assertTrue(BANK_MANIFEST_PATH.is_file(), "Fallback bank manifest.json must exist")
