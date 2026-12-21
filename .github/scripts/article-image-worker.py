@@ -134,6 +134,12 @@ def candidate_is_duplicate(data: bytes, existing_hashes: set[str] | None) -> boo
                 or 'pixels:' + image_pixel_sha256(data) in existing_hashes))
 
 
+def is_couples_adhd(post: dict[str, Any]) -> bool:
+    category = str(post.get("category") or "").strip()
+    text = " ".join(str(post.get(k) or "") for k in ("id", "title", "subcategory", "excerpt")).lower()
+    return category in {"ייעוץ זוגי", "זוגיות"} and any(term in text for term in ("קשב", "adhd"))
+
+
 def article_key(post: dict[str, Any]) -> str:
     text = " ".join(str(post.get(k) or "") for k in ("id", "title", "category", "subcategory", "excerpt")).lower()
     if any(x in text for x in ("דייט", "מציאת זוגיות", "dating", "היכרות")):
@@ -142,6 +148,10 @@ def article_key(post: dict[str, Any]) -> str:
         return "singles"
     if any(x in text for x in ("רילוקיישן", "עלייה", "relocation", "aliyah")):
         return "relocation"
+    # Adult ADHD in a couples article needs adult relationship photography,
+    # not the child-focused ADHD bank.
+    if is_couples_adhd(post):
+        return "couples"
     if any(x in text for x in ("נישוא", "premarital", "newlywed")):
         return "premarital"
     if any(x in text for x in ("קשב", "adhd")):
@@ -172,8 +182,13 @@ KEYWORD_QUERY_RULES: list[tuple[str, str]] = [
 
 def stock_queries(post: dict[str, Any]) -> list[str]:
     text = " ".join([str(post.get(k) or "") for k in ("id", "title", "excerpt", "category", "subcategory")]).lower()
+    couples_adhd = is_couples_adhd(post)
     queries: list[str] = []
+    if couples_adhd:
+        queries.append("adult couple reviewing shared calendar smartphone at kitchen table")
     for pattern, query in KEYWORD_QUERY_RULES:
+        if couples_adhd and query.startswith("parent "):
+            continue
         if re.search(pattern, text, re.I):
             if query not in queries:
                 queries.append(query)
