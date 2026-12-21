@@ -1853,6 +1853,12 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
                         f"VIDEO_ATTEMPTS_EXHAUSTED: Long Video exhausted {v5.v3.MAX_STAGE_ATTEMPTS} fresh generation attempts"
                     )
         elif workflow == v5.core.ARTICLE_WORKFLOW:
+            if os.environ.get("KESHER_JULES_RETIRED") == "true":
+                # No intent/attempt is consumed: the canonical nightly_daily job
+                # alone selects the validated TrendBrief and dispatches the publisher.
+                raise _DuplicateDispatchSuppressed(
+                    workflow, "LEGACY_JULES_RETIRED: use canonical publisher with validated editorial input"
+                )
             try:
                 if not isinstance(active_state.get("active_idea"), dict) and active_state.get("idea_queue"):
                     idea_queue.claim_next(
@@ -2250,6 +2256,8 @@ class StabilizedRuntimeV5Controller(runtime.RuntimeV5Controller):
 
     def _request_article_text_repair(self, pr: dict[str, Any], errors: list[str]) -> bool:
         """Request bounded same-PR text repair without entering the image/merge bridge."""
+        if os.environ.get("KESHER_JULES_RETIRED") == "true":
+            return False  # Hold this exact PR for the owner editorial producer.
         key = os.environ.get("JULES_API_KEY", "").strip()
         if not key:
             raise RuntimeError("JULES_REPAIR_CREDENTIAL_MISSING")
