@@ -16,7 +16,7 @@
     "attempts": 0,
     "deploy_attempts": 2,
     "normalization_status": "pending",
-    "deploy_run_id": 50736919660,
+    "deploy_run_id": 50741241630,
     "slug": "child-first-smartphone-age-readiness",
     "title": "טלפון ראשון לילדים: מתי קונים סמארטפון בלי להיכנע ללחץ חברתי?",
     "url": "https://kesher.saharoni.com/blog/child-first-smartphone-age-readiness",
@@ -24,7 +24,7 @@
     "quality_content_sha256": "5bf5f3aa091beee66fc6f746c6e8fbf1fdea5a999b047de25a55040908da403f",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-21T06:21:04.734867+00:00",
+    "quality_checked_at": "2026-12-21T06:23:16.630183+00:00",
     "quality_violations": [],
     "live": false,
     "next_deploy_retry_at": "2026-12-21T06:15:47.583025+00:00",
@@ -2834,7 +2834,7 @@
       }
     }
   ],
-  "updated_at": "2026-12-21T06:21:06.396344+00:00",
+  "updated_at": "2026-12-21T06:23:18.603421+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -3491,22 +3491,10 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-21",
-      "inputs": {},
-      "intent_at": "2026-12-21T06:10:47.583025+00:00",
-      "status": "dispatched",
-      "previous_run_id": 50736919660,
-      "observed_active_run_id": 50740878261,
-      "dispatch_head_sha": "ebe848eae5e300f5e885304bc8d54ceff37b7fe2",
-      "dispatched_at": "2026-12-21T06:10:47.583025+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "last_child_notification": {
     "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 50736919660,
+    "run_id": 50741241630,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-21"
