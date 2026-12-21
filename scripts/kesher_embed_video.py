@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VIDEOS_FILE = ROOT / "src" / "data" / "articleVideos.json"
 POSTS_FILE = ROOT / "src" / "data" / "posts.json"
+RECENT_POSTS_FILE = ROOT / "src" / "data" / "postsRecent.json"
 
 
 def _git_auth_args() -> list[str]:
@@ -32,6 +33,34 @@ def _git_auth_args() -> list[str]:
     return ["-c", f"http.https://github.com/.extraheader=AUTHORIZATION: basic {encoded}"]
 
 
+def _sync_catalog_cross_links(slug: str, *, youtube_id: str = "", short_id: str = "") -> list[Path]:
+    """Mirror youtubeVideoId / youtubeShortId into posts.json and postsRecent.json without touching content."""
+    touched: list[Path] = []
+    for path in (POSTS_FILE, RECENT_POSTS_FILE):
+        if not path.is_file():
+            continue
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(rows, list):
+            continue
+        file_changed = False
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            row_slug = str(row.get("slug") or row.get("id") or "").strip()
+            if row_slug != slug:
+                continue
+            if youtube_id and row.get("youtubeVideoId") != youtube_id:
+                row["youtubeVideoId"] = youtube_id
+                file_changed = True
+            if short_id and row.get("youtubeShortId") != short_id:
+                row["youtubeShortId"] = short_id
+                file_changed = True
+        if file_changed:
+            path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            touched.append(path)
+    return touched
+
+
 def embed_video(slug: str, *, youtube_id: str = "", short_id: str = "", commit_and_deploy: bool = False) -> bool:
     if not slug or (not youtube_id and not short_id):
         return False
@@ -45,19 +74,26 @@ def embed_video(slug: str, *, youtube_id: str = "", short_id: str = "", commit_a
         entry["youtubeShortId"] = short_id
         entry["shortYoutubeId"] = short_id
         changed = True
-    if "title" not in entry and POSTS_FILE.is_file():
-        for p in json.loads(POSTS_FILE.read_text(encoding="utf-8")):
-            if (p.get("slug") or p.get("id")) == slug and p.get("title"):
+    for catalog in (RECENT_POSTS_FILE, POSTS_FILE):
+        if "title" in entry or not catalog.is_file():
+            continue
+        for p in json.loads(catalog.read_text(encoding="utf-8")):
+            if isinstance(p, dict) and (p.get("slug") or p.get("id")) == slug and p.get("title"):
                 entry["title"] = p["title"]
                 changed = True
                 break
-    if not changed:
+    resolved_yt = str(entry.get("youtubeId") or youtube_id or "").strip()
+    resolved_sh = str(entry.get("youtubeShortId") or entry.get("shortYoutubeId") or short_id or "").strip()
+    touched_catalogs = _sync_catalog_cross_links(slug, youtube_id=resolved_yt, short_id=resolved_sh)
+    if not changed and not touched_catalogs:
         return False
-    data[slug] = entry
-    VIDEOS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if changed:
+        data[slug] = entry
+        VIDEOS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if commit_and_deploy:
         auth = _git_auth_args()
-        subprocess.run(["git", "add", str(VIDEOS_FILE)], cwd=ROOT, check=True)
+        staged = [str(VIDEOS_FILE), *(str(p) for p in touched_catalogs)]
+        subprocess.run(["git", "add", *staged], cwd=ROOT, check=True)
         subprocess.run(["git", "commit", "-m", f"chore(video): auto-embed media for {slug}"], cwd=ROOT, check=True)
         pull = subprocess.run(["git", *auth, "pull", "--rebase", "origin", "main"], cwd=ROOT, check=False)
         if pull.returncode != 0:
