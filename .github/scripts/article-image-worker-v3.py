@@ -366,6 +366,16 @@ def commit_files(
     return str(new_commit["sha"])
 
 
+def local_source_already_used(post: dict[str, Any], published_posts: list[dict[str, Any]]) -> bool:
+    source = str(post.get("imageSourceUrl") or "").strip()
+    return source.startswith("local://public/images/") and any(
+        isinstance(row, dict)
+        and row.get("id") != post.get("id")
+        and str(row.get("imageSourceUrl") or "").strip() == source
+        for row in published_posts
+    )
+
+
 def restore_prior_trusted_image(repo, pr, post, head_posts, base_posts, token) -> bool:
     """Recover one exact proven artifact without authorizing replacement generation."""
     body = str(pr.get("body") or "")
@@ -378,6 +388,8 @@ def restore_prior_trusted_image(repo, pr, post, head_posts, base_posts, token) -
     if len(matches) != 1:
         return False
     historical = matches[0]
+    if local_source_already_used(historical, base_posts):
+        return False
     if image_visual_identity(post) != image_visual_identity(historical):
         return False
     historical_pr = {**pr, "head": {**pr["head"], "sha": prior}}
@@ -497,14 +509,17 @@ def ensure_image(repo: str, pr: dict[str, Any], token: str) -> bool:
     if len(new_posts) != 1:
         return False
     post = new_posts[0]
-    if trusted_image_present(repo, pr, post, token):
+    reused_source = local_source_already_used(post, base_posts)
+    if reused_source:
+        print(f"IMAGE_LOCAL_SOURCE_ALREADY_PUBLISHED id={post.get('id')}")
+    if not reused_source and trusted_image_present(repo, pr, post, token):
         print(f"ARTICLE_IMAGE_PRESENT id={post.get('id')} trusted=yes")
         return False
 
     # A derived-file commit or a lost final body PATCH can change only the head.
     # Revalidate current article/image bytes before rebinding; never regenerate
     # verified pixels merely to update the evidence commit identity.
-    if trusted_image_present(repo, pr, post, token, require_head=False):
+    if not reused_source and trusted_image_present(repo, pr, post, token, require_head=False):
         evidence = {label: exact_field(str(pr.get("body") or ""), label) or ""
                     for label in IMAGE_EVIDENCE_FIELDS}
         evidence["Image Evidence Head"] = pr["head"]["sha"]
@@ -512,7 +527,7 @@ def ensure_image(repo: str, pr: dict[str, Any], token: str) -> bool:
         print(f"ARTICLE_IMAGE_PRESENT id={post.get('id')} trusted=yes evidence_refreshed=yes")
         return False
 
-    if restore_prior_trusted_image(repo, pr, post, head_posts, base_posts, token):
+    if not reused_source and restore_prior_trusted_image(repo, pr, post, head_posts, base_posts, token):
         return True
 
     if os.environ.get("KESHER_IMAGE_RECOVERY_ONLY", "").lower() == "true":
@@ -523,6 +538,8 @@ def ensure_image(repo: str, pr: dict[str, Any], token: str) -> bool:
         print(f"ARTICLE_IMAGE_SKIPPED id={post.get('id')} reason=no_unique_image_available")
         return False
     prepared_post, image_path, evidence = prepare_image_attachment(post, candidate)
+    if local_source_already_used(prepared_post, base_posts):
+        raise RuntimeError("IMAGE_LOCAL_SOURCE_ALREADY_PUBLISHED")
     post.clear()
     post.update(prepared_post)
     evidence["Image Evidence Head"] = pr["head"]["sha"]

@@ -1426,7 +1426,7 @@
       ],
       "review": {
         "call_chain": {
-          ".github/scripts/article-image-worker-v4.py": "2b15ae5279ad8bbd0883f9e0c60b32b5bca936b8bbe5c64bbeaaa00593f3d28f",
+          ".github/scripts/article-image-worker-v4.py": "6c59e48c353028aa573ef7f6a3fec790ee9880c1f68ffc3d0da072dce39e7c28",
           "scripts/requirements-article.txt": "b49e281c24458c276d916f8ccdb412eb1cdf92a66ce55dba13e168fbe56e1f1e",
           "scripts/kesher_runtime/bridge_admission.py": "62db594dc8f57ef944688a5ae1122c006526856845165a59435158d8e50c244d",
           "scripts/kesher_runtime/github.py": "8f2a225177753e82dd364ab2327eb8c8b5fce9f820df54d56d06a5c26f8f8167",
@@ -1435,7 +1435,7 @@
           "scripts/kesher_runtime/legacy_retirement.py": "90555d274327debeac3e16adb50ac5e011f38cf353f78e888f228040a3027d4c",
           "scripts/kesher_runtime/state.py": "add4c8030a6a552183b0f869d82f53c495a931d319784561ac899c3554f0d5dc",
           "tests/test_jules_article_runner.py": "c175c33fcbb78bcad76d80b4e36821fc65dda45f8ce56cdc724df39011654009",
-          ".github/scripts/article-image-worker-v3.py": "82d061133c7f58eb907a5dd89e9402f9abbca5fdac80a621a2b52099f76a4425",
+          ".github/scripts/article-image-worker-v3.py": "92fc85e4381673ac8da18e7adad4b91127aa3674012abdaa0f37273db354997a",
           ".github/scripts/article-image-worker.py": "9cfabc26779e0582e0266ea04667a91f190f896779ebba2e426fd2b1f46a8c1e",
           "scripts/kesher_article_contract.py": "2c3bf8e994a6df5815604e40043a4cfb08ae4e96fd341cdd41cebd42a656d52a"
         },
@@ -3915,7 +3915,7 @@
       ],
       "review": {
         "call_chain": {
-          ".github/scripts/article-image-worker-v4.py": "2b15ae5279ad8bbd0883f9e0c60b32b5bca936b8bbe5c64bbeaaa00593f3d28f",
+          ".github/scripts/article-image-worker-v4.py": "6c59e48c353028aa573ef7f6a3fec790ee9880c1f68ffc3d0da072dce39e7c28",
           ".github/scripts/validate-article-images.py": "2f7635c618f60e52e1a28f76a3917d5713df2d7cf295f2741778674239049496",
           "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
           "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",

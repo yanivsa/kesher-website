@@ -174,19 +174,23 @@ def collect_existing_hashes(repo_root: Path) -> set[str]:
     return collect_existing_image_usage(repo_root)[0]
 
 def collect_banned_paths(repo_root: Path) -> set[str]:
+    """Exclude published source assets even when their JPEG bytes were recompressed."""
     banned: set[str] = set()
-    posts_path = repo_root / "src" / "data" / "posts.json"
-    try:
-        posts = json.loads(posts_path.read_text(encoding="utf-8"))
-    except Exception:
-        return banned
-    for post in posts if isinstance(posts, list) else []:
-        if not isinstance(post, dict):
+    for name in ("posts.json", "postsRecent.json"):
+        try:
+            posts = json.loads((repo_root / "src" / "data" / name).read_text(encoding="utf-8"))
+        except Exception:
             continue
-        alt = str(post.get("imageAlt") or "")
-        image = str(post.get("image") or "")
-        if image.startswith("/images/") and ("איור עריכתי מופשט" in alt or "תמונה זמנית" in alt or "ממלאת מקום" in alt):
-            banned.add("public/" + image.lstrip("/"))
+        for post in posts if isinstance(posts, list) else []:
+            if not isinstance(post, dict):
+                continue
+            source = str(post.get("imageSourceUrl") or "").strip()
+            if source.startswith("local://public/images/"):
+                banned.add(source.removeprefix("local://"))
+            alt = str(post.get("imageAlt") or "")
+            image = str(post.get("image") or "")
+            if image.startswith("/images/") and ("איור עריכתי מופשט" in alt or "תמונה זמנית" in alt or "ממלאת מקום" in alt):
+                banned.add("public/" + image.lstrip("/"))
     return banned
 
 
