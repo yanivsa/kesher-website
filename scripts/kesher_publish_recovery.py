@@ -26,6 +26,25 @@ from scripts.kesher_cloud_publisher import GitHubActionsClient
 WORKFLOW = 'kesher-publish-request.yml'
 WORKFLOW_PATH = '.github/workflows/' + WORKFLOW
 ACTIVE = {'queued', 'in_progress', 'waiting', 'requested', 'pending'}
+STALE_QUEUED_HOURS = 6
+
+
+def is_active_run(run, *, now=None):
+    """Return True for live active runs; ignore un-cancellable ghost queued runs older than STALE_QUEUED_HOURS."""
+    status = run.get('status')
+    if status not in ACTIVE:
+        return False
+    if status == 'queued':
+        ts = run.get('updated_at') or run.get('created_at')
+        if ts:
+            try:
+                updated = datetime.fromisoformat(ts.replace('Z', '+00:00'))
+                ref = now or datetime.now(timezone.utc)
+                if updated < ref - timedelta(hours=STALE_QUEUED_HOURS):
+                    return False
+            except ValueError:
+                pass
+    return True
 MAX_RETRIES = 3
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 SHA = re.compile(r'[0-9a-f]{64}')
@@ -210,7 +229,7 @@ def retry_identity(receipt, run, lookup_run):
 
 def choose_recovery(runs, receipt_for, lookup_run, issue_open, *, today, now):
     """Newest receipt per root wins; complete or exhausted roots cannot replay."""
-    if any(r.get('status') in ACTIVE for r in runs):
+    if any(is_active_run(r, now=now) for r in runs):
         return None
     seen = set()
     for run in runs:
@@ -395,11 +414,11 @@ def main():
             identity['article_json'] = str(path)
         output(identity)
         return 0
-    if any(r.get('status') in ACTIVE for r in runs):
+    if any(is_active_run(r, now=now) for r in runs):
         output({'allow': 'false', 'reason': 'publisher_active'})
         return 0
     for worker in ('kesher-daily-video.yml', 'kesher-short-v4.yml', 'deploy.yml'):
-        if any(r.get('status') in ACTIVE for r in api(repo, f'actions/workflows/{worker}/runs?per_page=30')['workflow_runs']):
+        if any(is_active_run(r, now=now) for r in api(repo, f'actions/workflows/{worker}/runs?per_page=30')['workflow_runs']):
             output({'allow': 'false', 'reason': 'child_active'})
             return 0
     slot = local.date().isoformat()
