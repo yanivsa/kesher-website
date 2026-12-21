@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-21",
-  "status": "article_deploy_wait",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 4,
+    "deploy_attempts": 5,
     "normalization_status": "pending",
     "deploy_run_id": 50743762815,
     "slug": "child-first-smartphone-age-readiness",
@@ -27,8 +27,8 @@
     "quality_checked_at": "2026-12-21T07:21:11.460440+00:00",
     "quality_violations": [],
     "live": false,
-    "next_deploy_retry_at": "2026-12-21T07:20:58.854413+00:00",
-    "last_deploy_dispatch_at": "2026-12-21T07:06:07.344678+00:00"
+    "next_deploy_retry_at": "2026-12-21T07:36:07.877680+00:00",
+    "last_deploy_dispatch_at": "2026-12-21T07:21:17.026634+00:00"
   },
   "backlog": [
     {
@@ -1946,12 +1946,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-20T16:47:40.303145+00:00",
-      "from": "blocked",
-      "to": "article_deploying",
-      "reason": "deployment already active"
-    },
-    {
       "at": "2026-12-20T16:55:50.926518+00:00",
       "from": "article_deploying",
       "to": "article_deploying",
@@ -2834,9 +2828,19 @@
       "details": {
         "retry_at": "2026-12-21T07:20:58.854413+00:00"
       }
+    },
+    {
+      "at": "2026-12-21T07:21:17.026673+00:00",
+      "from": "article_deploy_wait",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 200,
+        "attempt": 5
+      }
     }
   ],
-  "updated_at": "2026-12-21T07:16:01.317248+00:00",
+  "updated_at": "2026-12-21T07:21:17.026678+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
@@ -3499,10 +3503,11 @@
       "cycle": "2026-12-21",
       "inputs": {},
       "intent_at": "2026-12-21T07:21:07.877680+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 50743762815,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "e22d3c55d97044b45db39d8226c04041fdb6f183"
+      "observed_active_run_id": 50750473494,
+      "dispatch_head_sha": "e22d3c55d97044b45db39d8226c04041fdb6f183",
+      "dispatched_at": "2026-12-21T07:21:07.877680+00:00"
     }
   },
   "last_child_notification": {
