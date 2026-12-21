@@ -3490,7 +3490,18 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {},
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-21",
+      "inputs": {},
+      "intent_at": "2026-12-21T06:10:47.583025+00:00",
+      "status": "intent",
+      "previous_run_id": 50736919660,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "ebe848eae5e300f5e885304bc8d54ceff37b7fe2"
+    }
+  },
   "last_child_notification": {
     "workflow": "Deploy to Cloudflare Pages",
     "run_id": 50736919660,
