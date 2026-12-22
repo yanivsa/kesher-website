@@ -30,6 +30,10 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         self.assertNotIn("schedule", on_block)
         self.assertNotIn("push", on_block)
 
+    def test_recovery_rerun_guard_precedes_resolution(self):
+        text=self.workflow_path.read_text(encoding="utf-8")
+        self.assertLess(text.index('if [ "$GITHUB_RUN_ATTEMPT" != "1" ]'), text.index('if [ -n "$RECOVERY_RUN_ID" ]'))
+
     def test_resume_resolves_existing_recent_article_without_recovery_or_effects(self):
         from unittest.mock import Mock, patch
         from scripts.kesher_daily_pipeline import source_metadata
@@ -150,6 +154,59 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "SEARCH_INCOMPLETE"):
                     publisher.handle_daily("2026-12-01", client)
                 create.assert_not_called()
+
+    def test_daily_stages_reviewed_brief_only_behind_one_exact_stranded_candidate(self):
+        from unittest.mock import Mock, patch
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "posts.json"
+            old = {"id": "other-published", "date": "2026-12-21"}
+            catalog.write_text(json.dumps([old]))
+            client = Mock()
+            client.pending_cloud_candidate_numbers.return_value = [1680]
+            client.prior_occupied_candidate_is_exact.return_value = True
+            checkpoint = Mock()
+            post = {"slug": "today-reviewed"}
+            with patch.object(publisher, "POSTS_FILE", catalog), patch.object(publisher, "RECENT_POSTS_FILE", catalog), patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 0}), patch.dict(publisher.os.environ, {"GITHUB_ACTIONS": "true"}), patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[old]), patch("scripts.kesher_daily_trend.load_daily_trend", return_value=(1692, post)) as load, patch.object(publisher, "handle_run_now", return_value={"status": "candidate_pr_pending_ci_and_authority", "contract_complete": False}) as create:
+                result = publisher.handle_daily("2026-12-22", client, checkpoint=checkpoint)
+                create.assert_called_once_with("2026-12-22", client, article_json=post, stage_only=True, checkpoint=checkpoint)
+                checkpoint.assert_called_once_with(stage_only=True, trend_brief_issue=1692, pending_candidate_prs=[1680])
+                self.assertFalse(result["contract_complete"])
+                self.assertTrue(result["stage_only"])
+                self.assertEqual(result["pending_candidate_prs"], [1680])
+                create.reset_mock()
+                load.return_value = None
+                self.assertEqual(publisher.handle_daily("2026-12-22", client)["status"], "backlog_hold_existing_candidates")
+                create.assert_not_called()
+                client.pending_cloud_candidate_numbers.return_value = [1680, 1699]
+                load.return_value = (1692, post)
+                self.assertEqual(publisher.handle_daily("2026-12-22", client)["status"], "backlog_hold_existing_candidates")
+                create.assert_not_called()
+
+    def test_prior_occupied_candidate_requires_exact_remote_source_and_inventory(self):
+        from unittest.mock import Mock, MagicMock, patch
+        slug, source, head = "older-candidate", "a"*64, "b"*40
+        pr = {"number": 1680, "state": "open", "merged": False,
+              "body": f"Publication slot: `2026-12-21`\nCanonical article slug: `{slug}`\nNotebookLM source SHA256: `{source}`",
+              "base": {"ref": "main", "repo": {"full_name": publisher.DEFAULT_REPO}},
+              "head": {"ref": f"content/kesher-{slug}-{source[:12]}", "sha": head,
+                       "repo": {"full_name": publisher.DEFAULT_REPO}}}
+        client = publisher.GitHubActionsClient("dummy")
+        posts = [{"id": "other-published", "date": "2026-12-21"}]
+        response = MagicMock(__enter__=Mock(return_value=Mock(read=Mock(return_value=json.dumps(pr).encode()))), __exit__=Mock(return_value=False))
+        receipt = {"status": "candidate_pr_pending_ci_and_authority", "pr_number": 1680,
+                   "pr_head_sha": head, "source_sha256": source}
+        with patch.object(publisher.urllib.request, "urlopen", return_value=response), patch.object(publisher, "recover_candidate", return_value=receipt) as audit, patch.object(client, "pending_cloud_candidate_numbers", return_value=[1680]) as inventory:
+            self.assertTrue(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", posts))
+            audit.assert_called_once_with("2026-12-21", client, slug, source, explicit_adoption_only=True)
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-21", posts))
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", []))
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", posts + [{"id": slug, "date": "2026-12-20"}]))
+            audit.return_value = dict(receipt, pr_head_sha="c"*40)
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", posts))
+            audit.return_value = receipt
+            inventory.return_value = [1680, 1699]
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", posts))
 
     def test_held_extra_draft_cannot_block_after_exact_backlog_completion(self):
         from unittest.mock import Mock, patch
@@ -325,7 +382,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article) as gen, \
              patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
              patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=hero) as ensure_hero, \
-             patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)) as run, \
+             patch.object(publisher.subprocess, "run", side_effect=lambda args, **kw: Mock(returncode=2 if args[:2]==["git","ls-remote"] else 0)) as run, \
              patch.object(publisher.subprocess, "check_output", return_value="https://github.com/yanivsa/kesher-website/pull/8888\n"), \
              patch.object(publisher, "POSTS_FILE", mock_posts):
             out = publisher.handle_run_now("2026-11-22", client, stage_only=True)
@@ -342,6 +399,19 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         client.dispatch.assert_not_called()
         client.merge_pr.assert_not_called()
         client.poll_workflow.assert_not_called()
+
+    def test_fresh_request_preserves_existing_orphan_before_hero_generation(self):
+        from unittest.mock import Mock, patch
+        slug,sha="existing-orphan-test","a"*64
+        post={"slug":slug,"date":"2026-11-22","title":"מאמר"}
+        article={"slug":slug,"title":post["title"],"source_sha256":sha,"canonical_url":f"https://kesher.saharoni.com/blog/{slug}","post":post}
+        client=Mock();client.lookup_cloud_candidate.return_value=None
+        with patch("scripts.kesher_cloud_article_generator.generate_article",return_value=article),patch.object(publisher.subprocess,"run",return_value=Mock(returncode=0)) as shell,patch.object(publisher,"recover_candidate",return_value={"contract_complete":False}) as recover,patch("scripts.kesher_hero_image_engine.ensure_hero_image") as hero:
+            publisher.handle_run_now("2026-11-22",client)
+        recover.assert_called_once_with("2026-11-22",client,slug,sha,checkpoint=None,candidate_post=post)
+        hero.assert_not_called()
+        self.assertEqual(shell.call_count,1)
+        self.assertEqual(shell.call_args.args[0][:2],["git","ls-remote"])
 
     def test_retired_cloud_pr_creation_refuses_before_network(self):
         from unittest.mock import patch
@@ -375,7 +445,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
              patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
              patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=verified_hero) as ensure_hero, \
-             patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)) as shell, \
+             patch.object(publisher.subprocess, "run", side_effect=lambda args, **kw: Mock(returncode=2 if args[:2]==["git","ls-remote"] else 0)) as shell, \
              patch.object(publisher.subprocess, "check_output", return_value="https://github.com/yanivsa/kesher-website/pull/8889\n"), \
              patch.object(publisher, "POSTS_FILE", mock_posts):
             publisher.handle_run_now("2026-11-22", client, stage_only=True)
@@ -448,7 +518,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                 with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
                      patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
                      patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=hero), \
-                     patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0, stdout="OPEN\n")) as run, \
+                     patch.object(publisher.subprocess, "run", side_effect=lambda args, **kw: Mock(returncode=2 if args[:2]==["git","ls-remote"] else 0, stdout="MERGED\n")) as run, \
                      patch.object(publisher.subprocess, "check_output", return_value=pr["html_url"] + "\n"), \
                      patch.object(publisher.time, "sleep"), \
                      patch.object(publisher, "POSTS_FILE", mock_posts), \
@@ -456,6 +526,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                      patch.object(publisher, "update_article_videos") as update:
                     out = publisher.handle_run_now("2026-11-22", client, stage_only=False, checkpoint=checkpoint)
                 self.assertFalse(out["contract_complete"])
+                self.assertFalse(out["publication_authorized"])
                 self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
                 self.assertEqual(out["pr_head_sha"], "d" * 40)
                 if existing is not None:
@@ -464,6 +535,8 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                 client.poll_workflow.assert_not_called()
                 client.dispatch.assert_not_called()
                 client.merge_pr.assert_not_called()
+                self.assertFalse(any(c.args[0][:3] == ["gh", "pr", "merge"] for c in run.call_args_list))
+                self.assertFalse(any(c.args[0][:3] == ["gh", "workflow", "run"] for c in run.call_args_list))
                 deploy.assert_not_called()
                 update.assert_not_called()
                 self.assertFalse(any(c.args[0][:2] == ["git", "push"] and "main" in c.args[0]

@@ -281,7 +281,7 @@ jobs:
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
-          CHILD_WORKFLOW: ${{ github.workflow }}
+          CHILD_WORKFLOW: "Auto-merge Kesher article PRs"
           CHILD_RUN_ID: ${{ github.run_id }}
           CHILD_CONCLUSION: ${{ job.status }}
           SLOT: ${{ inputs.slot || '' }}

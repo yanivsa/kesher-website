@@ -144,6 +144,15 @@ class ShortOriginProvenanceTests(unittest.TestCase):
     def test_independent_native_short_preserves_natural_duration(self):
         self.assertTrue(guard._short_origin_verified(bound_short()))
 
+    def test_native_short_attempts_four_through_seven_are_verified(self):
+        for attempt in (4, 5, 6, 7, 8):
+            with self.subTest(attempt=attempt):
+                item = bound_short()
+                item['fresh_generation_attempt'] = attempt
+                self.assertEqual(guard._short_origin_verified(item), attempt <= 7)
+                item['provider_native_short_verified'] = False
+                self.assertFalse(guard._short_origin_verified(item))
+
     def test_labels_do_not_override_shared_provider_source_or_raw_identity(self):
         changes = [('shared_provider_identity', True), ('adopted_from_long_item_id', 'long'),
                    ('source_id', 'overview-source'), ('task_id', 'overview-artifact'),

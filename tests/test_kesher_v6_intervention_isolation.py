@@ -1,3 +1,7 @@
+import json
+import os
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from datetime import datetime, timezone
@@ -107,6 +111,21 @@ class KesherV6InterventionIsolationTests(unittest.TestCase):
                 content_sha256="a" * 64,
                 stage="short",
             )
+
+    def test_shadow_cli_works_without_repository_on_pythonpath(self):
+        root = Path(__file__).resolve().parents[1]
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+        env.update(KESHER_PIPELINE_ID="v6", KESHER_CONTROLLER_STATE_REF="automation-state-v6",
+                   KESHER_ARTIFACT_NAMESPACE="kesher-v6")
+        result = subprocess.run([sys.executable, "-u", "scripts/kesher_content_controller_v6_runtime.py", "--report-json"],
+                                cwd=root, env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertEqual(payload["pipeline_id"], "v6")
+        self.assertEqual(payload["state_ref"], "automation-state-v6")
+        self.assertEqual(payload["artifact_namespace"], "kesher-v6")
+        self.assertEqual(payload["concurrency_group"], "kesher-content-controller-v6")
+        self.assertIs(payload["production_dispatch_enabled"], False)
 
     def test_v6_has_isolated_identity_and_state_namespace(self):
         self.assertEqual(PIPELINE_ID, "v6")

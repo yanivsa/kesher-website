@@ -60,7 +60,7 @@ class AutonomousControllerTests(unittest.TestCase):
                 command = state['commands'][result.command_id]
                 command['outcome'] = 'failed'
                 command['failure'] = {'class': 'OUTPUT_ARCHIVE_REBUILD'}
-        self.assertEqual(len(state['commands']), 3)
+        self.assertEqual(len(state['commands']), 5)
         self.assertEqual(len(state['incidents']), 1)
         self.assertEqual(next(iter(state['incidents'].values()))['status'], 'repair_required')
         self.assertFalse(state['slots'][SOURCE.slot]['complete'])
@@ -184,14 +184,14 @@ class AutonomousControllerTests(unittest.TestCase):
 
     def test_transient_article_recovery_counts_actual_deploy_commands(self):
         state = new_state()
-        for index in range(6):
+        for index in range(8):
             now = later(index * 4000)
             result = reconcile(state, observed(publication(article='TRANSIENT_API'), now=now), now=now)
             state = result.state
             if result.command_id:
                 state['commands'][result.command_id]['outcome'] = 'failed'
                 state['commands'][result.command_id]['failure'] = {'class': 'TRANSIENT_API'}
-        self.assertEqual(len(state['commands']), 3)
+        self.assertEqual(len(state['commands']), 5)
         self.assertEqual(next(iter(state['incidents'].values()))['failure_class'], 'TRANSIENT_API')
 
     def test_two_schedulers_produce_same_exact_intent(self):
@@ -336,7 +336,7 @@ class AutonomousControllerTests(unittest.TestCase):
                 state['commands'][result.command_id]['outcome'] = 'failed'
                 state['commands'][result.command_id]['failure'] = {'class': 'PUBLIC_METADATA_INVALID'}
         commands = list(state['commands'].values())
-        self.assertEqual(len(commands), 3)
+        self.assertEqual(len(commands), 5)
         incidents = list(state['incidents'].values())
         self.assertEqual(len(incidents), 1)
         self.assertEqual(incidents[0]['status'], 'repair_required')

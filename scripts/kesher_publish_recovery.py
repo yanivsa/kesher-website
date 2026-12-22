@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.kesher_cloud_publisher import GitHubActionsClient
+from scripts.kesher_runtime.policy import RECOVERY_ATTEMPTS, VOICE_ATTEMPTS, RECOVERY_DELAYS
 
 WORKFLOW = 'kesher-publish-request.yml'
 WORKFLOW_PATH = '.github/workflows/' + WORKFLOW
@@ -45,7 +46,11 @@ def is_active_run(run, *, now=None):
             except ValueError:
                 pass
     return True
-MAX_RETRIES = 3
+MAX_RETRIES = RECOVERY_ATTEMPTS
+MAX_QUOTA_DEFERRALS = 24
+QUOTA_WAIT = "KESHER_ROUTER_QUOTA_WAIT"
+AUTH_BLOCKED = "KESHER_ROUTER_AUTH_BLOCKED"
+VOICE_REJECTED = "WRONG_NARRATOR_GENDER"
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 SHA = re.compile(r'[0-9a-f]{64}')
 ID = re.compile(r'[1-9][0-9]*')
@@ -166,6 +171,35 @@ def complete_receipt(data, *, issue=None):
     return bool(long and short and long.group(1) != short.group(1))
 
 
+def recovery_code(receipt):
+    # Only machine-readable codes (or exact legacy code prefixes), never an arbitrary error substring.
+    explicit = receipt.get('error_code')
+    if isinstance(explicit, str) and explicit:
+        return explicit
+    return str(receipt.get('error') or '').split(':', 1)[0].strip()
+
+
+def recovery_due(receipt, run, *, now):
+    code = recovery_code(receipt)
+    if code == AUTH_BLOCKED or receipt.get('status') == 'external_action_required':
+        return False
+    counter = receipt.get('quota_deferrals', 0) if code == QUOTA_WAIT else receipt.get('recovery_attempt')
+    if type(counter) is not int or counter < 0:
+        return False
+    updated = datetime.fromisoformat(run['updated_at'].replace('Z', '+00:00'))
+    due = updated + timedelta(seconds=RECOVERY_DELAYS[min(counter, len(RECOVERY_DELAYS) - 1)])
+    if code == QUOTA_WAIT:
+        raw = receipt.get('quota_retry_at')
+        try:
+            quota_due = datetime.fromisoformat(raw.replace('Z', '+00:00'))
+            if quota_due.utcoffset() != timedelta(0):
+                return False
+        except (AttributeError, TypeError, ValueError):
+            return False
+        due = max(due, quota_due)
+    return now >= due
+
+
 def retry_identity(receipt, run, lookup_run):
     """Verify lineage, reject legacy/incomplete identity, cap automatic retries."""
     if not isinstance(receipt, dict) or receipt.get('action') not in {'daily', 'run_now', 'resume'}:
@@ -186,10 +220,20 @@ def retry_identity(receipt, run, lookup_run):
     root = str(receipt.get('request_root', ''))
     issue = str(receipt.get('request_issue', ''))
     attempt = receipt.get('recovery_attempt')
+    quota = receipt.get('quota_deferrals', 0)
+    code = recovery_code(receipt)
+    limit = VOICE_ATTEMPTS if code == VOICE_REJECTED else MAX_RETRIES
+    if (code in {AUTH_BLOCKED, 'AUTH_EXPIRED', 'AUTH_SCOPE_INVALID', 'RECOVERY_IDENTITY_INVALID', 'RECOVERY_STALE_CANDIDATE_IDENTITY_MISMATCH', 'RECOVERY_STALE_CANDIDATE_PAYLOAD_MISMATCH', 'RECOVERY_REMOTE_HEAD_CHANGED', 'RECOVERY_CANDIDATE_HEAD_MISMATCH', 'RECOVERY_CANDIDATE_SOURCE_MISMATCH', 'RECOVERY_PR_HEAD_CHANGED', 'RECOVERY_PUBLISHED_SOURCE_CHANGED', 'CLOUD_ARTICLE_PR_SOURCE_CONFLICT', 'RESUME_TARGET_SLOT_MISMATCH'}
+            or receipt.get('status') == 'external_action_required'):
+        return None
+    if type(quota) is not int or not 0 <= quota <= MAX_QUOTA_DEFERRALS:
+        return None
+    if code == QUOTA_WAIT and quota >= MAX_QUOTA_DEFERRALS:
+        return None
     slug = str(receipt.get('slug', ''))
     sha = str(receipt.get('source_sha256', ''))
     slot = str(receipt.get('slot', ''))
-    if not ID.fullmatch(root) or (issue and not ID.fullmatch(issue)) or type(attempt) is not int or not 0 <= attempt < MAX_RETRIES:
+    if not ID.fullmatch(root) or (issue and not ID.fullmatch(issue)) or type(attempt) is not int or not 0 <= attempt <= VOICE_ATTEMPTS or (code != QUOTA_WAIT and attempt >= limit):
         return None
     try:
         if datetime.strptime(slot, '%Y-%m-%d').date().isoformat() != slot:
@@ -201,20 +245,22 @@ def retry_identity(receipt, run, lookup_run):
         action = 'resume'
     elif not slug and not sha and receipt.get('action') == 'daily' and not issue:
         action = 'daily'
-    elif not slug and not sha and receipt.get('action') == 'run_now' and issue:
+    elif not slug and not sha and receipt.get('action') == 'run_now':
         action = 'run_now'
         original = receipt.get('request_payload')
-        if not isinstance(original, dict) or not original.get('topic_brief'):
+        if (not isinstance(original, dict) or not isinstance(original.get('topic_brief'), str)
+                or not original['topic_brief'].strip() or len(original['topic_brief']) > 8000
+                or any(not isinstance(original.get(k, ''), str) for k in ('idea_id', 'primary_keyword'))):
             return None
-        payload = {key: str(original.get(key, '')) for key in ('topic_brief', 'idea_id', 'primary_keyword')}
+        payload = {key: original.get(key, '') for key in ('topic_brief', 'idea_id', 'primary_keyword')}
     else:
         return None
     root_run = run if root == str(run['id']) else lookup_run(int(root))
-    if not valid_run(root_run):
+    if not valid_run(root_run) or str(root_run.get('id')) != root:
         return None
-    if (attempt == 0) != (root == str(run['id'])):
+    if (attempt == 0 and quota == 0) != (root == str(run['id'])):
         return None
-    if attempt and (run.get('event') != 'workflow_dispatch' or not RECOVERY_TITLE.fullmatch(run.get('display_title', ''))):
+    if (attempt or quota) and (run.get('event') != 'workflow_dispatch' or not RECOVERY_TITLE.fullmatch(run.get('display_title', ''))):
         return None
     if issue:
         match = ISSUE_TITLE.match(root_run.get('display_title', ''))
@@ -222,15 +268,21 @@ def retry_identity(receipt, run, lookup_run):
             return None
     elif root_run.get('event') != 'workflow_dispatch':
         return None
+    elif action == 'run_now' and not re.fullmatch(r'Kesher Publish \(run_now\) - (?:today|\d{4}-\d{2}-\d{2})', root_run.get('display_title', '')):
+        return None
     return {'action': action, 'slot': slot, 'target_slug': slug,
             'expected_source_sha': sha, 'issue_number': issue, 'request_root': root,
-            'recovery_attempt': str(attempt + 1), 'stage_only': 'false', 'dry_run': 'false', **payload}
+            'recovery_attempt': str(attempt + (code != QUOTA_WAIT)),
+            'quota_deferrals': str(quota + (code == QUOTA_WAIT)), 'stage_only': 'false', 'dry_run': 'false', **payload}
 
 
 def choose_recovery(runs, receipt_for, lookup_run, issue_open, *, today, now):
     """Newest receipt per root wins; complete or exhausted roots cannot replay."""
     if any(is_active_run(r, now=now) for r in runs):
         return None
+    # A child without an exact receipt may already have mutated the target.
+    # Do not replay its parent based on absence of the child's result.
+    children = {m.group(1) for row in runs if (m := RECOVERY_TITLE.fullmatch(row.get('display_title', '')))}
     seen = set()
     for run in runs:
         if not valid_run(run):
@@ -255,15 +307,10 @@ def choose_recovery(runs, receipt_for, lookup_run, issue_open, *, today, now):
             continue
         if run.get('conclusion') not in {'failure', 'timed_out', 'cancelled', 'success'}:
             continue
-        if updated > now - timedelta(minutes=5):
+        if str(run['id']) in children or not recovery_due(receipt, run, now=now):
             continue
         target = retry_identity(receipt, run, lookup_run)
         if not target or not (today - timedelta(days=2) <= datetime.strptime(target['slot'], '%Y-%m-%d').date() <= today):
-            continue
-        # A pending retry may have been cancelled before it could save a receipt.
-        # Bound repeat dispatches of the same parent even in that case.
-        prior = sum(1 for r in runs if (m := RECOVERY_TITLE.fullmatch(r.get('display_title', ''))) and m.group(1) == str(run['id']))
-        if prior >= MAX_RETRIES:
             continue
         return int(run['id']), target
     return None
@@ -388,10 +435,12 @@ def main():
     local = now.astimezone(ZoneInfo('Asia/Jerusalem'))
     runs = api(repo, f'actions/workflows/{WORKFLOW}/runs?per_page=100')['workflow_runs']
     if args.mode == 'resolve':
+        if os.environ.get('GITHUB_RUN_ATTEMPT', '1') != '1':
+            raise ValueError('RECOVERY_RUN_ATTEMPT_NOT_ADMITTED')
         run = lookup_run(args.run_id)
         receipt = receipt_for(run)
         identity = retry_identity(receipt, run, lookup_run)
-        if not identity or (identity['issue_number'] and not issue_open(int(identity['issue_number']))):
+        if not identity or not recovery_due(receipt, run, now=now) or (identity['issue_number'] and not issue_open(int(identity['issue_number']))):
             raise ValueError('RECOVERY_IDENTITY_NOT_ADMITTED')
         if not (local.date() - timedelta(days=2) <= datetime.strptime(identity['slot'], '%Y-%m-%d').date() <= local.date()):
             raise ValueError('RECOVERY_SLOT_EXPIRED')
@@ -400,7 +449,12 @@ def main():
         for newer in runs:
             if newer.get('id') == args.run_id:
                 break
+            if str(newer.get('id')) == os.environ.get('GITHUB_RUN_ID'):
+                continue  # this resolving run is the admitted child
             if valid_run(newer):
+                child = RECOVERY_TITLE.fullmatch(newer.get('display_title', ''))
+                if child and child.group(1) == str(args.run_id):
+                    raise ValueError('RECOVERY_PARENT_SUPERSEDED_OR_UNCERTAIN')
                 other = read_receipt(client, newer)
                 if other and str(other.get('request_root', '')) == identity['request_root']:
                     raise ValueError('RECOVERY_PARENT_SUPERSEDED')

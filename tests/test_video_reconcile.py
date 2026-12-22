@@ -364,7 +364,7 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(replacement["technical_retry_count"], 1)
         self.assertEqual(replacement["retry_of"], old["id"])
 
-    def test_technical_retry_is_bounded_to_three_fresh_generations(self) -> None:
+    def test_technical_retry_is_bounded_to_five_fresh_generations(self) -> None:
         today = post("today")
         self.write_posts([today])
         source = pipeline.source_metadata(today)
@@ -381,15 +381,15 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(saved["release_reason"], "fresh_generation_budget_exhausted")
         self.assertEqual(reconcile.unresolved_items(pipeline.load_state()), [])
 
-    def test_exact_overview_recovery_records_third_voice_hold_and_never_restarts(self) -> None:
+    def test_exact_overview_recovery_records_seventh_voice_hold_and_never_restarts(self) -> None:
         today = post("today")
         self.write_posts([today])
         source = pipeline.source_metadata(today)
         rejected = pipeline.new_item(source)
         rejected.update(type="video_overview", status="rejected",
-                        technical_verified=False, fresh_generation_attempt=3,
-                        technical_retry_count=2, failure_signature="wrong_narrator_gender",
-                        task_id="third-native-overview")
+                        technical_verified=False, fresh_generation_attempt=7,
+                        technical_retry_count=6, failure_signature="wrong_narrator_gender",
+                        task_id="seventh-native-overview")
         pipeline.save_state({"version": 1, "items": [rejected]})
         with mock.patch.dict(os.environ, {"KESHER_MEDIA_MODE": "video_overview",
                                          "TARGET_CONTENT_SHA256": source["content_sha256"],
@@ -404,8 +404,8 @@ class VideoReconcileTests(unittest.TestCase):
                 output.assert_any_call("skip_generation", "true")
         rows = pipeline.load_state()["items"]
         self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["fresh_generation_attempt"], 3)
-        self.assertEqual(rows[0]["task_id"], "third-native-overview")
+        self.assertEqual(rows[0]["fresh_generation_attempt"], 7)
+        self.assertEqual(rows[0]["task_id"], "seventh-native-overview")
         self.assertFalse(rows[0]["upload_eligible"])
         self.assertEqual(rows[0]["quality_status"], "QUALITY_HOLD")
         self.assertEqual(rows[0]["release_reason"], "female_narration_attempts_exhausted_no_upload")
@@ -440,9 +440,9 @@ class VideoReconcileTests(unittest.TestCase):
         rejected = pipeline.new_item(source)
         rejected.update(type="article_short", source_mode="direct-short",
                         status="rejected", technical_verified=False,
-                        fresh_generation_attempt=3, technical_retry_count=2,
+                        fresh_generation_attempt=7, technical_retry_count=6,
                         failure_signature="wrong_narrator_gender",
-                        task_id="third-native-short")
+                        task_id="seventh-native-short")
         pipeline.save_state({"version": 1, "items": [rejected]})
         with mock.patch.dict(os.environ, {"KESHER_MEDIA_MODE": "article_short",
                                          "TARGET_CONTENT_SHA256": source["content_sha256"]}):
@@ -451,8 +451,8 @@ class VideoReconcileTests(unittest.TestCase):
         rows = pipeline.load_state()["items"]
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["status"], "released_without_short")
-        self.assertEqual(rows[0]["fresh_generation_attempt"], 3)
-        self.assertEqual(rows[0]["task_id"], "third-native-short")
+        self.assertEqual(rows[0]["fresh_generation_attempt"], 7)
+        self.assertEqual(rows[0]["task_id"], "seventh-native-short")
         self.assertFalse(rows[0]["upload_eligible"])
         self.assertEqual(rows[0]["quality_status"], "QUALITY_HOLD")
 
@@ -1140,7 +1140,7 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(old_saved["fresh_generation_attempt"], 3)
         self.assertEqual(old_saved["task_id"], "historical-task-id")
 
-    def test_prepare_generation_replacement_lineage_admits_attempts_and_caps_at_three(self) -> None:
+    def test_prepare_generation_replacement_lineage_admits_attempts_and_caps_at_seven(self) -> None:
         row = post("guidance-75a5ccf5-188", day="2026-08-19")
         self.posts_file.write_text(json.dumps([row], ensure_ascii=False), encoding="utf-8")
         source = pipeline.source_metadata(row)
@@ -1200,15 +1200,17 @@ class VideoReconcileTests(unittest.TestCase):
         self.assertEqual(rep3["fresh_generation_attempt"], 3)
         self.assertEqual(rep3["replacement_lineage"], rep1["replacement_lineage"])
 
-        # Attempt 3 rejected -> technical retries exhausted, never a 4th attempt
-        rep3["status"] = "rejected"
-        rep3["technical_verified"] = False
-        rep3["failure_signature"] = "wrong_narrator_gender"
-        rep3["review_notes"] = {"technical": "נפסל טכנית: Detected male voice pitch (122 Hz < 155 Hz)"}
-        rep4 = reconcile.retry_technical_rejection(state, rep3)
-        self.assertIsNone(rep4)
-        self.assertFalse(rep3["upload_eligible"])
-        self.assertEqual(rep3["quality_status"], "QUALITY_HOLD")
+        current = rep3
+        for attempt in range(4, 8):
+            current.update(status="rejected", technical_verified=False, failure_signature="wrong_narrator_gender")
+            current = reconcile.retry_technical_rejection(state, current)
+            self.assertIsNotNone(current)
+            self.assertEqual(current["fresh_generation_attempt"], attempt)
+            self.assertEqual(current["retry_reason"], "voice")
+        current.update(status="rejected", technical_verified=False, failure_signature="wrong_narrator_gender")
+        self.assertIsNone(reconcile.retry_technical_rejection(state, current))
+        self.assertFalse(current["upload_eligible"])
+        self.assertEqual(current["quality_status"], "QUALITY_HOLD")
 
     def test_verify_single_upload_authority_permits_replacement_item(self) -> None:
         row = post("guidance-75a5ccf5-188", day="2026-08-19")

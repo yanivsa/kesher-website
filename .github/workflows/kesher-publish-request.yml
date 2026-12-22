@@ -168,13 +168,13 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
-          if [ -n "$RECOVERY_RUN_ID" ]; then
-            python3 scripts/kesher_publish_recovery.py resolve --run-id "$RECOVERY_RUN_ID"
-            exit 0
-          fi
           if [ "$GITHUB_RUN_ATTEMPT" != "1" ]; then
             echo "::error::Do not re-run a possibly mutating publisher job; recover from its exact receipt."
             exit 1
+          fi
+          if [ -n "$RECOVERY_RUN_ID" ]; then
+            python3 scripts/kesher_publish_recovery.py resolve --run-id "$RECOVERY_RUN_ID"
+            exit 0
           fi
           python3 - <<'PY'
           import os, re, uuid
@@ -235,6 +235,8 @@ jobs:
                       elif k == "dry_run":
                           dry_run = "true" if v.lower() == "true" else "false"
 
+          if action == "run_now" and not topic_brief.strip() and not article_json.strip():
+              raise SystemExit("RUN_NOW_REQUIRES_TOPIC_OR_REVIEWED_ARTICLE")
           if expected_source_sha and action != "audit_candidate":
               raise SystemExit("EXPLICIT_SOURCE_SHA_AUDIT_ONLY")
           if action == "audit_candidate" and (not re.fullmatch(r"[0-9a-f]{64}", expected_source_sha)
@@ -248,7 +250,7 @@ jobs:
                             primary_keyword=primary_keyword, article_json=article_json,
                             target_slug=target_slug, stage_only=stage_only, dry_run=dry_run,
                             issue_number=issue_number, expected_source_sha=expected_source_sha,
-                            request_root=os.environ["GITHUB_RUN_ID"], recovery_attempt="0")
+                            request_root=os.environ["GITHUB_RUN_ID"], recovery_attempt="0", quota_deferrals="0")
               with open(out_path, "a", encoding="utf-8") as out:
                   for key, value in fields.items():
                       delimiter = uuid.uuid4().hex
@@ -278,6 +280,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           DEEPAI_API_KEY: ${{ secrets.DEEPAI_API_KEY }}
+          KESHER_ROUTER_TOKEN: ${{ secrets.KESHER_ROUTER_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -292,6 +295,7 @@ jobs:
           KESHER_REQUEST_ISSUE: ${{ steps.params.outputs.issue_number }}
           KESHER_REQUEST_ROOT: ${{ steps.params.outputs.request_root }}
           KESHER_RECOVERY_ATTEMPT: ${{ steps.params.outputs.recovery_attempt }}
+          KESHER_QUOTA_DEFERRALS: ${{ steps.params.outputs.quota_deferrals }}
           STAGE_ONLY: ${{ steps.params.outputs.stage_only }}
           DRY_RUN: ${{ steps.params.outputs.dry_run }}
         run: |

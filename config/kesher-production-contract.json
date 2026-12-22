@@ -136,7 +136,7 @@
     "durable_state_retention_days": 14,
     "voice_policy": {
       "preferred_voice": "female",
-      "female_attempts_before_fallback": 3,
+      "female_attempts_before_fallback": 7,
       "fallback_voice_after_failed_female_attempts": "none",
       "applies_to": [
         "video_overview",
@@ -146,7 +146,7 @@
       "accept_male_on_final_female_attempt": false,
       "stop_voice_retries_after_fallback": true,
       "final_attempt_failure_action": "quality_hold_no_upload",
-      "final_attempt_number": 3,
+      "final_attempt_number": 7,
       "last_usable_must_match_slug_and_content_sha256": true,
       "never_generate_after_final_attempt_fallback": true,
       "public_verify_after_fallback_upload": false,

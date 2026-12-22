@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from .controller import Observation, reconcile_facts
 from .identity import Identity, MediaIdentity, SlotIdentity, SourceIdentity, digest, require_sha
 from .media_state import next_generation_attempt, snapshots
-from .policy import RULES
+from .policy import RULES, GENERATION_ATTEMPTS
 from .state import StateInvalid, plan_command, target_is_current, validate_state, validate_transition
 
 
@@ -136,7 +136,7 @@ def _media_inputs(state: dict, data: dict, target: MediaIdentity, operation: str
         raise StateInvalid('MASTER_INTENT_OBSERVATION_MISMATCH')
     history = snapshots(state, target)
     attempt = history[-1]['item'].get('fresh_generation_attempt', 1) if history else 1
-    if type(attempt) is not int or attempt not in {1, 2, 3}:
+    if type(attempt) is not int or attempt not in GENERATION_ATTEMPTS:
         raise StateInvalid('MASTER_INTENT_OBSERVATION_INVALID')
     inputs = {'generation_attempt': str(attempt)}
     failure = media.get('failure_class')

@@ -11,6 +11,7 @@ import copy
 from .identity import MediaIdentity, SourceIdentity, digest, require_sha
 from .sealed import seal, unseal
 from .state import StateInvalid
+from .policy import GENERATION_ATTEMPTS, generation_limit, parse_generation_attempt
 from .worker import WorkerContext, public_evidence
 
 VOLATILE_FIELDS = {'updated_at', 'last_polled_at'}
@@ -19,7 +20,7 @@ ITEM_TYPES = {'overview': 'video_overview', 'short': 'article_short'}
 
 
 def provider_effect_name(name: str, attempt: int) -> str:
-    if name not in {'provider_source', 'provider_generation'} or type(attempt) is not int or not 1 <= attempt <= 3:
+    if name not in {'provider_source', 'provider_generation'} or type(attempt) is not int or attempt not in GENERATION_ATTEMPTS:
         raise StateInvalid('Invalid bounded provider attempt')
     return name if attempt == 1 else f'{name}_a{attempt}'
 
@@ -37,10 +38,11 @@ def next_generation_attempt(state: dict, target: MediaIdentity, *, current_comma
     item = history[-1]['item']
     attempt = item.get('fresh_generation_attempt', 1)
     rejection = item.get('generation_rejection')
-    if (type(attempt) is not int or not 1 <= attempt < 3
+    if (type(attempt) is not int or attempt not in GENERATION_ATTEMPTS
             or item.get('status') != 'rejected' or item.get('technical_verified') is not False
             or item.get('last_provider_status') not in {'completed', 'complete', 'ready', 'succeeded', 'success'}
             or not isinstance(rejection, dict) or rejection.get('reason') not in {'voice', 'native_short'}
+            or attempt >= generation_limit(rejection['reason'])
             or type(rejection.get('attempt')) is not int or rejection.get('attempt') != attempt
             or rejection.get('raw_sha256') != item.get('raw_sha256')
             or rejection.get('artifact_id') != item.get('artifact_id')
@@ -189,9 +191,7 @@ class CanonicalMediaState(dict):
         item = copy.deepcopy(self._latest['item'] if history else initial_item)
         command = state['commands'][context.command_id]
         requested = command['inputs'].get('generation_attempt', str(item.get('fresh_generation_attempt', 1)))
-        if requested not in {'1', '2', '3'}:
-            raise StateInvalid('Invalid bounded provider attempt')
-        wanted = int(requested)
+        wanted = parse_generation_attempt(requested)
         if (not self._latest and wanted != 1) or type(item.get('fresh_generation_attempt', 1)) is not int:
             raise StateInvalid('UNPROVEN_MEDIA_ATTEMPT_TRANSITION')
         if wanted != item.get('fresh_generation_attempt', 1):

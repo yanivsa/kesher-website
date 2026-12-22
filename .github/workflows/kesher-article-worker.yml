@@ -23,7 +23,7 @@ jobs:
   article:
     if: ${{ github.repository == 'yanivsa/kesher-website' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       COMMAND_ID: ${{ inputs.command_id }}
       KESHER_CUTOVER_GATEWAY_URL: ${{ vars.KESHER_CUTOVER_GATEWAY_URL }}
@@ -40,7 +40,7 @@ jobs:
           python-version: '3.12'
       - name: Install trusted authority admission dependencies
         run: python -m pip install PyYAML==6.0.2 -r scripts/requirements-article.txt
-      - name: Claim exact command before loading Jules credentials
+      - name: Claim exact command before loading provider credentials
         id: claim
         run: python -m scripts.kesher_runtime.worker_entry claim "$COMMAND_ID"
       - name: Install article validation dependencies
@@ -58,6 +58,7 @@ jobs:
       - name: Execute or reconcile the exact article command
         if: steps.claim.outputs.execute == 'true'
         env:
+          KESHER_ROUTER_TOKEN: ${{ steps.claim.outputs.operation == 'create_article' && secrets.KESHER_ROUTER_TOKEN || '' }}
           JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
           GOOGLE_API_KEY: ${{ steps.claim.outputs.operation == 'attach_image' && secrets.GOOGLE_API_KEY || '' }}
           GEMINI_API_KEY: ${{ steps.claim.outputs.operation == 'attach_image' && secrets.GEMINI_API_KEY || '' }}

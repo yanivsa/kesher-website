@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .identity import MediaIdentity, SourceIdentity, digest
 from .media_state import CanonicalMediaState, snapshots
+from .policy import parse_generation_attempt
 from .output_artifacts import require_bundle
 from .provider import observe_provider, reconcile_provider
 from .state import StateInvalid
@@ -572,9 +573,7 @@ def run_media(context: WorkerContext, *, encryption_key: str = '', phase: str = 
     initial['source'] = copy.deepcopy(source)
     initial['id'] = f'media-{digest(target.to_dict())[:24]}'
     raw_attempt = command['inputs'].get('generation_attempt', '1')
-    if raw_attempt not in {'1', '2', '3'}:
-        raise StateInvalid('Generation attempt must be controller-authorized and bounded')
-    attempt = int(raw_attempt)
+    attempt = parse_generation_attempt(raw_attempt)
     initial['fresh_generation_attempt'] = attempt
     if attempt > 1:
         initial['id'] += f'-a{attempt}'

@@ -397,5 +397,184 @@ class DailyTrendInputTests(unittest.TestCase):
             parse_issue(issue, slot, posts)
 
 
+class FreeRouterAutonomousWriterTests(unittest.TestCase):
+    def test_missing_scoped_token_never_calls_provider_or_pubmed(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        with patch.dict(w.os.environ, {"GEMINI_API_KEY": "test-legacy", "OPENAI_API_KEY": "test-legacy"}, clear=True), \
+             patch.object(w, "_call_llm_json") as llm, patch.object(w, "_fetch_pubmed_citations") as research:
+            with self.assertRaisesRegex(w.RouterAuthBlocked,"KESHER_ROUTER_AUTH_BLOCKED"):
+                w.generate_autonomous_article("2026-12-22", topic_brief="נושא")
+        llm.assert_not_called()
+        research.assert_not_called()
+
+    def test_router_503_is_fail_closed_and_sanitized(self):
+        import urllib.error
+        from unittest.mock import patch, Mock
+        from scripts import kesher_autonomous_writer as w
+        opener = Mock()
+        opener.open.side_effect = urllib.error.HTTPError(w.ROUTER_URL, 503, "secret upstream body", {}, None)
+        with patch.dict(w.os.environ, {"KESHER_ROUTER_TOKEN": "test-scoped", "OPENAI_API_KEY": "test-legacy"}, clear=True), \
+             patch.object(w.urllib.request, "build_opener", return_value=opener):
+            with self.assertRaisesRegex(w.RouterUnavailable, "KESHER_ROUTER_HTTP_503"):
+                w._call_llm_json("test")
+        req = opener.open.call_args.args[0]
+        self.assertEqual(req.full_url, w.ROUTER_URL)
+        self.assertEqual(req.get_header("X-kesher-service-token"), "test-scoped")
+        self.assertIsNone(req.get_header("Authorization"))
+        self.assertEqual(json.loads(req.data)["model"], "auto")
+        self.assertEqual(opener.open.call_count, 1)
+
+    def test_pubmed_abstracts_and_retractions(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        search = json.dumps({"esearchresult":{"idlist":["123","456"]}}).encode()
+        abstract = "Evidence from a genuine research abstract. " * 8
+        xml = f'''<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>123</PMID><Article><ArticleTitle>First <i>verified</i> study</ArticleTitle><Abstract><AbstractText>{abstract}</AbstractText></Abstract></Article></MedlineCitation></PubmedArticle><PubmedArticle><MedlineCitation><PMID>456</PMID><Article><ArticleTitle>Retracted study</ArticleTitle><Abstract><AbstractText>{abstract}</AbstractText></Abstract><PublicationTypeList><PublicationType>Retracted Publication</PublicationType></PublicationTypeList></Article></MedlineCitation></PubmedArticle></PubmedArticleSet>'''.encode()
+        with patch.object(w,"_pubmed_bytes",side_effect=[search,xml]):
+            evidence = w._fetch_pubmed_citations("parenting")
+        self.assertEqual(len(evidence), 1)
+        self.assertEqual(evidence[0]["title"], "First verified study")
+        self.assertEqual(evidence[0]["url"], "https://pubmed.ncbi.nlm.nih.gov/123/")
+        self.assertIn("research abstract", evidence[0]["abstract"])
+
+    def test_fabricated_source_and_wrong_category_are_rejected(self):
+        from scripts import kesher_autonomous_writer as w
+        plan = {"slug":"parenting-small-test-topic", "category":"הדרכת הורים", "keyword":"הדרכת הורים"}
+        article = {"slug":plan["slug"],"category":plan["category"],"primaryKeyword":plan["keyword"], "serviceUrl":"/services/parenting","serviceLabel":"הדרכת הורים"}
+        from scripts.kesher_daily_trend import ARTICLE_FIELDS
+        for k in ARTICLE_FIELDS - {"tags","evidence"}:
+            article.setdefault(k,"תוכן")
+        article.update(title="הדרכת הורים בבית", content="<p>הדרכת הורים בבית</p>", tags=["א","ב","ג"],evidence=[{"url":"https://pubmed.ncbi.nlm.nih.gov/999/"}])
+        with self.assertRaisesRegex(ValueError,"UNVERIFIED_SOURCE"):
+            w._validate_generated(article,plan,[{"url":"https://pubmed.ncbi.nlm.nih.gov/123/","title":"study"}],[],[])
+        article["category"]="ייעוץ זוגי"
+        with self.assertRaisesRegex(ValueError,"TOPIC_MISMATCH"):
+            w._validate_generated(article,plan,[],[],[])
+
+    def test_backlog_entries_shape_used_and_excluded_ids(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        rows = [{"id":"KB-281","title":"נושא ישן","status":"candidate_requires_research","core_category":"הדרכת הורים"},
+                {"id":"KB-999","title":"נושא חדש","status":"candidate_requires_research","core_category":"הדרכת הורים"},
+                {"id":"KB-998","title":"נושא אחר","status":"candidate_requires_research","core_category":"הדרכת הורים"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"backlog.json"; path.write_text(json.dumps({"entries":rows}))
+            with patch.object(w,"BACKLOG_FILE",path):
+                self.assertEqual(w._backlog_topic([])["id"],"KB-999")
+                self.assertEqual(w._backlog_topic([{"editorialBacklogId":"KB-999"}])["id"],"KB-998")
+
+    def test_old_snapshot_is_not_redated(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"old.json"
+            old={"slug":"old-existing-article","date":"2026-12-01","updatedAt":"2026-12-01"}
+            path.write_text(json.dumps({"candidate_post":old}))
+            with patch.object(w,"BACKUP_DIR",Path(tmp)):
+                self.assertIsNone(w.next_backed_up_snapshot(set(),"2026-12-22"))
+                self.assertEqual(w.next_backed_up_snapshot(set(),"2026-12-01"),old)
+
+    def test_topic_plan_duplicate_stops_before_research(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        with patch.dict(w.os.environ,{"KESHER_ROUTER_TOKEN":"test-scoped"},clear=True), \
+             patch.object(w,"_call_llm_json",return_value={"duplicate":True}) as llm, \
+             patch.object(w,"_fetch_pubmed_citations") as research:
+            self.assertIsNone(w.generate_autonomous_article("2026-12-22",topic_brief="נושא קיים"))
+        self.assertEqual(llm.call_count,1)
+        research.assert_not_called()
+
+    def test_daily_and_custom_research_to_candidate_with_retry(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        slot, posts, packet, _ = DailyTrendInputTests().fixture()
+        article = packet["article"]
+        urls = ["https://pubmed.ncbi.nlm.nih.gov/123/", "https://pubmed.ncbi.nlm.nih.gov/456/"]
+        for old, new in zip(["https://example.org/news", "https://example.net/report"], urls):
+            article["content"] = article["content"].replace(old, new)
+        article.update(tags=["הורות", "הקשבה", "משפחה"], evidence=[{"url": u} for u in urls])
+        plan = dict(slug=article["slug"], keyword=article["primaryKeyword"], category=article["category"], query="parenting communication", links=[p["slug"] for p in posts], duplicate=False)
+        citations = [{"url":u, "title":"Verified fixture", "abstract":"Mock evidence for test only"} for u in urls]
+        backlog = dict(id="KB-999", title=article["title"], keyword_seed=article["primaryKeyword"], core_category=article["category"])
+        for kwargs in ({"topic_brief":article["title"], "idea_id":article["slug"], "primary_keyword":article["primaryKeyword"]}, {}):
+            with self.subTest(kwargs=kwargs), patch.dict(w.os.environ,{"KESHER_ROUTER_TOKEN":"test-scoped"},clear=True), patch.object(w,"_backlog_topic",return_value=backlog), patch.object(w.time,"sleep"), patch.object(w,"_fetch_pubmed_citations",return_value=citations), patch.object(w,"_call_llm_json",side_effect=[plan,article,{"pass":False,"issues":["test hold"]},article,{"pass":True,"issues":[]}]) as llm:
+                result=w.generate_autonomous_article(slot,existing_posts=posts,**kwargs)
+                self.assertIsNotNone(result)
+                self.assertEqual(result["slug"],plan["slug"])
+                self.assertEqual(result["date"],slot)
+                self.assertEqual(result["evidence"],[{"title":"Verified fixture","url":u} for u in urls])
+                self.assertEqual(llm.call_count,5)
+                self.assertIn("previous draft failed", llm.call_args_list[3].args[0])
+                if not kwargs: self.assertEqual(result["editorialBacklogId"],"KB-999")
+
+    def test_explicit_quota_and_auth_are_not_transient_failures(self):
+        import io
+        import urllib.error
+        from scripts import kesher_autonomous_writer as w
+        for code in (401, 403):
+            exc=urllib.error.HTTPError(w.ROUTER_URL,code,"",{},None)
+            self.assertIsInstance(w._router_error(exc),w.RouterAuthBlocked)
+        exc=urllib.error.HTTPError(w.ROUTER_URL,429,"",{"Retry-After":"600"},None)
+        self.assertIsInstance(w._router_error(exc),w.RouterQuotaWait)
+        body={"error":{"code":"no_free_model"},"router":{"attempts":[{"type":"quota"}]}}
+        exc=urllib.error.HTTPError(w.ROUTER_URL,503,"",{},io.BytesIO(json.dumps(body).encode()))
+        self.assertIsInstance(w._router_error(exc),w.RouterQuotaWait)
+        body["router"]["attempts"].append({"type":"upstream"})
+        exc=urllib.error.HTTPError(w.ROUTER_URL,503,"",{},io.BytesIO(json.dumps(body).encode()))
+        self.assertNotIsInstance(w._router_error(exc),w.RouterQuotaWait)
+
+    def test_planning_retries_five_times_without_starting_research(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        with patch.dict(w.os.environ,{"KESHER_ROUTER_TOKEN":"test"},clear=True), patch.object(w.time,"sleep") as pause, patch.object(w,"_call_llm_json",side_effect=w.RouterUnavailable("KESHER_ROUTER_HTTP_503")) as llm, patch.object(w,"_fetch_pubmed_citations") as research:
+            self.assertIsNone(w.generate_autonomous_article("2026-12-22",topic_brief="נושא לבדיקה"))
+        self.assertEqual(llm.call_count,5)
+        self.assertEqual([x.args[0] for x in pause.call_args_list],[5,15,30,60])
+        research.assert_not_called()
+
+    def test_transient_review_failure_reuses_verified_draft(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        slot, posts, packet, _ = DailyTrendInputTests().fixture()
+        article = packet["article"]
+        urls = ["https://pubmed.ncbi.nlm.nih.gov/123/", "https://pubmed.ncbi.nlm.nih.gov/456/"]
+        for old,new in zip(["https://example.org/news","https://example.net/report"],urls):
+            article["content"]=article["content"].replace(old,new)
+        article.update(tags=["הורות","הקשבה","משפחה"],evidence=[{"url":u} for u in urls])
+        plan=dict(slug=article["slug"],keyword=article["primaryKeyword"],category=article["category"],query="parenting communication",links=[p["slug"] for p in posts],duplicate=False)
+        citations=[{"url":u,"title":"Verified fixture","abstract":"Mock evidence for test only"} for u in urls]
+        with patch.dict(w.os.environ,{"KESHER_ROUTER_TOKEN":"test"},clear=True),patch.object(w.time,"sleep"),patch.object(w,"_fetch_pubmed_citations",return_value=citations),patch.object(w,"_call_llm_json",side_effect=[plan,article,w.RouterUnavailable("KESHER_ROUTER_HTTP_503"),{"pass":True,"issues":[]}]) as llm:
+            result=w.generate_autonomous_article(slot,topic_brief=article["title"],idea_id=article["slug"],primary_keyword=article["primaryKeyword"],existing_posts=posts)
+        self.assertIsNotNone(result)
+        self.assertEqual(llm.call_count,4)
+        self.assertEqual(llm.call_args_list[2],llm.call_args_list[3])
+
+    def test_segmented_writer_keeps_verified_sections_after_transient_failure(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        plan={"slug":"children-reading-emotion-skills","keyword":"קריאה משותפת","category":"הדרכת הורים"}
+        links=["/blog/one","/blog/two","/blog/three"]
+        citations=[{"url":f"https://pubmed.ncbi.nlm.nih.gov/{i}/","title":"Fixture","abstract":"Test fixture"} for i in (123,456)]
+        service="/services/parenting"
+        meta={"title":"קריאה משותפת עם ילדים","subcategory":"משפחה","tags":["א","ב","ג"],"excerpt":"תקציר","directAnswer":"תשובה","imageAlt":"תמונה"}
+        def section(index):
+            hrefs=[links[0]] if index==0 else ([links[1]]+[c["url"] for c in citations] if index==1 else [links[2]] if index==2 else [service])
+            return {"content":"<p>קריאה משותפת "+("הקשבה "*240)+"</p><h3>כותרת ראשונה</h3><h3>כותרת שנייה</h3><p>"+" ".join(f'<a href="{url}">מידע נוסף</a>' for url in hrefs)+" "+("משפחה "*5)+"</p>"}
+        args=(plan,"קריאה",citations,links,service,"הדרכת הורים")
+        completed={}
+        with patch.object(w,"_call_llm_json",side_effect=[meta,section(0),w.RouterUnavailable("KESHER_ROUTER_HTTP_503")]) as call:
+            with self.assertRaises(w.RouterUnavailable):w._segmented_draft(*args,completed,"")
+        self.assertEqual(set(completed),{"metadata","0"})
+        first=completed["0"]
+        with patch.object(w,"_call_llm_json",side_effect=[section(1),section(2),section(3)]) as call:
+            result=w._segmented_draft(*args,completed,"")
+            self.assertEqual(call.call_count,3)
+        self.assertTrue(result["content"].startswith(first))
+        self.assertEqual(result["slug"],plan["slug"])
+        self.assertEqual(result["evidence"],[{"url":c["url"]} for c in citations])
+
+
+
 if __name__ == "__main__":
     unittest.main()
