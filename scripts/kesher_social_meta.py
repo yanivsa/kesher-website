@@ -224,10 +224,8 @@ def _discover_unified_login_ig_account(
             for row in rows:
                 if str(row.get("id") or "").strip() == expected_ig_account_id:
                     return row, probe_errors
-            for row in rows:
-                if str(row.get("username") or "").strip().lower() == expected_ig_username.lower():
-                    return row, probe_errors
-            return rows[0], probe_errors
+            # Assigned but unrelated assets are not candidate identities or report data.
+            return None, ["instagram_account_id_mismatch", "instagram_username_mismatch"]
     except MetaGraphError as exc:
         probe_errors.append(f"ig_assigned_accounts_probe_failed:{exc}")
 
@@ -381,7 +379,8 @@ def verify_meta_connection(
             page_ok
             and report["permissions"].get("fb_published_posts_read") is True
             and report["permissions"].get("pages_read_engagement") is True
-            and "pages_manage_posts" not in report["missing_permissions"]
+            and report["permissions"].get("is_valid") is not False
+            and not any(scope in report["missing_permissions"] for scope in ("pages_show_list", "pages_read_engagement", "pages_manage_posts"))
         )
 
     # 4. Verify Instagram Business account `kesher.saharoni` + exact account ID + publishing capability
@@ -433,19 +432,17 @@ def verify_meta_connection(
             ig_id_match = ig_id == expected_ig_account_id
             ig_match = bool(ig_handle_match and ig_id_match)
             report["instagram_business"] = {
-                "id": ig_id,
-                "username": ig_username,
-                "name": str(ig_node.get("name") or ""),
+                **({"id": ig_id, "username": ig_username, "name": str(ig_node.get("name") or "")} if ig_match else {}),
                 "verified": ig_match,
                 "auth_mode": ig_auth_mode,
             }
             if not ig_handle_match:
                 report["errors"].append(
-                    f"instagram_username_mismatch:got_{ig_username}_expected_{expected_ig_username}"
+                    "instagram_username_mismatch"
                 )
             if not ig_id_match:
                 report["errors"].append(
-                    f"instagram_account_id_mismatch:got_{ig_id}_expected_{expected_ig_account_id}"
+                    "instagram_account_id_mismatch"
                 )
             if ig_match:
                 try:
@@ -473,6 +470,8 @@ def verify_meta_connection(
                     ig_match
                     and report["permissions"].get("instagram_basic") is True
                     and report["permissions"].get("instagram_content_publish") is True
+                    and report["permissions"].get("ig_token_valid" if ig_client is not None else "is_valid") is not False
+                    and not any(scope in report["missing_permissions"] for scope in ("instagram_basic", "instagram_content_publish"))
                 )
 
     report["missing_permissions"] = sorted(set(report["missing_permissions"]))
@@ -753,6 +752,14 @@ def execute_social_distribution(
     ig_username = str(ig_info.get("username") or INSTAGRAM_USERNAME)
     active_ig_client = ig_client if ig_client is not None else client
 
+    def platform_authorized(platform: str) -> bool:
+        if platform == "facebook":
+            return bool(fb_verified and page_id == AUTHORIZED_KESHER_PAGE_ID and verify.get("facebook_ready"))
+        if platform == "instagram":
+            return bool(ig_verified and ig_id == AUTHORIZED_KESHER_IG_ACCOUNT_ID
+                        and ig_username.lower() == INSTAGRAM_USERNAME.lower() and verify.get("instagram_ready"))
+        return False
+
     slots_map: dict[str, Any] = ledger.setdefault("slots", {})
     planned = plan(
         receipt,
@@ -769,6 +776,16 @@ def execute_social_distribution(
         if prior.get("state") == "submission_unknown" and not dry_run:
             parts = key.split(":", 3)
             plat, _dest, _slug, kind = parts
+            if platform_filter != "all" and plat != platform_filter:
+                result["skipped"].append({"key": key, "reason": f"filtered_platform:{platform_filter}"})
+                continue
+            if slot_kind_filter != "all" and kind != slot_kind_filter:
+                result["skipped"].append({"key": key, "reason": f"filtered_kind:{slot_kind_filter}"})
+                continue
+            expected_destination = AUTHORIZED_KESHER_PAGE_ID if plat == "facebook" else INSTAGRAM_USERNAME
+            if not platform_authorized(plat) or _dest != expected_destination:
+                result["review_required"].append({**rev, "reason": "reconciliation_authority_unavailable"})
+                continue
             plat_client = client if plat == "facebook" else active_ig_client
             dest_id = page_id if plat == "facebook" else ig_id
             if plat_client is not None and dest_id:
@@ -816,10 +833,10 @@ def execute_social_distribution(
             continue
 
         # Platform permission readiness gate
-        if plat == "facebook" and not verify.get("facebook_ready"):
+        if plat == "facebook" and not platform_authorized(plat):
             result["skipped"].append({"key": key, "reason": "facebook_permissions_missing"})
             continue
-        if plat == "instagram" and not verify.get("instagram_ready"):
+        if plat == "instagram" and not platform_authorized(plat):
             result["skipped"].append({"key": key, "reason": "instagram_permissions_missing"})
             continue
 

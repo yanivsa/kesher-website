@@ -59,6 +59,8 @@ class FakeMetaClient:
     def get(self, path, *, params=None, timeout=30):
         meta.assert_organic_endpoint(path)
         self.calls.append(("GET", path, dict(params or {})))
+        if path == "debug_token":
+            return {"data": {"is_valid": True, "scopes": ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "instagram_basic", "instagram_content_publish"]}}
         if path == "me":
             return {k: v for k, v in self.me_payload.items() if k != "instagram_business_account"}
         if path == str(self.me_payload.get("id") or "") and "instagram_business_account" in str((params or {}).get("fields") or ""):
@@ -608,3 +610,84 @@ class KesherUnifiedInstagramTests(unittest.TestCase):
             self.assertIn("17841480920457824/media", ig_posts)
             self.assertIn("17841480920457824/media_publish", ig_posts)
             self.assertFalse(any("1436293349576707" in p for p in ig_posts))
+
+class SocialFailClosedReviewTests(unittest.TestCase):
+    def test_unknown_reconciliation_requires_exact_verified_selected_platform_and_kind(self):
+        for platform, kind, verified, ready, account in [
+            ('facebook', 'all', True, True, '17841480920457824'),
+            ('all', 'reel', True, True, '17841480920457824'),
+            ('all', 'all', False, False, '999999999999'),
+            ('all', 'all', True, False, '17841480920457824'),
+            ('all', 'all', True, True, '999999999999'),
+        ]:
+            with self.subTest(platform=platform, kind=kind, account=account, ready=ready):
+                client = FakeUnifiedInstagramClient()
+                ledger = meta.load_ledger(None)
+                key = f"instagram:kesher.saharoni:{VALID_RECEIPT['slug']}:article_post"
+                ledger['slots'][key] = {'state': 'submission_unknown'}
+                report = {'facebook_page': {'id': '1436293349576707', 'verified': True},
+                          'facebook_ready': True, 'instagram_ready': ready,
+                          'instagram_business': {'id': account, 'username': 'kesher.saharoni', 'verified': verified}}
+                with mock.patch.object(meta, 'verify_meta_connection', return_value=report), \
+                     mock.patch.object(meta, 'reconcile_unknown_submission', return_value={'post_id': 'foreign'}) as lookup:
+                    result = meta.execute_social_distribution(receipt=VALID_RECEIPT, post=SAMPLE_POST,
+                        ledger=ledger, client=FakeMetaClient(), ig_client=client,
+                        platform_filter=platform, slot_kind_filter=kind, max_posts=0)
+                lookup.assert_not_called()
+                self.assertEqual(ledger['slots'][key]['state'], 'submission_unknown')
+                self.assertEqual(result['reconciled'], [])
+                self.assertFalse(any(m != 'GET' for m, _, _ in client.calls))
+
+    def test_explicit_negative_introspection_overrides_successful_probes(self):
+        for data in [
+            {'is_valid': False, 'scopes': ['instagram_basic', 'instagram_content_publish']},
+            {'is_valid': True, 'scopes': ['instagram_basic']},
+        ]:
+            with self.subTest(data=data):
+                ig = FakeUnifiedInstagramClient()
+                original = ig.get
+                ig.get = lambda path, **kw: {'data': data} if path == 'debug_token' else original(path, **kw)
+                result = meta.verify_meta_connection(FakeMetaClient(), ig_client=ig,
+                    env={'META_APP_ID': 'test-app', 'META_APP_SECRET': 'test-secret'})
+                self.assertFalse(result['instagram_ready'])
+                self.assertTrue(result['facebook_ready'])
+
+    def test_unavailable_optional_introspection_preserves_probe_verification(self):
+        ig = FakeUnifiedInstagramClient()
+        original = ig.get
+        def get(path, **kw):
+            if path == 'debug_token':
+                raise meta.MetaGraphError(400, 'introspection unavailable')
+            return original(path, **kw)
+        ig.get = get
+        result = meta.verify_meta_connection(FakeMetaClient(), ig_client=ig,
+            env={'META_APP_ID': 'test-app', 'META_APP_SECRET': 'test-secret'})
+        self.assertTrue(result['instagram_ready'])
+
+
+class SocialExactAccountReconciliationTests(unittest.TestCase):
+    def test_wrong_unified_account_never_reads_unknown_media_or_leaks_account(self):
+        ig = FakeUnifiedInstagramClient(assigned_accounts=[{'id': '999999999999', 'username': 'other.account', 'name': 'Private Other'}])
+        ledger = meta.load_ledger(None)
+        key = f"instagram:kesher.saharoni:{VALID_RECEIPT['slug']}:article_post"
+        ledger['slots'][key] = {'state': 'submission_unknown'}
+        result = meta.execute_social_distribution(receipt=VALID_RECEIPT, post=SAMPLE_POST,
+            ledger=ledger, client=FakeMetaClient(), ig_client=ig, max_posts=0)
+        self.assertEqual(result['reconciled'], [])
+        self.assertEqual(ledger['slots'][key]['state'], 'submission_unknown')
+        self.assertFalse(any(path.endswith('/media') for _, path, _ in ig.calls))
+        for unrelated in ['999999999999', 'other.account', 'Private Other']:
+            self.assertNotIn(unrelated, json.dumps(result))
+
+    def test_exact_authorized_unknown_media_reconciles_without_post(self):
+        ig = FakeUnifiedInstagramClient(existing_media=[{'id': 'ig_existing', 'caption': SAMPLE_POST['title'],
+            'permalink': 'https://www.instagram.com/p/exact/', 'media_type': 'IMAGE'}])
+        ledger = meta.load_ledger(None)
+        key = f"instagram:kesher.saharoni:{VALID_RECEIPT['slug']}:article_post"
+        ledger['slots'][key] = {'state': 'submission_unknown', 'caption_prefix': SAMPLE_POST['title']}
+        result = meta.execute_social_distribution(receipt=VALID_RECEIPT, post=SAMPLE_POST,
+            ledger=ledger, client=FakeMetaClient(), ig_client=ig, platform_filter='instagram',
+            slot_kind_filter='article_post', max_posts=0)
+        self.assertEqual(len(result['reconciled']), 1)
+        self.assertEqual(ledger['slots'][key]['state'], 'public_verified')
+        self.assertFalse(any(method != 'GET' for method, _, _ in ig.calls))
