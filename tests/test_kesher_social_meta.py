@@ -158,7 +158,7 @@ class KesherSocialMetaTests(unittest.TestCase):
         self.assertFalse(res["ok"])
         self.assertFalse(res["facebook_ready"])
         self.assertFalse(res["facebook_page"]["verified"])
-        self.assertTrue(any("unauthorized_page_id:999888777666" in e for e in res["errors"]))
+        self.assertTrue(any("unauthorized_page_id" in e for e in res["errors"]))
 
         # Public ID 61597872869915 without official equivalence to 1436293349576707 must be rejected!
         unproven = FakeMetaClient(
@@ -691,3 +691,27 @@ class SocialExactAccountReconciliationTests(unittest.TestCase):
         self.assertEqual(len(result['reconciled']), 1)
         self.assertEqual(ledger['slots'][key]['state'], 'public_verified')
         self.assertFalse(any(method != 'GET' for method, _, _ in ig.calls))
+
+class ExplicitMetaDenialTests(unittest.TestCase):
+    def test_invalid_oauth_introspection_is_not_optional_unavailability(self):
+        for platform in ('facebook', 'instagram'):
+            with self.subTest(platform=platform):
+                fb, ig = FakeMetaClient(), FakeUnifiedInstagramClient()
+                target = fb if platform == 'facebook' else ig
+                original = target.get
+                def get(path, **kw):
+                    if path == 'debug_token':
+                        raise meta.MetaGraphError(400, 'Invalid OAuth access token', code=190)
+                    return original(path, **kw)
+                target.get = get
+                result = meta.verify_meta_connection(fb, ig_client=ig,
+                    env={'META_APP_ID': 'test-app', 'META_APP_SECRET': 'test-secret'})
+                self.assertFalse(result[f'{platform}_ready'])
+
+    def test_unrelated_page_is_not_reported(self):
+        result = meta.verify_meta_connection(FakeMetaClient(me_payload={
+            'id': '999888777666', 'name': 'Private Other Page', 'category': 'Counselor',
+            'link': 'https://facebook.com/private-other-page'}), env={})
+        self.assertFalse(result['facebook_ready'])
+        for value in ('999888777666', 'Private Other Page', 'private-other-page'):
+            self.assertNotIn(value, json.dumps(result))

@@ -201,9 +201,9 @@ def _is_official_kesher_page(page: dict[str, Any], expected_page_id: str = "") -
         )
         if proves_equiv:
             return True, "verified_official_kesher_page_via_public_id_equivalence"
-        return False, f"public_page_id_without_official_equivalence:{page_id}"
+        return False, "public_page_id_without_official_equivalence"
     # Never accept unrelated Page IDs based on name substring matches (e.g. 'Saharoni' or 'קשר').
-    return False, f"unauthorized_page_id:{page_id}:{name}"
+    return False, "unauthorized_page_id"
 
 
 def _discover_unified_login_ig_account(
@@ -320,10 +320,8 @@ def verify_meta_connection(
 
         page_ok, page_reason = _is_official_kesher_page(me, expected_page_id=expected_page_id)
         report["facebook_page"] = {
-            "id": page_id,
-            "name": str(me.get("name") or ""),
-            "category": str(me.get("category") or ""),
-            "link": str(me.get("link") or ""),
+            **({"id": page_id, "name": str(me.get("name") or ""),
+                "category": str(me.get("category") or ""), "link": str(me.get("link") or "")} if page_ok else {}),
             "verified": page_ok,
             "verification_reason": page_reason,
         }
@@ -356,6 +354,8 @@ def verify_meta_connection(
                         report["missing_permissions"].append(req_scope)
             except MetaGraphError as exc:
                 report["permissions"]["debug_token_error"] = str(exc)
+                if exc.code in {10, 102, 190, 200} or exc.status in {401, 403}:
+                    report["permissions"]["is_valid"] = False
 
         # 3. Probe own-Page published posts & Reels read permissions (read-only, avoids visitor-content /feed scope)
         try:
@@ -411,6 +411,8 @@ def verify_meta_connection(
                             report["missing_permissions"].append(req_scope)
                 except MetaGraphError as exc:
                     report["permissions"]["ig_debug_token_error"] = str(exc)
+                    if exc.code in {10, 102, 190, 200} or exc.status in {401, 403}:
+                        report["permissions"]["ig_token_valid"] = False
 
             ig_node, ig_probe_errors = _discover_unified_login_ig_account(
                 ig_client,
