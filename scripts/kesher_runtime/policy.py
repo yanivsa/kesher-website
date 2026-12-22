@@ -40,6 +40,8 @@ RULES = {
     'PUBLIC_PROCESSING_PENDING': Rule('reconcile', 48, (300, 900, 1800)),
     'OUTPUT_ARCHIVE_PENDING': Rule('reconcile', 48, (300, 900, 1800)),
     'OUTPUT_ARCHIVE_REBUILD': Rule('reconcile', RECOVERY_ATTEMPTS),
+    'WRITER_EDITORIAL_RETRY': Rule('create_article', RECOVERY_ATTEMPTS),
+    'WRITER_QUOTA_WAIT': Rule('create_article', 24),
     'JULES_PENDING': Rule('reconcile', 48, (300, 900, 1800)),
     'JULES_OUTPUT_PENDING': Rule('reconcile', RECOVERY_ATTEMPTS),
     'JULES_CREATE_UNCERTAIN': Rule('reconcile', 48, (300, 900, 1800)),

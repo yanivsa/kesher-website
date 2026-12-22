@@ -182,6 +182,18 @@ def _eligible(state: dict, target: Identity, observation: dict, tracker: dict, *
         archive_recovery = isinstance(target, MediaIdentity) and failure_class in {'OUTPUT_ARCHIVE_PENDING', 'OUTPUT_ARCHIVE_REBUILD'}
         attempts = sum(1 for row in commands if row['operation'] == operation and row['outcome'] != 'cancelled'
                        and (not archive_recovery or row['inputs'].get('recovery_class') == failure_class))
+        if isinstance(target, SlotIdentity) and operation == 'create_article':
+            quota_commands = [row for row in commands if row['receipts'].get('execution_result', {}).get('evidence', {}).get('failure_class') == 'WRITER_QUOTA_WAIT']
+            if failure_class == 'WRITER_QUOTA_WAIT':
+                attempts = len(quota_commands)
+                retry_at = last['receipts']['execution_result']['evidence'].get('retry_at') if last else None
+                try:
+                    if not retry_at or seconds(now, retry_at) < 0:
+                        return None
+                except (ValueError, TypeError):
+                    return None
+            else:
+                attempts -= len(quota_commands)
         if next_attempt is not None:
             # Count actual rejected generations, not repeated polling/dispatch of one attempt.
             attempts = next_attempt - 1
@@ -193,7 +205,7 @@ def _eligible(state: dict, target: Identity, observation: dict, tracker: dict, *
             attempts = len({effect['request_sha256'] for row in commands
                             if (effect := row['effects'].get(effect_key(inputs['deploy_sha'])))})
         if (rule.operation is None or attempts >= rule.attempts
-                or seconds(now, tracker['last_meaningful_progress_at']) >= rule.deadline_seconds):
+                or (failure_class != 'WRITER_QUOTA_WAIT' and seconds(now, tracker['last_meaningful_progress_at']) >= rule.deadline_seconds)):
             record_incident(state, target, default_operation, failure_class, now=now,
                             external_blocker=observation.get('external_blocker'),
                             evidence={'attempts': attempts, 'last_command_id': last['id'] if last else None})

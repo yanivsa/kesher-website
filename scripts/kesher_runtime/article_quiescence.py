@@ -19,12 +19,32 @@ def is_master_article_pr(pr: dict) -> bool:
             and isinstance(body, str) and any(line.strip() == MASTER_ORIGIN for line in body.splitlines()))
 
 
+def canonical_writer_pr(context, pr: dict) -> bool:
+    """Only an exact durable creation receipt proves canonical writer ownership."""
+    head = pr.get('head') or {}
+    if (head.get('ref') != 'canonical/kesher-article/' + context.target.slot
+            or (head.get('repo') or {}).get('full_name') != context.store.repo
+            or (pr.get('base') or {}).get('ref') != 'main' or pr.get('state') != 'open'):
+        return False
+    for row in context.store.load().state['commands'].values():
+        effect = row['effects'].get('free_writer_pr')
+        if row['target'] != context.target.to_dict() or not effect or not effect.get('receipt'):
+            continue
+        receipt, request = effect['receipt'], effect['request']
+        if (receipt.get('number') == pr.get('number') and receipt.get('branch') == head['ref']
+                and request.get('branch') == head['ref'] and isinstance(pr.get('body'), str)
+                and all(pr['body'].splitlines().count(line) == 1 for line in request.get('body', '').splitlines())
+                and request.get('body', '').startswith('Kesher-Origin: canonical-free-writer\n')):
+            return True
+    return False
+
+
 def assert_article_quiescent(context, api, pr: dict, *, settled_head_sha=None) -> list[str]:
     """Prove the exact PR is safe to mutate; Master PRs do not depend on Jules."""
     settled_head_sha = settled_head_sha or pr['head']['sha']
-    if is_master_article_pr(pr):
+    if is_master_article_pr(pr) or canonical_writer_pr(context, pr):
         evidence = {'number': pr['number'], 'head_sha': pr['head']['sha'],
-                    'settled_head_sha': settled_head_sha, 'origin': 'master-active-supervisor', 'sessions': []}
+                    'settled_head_sha': settled_head_sha, 'origin': 'master-active-supervisor' if is_master_article_pr(pr) else 'canonical-free-writer', 'sessions': []}
         context.checkpoint('article_quiescence_' + digest(evidence)[:24], evidence, phase='STARTED')
         return []
 
