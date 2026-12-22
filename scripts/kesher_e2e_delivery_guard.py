@@ -6,7 +6,10 @@ import math
 import re
 from typing import Any, Callable
 
-from scripts.kesher_runtime.policy import VOICE_ATTEMPTS
+if __package__:
+    from .kesher_runtime.policy import VOICE_ATTEMPTS
+else:
+    from kesher_runtime.policy import VOICE_ATTEMPTS
 
 
 SIGNATURE_DURATION_SECONDS = 3.0
