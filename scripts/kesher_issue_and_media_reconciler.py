@@ -25,6 +25,11 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+if __package__:
+    from .kesher_runtime.policy import RECOVERY_ATTEMPTS, VOICE_ATTEMPTS
+else:
+    from kesher_runtime.policy import RECOVERY_ATTEMPTS, VOICE_ATTEMPTS
+
 ROOT = Path(__file__).resolve().parents[1]
 POSTS_FILE = ROOT / "src" / "data" / "posts.json"
 RECENT_POSTS_FILE = ROOT / "src" / "data" / "postsRecent.json"
@@ -119,6 +124,25 @@ def _youtube_upload_limit_hold(minutes: int = 120) -> bool:
     return False
 
 
+def _generation_budget_exhausted(item: dict[str, Any]) -> bool:
+    """Observe the existing budget, without authorizing a new provider effect."""
+    status = item.get("status")
+    if status in EXHAUSTED_STATUSES:
+        return True
+    if item.get("uploaded") or status == "superseded":
+        return False
+    attempt = int(item.get("fresh_generation_attempt") or 0)
+    # The final in-flight attempt still needs readback/QA, not exhaustion.
+    if status != "rejected" or item.get("technical_verified") is True:
+        return False
+    note = str((item.get("review_notes") or {}).get("technical", ""))
+    rejection = item.get("generation_rejection")
+    voice = (item.get("failure_signature") == "wrong_narrator_gender"
+             or any(marker in note for marker in ("Detected male voice", "Suspected male voice", "Voice pitch analysis inconclusive"))
+             or (isinstance(rejection, dict) and rejection.get("reason") == "voice"))
+    return attempt >= (VOICE_ATTEMPTS if voice else RECOVERY_ATTEMPTS)
+
+
 def _controller_media_status(artifact_name: str) -> tuple[dict[str, str], set[str]]:
     """Return ({slug: youtube_id} uploaded, {slug} budget-exhausted) from controller state."""
     uploaded: dict[str, str] = {}
@@ -151,11 +175,7 @@ def _controller_media_status(artifact_name: str) -> tuple[dict[str, str], set[st
                 uploaded[slug] = str(item["youtube_id"]).strip()
             elif item.get("replacement_lineage") and status not in {"superseded", *EXHAUSTED_STATUSES}:
                 active_replacements.add(slug)
-            elif status in EXHAUSTED_STATUSES or (
-                not item.get("uploaded")
-                and int(item.get("fresh_generation_attempt") or 0) >= 3
-                and status != "superseded"
-            ):
+            elif _generation_budget_exhausted(item):
                 exhausted.add(slug)
     except Exception:
         return uploaded, exhausted

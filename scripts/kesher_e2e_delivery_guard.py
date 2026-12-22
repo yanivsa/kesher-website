@@ -6,6 +6,8 @@ import math
 import re
 from typing import Any, Callable
 
+from scripts.kesher_runtime.policy import VOICE_ATTEMPTS
+
 
 SIGNATURE_DURATION_SECONDS = 3.0
 CANONICAL_OVERVIEW_PIPELINE = "remotion-v1-notebooklm-audio"
@@ -126,7 +128,7 @@ def _short_origin_verified(item: dict[str, Any]) -> bool:
         width, height = int(raw["width"]), int(raw["height"])
     except (KeyError, TypeError, ValueError, OverflowError):
         return False
-    if width <= 0 or height <= 0 or attempt < 1 or attempt > 3:
+    if width <= 0 or height <= 0 or attempt < 1 or attempt > VOICE_ATTEMPTS:
         return False
     native = height > width and 0.53 <= width / height <= 0.60
     if item.get("provider_video_format") == "short" and native:

@@ -155,6 +155,18 @@ class ActionsReliabilityTests(unittest.TestCase):
         self.assertIn("teen-parental-authority-psychological-reactance", exhausted)
         self.assertNotIn("family-mediation-clear-agreements", exhausted)
 
+    def test_reconciler_respects_technical_and_voice_attempt_budgets(self) -> None:
+        for attempt in range(1, 9):
+            with self.subTest(attempt=attempt):
+                item = {"status": "rejected", "technical_verified": False,
+                        "fresh_generation_attempt": attempt}
+                self.assertEqual(reconciler._generation_budget_exhausted(item), attempt >= 5)
+                item["failure_signature"] = "wrong_narrator_gender"
+                self.assertEqual(reconciler._generation_budget_exhausted(item), attempt >= 7)
+        self.assertTrue(reconciler._generation_budget_exhausted({"status": "released_without_short", "fresh_generation_attempt": 3}))
+        self.assertFalse(reconciler._generation_budget_exhausted({"status": "generating", "fresh_generation_attempt": 7}))
+        self.assertFalse(reconciler._generation_budget_exhausted({"status": "superseded", "fresh_generation_attempt": 7}))
+
     def test_workflows_have_budget_consumed_guard_and_short_prune(self) -> None:
         daily_video = (ROOT / ".github/workflows/kesher-daily-video.yml").read_text(encoding="utf-8")
         self.assertIn("steps.prepare_generation.outputs.budget_consumed == 'true'", daily_video)
