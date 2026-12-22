@@ -1997,6 +1997,8 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
             self.assertFalse(dispatch_inputs[expected_input].get("required", False))
             self.assertEqual(dispatch_inputs[expected_input].get("default"), "")
         self.assertNotIn("gh workflow run kesher-content-controller.yml", controller_text)
+        self.assertNotIn("github.event.workflow_run.name", controller_text)
+        self.assertEqual(controller_text.count("github.event.workflow.name || inputs.child_workflow"), 3)
 
         # 2. Legacy workers retain explicit wake-up; OWNER manual deploy must not invoke the retired controller.
         for wf_name in self.WORKER_WORKFLOWS:
@@ -2024,6 +2026,8 @@ class PreCutoverDailyAuthorityTests(unittest.TestCase):
                         self.assertIn(required_step, step_names)
                     continue
                 self.assertEqual(last_step.get("name"), "Notify canonical Kesher Content Controller on completion")
+                self.assertEqual(last_step["env"]["CHILD_WORKFLOW"], wf_data["name"])
+                self.assertIn(wf_data["name"], bridge_admission.PRE_CUTOVER_ADMITTED_CHILD_WORKFLOW_NAMES)
                 cond = str(last_step.get("if") or "")
                 self.assertIn("always()", cond)
                 self.assertIn("steps.bridge_admission.outcome == 'success'", cond)
