@@ -594,6 +594,8 @@ def handle_daily(
             if checkpoint:
                 checkpoint(stage_only=True, trend_brief_issue=issue_number)
             return handle_run_now(slot, client, article_json=post, stage_only=stage_only, checkpoint=checkpoint)
+    if dry_run:
+        return {"action": "daily", "slot": slot, "status": "validated_editorial_input_required", "contract_complete": False}
     from scripts.kesher_autonomous_writer import generate_autonomous_article
     from scripts.kesher_cloud_article_generator import load_all_posts
     auto_post = generate_autonomous_article(slot, existing_posts=load_all_posts())

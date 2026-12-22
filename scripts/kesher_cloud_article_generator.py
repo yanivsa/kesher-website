@@ -421,6 +421,8 @@ def generate_article(
     slugs, titles, _ = existing_slugs_and_titles(posts)
 
     if topic_brief and not article_json:
+        if dry_run:
+            raise ValueError("EDITORIAL_ARTICLE_JSON_REQUIRED: dry-run requires existing reviewed article_json")
         from scripts.kesher_autonomous_writer import generate_autonomous_article
         generated = generate_autonomous_article(
             slot,
@@ -430,7 +432,7 @@ def generate_article(
             existing_posts=posts,
         )
         if not generated:
-            raise ValueError("EDITORIAL_ARTICLE_JSON_REQUIRED: set GEMINI_API_KEY/OPENAI_API_KEY or supply article_json")
+            raise ValueError("EDITORIAL_ARTICLE_JSON_REQUIRED: free-router research or QA unavailable; supply reviewed article_json or retry the existing request")
         article_json = generated
     if article_json:
         # Ingestion mode

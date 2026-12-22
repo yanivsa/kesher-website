@@ -753,7 +753,7 @@
       ],
       "review": {
         "call_chain": {
-          "scripts/kesher_cloud_publisher.py": "ba4b412121263895c56bd210b2c57c08712758114b5bdbd91bf50dfa541c39d3",
+          "scripts/kesher_cloud_publisher.py": "31ced7045a7e565e758607dc0e0a924ee9fe4ad3eca83cb37967197ec82645cc",
           "tests/test_publish_request_workflow.py": "a8713949c9c87ea74a688c56c222b46f27fbaf79a64e2d151badc52fcdde5023",
           "tests/test_cloud_candidate_stale_branch_recovery.py": "ce5b741c9eb578b7549c3e8b741b9d78c1d3ccbca24a8002f8bd3fca40479c1d",
           "tests/test_kesher_publish_recovery.py": "bdcc85e07e6567cb0858308521bd49ab169102d068a1f80d97d8f445c4c49bff",
@@ -1921,6 +1921,7 @@
         "github.statuses",
         "image_provider.jobs",
         "jules.sessions",
+        "llm_router.inference",
         "notebooklm.jobs",
         "youtube.metadata",
         "youtube.objects"
@@ -2005,13 +2006,16 @@
           "scripts/kesher_runtime/master_intent.py": "29512e574a0eaf7351a13eb5bc1d671bcedf8dd832b5b5ac0052707fbf4a038c",
           "scripts/kesher_runtime/master_intent_entry.py": "273677856a48df9ea22155176528f586ed6458e0a47d6c3f3a555bddee3ec577",
           "scripts/kesher_publish_recovery.py": "e9ce2f8b9a4d9c1ea10a71435a6f9124daa7ec161fe6495736e9ad01f7fd46f0",
-          "scripts/kesher_cloud_publisher.py": "ba4b412121263895c56bd210b2c57c08712758114b5bdbd91bf50dfa541c39d3",
+          "scripts/kesher_cloud_publisher.py": "31ced7045a7e565e758607dc0e0a924ee9fe4ad3eca83cb37967197ec82645cc",
           "scripts/content-policy.cjs": "67c154369db57bc6166dcf2dea7dcb0c63ae64f20a778373bf083e7d57340ccd",
-          "scripts/kesher_cloud_article_generator.py": "3b97f2b9ef8a04cb59f7c57e4b8c6d43688b09251c7d60cccc44f52e1dcfe494",
+          "scripts/kesher_cloud_article_generator.py": "4f0ff8ef1af7132cc4c332842bb87e03f805e64e09a5ab1cb74e6615bbaabd82",
           "scripts/kesher_daily_trend.py": "302d37c7120bfd696b57d1818aea9f09b74298c84514b91a72c5c2c4bf9db49d",
           "scripts/kesher_editorial_quality.py": "a4fd48e3771649f37c0a1371ee9141dbd5b41f3e8ec13dcd0485cca4548ae6ca",
           "scripts/kesher_primary_keyword_contract.py": "3e21efa1e47cc6fd347692d15de9263425c76da15e33d79742e6fecd1d076112",
-          "scripts/load-posts.cjs": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b"
+          "scripts/load-posts.cjs": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b",
+          "scripts/kesher_autonomous_writer.py": "2645e14479410e108662acc6feef6bb7acd841334de55e27279c6322349aade3",
+          ".agents/skills/kesher-editorial/SKILL.md": "5aded15f2f259bb2d536860721f6271529105c1c1edcf2d6fbe1f0f722104176",
+          "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585"
         },
         "credential_services": {
           "CLOUDFLARE_ACCOUNT_ID": "cloudflare",
@@ -4471,19 +4475,20 @@
         "read",
         "workflow_dispatch"
       ],
-      "definition_sha256": "39fe790737b6b22f768f1a317385629d35f4c8e77bf7bbef4ef72b7add438ca2",
+      "definition_sha256": "ce363d456dcebd24491d9ef27223eed5cce0b08508b881b7b28d60512c1c53db",
       "resources": [
         "github.dispatch",
         "github.issues",
         "github.pull_requests",
-        "github.refs"
+        "github.refs",
+        "llm_router.inference"
       ],
       "role": "separate_infrastructure",
       "registration_id": 426278061,
       "review": {
         "call_chain": {
-          "scripts/kesher_cloud_publisher.py": "ba4b412121263895c56bd210b2c57c08712758114b5bdbd91bf50dfa541c39d3",
-          "scripts/kesher_cloud_article_generator.py": "3b97f2b9ef8a04cb59f7c57e4b8c6d43688b09251c7d60cccc44f52e1dcfe494",
+          "scripts/kesher_cloud_publisher.py": "31ced7045a7e565e758607dc0e0a924ee9fe4ad3eca83cb37967197ec82645cc",
+          "scripts/kesher_cloud_article_generator.py": "4f0ff8ef1af7132cc4c332842bb87e03f805e64e09a5ab1cb74e6615bbaabd82",
           "scripts/kesher_cloud_supervisor.py": "21734fa87067edd4c780c89bacee38e3bd6779146b25c046d69438f9e4b1ddff",
           "scripts/kesher_controller_repair.py": "cca61d88287112c3274053784a57816340a264a0b2c793afd5491319bad712df",
           "scripts/kesher_publish_recovery.py": "e9ce2f8b9a4d9c1ea10a71435a6f9124daa7ec161fe6495736e9ad01f7fd46f0",
@@ -4494,13 +4499,18 @@
           "scripts/load-posts.cjs": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b",
           "scripts/kesher_social_plan.py": "babb6562639ac7de2d0c0190406db1872d69d7ef5ff5f9dad3fdc71f5ef0bfbb",
           "scripts/kesher_social_media_assets.py": "8a7bf901ce3fc4427b62d91da9ba806d7c38f31c4e6abc1392d31e49f2efb612",
-          "scripts/kesher_social_meta.py": "5408ca731c10e8f50730896ec818c8a3852c9b6b35b59c065452841720d6c4be"
+          "scripts/kesher_social_meta.py": "5408ca731c10e8f50730896ec818c8a3852c9b6b35b59c065452841720d6c4be",
+          "scripts/kesher_autonomous_writer.py": "2645e14479410e108662acc6feef6bb7acd841334de55e27279c6322349aade3",
+          ".agents/skills/kesher-editorial/SKILL.md": "5aded15f2f259bb2d536860721f6271529105c1c1edcf2d6fbe1f0f722104176",
+          "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585"
         },
         "credential_services": {
-          "GITHUB_TOKEN": "github"
+          "GITHUB_TOKEN": "github",
+          "KESHER_ROUTER_TOKEN": "llm_router"
         },
         "credentials": [
-          "GITHUB_TOKEN"
+          "GITHUB_TOKEN",
+          "KESHER_ROUTER_TOKEN"
         ],
         "dispatches": [],
         "note": "Authoritative remote publishing gateway for ChatGPT and automated execution. Draft social planning step only: validates canonical receipt and writes QA-pending artifact; no access to Meta credentials, network, posts, dispatches, or new schedule. Existing artifact_write capability covers this output. Independent review required before release."

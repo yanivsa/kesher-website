@@ -235,6 +235,8 @@ jobs:
                       elif k == "dry_run":
                           dry_run = "true" if v.lower() == "true" else "false"
 
+          if action == "run_now" and not topic_brief.strip() and not article_json.strip():
+              raise SystemExit("RUN_NOW_REQUIRES_TOPIC_OR_REVIEWED_ARTICLE")
           if expected_source_sha and action != "audit_candidate":
               raise SystemExit("EXPLICIT_SOURCE_SHA_AUDIT_ONLY")
           if action == "audit_candidate" and (not re.fullmatch(r"[0-9a-f]{64}", expected_source_sha)
@@ -278,6 +280,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           DEEPAI_API_KEY: ${{ secrets.DEEPAI_API_KEY }}
+          KESHER_ROUTER_TOKEN: ${{ secrets.KESHER_ROUTER_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
