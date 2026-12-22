@@ -197,7 +197,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           KESHER_PRE_CUTOVER_DAILY_AUTHORITY: "true"
-          KESHER_CHILD_WORKFLOW: ${{ github.event.workflow_run.name || inputs.child_workflow || '' }}
+          KESHER_CHILD_WORKFLOW: ${{ github.event.workflow.name || inputs.child_workflow || '' }}
         run: python3 -m scripts.kesher_runtime.bridge_admission --controller
 
       - name: Set up Python
@@ -220,7 +220,7 @@ jobs:
           KESHER_JULES_RETIRED: "true"
           KESHER_PRE_CUTOVER_DAILY_AUTHORITY: "true"
           KESHER_TRIGGER_EVENT: ${{ github.event_name }}
-          KESHER_CHILD_WORKFLOW: ${{ github.event.workflow_run.name || inputs.child_workflow || '' }}
+          KESHER_CHILD_WORKFLOW: ${{ github.event.workflow.name || inputs.child_workflow || '' }}
           KESHER_CHILD_RUN_ID: ${{ github.event.workflow_run.id || inputs.child_run_id || '' }}
           KESHER_CHILD_CONCLUSION: ${{ github.event.workflow_run.conclusion || inputs.child_conclusion || '' }}
           KESHER_CHILD_SOURCE_SLUG: ${{ inputs.source_slug || '' }}
@@ -239,7 +239,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           KESHER_JULES_RETIRED: "true"
           KESHER_PRE_CUTOVER_DAILY_AUTHORITY: "true"
-          KESHER_CHILD_WORKFLOW: ${{ github.event.workflow_run.name || inputs.child_workflow || '' }}
+          KESHER_CHILD_WORKFLOW: ${{ github.event.workflow.name || inputs.child_workflow || '' }}
           KESHER_CONTROLLER_OUTCOME: ${{ steps.content_controller.outcome }}
         run: PYTHONPATH=. python3 -u -m scripts.kesher_controller_repair
 

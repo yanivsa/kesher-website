@@ -858,7 +858,7 @@ jobs:
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
-          CHILD_WORKFLOW: ${{ github.workflow }}
+          CHILD_WORKFLOW: "Kesher Daily Article Short V4"
           CHILD_RUN_ID: ${{ github.run_id }}
           CHILD_CONCLUSION: ${{ job.status }}
           SOURCE_SLUG: ${{ inputs.derive_slug || inputs.release_slug || '' }}
