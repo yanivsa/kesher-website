@@ -145,6 +145,46 @@ class GitHubActionsClient:
                 pending.append(row["number"])
         return sorted(pending)
 
+    def prior_occupied_candidate_is_exact(self, number: int, slot: str, posts: list[dict]) -> bool:
+        """Read-only proof for staging today's editorial candidate; never admit an old PR."""
+        if self.repo != DEFAULT_REPO or number == HELD_EXTRA_PR:
+            return False
+        req = urllib.request.Request(f"{self.base_url}/pulls/{number}", headers=self._headers(), method="GET")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            pr = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(pr, dict) or pr.get("number") != number or pr.get("state") != "open" or pr.get("merged") is not False:
+            return False
+        head, base = pr.get("head") or {}, pr.get("base") or {}
+        if (base.get("ref") != "main" or (base.get("repo") or {}).get("full_name") != self.repo
+                or (head.get("repo") or {}).get("full_name") != self.repo
+                or not re.fullmatch(r"[0-9a-f]{40}", str(head.get("sha") or ""))):
+            return False
+        body = str(pr.get("body") or "")
+        def one(label):
+            values = re.findall(rf"(?m)^{label}:\s*`([^`]+)`", body)
+            return values[0] if len(values) == 1 else ""
+        old_slot = one(r"(?:Publication slot|Daily slot)")
+        slug = one(r"(?:Source slug|Canonical article slug)")
+        source_sha = one("NotebookLM source SHA256")
+        try:
+            if date.fromisoformat(old_slot).isoformat() != old_slot or date.fromisoformat(old_slot) >= date.fromisoformat(slot):
+                return False
+        except ValueError:
+            return False
+        if (not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
+                or not re.fullmatch(r"[0-9a-f]{64}", source_sha)
+                or head.get("ref") != f"content/kesher-{slug}-{source_sha[:12]}"):
+            return False
+        if any((p.get("slug") or p.get("id")) == slug for p in posts):
+            return False
+        if not any(p.get("date") == old_slot and (p.get("slug") or p.get("id")) for p in posts):
+            return False
+        audit = recover_candidate(old_slot, self, slug, source_sha, explicit_adoption_only=True)
+        return (audit.get("status") == "candidate_pr_pending_ci_and_authority"
+                and audit.get("pr_number") == number and audit.get("pr_head_sha") == head["sha"]
+                and audit.get("source_sha256") == source_sha
+                and self.pending_cloud_candidate_numbers() == [number])
+
     def held_extra_candidate_is_exact(self) -> bool:
         """Observe the preserved draft; never change or adopt it."""
         req = urllib.request.Request(f"{self.base_url}/pulls/{HELD_EXTRA_PR}", headers=self._headers(), method="GET")
@@ -555,13 +595,17 @@ def handle_daily(
 
     # A failed audit is not proof that no article exists. Verify both
     # canonical catalogs before starting a fresh publication.
+    catalog_posts = []
     for catalog in (POSTS_FILE, RECENT_POSTS_FILE):
         posts = json.loads(catalog.read_text(encoding="utf-8"))
         if not isinstance(posts, list) or any(not isinstance(p, dict) or not isinstance(p.get("date"), str) for p in posts):
             raise RuntimeError("DAILY_CATALOG_INVALID")
         if any(p["date"] == slot for p in posts):
             raise RuntimeError("DAILY_CATALOG_OCCUPIED_BUT_AUDIT_UNVERIFIED")
+        catalog_posts.extend(posts)
     # Drain open article candidates before staging another scheduled article.
+    # A single exact older candidate stranded in an occupied slot may allow
+    # reviewed editorial staging only; release authority is never granted.
     # Preserve exact existing-slot reconciliation above and explicit owner run_now.
     if client and not dry_run:
         pending = client.pending_cloud_candidate_numbers()
@@ -570,6 +614,21 @@ def handle_daily(
             # The extra PR stays open/draft. It is not part of the verified 11.
             pending = []
         if pending:
+            if (len(pending) == 1 and os.environ.get("GITHUB_ACTIONS") == "true"
+                    and client.prior_occupied_candidate_is_exact(pending[0], slot, catalog_posts) is True):
+                from scripts.kesher_daily_trend import load_daily_trend
+                from scripts.kesher_cloud_article_generator import load_all_posts
+                try:
+                    trend = load_daily_trend(client, slot, load_all_posts())
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    raise ValueError("DAILY_EDITORIAL_INPUT_REQUIRED: trend intake unavailable or rejected") from exc
+                if trend:
+                    issue_number, post = trend
+                    if checkpoint:
+                        checkpoint(stage_only=True, trend_brief_issue=issue_number, pending_candidate_prs=pending)
+                    result = handle_run_now(slot, client, article_json=post, stage_only=True, checkpoint=checkpoint)
+                    return {**result, "stage_only": True, "contract_complete": False,
+                            "pending_candidate_prs": pending}
             if checkpoint:
                 checkpoint(stage_only=True, phase="backlog_hold", pending_candidate_prs=pending)
             return {"action": "daily", "slot": slot, "status": "backlog_hold_existing_candidates",
