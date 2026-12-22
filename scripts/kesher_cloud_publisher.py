@@ -753,8 +753,19 @@ def handle_run_now(
                 "contract_complete": False,
             }
     else:
-        # Generate/select 16:9 photographic hero image (3 attempts across AI/stock -> local bank)
-        # and commit article + hero to a PR branch automatically.
+        # A missing open PR does not prove the candidate branch is absent.
+        # An interrupted earlier push may already contain a validated image.
+        # Observe and preserve exact remote bytes before any provider effect.
+        remote_ref = f"refs/heads/{branch}"
+        remote = subprocess.run(["git", "ls-remote", "--exit-code", "--heads", "origin", remote_ref],
+                                cwd=ROOT, capture_output=True, text=True, timeout=60)
+        if remote.returncode == 0:
+            return recover_candidate(slot, client, slug, source_sha, checkpoint=checkpoint,
+                                     candidate_post=post)
+        if remote.returncode != 2:
+            raise RuntimeError("RECOVERY_REMOTE_REF_UNVERIFIED")
+        # New staging only; publication and authoritative image admission
+        # remain the protected controller's responsibility.
         from scripts.kesher_hero_image_engine import ensure_hero_image
         from scripts.kesher_cloud_article_generator import load_all_posts
         if not isinstance(post, dict):
@@ -783,7 +794,7 @@ def handle_run_now(
                 to_add.append(derived)
         subprocess.run(["git", "add", *to_add], cwd=ROOT, check=True)
         subprocess.run(["git", "commit", "-m", f"Publish Kesher article: {title}"], cwd=ROOT, check=True)
-        subprocess.run(["git", "push", "-u", "origin", branch, "--force-with-lease"], cwd=ROOT, check=True)
+        subprocess.run(["git", "push", "-u", "origin", branch, f"--force-with-lease={remote_ref}:"], cwd=ROOT, check=True)
         pr_out = subprocess.check_output(
             [
                 "gh", "pr", "create",
@@ -1155,9 +1166,9 @@ def main():
         err_res = {**progress, "status": "error", "contract_complete": False, "error": str(exc)}
         from scripts.kesher_autonomous_writer import RouterQuotaWait, RouterAuthBlocked
         if isinstance(exc, RouterQuotaWait):
-            err_res.update(status="quota_wait", quota_retry_at=exc.retry_at)
+            err_res.update(status="quota_wait", error_code="KESHER_ROUTER_QUOTA_WAIT", quota_retry_at=exc.retry_at)
         elif isinstance(exc, RouterAuthBlocked):
-            err_res.update(status="external_action_required")
+            err_res.update(status="external_action_required", error_code="KESHER_ROUTER_AUTH_BLOCKED")
         write_result(out_p, err_res)
         return 1
 

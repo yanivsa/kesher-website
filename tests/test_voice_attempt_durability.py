@@ -18,13 +18,13 @@ class VoiceAttemptDurabilityTests(unittest.TestCase):
     def test_new_item_persists_one_and_ignores_global_attempt_override(self):
         with mock.patch.dict(os.environ,{'KESHER_FRESH_GENERATION_ATTEMPT':'3'}):item=p.new_item(self.source)
         self.assertEqual(item.get('fresh_generation_attempt'),1)
-    def test_pitch_rejects_male_on_all_three_attempts(self):
+    def test_pitch_rejects_male_on_all_seven_attempts(self):
         with mock.patch.object(p,'estimate_voice_pitch',return_value=125.0):
-            for attempt,want in [(1,False),(2,False),(3,False)]:
+            for attempt,want in [(i,False) for i in range(1,8)]:
                 with self.subTest(attempt=attempt):self.assertEqual(p.validate_female_voice(Path('fake.mp4'),self.item(attempt))[0],want)
     def test_inconclusive_voice_screening_fails_closed(self):
         with mock.patch.object(p, 'estimate_voice_pitch', return_value=None):
-            for attempt in (1, 2, 3):
+            for attempt in range(1, 8):
                 self.assertFalse(p.validate_female_voice(Path('fake.mp4'), self.item(attempt))[0])
     def test_legacy_inconclusive_screening_does_not_consume_provider_attempt(self):
         old = self.item(1)
@@ -109,13 +109,13 @@ class VoiceAttemptDurabilityTests(unittest.TestCase):
         with self.assertRaisesRegex(p.PipelineError,'ATTEMPT_REGRESSION'):p.save_state({'version':1,'items':[stale]})
         with self.assertRaisesRegex(p.PipelineError,'ATTEMPT_REGRESSION'):p.save_state({'version':1,'items':[]})
         self.assertEqual(p.load_state()['items'][0]['fresh_generation_attempt'],3)
-    def test_final_voice_rejection_never_creates_fourth_generation(self):
-        old=self.item(3);old.update(failure_signature='wrong_narrator_gender',raw_mp4='original.mp4',task_id='task3')
+    def test_final_voice_rejection_never_creates_eighth_generation(self):
+        old=self.item(7);old.update(failure_signature='wrong_narrator_gender',raw_mp4='original.mp4',task_id='task7')
         state={'version':1,'items':[old]}
         with mock.patch.object(r,'current_source_snapshot',return_value=self.source):new=r.retry_technical_rejection(state,old)
         self.assertIsNone(new);self.assertEqual(len(state['items']),1)
         self.assertFalse(old['upload_eligible']);self.assertEqual(old['quality_status'],'QUALITY_HOLD')
-        self.assertEqual(old['task_id'],'task3')
+        self.assertEqual(old['task_id'],'task7')
     def test_unrelated_source_starts_one_without_counter_leakage(self):
         p.save_state({'version':1,'items':[self.item(3)]})
         other=p.new_item({**self.source,'slug':'two','id':'two','content_sha256':'b'*64})

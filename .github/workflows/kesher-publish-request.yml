@@ -168,13 +168,13 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
-          if [ -n "$RECOVERY_RUN_ID" ]; then
-            python3 scripts/kesher_publish_recovery.py resolve --run-id "$RECOVERY_RUN_ID"
-            exit 0
-          fi
           if [ "$GITHUB_RUN_ATTEMPT" != "1" ]; then
             echo "::error::Do not re-run a possibly mutating publisher job; recover from its exact receipt."
             exit 1
+          fi
+          if [ -n "$RECOVERY_RUN_ID" ]; then
+            python3 scripts/kesher_publish_recovery.py resolve --run-id "$RECOVERY_RUN_ID"
+            exit 0
           fi
           python3 - <<'PY'
           import os, re, uuid

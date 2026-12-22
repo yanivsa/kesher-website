@@ -431,6 +431,8 @@ def main():
     local = now.astimezone(ZoneInfo('Asia/Jerusalem'))
     runs = api(repo, f'actions/workflows/{WORKFLOW}/runs?per_page=100')['workflow_runs']
     if args.mode == 'resolve':
+        if os.environ.get('GITHUB_RUN_ATTEMPT', '1') != '1':
+            raise ValueError('RECOVERY_RUN_ATTEMPT_NOT_ADMITTED')
         run = lookup_run(args.run_id)
         receipt = receipt_for(run)
         identity = retry_identity(receipt, run, lookup_run)

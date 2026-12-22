@@ -753,14 +753,14 @@
       ],
       "review": {
         "call_chain": {
-          "scripts/kesher_cloud_publisher.py": "ec26ed6696488da87d8df2909eb48d34f1c8c71dce7c623fbe0abdd737afcacf",
-          "tests/test_publish_request_workflow.py": "1b66f15c01a862948719d58019be5b34d2d9ac11e6150bdee3b4c563472f6d5b",
+          "scripts/kesher_cloud_publisher.py": "a2d409d75f0532dd46879695b4055e8e0c0a4c63adda0ddc3c531d7bbd8a3f31",
+          "tests/test_publish_request_workflow.py": "1c230c53b42385cb1859f8916d2f3d5b139e52d0bf49be35aead034d6122332a",
           "tests/test_cloud_candidate_stale_branch_recovery.py": "ce5b741c9eb578b7549c3e8b741b9d78c1d3ccbca24a8002f8bd3fca40479c1d",
           "tests/test_kesher_publish_recovery.py": "c4b12c30c5d1e517698bda47c8fa306847f3c057d7e939432d1169f9ed3b3f00",
           ".github/scripts/select-ci-profile.py": "6e9c8676df8cf50b32645887019eb86e0ed8cc82b57d7244da18347723a4537f",
           ".github/scripts/validate-article-images.py": "2f7635c618f60e52e1a28f76a3917d5713df2d7cf295f2741778674239049496",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "playwright.config.ts": "c72b70280f52b232ea2ae2f93bd2c4d257291bcd05ebd147301d2b708b7b845c",
           "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
@@ -865,7 +865,7 @@
           "tests/test_jules_dual_identity.py": "b455361c0fa7fad60d592542fa4791bc50ae94189c117a3b9d2ecdf4a27814cd",
           "tests/test_master_supervisor_learning.py": "193fa5994b8debfd039ab85a351c4c1193d5367bd96b1b82132566f92fa74e1d",
           "tests/test_v6_production_shadow.py": "4a6f0759eef4c3d527ef7db39e6c4838c24e36f455e06367f30b8de301e5abd0",
-          "tests/test_voice_attempt_durability.py": "7ec5dd635c34f812c2235a60c908bdf9ec3b06f1730d0fe7862147067f3fc86c",
+          "tests/test_voice_attempt_durability.py": "cba107dd3a918a8f276bb2d17471e19ba6deaf4f24d59633e8f54b066a4c9026",
           "tests/test_workflow_recovery_governance.py": "99221c0b667c37933d8103937564bae8c78b8a635de706d6c30176028544348a",
           "scripts/kesher_runtime/authority_client.py": "519545f407b268676bef7356a99214781931744024eed1f91a2ee1facbf779e2",
           "scripts/kesher_runtime/cutover_host.py": "abb7786de94f8f85ead214a92905142cdb46d25a747e45bf6038c259a8328628",
@@ -983,8 +983,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "playwright.config.ts": "c72b70280f52b232ea2ae2f93bd2c4d257291bcd05ebd147301d2b708b7b845c",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/kesher_article_contract.py": "2c3bf8e994a6df5815604e40043a4cfb08ae4e96fd341cdd41cebd42a656d52a",
@@ -1091,8 +1091,8 @@
       "review": {
         "call_chain": {
           ".github/scripts/watch-jules-session.py": "6b631f0779fc658934ca00d55d278fcbaee67d4d547b8e503b5adadaa6c6c6d8",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/prepare-shira-images.mjs": "d982714222e9e0e3fa1e41096783aa06ee8c81af531204b552da903310b2f73d",
           "tests/test_kesher_generation_attempts.py": "36320374fe1800f0ab4eb7540045b6521ee2c2e021f504f70ee4c493f86bcbe3"
@@ -1128,8 +1128,8 @@
       "review": {
         "call_chain": {
           ".github/scripts/watch-jules-session.py": "6b631f0779fc658934ca00d55d278fcbaee67d4d547b8e503b5adadaa6c6c6d8",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/prepare-shira-images.mjs": "d982714222e9e0e3fa1e41096783aa06ee8c81af531204b552da903310b2f73d",
           "tests/test_kesher_generation_attempts.py": "36320374fe1800f0ab4eb7540045b6521ee2c2e021f504f70ee4c493f86bcbe3"
@@ -1165,8 +1165,8 @@
       "review": {
         "call_chain": {
           ".github/scripts/watch-jules-session.py": "6b631f0779fc658934ca00d55d278fcbaee67d4d547b8e503b5adadaa6c6c6d8",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/prepare-shira-images.mjs": "d982714222e9e0e3fa1e41096783aa06ee8c81af531204b552da903310b2f73d",
           "tests/test_kesher_generation_attempts.py": "36320374fe1800f0ab4eb7540045b6521ee2c2e021f504f70ee4c493f86bcbe3"
@@ -1202,8 +1202,8 @@
       "review": {
         "call_chain": {
           ".github/scripts/watch-jules-session.py": "6b631f0779fc658934ca00d55d278fcbaee67d4d547b8e503b5adadaa6c6c6d8",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/prepare-shira-images.mjs": "d982714222e9e0e3fa1e41096783aa06ee8c81af531204b552da903310b2f73d",
           "tests/test_kesher_generation_attempts.py": "36320374fe1800f0ab4eb7540045b6521ee2c2e021f504f70ee4c493f86bcbe3"
@@ -1236,8 +1236,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/prepare-shira-images.mjs": "d982714222e9e0e3fa1e41096783aa06ee8c81af531204b552da903310b2f73d",
           "tests/test_kesher_generation_attempts.py": "36320374fe1800f0ab4eb7540045b6521ee2c2e021f504f70ee4c493f86bcbe3"
@@ -1290,8 +1290,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "playwright.config.ts": "c72b70280f52b232ea2ae2f93bd2c4d257291bcd05ebd147301d2b708b7b845c",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/kesher_article_contract.py": "2c3bf8e994a6df5815604e40043a4cfb08ae4e96fd341cdd41cebd42a656d52a",
@@ -1542,11 +1542,11 @@
         "call_chain": {
           ".github/scripts/validate-article-images.py": "2f7635c618f60e52e1a28f76a3917d5713df2d7cf295f2741778674239049496",
           ".github/scripts/validate-article-pr.py": "3c992e82710dc8e388e96399e2f8381d1a42ce25e96778690361323dc7503794",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "playwright.config.ts": "c72b70280f52b232ea2ae2f93bd2c4d257291bcd05ebd147301d2b708b7b845c",
-          "remotion-kesher/package-lock.json": "c10b61b7afb75fd7453181f0157685cebac4ff0dfbcd9517fbc917ee8f2749b4",
-          "remotion-kesher/package.json": "3d5f0bb968dd34bb46f6abb03fa83dd91939fd768f0fd46d66be4558c7d61c4d",
+          "remotion-kesher/package-lock.json": "e1b614309470490e1bd14aa748c4026c07d321ee4646bf90bb134ba5ec4c0531",
+          "remotion-kesher/package.json": "175c2468e043f53b6c2c7593e9052d71704007d378a9f0a6a90e2df89364472e",
           "remotion-kesher/src/KesherVideo.tsx": "ccf0386bf2d379b553592da9c0157997819bbf11cc039bffb6d1762ce65c2ad7",
           "remotion-kesher/src/Root.tsx": "79ca213b77e2a58d0ba72c61830215de2501bd80617d93e0ac3414a709bcb8ed",
           "remotion-kesher/src/index.ts": "5462d3268136731ce43bfd7c5072ea1ba48b51fec94fa30076f5044f4b39e4a2",
@@ -1657,8 +1657,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/jules_article_diagnostics.py": "af9e1479a94410c028bae0404e8596852e01cf12634c513b33b27dd29f998854",
           "scripts/jules_article_runner_core.py": "d7adc85eaf9efdca846b8b122888a1ea6ea4d187b1a3434126b5532dde3e03b0",
@@ -2005,8 +2005,8 @@
           "scripts/kesher_runtime/native_media.py": "86320d11c239259aee5ef8249c1a5abb2d3322cd5d923992bc9a6c5898eac119",
           "scripts/kesher_runtime/master_intent.py": "e8a6022ea1ca6d453da54a2b635023d46d66db5659683627b8d65084d4376d70",
           "scripts/kesher_runtime/master_intent_entry.py": "273677856a48df9ea22155176528f586ed6458e0a47d6c3f3a555bddee3ec577",
-          "scripts/kesher_publish_recovery.py": "e414502816d1533796c0a0438ddaa380072cdbf3e2880fd034bb554eb66ed9e3",
-          "scripts/kesher_cloud_publisher.py": "ec26ed6696488da87d8df2909eb48d34f1c8c71dce7c623fbe0abdd737afcacf",
+          "scripts/kesher_publish_recovery.py": "ec3ef39e9b48164455771f3ab83be655c86cace88c7e7bf8876fa75d99a07b65",
+          "scripts/kesher_cloud_publisher.py": "a2d409d75f0532dd46879695b4055e8e0c0a4c63adda0ddc3c531d7bbd8a3f31",
           "scripts/content-policy.cjs": "67c154369db57bc6166dcf2dea7dcb0c63ae64f20a778373bf083e7d57340ccd",
           "scripts/kesher_cloud_article_generator.py": "4f0ff8ef1af7132cc4c332842bb87e03f805e64e09a5ab1cb74e6615bbaabd82",
           "scripts/kesher_daily_trend.py": "302d37c7120bfd696b57d1818aea9f09b74298c84514b91a72c5c2c4bf9db49d",
@@ -2148,8 +2148,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/kesher_automation_policy.py": "45e370927fcdbba8f1db317d29d34c266453024747c4def8080539113a3b9611",
           "scripts/kesher_daily_pipeline.py": "2c78d0ea365e8f2613ed641ec73e8416beaad6261d2eb1d0b359fc12695c11cc",
@@ -2240,8 +2240,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/kesher_automation_policy.py": "45e370927fcdbba8f1db317d29d34c266453024747c4def8080539113a3b9611",
           "scripts/kesher_daily_pipeline.py": "2c78d0ea365e8f2613ed641ec73e8416beaad6261d2eb1d0b359fc12695c11cc",
@@ -2598,8 +2598,8 @@
           "docs/forensics/2026-09-autonomous-stabilization/github-three-dispatchers-source-kesher-daily-video-20261001.yml.txt": "afb887dafb213c249a31c6c08bb62b6207f37f8585cae3a9a7cd5c7a691c01e4",
           "docs/forensics/2026-09-autonomous-stabilization/github-three-dispatchers-source-kesher-goal-dispatch-20261001.yml.txt": "c0cae4082dad55da1fbe9587069fffe5e380b99946ff0812febda43ceac6bf07",
           "docs/forensics/2026-09-autonomous-stabilization/github-three-dispatchers-source-kesher-short-v4-20261001.yml.txt": "3700c60bcf1c1470998492afdc035e9641903b6f1e122bd7a23a7e28ab5a2e9b",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/jules_article_runner_core.py": "d7adc85eaf9efdca846b8b122888a1ea6ea4d187b1a3434126b5532dde3e03b0",
@@ -2791,8 +2791,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/kesher_automation_policy.py": "45e370927fcdbba8f1db317d29d34c266453024747c4def8080539113a3b9611",
@@ -2950,10 +2950,10 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
-          "remotion-kesher/package-lock.json": "c10b61b7afb75fd7453181f0157685cebac4ff0dfbcd9517fbc917ee8f2749b4",
-          "remotion-kesher/package.json": "3d5f0bb968dd34bb46f6abb03fa83dd91939fd768f0fd46d66be4558c7d61c4d",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
+          "remotion-kesher/package-lock.json": "e1b614309470490e1bd14aa748c4026c07d321ee4646bf90bb134ba5ec4c0531",
+          "remotion-kesher/package.json": "175c2468e043f53b6c2c7593e9052d71704007d378a9f0a6a90e2df89364472e",
           "remotion-kesher/src/KesherVideo.tsx": "ccf0386bf2d379b553592da9c0157997819bbf11cc039bffb6d1762ce65c2ad7",
           "remotion-kesher/src/Root.tsx": "79ca213b77e2a58d0ba72c61830215de2501bd80617d93e0ac3414a709bcb8ed",
           "remotion-kesher/src/index.ts": "5462d3268136731ce43bfd7c5072ea1ba48b51fec94fa30076f5044f4b39e4a2",
@@ -3124,8 +3124,8 @@
         "call_chain": {
           ".github/workflows/kesher-daily-video.yml": "d9e9394eeaec9e18bfd7683fa81c7bff6d0581c3dd07e8f53f20782c20812632",
           ".github/workflows/kesher-short-v4.yml": "73d401b771ad48c77f9f229051e3423cf20b898fd9cf81cd1bb221aca9dd0cab",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/jules_article_runner_core.py": "d7adc85eaf9efdca846b8b122888a1ea6ea4d187b1a3434126b5532dde3e03b0",
@@ -3259,8 +3259,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/jules_article_runner_core.py": "d7adc85eaf9efdca846b8b122888a1ea6ea4d187b1a3434126b5532dde3e03b0",
@@ -3402,8 +3402,8 @@
       "review": {
         "call_chain": {
           ".github/scripts/validate-article-pr.py": "3c992e82710dc8e388e96399e2f8381d1a42ce25e96778690361323dc7503794",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "remotion-kesher/src/KesherVideo.tsx": "ccf0386bf2d379b553592da9c0157997819bbf11cc039bffb6d1762ce65c2ad7",
           "remotion-kesher/src/licensedPhotoStory.ts": "0488ba7a47959318d206f692c4e435fdbc72ff08b083dc5865c05291910ea126",
           "remotion-kesher/src/Root.tsx": "79ca213b77e2a58d0ba72c61830215de2501bd80617d93e0ac3414a709bcb8ed",
@@ -3722,8 +3722,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/kesher_article_contract.py": "2c3bf8e994a6df5815604e40043a4cfb08ae4e96fd341cdd41cebd42a656d52a",
           "scripts/kesher_article_normalizer.py": "1b27b1b4d77370684bdca98915d875a46034387423af75c310a10b241332a2c1",
@@ -3921,8 +3921,8 @@
         "call_chain": {
           ".github/scripts/article-image-worker-v4.py": "6c59e48c353028aa573ef7f6a3fec790ee9880c1f68ffc3d0da072dce39e7c28",
           ".github/scripts/validate-article-images.py": "2f7635c618f60e52e1a28f76a3917d5713df2d7cf295f2741778674239049496",
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/kesher_article_contract.py": "2c3bf8e994a6df5815604e40043a4cfb08ae4e96fd341cdd41cebd42a656d52a",
           "scripts/prepare-shira-images.mjs": "d982714222e9e0e3fa1e41096783aa06ee8c81af531204b552da903310b2f73d",
@@ -4050,8 +4050,8 @@
       ],
       "review": {
         "call_chain": {
-          "package-lock.json": "ee1ac1a6adc425c97b2f8573f72a6907cde9876817c83269de01d1d86f17a070",
-          "package.json": "cfc007b8039402f6ce659fd69848fe97343c03b87022029e4e02c48f45742ffb",
+          "package-lock.json": "2cc8a6e55ebf62823b2607e2350aeb2ff84d8ffbc26d9f125298077a3b60b018",
+          "package.json": "a0ee2182e89baa197a58a3f20533a039a9268e26c1d7ef7bfa2d4046a3656ad2",
           "scripts/generate-article-image.js": "94001a81fd7b734b09059a47b0151539fd446b75dee181232ff60bf957cd0a97",
           "scripts/jules_video_reviewer.py": "c0609d4f9075ab3095dfd19d3729ee03126f35f6c0c48dad5a2e466d9e6c50f9",
           "scripts/jules_video_reviewer_v3.py": "abc9b5071dc2c9aeb78403cfc4802bdf6969ae342f8477c9afafbb2175e0ef08",
@@ -4475,7 +4475,7 @@
         "read",
         "workflow_dispatch"
       ],
-      "definition_sha256": "1a82cd7d983f49b9d58391869ab2a9256972b5430df0361993dc5ce786ed3243",
+      "definition_sha256": "88c604363f5a3cf5a4fe5d5ace698a9475f2b68f4224b49d5b62a40f5a3dfcb7",
       "resources": [
         "github.dispatch",
         "github.issues",
@@ -4487,11 +4487,11 @@
       "registration_id": 426278061,
       "review": {
         "call_chain": {
-          "scripts/kesher_cloud_publisher.py": "ec26ed6696488da87d8df2909eb48d34f1c8c71dce7c623fbe0abdd737afcacf",
+          "scripts/kesher_cloud_publisher.py": "a2d409d75f0532dd46879695b4055e8e0c0a4c63adda0ddc3c531d7bbd8a3f31",
           "scripts/kesher_cloud_article_generator.py": "4f0ff8ef1af7132cc4c332842bb87e03f805e64e09a5ab1cb74e6615bbaabd82",
           "scripts/kesher_cloud_supervisor.py": "21734fa87067edd4c780c89bacee38e3bd6779146b25c046d69438f9e4b1ddff",
           "scripts/kesher_controller_repair.py": "cca61d88287112c3274053784a57816340a264a0b2c793afd5491319bad712df",
-          "scripts/kesher_publish_recovery.py": "e414502816d1533796c0a0438ddaa380072cdbf3e2880fd034bb554eb66ed9e3",
+          "scripts/kesher_publish_recovery.py": "ec3ef39e9b48164455771f3ab83be655c86cace88c7e7bf8876fa75d99a07b65",
           "scripts/content-policy.cjs": "67c154369db57bc6166dcf2dea7dcb0c63ae64f20a778373bf083e7d57340ccd",
           "scripts/kesher_daily_trend.py": "302d37c7120bfd696b57d1818aea9f09b74298c84514b91a72c5c2c4bf9db49d",
           "scripts/kesher_editorial_quality.py": "a4fd48e3771649f37c0a1371ee9141dbd5b41f3e8ec13dcd0485cca4548ae6ca",

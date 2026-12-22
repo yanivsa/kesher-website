@@ -30,6 +30,10 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         self.assertNotIn("schedule", on_block)
         self.assertNotIn("push", on_block)
 
+    def test_recovery_rerun_guard_precedes_resolution(self):
+        text=self.workflow_path.read_text(encoding="utf-8")
+        self.assertLess(text.index('if [ "$GITHUB_RUN_ATTEMPT" != "1" ]'), text.index('if [ -n "$RECOVERY_RUN_ID" ]'))
+
     def test_resume_resolves_existing_recent_article_without_recovery_or_effects(self):
         from unittest.mock import Mock, patch
         from scripts.kesher_daily_pipeline import source_metadata
@@ -378,7 +382,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article) as gen, \
              patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
              patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=hero) as ensure_hero, \
-             patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)) as run, \
+             patch.object(publisher.subprocess, "run", side_effect=lambda args, **kw: Mock(returncode=2 if args[:2]==["git","ls-remote"] else 0)) as run, \
              patch.object(publisher.subprocess, "check_output", return_value="https://github.com/yanivsa/kesher-website/pull/8888\n"), \
              patch.object(publisher, "POSTS_FILE", mock_posts):
             out = publisher.handle_run_now("2026-11-22", client, stage_only=True)
@@ -395,6 +399,19 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         client.dispatch.assert_not_called()
         client.merge_pr.assert_not_called()
         client.poll_workflow.assert_not_called()
+
+    def test_fresh_request_preserves_existing_orphan_before_hero_generation(self):
+        from unittest.mock import Mock, patch
+        slug,sha="existing-orphan-test","a"*64
+        post={"slug":slug,"date":"2026-11-22","title":"מאמר"}
+        article={"slug":slug,"title":post["title"],"source_sha256":sha,"canonical_url":f"https://kesher.saharoni.com/blog/{slug}","post":post}
+        client=Mock();client.lookup_cloud_candidate.return_value=None
+        with patch("scripts.kesher_cloud_article_generator.generate_article",return_value=article),patch.object(publisher.subprocess,"run",return_value=Mock(returncode=0)) as shell,patch.object(publisher,"recover_candidate",return_value={"contract_complete":False}) as recover,patch("scripts.kesher_hero_image_engine.ensure_hero_image") as hero:
+            publisher.handle_run_now("2026-11-22",client)
+        recover.assert_called_once_with("2026-11-22",client,slug,sha,checkpoint=None,candidate_post=post)
+        hero.assert_not_called()
+        self.assertEqual(shell.call_count,1)
+        self.assertEqual(shell.call_args.args[0][:2],["git","ls-remote"])
 
     def test_retired_cloud_pr_creation_refuses_before_network(self):
         from unittest.mock import patch
@@ -428,7 +445,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
              patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
              patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=verified_hero) as ensure_hero, \
-             patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0)) as shell, \
+             patch.object(publisher.subprocess, "run", side_effect=lambda args, **kw: Mock(returncode=2 if args[:2]==["git","ls-remote"] else 0)) as shell, \
              patch.object(publisher.subprocess, "check_output", return_value="https://github.com/yanivsa/kesher-website/pull/8889\n"), \
              patch.object(publisher, "POSTS_FILE", mock_posts):
             publisher.handle_run_now("2026-11-22", client, stage_only=True)
@@ -501,7 +518,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                 with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
                      patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
                      patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=hero), \
-                     patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0, stdout="MERGED\n")) as run, \
+                     patch.object(publisher.subprocess, "run", side_effect=lambda args, **kw: Mock(returncode=2 if args[:2]==["git","ls-remote"] else 0, stdout="MERGED\n")) as run, \
                      patch.object(publisher.subprocess, "check_output", return_value=pr["html_url"] + "\n"), \
                      patch.object(publisher.time, "sleep"), \
                      patch.object(publisher, "POSTS_FILE", mock_posts), \
