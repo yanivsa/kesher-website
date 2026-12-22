@@ -691,6 +691,21 @@ def save_ledger(path: Path | None, ledger: dict[str, Any]) -> None:
     path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _instagram_quota_remaining(ig_info: dict[str, Any]) -> int | None:
+    """Use the official account's observed quota, never a hard-coded limit."""
+    payload = ig_info.get("publishing_limit")
+    rows = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+        return None
+    row = rows[0]
+    config = row.get("config")
+    total = config.get("quota_total") if isinstance(config, dict) else None
+    used = row.get("quota_usage")
+    if type(total) is not int or type(used) is not int or total < 0 or used < 0:
+        return None
+    return max(0, total - used)
+
+
 def execute_social_distribution(
     *,
     receipt: dict[str, Any],
@@ -753,6 +768,7 @@ def execute_social_distribution(
     ig_id = str(ig_info.get("id") or "")
     ig_username = str(ig_info.get("username") or INSTAGRAM_USERNAME)
     active_ig_client = ig_client if ig_client is not None else client
+    ig_quota_remaining = _instagram_quota_remaining(ig_info)
 
     def platform_authorized(platform: str) -> bool:
         if platform == "facebook":
@@ -842,6 +858,13 @@ def execute_social_distribution(
             result["skipped"].append({"key": key, "reason": "instagram_permissions_missing"})
             continue
 
+        # A quota hold belongs only to Instagram. No external mutation or
+        # retry-budget consumption until an official readback reports capacity.
+        if plat == "instagram" and (ig_quota_remaining is None or ig_quota_remaining == 0):
+            reason = "instagram_quota_unverified" if ig_quota_remaining is None else "instagram_quota_exhausted"
+            result["skipped"].append({"key": key, "reason": reason})
+            continue
+
         # Caption QA
         caption = build_hebrew_caption(post, platform=plat, kind=kind)
         cap_ok, cap_errors = validate_hebrew_caption(caption)
@@ -897,6 +920,10 @@ def execute_social_distribution(
         existing["caption_prefix"] = caption[:60]
         save_ledger(ledger_path, ledger)
 
+        # Reserve the observed capacity for each attempted Instagram mutation,
+        # even when the outcome is uncertain. Refresh quota on the next run.
+        if plat == "instagram" and ig_quota_remaining is not None:
+            ig_quota_remaining -= 1
         try:
             if plat == "facebook" and kind == "article_post":
                 assert client is not None

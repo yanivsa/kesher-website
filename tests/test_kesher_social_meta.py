@@ -733,3 +733,47 @@ class ReturnedIntrospectionMatrixTests(unittest.TestCase):
                     result = meta.verify_meta_connection(fb, ig_client=None if mode == 'page_linked' else ig,
                         env={'META_APP_ID': 'test-app', 'META_APP_SECRET': 'test-secret'})
                     self.assertFalse(result['facebook_ready' if mode == 'facebook' else 'instagram_ready'])
+
+
+class InstagramQuotaIsolationTests(unittest.TestCase):
+    def test_quota_hold_does_not_spend_attempts_or_block_facebook(self):
+        for payload, expected_ig, reason in (
+            ({"data": [{"config": {"quota_total": 100}, "quota_usage": 100}]}, 0, "instagram_quota_exhausted"),
+            ({"data": [{"config": {"quota_total": 100}, "quota_usage": 99}]}, 1, "instagram_quota_exhausted"),
+            ({"data": [{"config": {"quota_total": 100}, "quota_usage": None}]}, 0, "instagram_quota_unverified"),
+        ):
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as tmp:
+                fb, ig = FakeMetaClient(), FakeUnifiedInstagramClient()
+                original_get = ig.get
+                def get(path, **kwargs):
+                    if path.endswith("/content_publishing_limit"):
+                        return payload
+                    return original_get(path, **kwargs)
+                ig.get = get
+                mp4 = Path(tmp) / "short.mp4"
+                mp4.write_bytes(b"SHORT_REEL_MP4" * 1000)
+                manifest = {
+                    "slug": VALID_RECEIPT["slug"],
+                    "source_sha256": VALID_RECEIPT["source_sha256"],
+                    "mp4_sha256": assets.sha256_file(mp4),
+                    "audio": "original_hebrew_notebooklm_only",
+                    "no_landscape_crop": True,
+                    "readable_rtl_verified": True,
+                }
+                ledger = meta.load_ledger(None)
+                with mock.patch.object(meta.time, "sleep", return_value=None):
+                    result = meta.execute_social_distribution(
+                        receipt=VALID_RECEIPT, post=SAMPLE_POST, ledger=ledger,
+                        client=fb, ig_client=ig, reel_mp4_path=mp4,
+                        reel_manifest=manifest, ignore_schedule=True,
+                        fetch_ig_image_fn=lambda _u: {"ok": True},
+                        verify_public_url_fn=lambda _u: True,
+                        probe_video_fn=lambda _p: {"width": 1080, "height": 1920,
+                            "duration_sec": 35.0, "video_streams": 1, "audio_streams": 1},
+                    )
+                self.assertEqual(sum(p["platform"] == "facebook" for p in result["published"]), 2)
+                self.assertEqual(sum(p["platform"] == "instagram" for p in result["published"]), expected_ig)
+                held = [r for r in result["skipped"] if r["reason"] == reason]
+                self.assertEqual(len(held), 2 - expected_ig)
+                self.assertTrue(all(ledger["slots"][r["key"]]["attempts"] == 0 for r in held))
+                self.assertEqual(sum(m == "POST" and path.endswith("/media_publish") for m, path, _ in ig.calls), expected_ig)
