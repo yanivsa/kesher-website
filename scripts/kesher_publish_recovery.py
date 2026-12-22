@@ -245,12 +245,14 @@ def retry_identity(receipt, run, lookup_run):
         action = 'resume'
     elif not slug and not sha and receipt.get('action') == 'daily' and not issue:
         action = 'daily'
-    elif not slug and not sha and receipt.get('action') == 'run_now' and issue:
+    elif not slug and not sha and receipt.get('action') == 'run_now':
         action = 'run_now'
         original = receipt.get('request_payload')
-        if not isinstance(original, dict) or not original.get('topic_brief'):
+        if (not isinstance(original, dict) or not isinstance(original.get('topic_brief'), str)
+                or not original['topic_brief'].strip() or len(original['topic_brief']) > 8000
+                or any(not isinstance(original.get(k, ''), str) for k in ('idea_id', 'primary_keyword'))):
             return None
-        payload = {key: str(original.get(key, '')) for key in ('topic_brief', 'idea_id', 'primary_keyword')}
+        payload = {key: original.get(key, '') for key in ('topic_brief', 'idea_id', 'primary_keyword')}
     else:
         return None
     root_run = run if root == str(run['id']) else lookup_run(int(root))
@@ -265,6 +267,8 @@ def retry_identity(receipt, run, lookup_run):
         if root_run.get('event') != 'issues' or not match or match.group(1) != issue:
             return None
     elif root_run.get('event') != 'workflow_dispatch':
+        return None
+    elif action == 'run_now' and not re.fullmatch(r'Kesher Publish \(run_now\) - (?:today|\d{4}-\d{2}-\d{2})', root_run.get('display_title', '')):
         return None
     return {'action': action, 'slot': slot, 'target_slug': slug,
             'expected_source_sha': sha, 'issue_number': issue, 'request_root': root,

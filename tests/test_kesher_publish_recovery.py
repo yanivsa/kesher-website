@@ -116,6 +116,17 @@ class RecoveryTest(unittest.TestCase):
         self.assertEqual(r.retry_identity(data, run(), lambda _:run())['topic_brief'], 'topic')
         self.assertIsNone(r.retry_identity(receipt(slug='', source_sha256=''), run(), lambda _:run()))
 
+    def test_manual_topic_quota_recovers_exact_original_input(self):
+        root = dict(run(), event='workflow_dispatch', display_title='Kesher Publish (run_now) - today')
+        data = receipt(request_issue='',slug='',source_sha256='',error_code=r.QUOTA_WAIT,quota_retry_at='2026-11-25T19:00:00Z',request_payload={'topic_brief':'original topic','idea_id':'exact-topic-idea','primary_keyword':'מילת מפתח'})
+        recovered = r.retry_identity(data,root,lambda _:root)
+        self.assertEqual(recovered['topic_brief'],'original topic')
+        self.assertEqual(recovered['idea_id'],'exact-topic-idea')
+        self.assertEqual(recovered['quota_deferrals'],'1')
+        self.assertEqual(recovered['recovery_attempt'],'0')
+        self.assertIsNone(r.retry_identity(dict(data,request_payload={}),root,lambda _:root))
+        self.assertIsNone(r.retry_identity(data,dict(root,display_title='Kesher Publish (daily) - today'),lambda _:root))
+
     def test_no_duplicate_retry_when_pending_or_issue_closed(self):
         pick = lambda runs, opened=True: r.choose_recovery(runs, lambda _:receipt(), lambda _:run(), lambda _:opened, today=date.fromisoformat(SLOT), now=NOW)
         self.assertEqual(pick([run()])[0],10)

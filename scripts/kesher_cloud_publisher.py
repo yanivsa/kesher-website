@@ -1098,9 +1098,9 @@ def main():
         progress["source_sha256"] = args.expected_source_sha
         if isinstance(article_json, dict):
             progress["candidate_post"] = article_json
-    if identity["request_issue"] and args.action == "run_now":
-        # IssueOps prompts are already public on GitHub. Retain only the
-        # original parsed publication fields for a failure before staging.
+    if args.action == "run_now" and args.topic_brief and article_json is None:
+        # Store original GitHub intake fields (not credentials or arbitrary
+        # supplied article JSON) for exact pre-candidate recovery.
         progress["request_payload"] = {"topic_brief": args.topic_brief, "idea_id": args.idea_id,
                                        "primary_keyword": args.primary_keyword}
 
