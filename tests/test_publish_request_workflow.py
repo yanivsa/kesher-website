@@ -448,7 +448,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                 with patch("scripts.kesher_cloud_article_generator.generate_article", return_value=article), \
                      patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[]), \
                      patch("scripts.kesher_hero_image_engine.ensure_hero_image", return_value=hero), \
-                     patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0, stdout="OPEN\n")) as run, \
+                     patch.object(publisher.subprocess, "run", return_value=Mock(returncode=0, stdout="MERGED\n")) as run, \
                      patch.object(publisher.subprocess, "check_output", return_value=pr["html_url"] + "\n"), \
                      patch.object(publisher.time, "sleep"), \
                      patch.object(publisher, "POSTS_FILE", mock_posts), \
@@ -456,6 +456,7 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                      patch.object(publisher, "update_article_videos") as update:
                     out = publisher.handle_run_now("2026-11-22", client, stage_only=False, checkpoint=checkpoint)
                 self.assertFalse(out["contract_complete"])
+                self.assertFalse(out["publication_authorized"])
                 self.assertEqual(out["status"], "candidate_pr_pending_ci_and_authority")
                 self.assertEqual(out["pr_head_sha"], "d" * 40)
                 if existing is not None:
@@ -464,6 +465,8 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                 client.poll_workflow.assert_not_called()
                 client.dispatch.assert_not_called()
                 client.merge_pr.assert_not_called()
+                self.assertFalse(any(c.args[0][:3] == ["gh", "pr", "merge"] for c in run.call_args_list))
+                self.assertFalse(any(c.args[0][:3] == ["gh", "workflow", "run"] for c in run.call_args_list))
                 deploy.assert_not_called()
                 update.assert_not_called()
                 self.assertFalse(any(c.args[0][:2] == ["git", "push"] and "main" in c.args[0]
