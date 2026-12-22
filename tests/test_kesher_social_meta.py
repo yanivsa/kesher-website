@@ -715,3 +715,21 @@ class ExplicitMetaDenialTests(unittest.TestCase):
         self.assertFalse(result['facebook_ready'])
         for value in ('999888777666', 'Private Other Page', 'private-other-page'):
             self.assertNotIn(value, json.dumps(result))
+
+class ReturnedIntrospectionMatrixTests(unittest.TestCase):
+    def test_each_explicit_negative_scope_blocks_the_relevant_platform(self):
+        fb_scopes = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts']
+        ig_scopes = ['instagram_basic', 'instagram_content_publish']
+        for mode in ('facebook', 'instagram', 'page_linked'):
+            scopes = fb_scopes if mode == 'facebook' else ig_scopes
+            for missing in [None, *scopes]:
+                with self.subTest(mode=mode, missing=missing):
+                    fb, ig = FakeMetaClient(), FakeUnifiedInstagramClient()
+                    target = ig if mode == 'instagram' else fb
+                    original = target.get
+                    granted = fb_scopes + ig_scopes
+                    data = {'is_valid': missing is not None, 'scopes': [s for s in granted if s != missing]}
+                    target.get = lambda path, _data=data, _original=original, **kw: {'data': _data} if path == 'debug_token' else _original(path, **kw)
+                    result = meta.verify_meta_connection(fb, ig_client=None if mode == 'page_linked' else ig,
+                        env={'META_APP_ID': 'test-app', 'META_APP_SECRET': 'test-secret'})
+                    self.assertFalse(result['facebook_ready' if mode == 'facebook' else 'instagram_ready'])
