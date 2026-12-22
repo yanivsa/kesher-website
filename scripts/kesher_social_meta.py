@@ -816,13 +816,18 @@ def execute_social_distribution(
                     caption_prefix=str(prior.get("caption_prefix") or post.get("title") or ""),
                 )
                 if adopted and adopted.get("post_id"):
+                    permalink = adopted.get("permalink_url") or ""
+                    url_live = bool(permalink and verify_public_url_fn(permalink))
                     prior.update(
-                        state="public_verified",
+                        state="public_verified" if url_live else "published_unverified",
                         post_id=adopted["post_id"],
-                        permalink_url=adopted.get("permalink_url") or "",
-                        verified_at=_utc_now(),
-                        last_error=None,
+                        permalink_url=permalink,
+                        public_url_reachable=url_live,
+                        verified_at=_utc_now() if url_live else None,
+                        last_error=None if url_live else "public_permalink_not_verified",
                     )
+                    if not url_live:
+                        result["review_required"].append({"key": key, "reason": "public_permalink_not_verified"})
                     save_ledger(ledger_path, ledger)
                     result["reconciled"].append({"key": key, **adopted})
                     continue
@@ -943,13 +948,15 @@ def execute_social_distribution(
             permalink = str(pub.get("permalink_url") or "")
             url_live = verify_public_url_fn(permalink) if permalink else False
             existing.update(
-                state="public_verified" if pub.get("post_id") and permalink else "published_unverified",
+                state="public_verified" if pub.get("post_id") and permalink and url_live else "published_unverified",
                 post_id=pub.get("post_id") or "",
                 permalink_url=permalink,
                 public_url_reachable=url_live,
-                verified_at=_utc_now(),
-                last_error=None,
+                verified_at=_utc_now() if url_live and pub.get("post_id") else None,
+                last_error=None if url_live and pub.get("post_id") else "public_permalink_not_verified",
             )
+            if existing["state"] != "public_verified":
+                result["review_required"].append({"key": key, "reason": "public_permalink_not_verified"})
             save_ledger(ledger_path, ledger)
             result["published"].append({
                 "key": key,
@@ -963,7 +970,7 @@ def execute_social_distribution(
         except MetaGraphError as exc:
             # HTTP 4xx validation/permission errors mean Meta definitively rejected the request
             # (safe to mark failed_retryable); 5xx/network timeout stays submission_unknown!
-            if 400 <= exc.status < 500:
+            if 400 <= exc.status < 500 and exc.status != 408:
                 existing["state"] = "failed_retryable"
             else:
                 existing["state"] = "submission_unknown"

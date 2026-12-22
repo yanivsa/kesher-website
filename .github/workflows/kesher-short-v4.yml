@@ -586,48 +586,62 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, json, os, shutil
+          import hashlib, json, os, re, shutil
           from pathlib import Path
+          from scripts.kesher_cloud_supervisor import verified_female_narration_receipt
+          from scripts.kesher_e2e_delivery_guard import _signature_verified
 
           slug = (os.environ.get("TARGET_SLUG") or "").strip()
-          state_dir = Path(os.environ["KESHER_STATE_DIR"])
+          item_id = (os.environ.get("TARGET_ITEM_ID") or "").strip()
+          source_sha = (os.environ.get("TARGET_CONTENT_SHA256") or "").strip()
+          state_dir = Path(os.environ["KESHER_STATE_DIR"]).resolve()
           state = json.loads((state_dir / "state.json").read_text(encoding="utf-8"))
+          matches = [item for item in state.get("items", []) if isinstance(item, dict)
+                     and item.get("id") == item_id
+                     and (item.get("source") or {}).get("slug") == slug
+                     and (item.get("source") or {}).get("content_sha256") == source_sha]
+          if not item_id or not re.fullmatch(r"[a-f0-9]{64}", source_sha) or len(matches) != 1:
+              raise SystemExit("SOCIAL_REEL_EXACT_ITEM_REQUIRED")
+          item = matches[0]
+          if (item.get("uploaded") is not True or item.get("type") != "article_short"
+                  or item.get("status") != "uploaded" or item.get("technical_verified") is not True
+                  or item.get("provider_native_short") is not True or item.get("source_mode") != "direct-short"
+                  or item.get("provider_video_format") != "short"
+                  or item.get("provider_short_fallback_used") is not False
+                  or not re.fullmatch(r"[A-Za-z0-9_-]{11}", str(item.get("youtube_id") or ""))
+                  or not _signature_verified(item) or not verified_female_narration_receipt(item, "short")):
+              raise SystemExit("SOCIAL_REEL_APPROVED_NATIVE_SOURCE_REQUIRED")
+          relative = Path(str(item.get("final_mp4") or ""))
+          if relative.is_absolute() or ".." in relative.parts or relative.suffix.lower() != ".mp4":
+              raise SystemExit("SOCIAL_REEL_INVALID_FINAL_PATH")
+          mp4_path = state_dir / relative
+          if mp4_path.is_symlink() or not mp4_path.is_file() or state_dir not in mp4_path.resolve().parents:
+              raise SystemExit("SOCIAL_REEL_FINAL_FILE_UNAVAILABLE")
+          def sha256(path):
+              with path.open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+          sha = sha256(mp4_path)
+          if sha != item.get("final_sha256"):
+              raise SystemExit("SOCIAL_REEL_FINAL_HASH_MISMATCH")
           out_dir = Path(os.environ["RUNNER_TEMP"]) / "kesher-social-reel-stage"
           out_dir.mkdir(parents=True, exist_ok=True)
-          for item in reversed(state.get("items") or []):
-              if not isinstance(item, dict):
-                  continue
-              src = item.get("source") or {}
-              if src.get("slug") != slug or not item.get("youtube_id"):
-                  continue
-              mp4_rel = str(item.get("final_mp4") or item.get("rendered_mp4") or item.get("mp4_path") or "").strip()
-              mp4_path = Path(mp4_rel) if mp4_rel else None
-              if mp4_path and not mp4_path.is_absolute():
-                  mp4_path = state_dir / mp4_path
-              if not mp4_path or not mp4_path.is_file():
-                  candidates = sorted(state_dir.rglob(f"*{item.get('id', '')}*.mp4"))
-                  mp4_path = candidates[-1] if candidates else None
-              if mp4_path and mp4_path.is_file():
-                  dst_mp4 = out_dir / "short.mp4"
-                  shutil.copy2(mp4_path, dst_mp4)
-                  sha = hashlib.sha256(dst_mp4.read_bytes()).hexdigest()
-                  manifest = {
-                      "slug": slug,
-                      "source_sha256": str(src.get("content_sha256") or ""),
-                      "youtube_short_id": str(item.get("youtube_id") or ""),
-                      "item_id": str(item.get("id") or ""),
-                      "mp4_sha256": sha,
-                      "audio": "original_hebrew_notebooklm_only",
-                      "no_landscape_crop": True,
-                      "readable_rtl_verified": bool(item.get("technical_verified") is True),
-                  }
-                  (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-                  print(f"STAGED_SOCIAL_REEL_MP4 slug={slug} sha={sha[:12]}")
-                  break
+          dst_mp4 = out_dir / "short.mp4"
+          shutil.copy2(mp4_path, dst_mp4)
+          if sha256(dst_mp4) != sha:
+              raise SystemExit("SOCIAL_REEL_COPY_HASH_MISMATCH")
+          manifest = {"slug": slug, "source_sha256": source_sha,
+                      "youtube_short_id": item["youtube_id"], "item_id": item_id,
+                      "mp4_sha256": sha, "audio": "original_hebrew_notebooklm_only",
+                      "no_landscape_crop": True, "readable_rtl_verified": True}
+          (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("ready=true\n")
+          print(f"STAGED_SOCIAL_REEL_MP4 slug={slug} sha={sha[:12]}")
           PY
 
       - name: Upload verified original 9:16 Short MP4 artifact for Reels
-        if: ${{ github.event_name != 'pull_request' && success() && env.TARGET_SLUG != '' && hashFiles(format('{0}/kesher-social-reel-stage/manifest.json', runner.temp)) != '' }}
+        id: persist_social_reel
+        if: ${{ github.event_name != 'pull_request' && success() && env.TARGET_SLUG != '' && steps.stage_social_reel.outputs.ready == 'true' }}
         continue-on-error: true
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
@@ -635,7 +649,31 @@ jobs:
           path: |
             ${{ runner.temp }}/kesher-social-reel-stage/short.mp4
             ${{ runner.temp }}/kesher-social-reel-stage/manifest.json
+          if-no-files-found: error
           retention-days: 7
+
+      - name: Bind durable social archive to exact Short before pruning
+        if: ${{ steps.persist_social_reel.outcome == 'success' && steps.persist_social_reel.outputs.artifact-id != '' }}
+        env:
+          SOCIAL_ARCHIVE_ID: ${{ steps.persist_social_reel.outputs.artifact-id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          from scripts.kesher_daily_pipeline import atomic_json_write
+          state_path = Path(os.environ["KESHER_STATE_DIR"]) / "state.json"
+          state = json.loads(state_path.read_text(encoding="utf-8"))
+          manifest = json.loads((Path(os.environ["RUNNER_TEMP"]) / "kesher-social-reel-stage/manifest.json").read_text(encoding="utf-8"))
+          matches = [row for row in state["items"] if row.get("id") == manifest["item_id"]
+                     and row.get("final_sha256") == manifest["mp4_sha256"]
+                     and (row.get("source") or {}).get("content_sha256") == manifest["source_sha256"]
+                     and row.get("youtube_id") == manifest["youtube_short_id"]]
+          archive_id = os.environ["SOCIAL_ARCHIVE_ID"]
+          if len(matches) != 1 or not re.fullmatch(r"[1-9][0-9]*", archive_id):
+              raise SystemExit("SOCIAL_REEL_ARCHIVE_BINDING_INVALID")
+          matches[0]["social_reel_archive"] = {"artifact_id": archive_id, "final_sha256": manifest["mp4_sha256"]}
+          atomic_json_write(state_path, state)
+          PY
 
       - name: Remove uploaded media after public verification
         if: ${{ github.event_name != 'pull_request' && success() && (inputs.operation == 'full' || inputs.operation == 'upload' || inputs.operation == 'rebuild' || inputs.operation == 'derive' || inputs.operation == 'historical') }}
@@ -770,6 +808,10 @@ jobs:
                   or (item.get("id") and str(item.get("id")).strip() == target_id)
               )
               if not is_active:
+                  # Keep exact final bytes until the existing social archive has a durable receipt.
+                  from scripts.kesher_daily_pipeline import short_final_requires_social_archive
+                  if short_final_requires_social_archive(item):
+                      keep_names.add(Path(str(item.get("final_mp4"))).name)
                   continue
               for val in item.values():
                   if isinstance(val, str) and val:

@@ -400,6 +400,7 @@ class KesherSocialMetaTests(unittest.TestCase):
                 client=client3,
                 slot_kind_filter="article_post",
                 ignore_schedule=True,
+                verify_public_url_fn=lambda _u: True,
             )
             self.assertEqual(len(res3["reconciled"]), 1)
             self.assertEqual(res3["reconciled"][0]["post_id"], "fb_existing_99")
@@ -687,7 +688,7 @@ class SocialExactAccountReconciliationTests(unittest.TestCase):
         ledger['slots'][key] = {'state': 'submission_unknown', 'caption_prefix': SAMPLE_POST['title']}
         result = meta.execute_social_distribution(receipt=VALID_RECEIPT, post=SAMPLE_POST,
             ledger=ledger, client=FakeMetaClient(), ig_client=ig, platform_filter='instagram',
-            slot_kind_filter='article_post', max_posts=0)
+            slot_kind_filter='article_post', max_posts=0, verify_public_url_fn=lambda _u: True)
         self.assertEqual(len(result['reconciled']), 1)
         self.assertEqual(ledger['slots'][key]['state'], 'public_verified')
         self.assertFalse(any(method != 'GET' for method, _, _ in ig.calls))
@@ -777,3 +778,28 @@ class InstagramQuotaIsolationTests(unittest.TestCase):
                 self.assertEqual(len(held), 2 - expected_ig)
                 self.assertTrue(all(ledger["slots"][r["key"]]["attempts"] == 0 for r in held))
                 self.assertEqual(sum(m == "POST" and path.endswith("/media_publish") for m, path, _ in ig.calls), expected_ig)
+
+
+class SocialPublicReadbackTests(unittest.TestCase):
+    def test_unreachable_permalink_is_not_success_and_is_never_reposted(self):
+        ledger = meta.load_ledger(None)
+        client = FakeMetaClient()
+        kwargs = dict(receipt=VALID_RECEIPT, post=SAMPLE_POST, ledger=ledger,
+                      platform_filter="facebook", slot_kind_filter="article_post",
+                      ignore_schedule=True, verify_public_url_fn=lambda _u: False)
+        result = meta.execute_social_distribution(client=client, **kwargs)
+        self.assertEqual(result["status"], "review_required")
+        key = f"facebook:1436293349576707:{VALID_RECEIPT['slug']}:article_post"
+        self.assertEqual(ledger["slots"][key]["state"], "published_unverified")
+        retry_client = FakeMetaClient()
+        result = meta.execute_social_distribution(client=retry_client, **kwargs)
+        self.assertEqual(result["status"], "review_required")
+        self.assertFalse(any(method == "POST" for method, _, _ in retry_client.calls))
+
+    def test_timeout_is_uncertain_not_retryable(self):
+        ledger = meta.load_ledger(None)
+        client = FakeMetaClient(feed_post_error=meta.MetaGraphError(408, "request timeout"))
+        meta.execute_social_distribution(receipt=VALID_RECEIPT, post=SAMPLE_POST, ledger=ledger,
+            client=client, platform_filter="facebook", slot_kind_filter="article_post", ignore_schedule=True)
+        key = f"facebook:1436293349576707:{VALID_RECEIPT['slug']}:article_post"
+        self.assertEqual(ledger["slots"][key]["state"], "submission_unknown")

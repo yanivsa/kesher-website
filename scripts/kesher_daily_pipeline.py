@@ -2044,6 +2044,18 @@ def durable_media_restore_required(
     return False
 
 
+def short_final_requires_social_archive(item: dict[str, Any]) -> bool:
+    """Do not discard a published native Short before its exact Reel archive exists."""
+    if (item.get("type") != "article_short" or item.get("uploaded") is not True
+            or not item.get("final_mp4")):
+        return False
+    proof = item.get("social_reel_archive")
+    final_sha = item.get("final_sha256")
+    return not (isinstance(proof, dict) and re.fullmatch(r"[1-9][0-9]*", str(proof.get("artifact_id") or ""))
+                and isinstance(final_sha, str) and re.fullmatch(r"[a-f0-9]{64}", final_sha)
+                and proof.get("final_sha256") == final_sha)
+
+
 def prune_uploaded_media() -> int:
     state = load_state()
     removed = 0
@@ -2053,6 +2065,8 @@ def prune_uploaded_media() -> int:
         candidates = [item.get("raw_mp4"), item.get("final_mp4"), item.get("remotion_props_path"), item.get("motion_plan_path")]
         for relative in candidates:
             if not isinstance(relative, str) or not relative:
+                continue
+            if relative == item.get("final_mp4") and short_final_requires_social_archive(item):
                 continue
             path = (STATE_DIR / relative).resolve()
             if STATE_DIR.resolve() not in path.parents or not path.is_file():
