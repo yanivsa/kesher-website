@@ -1552,7 +1552,7 @@
         "same_failure_streak": 0,
         "failure_count_by_type": {},
         "attempts": 3,
-        "deploy_attempts": 2,
+        "deploy_attempts": 3,
         "normalization_status": "pending",
         "last_dispatch_at": "2026-12-16T23:01:16.831623+00:00",
         "last_run_conclusion": "failure",
@@ -1567,7 +1567,7 @@
           "github_run_id": "49927004688",
           "completed_at": "2026-12-16T23:05:45.188749+00:00"
         },
-        "last_deploy_dispatch_at": "2026-12-21T22:01:24.863781+00:00"
+        "last_deploy_dispatch_at": "2026-12-22T22:01:48.783917+00:00"
       },
       "long_video": {
         "attempt_count": 0,
@@ -1617,7 +1617,7 @@
         "article_url": "https://kesher.saharoni.com/blog/child-quitting-sports-when-to-insist",
         "article_live": false,
         "article_deploy_status": "running",
-        "article_last_deploy_dispatch_at": "2026-12-21T22:01:24.863797+00:00",
+        "article_last_deploy_dispatch_at": "2026-12-22T22:01:48.783940+00:00",
         "last_error": null
       }
     },
@@ -3374,10 +3374,11 @@
       "cycle": "2026-12-23",
       "inputs": {},
       "intent_at": "2026-12-22T22:01:00.218847+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "4ae65a1c31c9020c06bdf7227933093d2853148a"
+      "observed_active_run_id": 51181207400,
+      "dispatch_head_sha": "4ae65a1c31c9020c06bdf7227933093d2853148a",
+      "dispatched_at": "2026-12-22T22:01:00.218847+00:00"
     }
   }
 }
