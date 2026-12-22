@@ -1616,9 +1616,9 @@
         "article_title": "הילד רוצה לפרוש מחוג ספורט: מתי להתעקש על התמדה ומתי עדיף לשחרר?",
         "article_url": "https://kesher.saharoni.com/blog/child-quitting-sports-when-to-insist",
         "article_live": false,
-        "article_deploy_status": "running",
+        "article_deploy_status": "exhausted",
         "article_last_deploy_dispatch_at": "2026-12-22T22:01:48.783940+00:00",
-        "last_error": null
+        "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
       }
     },
     {
