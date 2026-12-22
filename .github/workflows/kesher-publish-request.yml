@@ -250,7 +250,7 @@ jobs:
                             primary_keyword=primary_keyword, article_json=article_json,
                             target_slug=target_slug, stage_only=stage_only, dry_run=dry_run,
                             issue_number=issue_number, expected_source_sha=expected_source_sha,
-                            request_root=os.environ["GITHUB_RUN_ID"], recovery_attempt="0")
+                            request_root=os.environ["GITHUB_RUN_ID"], recovery_attempt="0", quota_deferrals="0")
               with open(out_path, "a", encoding="utf-8") as out:
                   for key, value in fields.items():
                       delimiter = uuid.uuid4().hex
@@ -295,6 +295,7 @@ jobs:
           KESHER_REQUEST_ISSUE: ${{ steps.params.outputs.issue_number }}
           KESHER_REQUEST_ROOT: ${{ steps.params.outputs.request_root }}
           KESHER_RECOVERY_ATTEMPT: ${{ steps.params.outputs.recovery_attempt }}
+          KESHER_QUOTA_DEFERRALS: ${{ steps.params.outputs.quota_deferrals }}
           STAGE_ONLY: ${{ steps.params.outputs.stage_only }}
           DRY_RUN: ${{ steps.params.outputs.dry_run }}
         run: |

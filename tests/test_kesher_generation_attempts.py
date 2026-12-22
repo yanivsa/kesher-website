@@ -174,42 +174,38 @@ class GenerationAttemptTests(unittest.TestCase):
         self.assertEqual(media.external('provider_source', request, create), {'source_id': 'source-2'})
         self.assertEqual(creations, ['source-2'])
 
-    def test_second_rejection_can_reach_three_but_never_four(self):
-        worker = self.next_worker()
-        media = CanonicalMediaState(worker, self.initial(2))
-        media.external('provider_source', {'notebook_id': 'notebook', 'title': f'kesher:{self.target.key}:2',
-            'body_sha256': self.source['content_sha256']}, lambda: {'source_id': 'source-2'})
-        media.external('provider_generation', {'notebook_id': 'notebook', 'source_id': 'source-2',
-            'prompt': 'הנחיות ניסיון שני', 'prompt_sha256': core.sha256_text('הנחיות ניסיון שני'), 'format': 'explainer'},
-            lambda: {'task_id': 'task-2', 'artifact_id': 'task-2'})
-        media.item.update(source_id='source-2', task_id='task-2', artifact_id='task-2',
-            status='rejected', technical_verified=False, last_provider_status='completed', raw_sha256='c'*64,
-            generation_rejection={'reason': 'voice', 'attempt': 2, 'raw_sha256': 'c'*64, 'artifact_id': 'task-2'})
-        media.persist()
-        worker.finish(failure={'class': 'PROVIDER_MEDIA_REJECTED'})
-        result = _eligible(self.server.document, self.target,
-            {'status': 'failed', 'failure_class': 'PROVIDER_MEDIA_REJECTED'}, {},
-            now=later(8000), default_operation='publish')
-        self.assertEqual(result[2]['generation_attempt'], '3')
-        third_worker = self.next_worker(3)
-        third = CanonicalMediaState(third_worker, self.initial(3))
-        third.external('provider_source', {'notebook_id': 'notebook', 'title': f'kesher:{self.target.key}:3',
-            'body_sha256': self.source['content_sha256']}, lambda: {'source_id': 'source-3'})
-        third.external('provider_generation', {'notebook_id': 'notebook', 'source_id': 'source-3',
-            'prompt': 'הנחיות שלישיות', 'prompt_sha256': core.sha256_text('הנחיות שלישיות'), 'format': 'explainer'},
-            lambda: {'task_id': 'task-3', 'artifact_id': 'task-3'})
-        third.item.update(source_id='source-3', task_id='task-3', artifact_id='task-3',
-            status='rejected', technical_verified=False, last_provider_status='completed', raw_sha256='d'*64,
-            generation_rejection={'reason': 'voice', 'attempt': 3, 'raw_sha256': 'd'*64, 'artifact_id': 'task-3'})
-        third.persist()
-        third_worker.finish(failure={'class': 'PROVIDER_MEDIA_REJECTED'})
-        self.assertEqual([row['item']['task_id'] for row in snapshots(self.server.document, self.target)][:2],
-                         ['task-1', 'task-2'])
+    def test_voice_rejection_allows_seven_generations_and_never_eight(self):
         from scripts.kesher_runtime.media_state import next_generation_attempt
+        from scripts.kesher_runtime.provider import bind_generation_prompt
+        prompts = set()
+        for attempt in range(2, 8):
+            self.assertEqual(next_generation_attempt(self.server.document, self.target), attempt)
+            result = _eligible(self.server.document, self.target,
+                {'status': 'failed', 'failure_class': 'PROVIDER_MEDIA_REJECTED'}, {},
+                now=later(4000 + 14400), default_operation='publish')
+            self.assertEqual(result[2]['generation_attempt'], str(attempt))
+            worker = self.next_worker(attempt)
+            media = CanonicalMediaState(worker, self.initial(attempt))
+            source_id, task_id = f'source-{attempt}', f'task-{attempt}'
+            media.external('provider_source', {'notebook_id': 'notebook', 'title': f'kesher:{self.target.key}:{attempt}',
+                'body_sha256': self.source['content_sha256']}, lambda: {'source_id': source_id})
+            media.item['source_id'] = source_id
+            prompt = bind_generation_prompt(media, media.item, 'הנחיות מקוריות', 'explainer')
+            self.assertIn('תיקון לניסיון קודם', prompt)
+            self.assertNotIn(prompt.split('מזהה בקרה פנימי')[0], prompts)
+            prompts.add(prompt.split('מזהה בקרה פנימי')[0])
+            media.external('provider_generation', {'notebook_id': 'notebook', 'source_id': source_id,
+                'prompt': prompt, 'prompt_sha256': core.sha256_text(prompt), 'format': 'explainer'},
+                lambda: {'task_id': task_id, 'artifact_id': task_id})
+            media.item.update(task_id=task_id, artifact_id=task_id, status='rejected',
+                technical_verified=False, last_provider_status='completed', raw_sha256='c'*64,
+                generation_rejection={'reason': 'voice', 'attempt': attempt, 'raw_sha256': 'c'*64, 'artifact_id': task_id})
+            media.persist()
+            worker.finish(failure={'class': 'PROVIDER_MEDIA_REJECTED'})
         self.assertIsNone(next_generation_attempt(self.server.document, self.target))
         self.assertIsNone(_eligible(self.server.document, self.target,
             {'status': 'failed', 'failure_class': 'PROVIDER_MEDIA_REJECTED'}, {},
-            now=later(12000), default_operation='publish'))
+            now=later(20000), default_operation='publish'))
 
     def test_unseeded_second_attempt_is_refused(self):
         state = bind_source(new_state(), self.target.source, now=NOW)

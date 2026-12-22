@@ -8,39 +8,55 @@ from .identity import Identity, digest
 from .state import StateInvalid, timestamp
 
 
+RECOVERY_ATTEMPTS = 5
+VOICE_ATTEMPTS = 7
+RECOVERY_DELAYS = (300, 900, 1800, 3600, 7200, 14400)
+GENERATION_ATTEMPTS = frozenset(range(1, VOICE_ATTEMPTS + 1))
+
+
+def generation_limit(reason: str) -> int:
+    return VOICE_ATTEMPTS if reason == 'voice' else RECOVERY_ATTEMPTS
+
+
+def parse_generation_attempt(value: str) -> int:
+    if value not in {str(i) for i in GENERATION_ATTEMPTS}:
+        raise StateInvalid('Invalid bounded provider attempt')
+    return int(value)
+
+
 @dataclass(frozen=True)
 class Rule:
     operation: str | None
     attempts: int
-    delays: tuple[int, ...] = (300, 900, 3600)
+    delays: tuple[int, ...] = RECOVERY_DELAYS
     deadline_seconds: int = 43200
 
 
 RULES = {
-    'TRANSIENT_API': Rule('reconcile', 3),
-    'WORKER_FAILED': Rule('reconcile', 3),
-    'WORKER_RECEIPT_MISSING': Rule('reconcile', 2),
+    'TRANSIENT_API': Rule('reconcile', RECOVERY_ATTEMPTS),
+    'WORKER_FAILED': Rule('reconcile', RECOVERY_ATTEMPTS),
+    'WORKER_RECEIPT_MISSING': Rule('reconcile', RECOVERY_ATTEMPTS),
     'PROVIDER_PENDING': Rule('reconcile', 48, (300, 900, 1800)),
     'PUBLIC_PROCESSING_PENDING': Rule('reconcile', 48, (300, 900, 1800)),
     'OUTPUT_ARCHIVE_PENDING': Rule('reconcile', 48, (300, 900, 1800)),
-    'OUTPUT_ARCHIVE_REBUILD': Rule('reconcile', 3),
+    'OUTPUT_ARCHIVE_REBUILD': Rule('reconcile', RECOVERY_ATTEMPTS),
     'JULES_PENDING': Rule('reconcile', 48, (300, 900, 1800)),
-    'JULES_OUTPUT_PENDING': Rule('reconcile', 3),
+    'JULES_OUTPUT_PENDING': Rule('reconcile', RECOVERY_ATTEMPTS),
     'JULES_CREATE_UNCERTAIN': Rule('reconcile', 48, (300, 900, 1800)),
-    'ARTICLE_PR_CHANGED': Rule('reconcile', 3),
-    'CODE_CHANGED': Rule('reconcile', 3),
-    'MERGE_RECORD_PENDING': Rule('reconcile', 3),
-    'PUBLIC_METADATA_INVALID': Rule('repair_metadata', 3),
-    'MEDIA_INVALID': Rule('rebuild', 2),
-    'PROVIDER_MEDIA_REJECTED': Rule('publish', 3),
-    'STALE_CACHE': Rule('rebuild', 2),
-    'ARTICLE_NOT_PUBLIC': Rule('deploy_article', 2),
-    'DEPLOY_FAILED': Rule('deploy_article', 2),
+    'ARTICLE_PR_CHANGED': Rule('reconcile', RECOVERY_ATTEMPTS),
+    'CODE_CHANGED': Rule('reconcile', RECOVERY_ATTEMPTS),
+    'MERGE_RECORD_PENDING': Rule('reconcile', RECOVERY_ATTEMPTS),
+    'PUBLIC_METADATA_INVALID': Rule('repair_metadata', RECOVERY_ATTEMPTS),
+    'MEDIA_INVALID': Rule('rebuild', RECOVERY_ATTEMPTS),
+    'PROVIDER_MEDIA_REJECTED': Rule('publish', VOICE_ATTEMPTS),
+    'STALE_CACHE': Rule('rebuild', RECOVERY_ATTEMPTS),
+    'ARTICLE_NOT_PUBLIC': Rule('deploy_article', RECOVERY_ATTEMPTS),
+    'DEPLOY_FAILED': Rule('deploy_article', RECOVERY_ATTEMPTS),
     'DEPLOY_PENDING': Rule('deploy_article', 48, (300, 900, 1800)),
     'DEPLOY_CREATE_UNCERTAIN': Rule('deploy_article', 48, (300, 900, 1800)),
     'DEPLOY_PREDECESSOR_UNCERTAIN': Rule('deploy_article', 48, (300, 900, 1800)),
     'DEPLOY_ARCHIVE_PENDING': Rule('deploy_article', 48, (300, 900, 1800)),
-    'DEPLOY_ARCHIVE_REBUILD': Rule('deploy_article', 3),
+    'DEPLOY_ARCHIVE_REBUILD': Rule('deploy_article', RECOVERY_ATTEMPTS),
     'AUTH_EXPIRED': Rule(None, 0),
     'AUTH_SCOPE_INVALID': Rule(None, 0),
 }

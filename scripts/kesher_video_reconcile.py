@@ -38,8 +38,9 @@ UNRESOLVED_STATUSES = {
 }
 PROVIDER_PROGRESS_STATUSES = {"source_selected", "source_added", "generating", "downloaded"}
 RELEASED_STATUS = "released_without_short"
-# Initial generation + two replacement generations = three fresh videos max.
-MAX_TECHNICAL_RETRIES = 2
+from scripts.kesher_runtime.policy import RECOVERY_ATTEMPTS, VOICE_ATTEMPTS
+
+MAX_TECHNICAL_RETRIES = RECOVERY_ATTEMPTS - 1
 
 
 def workflow_output(name: str, value: str) -> None:
@@ -216,14 +217,15 @@ def retry_technical_rejection(state: dict[str, Any], old: dict[str, Any]) -> dic
         return None  # preserve legacy uncertain item; do not consume another attempt
     voice_rejection = (old.get('failure_signature') == 'wrong_narrator_gender'
                        or any(marker in technical_note for marker in ('Detected male voice', 'Suspected male voice')))
+    if old.get("uploaded") or old.get("youtube_id") or old.get("upload_session_uri"):
+        raise pipeline.PipelineError("PRIOR_UPLOAD_IDENTITY_REQUIRES_RECONCILIATION")
     if voice_rejection:
-        policy = json.loads(pipeline.PRODUCTION_CONTRACT_FILE.read_text())['video']['voice_policy']
-        if recorded >= int(policy['female_attempts_before_fallback']):
+        if retries >= VOICE_ATTEMPTS - 1:
             old['upload_eligible'] = False
             old['quality_status'] = 'QUALITY_HOLD'
             _mark_released(old, 'female_narration_attempts_exhausted_no_upload')
             return None
-    if retries >= MAX_TECHNICAL_RETRIES:
+    if not voice_rejection and retries >= MAX_TECHNICAL_RETRIES:
         _mark_released(old, "fresh_generation_budget_exhausted")
         return None
 
@@ -244,6 +246,7 @@ def retry_technical_rejection(state: dict[str, Any], old: dict[str, Any]) -> dic
     replacement["fresh_generation_attempt"] = retries + 2
     replacement["id"] += f"-a{retries + 2}"
     replacement["retry_of"] = old.get("id")
+    replacement["retry_reason"] = "voice" if voice_rejection else "technical"
     state.setdefault("items", []).append(replacement)
     return replacement
 
@@ -413,7 +416,7 @@ def authorize_defective_replacement(
     ]
     if lineage_items:
         # Check if attempts in replacement lineage are already exhausted
-        if any(row.get("status") == RELEASED_STATUS or int(row.get("fresh_generation_attempt") or 0) >= 3
+        if any(row.get("status") == RELEASED_STATUS or int(row.get("fresh_generation_attempt") or 0) >= VOICE_ATTEMPTS
                for row in lineage_items if row.get("status") in {"rejected", "superseded", RELEASED_STATUS}):
             return None
         unresolved_lineage = [row for row in lineage_items if row.get("status") in UNRESOLVED_STATUSES]
@@ -539,7 +542,7 @@ def prepare_generation(target_slug: str = "") -> int:
                 if type(attempt) is not int or attempt < 1:
                     raise pipeline.PipelineError("FRESH_GENERATION_ATTEMPT_INVALID")
                 uncertain = "Voice pitch analysis inconclusive" in technical_note
-                if uncertain or attempt >= 3:
+                if uncertain or attempt >= VOICE_ATTEMPTS:
                     item["upload_eligible"] = False
                     item["quality_status"] = "QUALITY_HOLD"
                     if uncertain:
@@ -640,7 +643,7 @@ def prepare_generation(target_slug: str = "") -> int:
         ]
         if active_replacement_items:
             if any(row.get("status") == RELEASED_STATUS or
-                   int(row.get("fresh_generation_attempt") or 0) >= 3
+                   int(row.get("fresh_generation_attempt") or 0) >= VOICE_ATTEMPTS
                    for row in active_replacement_items):
                 workflow_output("skip_generation", "true")
                 workflow_output("budget_consumed", "true")
@@ -648,7 +651,7 @@ def prepare_generation(target_slug: str = "") -> int:
                 return 0
         else:
             if any(row.get("status") == RELEASED_STATUS or
-                   int(row.get("fresh_generation_attempt") or 0) >= 3
+                   int(row.get("fresh_generation_attempt") or 0) >= VOICE_ATTEMPTS
                    for row in same_source):
                 workflow_output("skip_generation", "true")
                 workflow_output("budget_consumed", "true")
@@ -768,7 +771,7 @@ def prepare_generation(target_slug: str = "") -> int:
         ]
         # A repeated targeted invocation must never reset a consumed budget.
         if any(row.get("status") == RELEASED_STATUS or
-               int(row.get("fresh_generation_attempt") or 0) >= 3
+               int(row.get("fresh_generation_attempt") or 0) >= VOICE_ATTEMPTS
                for row in exact_history):
             workflow_output("skip_generation", "true")
             print(f"SHORT_GENERATION_BUDGET_CONSUMED slug={target_slug}")

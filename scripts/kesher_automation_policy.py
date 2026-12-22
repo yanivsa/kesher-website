@@ -19,7 +19,7 @@ EXPECTED_IMAGE_PROVIDER_ORDER = [
     "local-curated",
 ]
 EXPECTED_MEDIA_VOICE_PRODUCTS = ["video_overview", "short"]
-EXPECTED_FEMALE_VOICE_ATTEMPTS = 3
+EXPECTED_FEMALE_VOICE_ATTEMPTS = 7
 
 
 class AutomationPolicyError(RuntimeError):
@@ -152,7 +152,7 @@ def load_policy(path: Path = POLICY_PATH) -> dict[str, Any]:
         or voice_policy.get("stop_voice_retries_after_fallback") is not True
     ):
         raise AutomationPolicyError(
-            "Media voice contract requires verified female Hebrew narration for Overview and Short, at most three attempts, and no upload fallback"
+            "Media voice contract requires verified female Hebrew narration for Overview and Short, at most seven attempts, and no upload fallback"
         )
 
     required_invariants = (

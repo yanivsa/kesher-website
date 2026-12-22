@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 from .identity import digest
-from .media_state import CanonicalMediaState
+from .media_state import CanonicalMediaState, snapshots
 from .state import StateInvalid
 
 
@@ -23,6 +23,28 @@ def text_hash(value: str) -> str:
 
 
 def bind_generation_prompt(state: dict, item: dict, prompt: str, provider_format: str) -> str:
+    attempt = item.get('fresh_generation_attempt', 1)
+    reason = item.get('retry_reason')
+    if isinstance(state, CanonicalMediaState) and attempt > 1:
+        history = snapshots(state.context.store.load().state, state.context.target)
+        rejected = [row['item']['generation_rejection'] for row in history
+                    if row['item'].get('fresh_generation_attempt', 1) == attempt - 1
+                    and isinstance(row['item'].get('generation_rejection'), dict)]
+        if not rejected:
+            raise StateInvalid('PRIOR_GENERATION_REJECTION_REQUIRED')
+        reason = rejected[-1]['reason']
+    if reason == 'voice' and 2 <= attempt <= 7:
+        corrections = (
+            'בחרי מראש קריינית יחידה, ללא דיאלוג וללא קולות רקע.',
+            'השתמשי בקריינית אישה בלבד לכל משפט; ללא מארח נוסף או קולות דמויות.',
+            'העדיפי קול אישה בוגר וברור בהגשה רציפה, ללא חיקויי קול או שינויי גוון.',
+            'בני את ההסבר כמונולוג של מנחה אישה אחת, מתחילת הסרטון ועד הסוף.',
+            'כל הדיבור יהיה בקול אישה אחד בעברית ישראלית; השמיטי דוגמאות הדורשות קול נוסף.',
+            'הקפידי על קריינית אחת בלבד; אם אינך יכולה לעמוד בכך אל תוסיפי קול חלופי.',
+        )
+        prompt += '\n\nתיקון לניסיון קודם: ' + corrections[attempt - 2]
+    elif reason == 'native_short':
+        prompt += '\n\nתיקון לניסיון קודם: הפיקי סרטון אנכי מקורי ביחס 9:16; ללא חיתוך סרטון רוחבי.'
     if not isinstance(state, CanonicalMediaState):
         return prompt
     marker = digest({'target': state.context.target.to_dict(), 'source_id': item['source_id'],

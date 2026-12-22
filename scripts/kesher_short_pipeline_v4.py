@@ -42,7 +42,8 @@ SHORT_WIDTH = 1080
 SHORT_HEIGHT = 1920
 SHORT_FPS = 30
 SIGNATURE_DURATION_SECONDS = 3.0
-NATIVE_SHORT_MAX_ATTEMPTS = 3
+from scripts.kesher_runtime.policy import VOICE_ATTEMPTS
+NATIVE_SHORT_MAX_ATTEMPTS = VOICE_ATTEMPTS
 VISUAL_PIPELINE = "remotion-v4-notebooklm-short-motion-plan-v1"
 SIGNATURE_SOURCE = Path("public/images/signature/signature-mask.svg")
 SIGNATURE_RUNTIME_NAME = "signature-mask.svg"

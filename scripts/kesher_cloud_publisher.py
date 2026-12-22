@@ -145,6 +145,46 @@ class GitHubActionsClient:
                 pending.append(row["number"])
         return sorted(pending)
 
+    def prior_occupied_candidate_is_exact(self, number: int, slot: str, posts: list[dict]) -> bool:
+        """Read-only proof for staging today's editorial candidate; never admit an old PR."""
+        if self.repo != DEFAULT_REPO or number == HELD_EXTRA_PR:
+            return False
+        req = urllib.request.Request(f"{self.base_url}/pulls/{number}", headers=self._headers(), method="GET")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            pr = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(pr, dict) or pr.get("number") != number or pr.get("state") != "open" or pr.get("merged") is not False:
+            return False
+        head, base = pr.get("head") or {}, pr.get("base") or {}
+        if (base.get("ref") != "main" or (base.get("repo") or {}).get("full_name") != self.repo
+                or (head.get("repo") or {}).get("full_name") != self.repo
+                or not re.fullmatch(r"[0-9a-f]{40}", str(head.get("sha") or ""))):
+            return False
+        body = str(pr.get("body") or "")
+        def one(label):
+            values = re.findall(rf"(?m)^{label}:\s*`([^`]+)`", body)
+            return values[0] if len(values) == 1 else ""
+        old_slot = one(r"(?:Publication slot|Daily slot)")
+        slug = one(r"(?:Source slug|Canonical article slug)")
+        source_sha = one("NotebookLM source SHA256")
+        try:
+            if date.fromisoformat(old_slot).isoformat() != old_slot or date.fromisoformat(old_slot) >= date.fromisoformat(slot):
+                return False
+        except ValueError:
+            return False
+        if (not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
+                or not re.fullmatch(r"[0-9a-f]{64}", source_sha)
+                or head.get("ref") != f"content/kesher-{slug}-{source_sha[:12]}"):
+            return False
+        if any((p.get("slug") or p.get("id")) == slug for p in posts):
+            return False
+        if not any(p.get("date") == old_slot and (p.get("slug") or p.get("id")) for p in posts):
+            return False
+        audit = recover_candidate(old_slot, self, slug, source_sha, explicit_adoption_only=True)
+        return (audit.get("status") == "candidate_pr_pending_ci_and_authority"
+                and audit.get("pr_number") == number and audit.get("pr_head_sha") == head["sha"]
+                and audit.get("source_sha256") == source_sha
+                and self.pending_cloud_candidate_numbers() == [number])
+
     def held_extra_candidate_is_exact(self) -> bool:
         """Observe the preserved draft; never change or adopt it."""
         req = urllib.request.Request(f"{self.base_url}/pulls/{HELD_EXTRA_PR}", headers=self._headers(), method="GET")
@@ -555,13 +595,17 @@ def handle_daily(
 
     # A failed audit is not proof that no article exists. Verify both
     # canonical catalogs before starting a fresh publication.
+    catalog_posts = []
     for catalog in (POSTS_FILE, RECENT_POSTS_FILE):
         posts = json.loads(catalog.read_text(encoding="utf-8"))
         if not isinstance(posts, list) or any(not isinstance(p, dict) or not isinstance(p.get("date"), str) for p in posts):
             raise RuntimeError("DAILY_CATALOG_INVALID")
         if any(p["date"] == slot for p in posts):
             raise RuntimeError("DAILY_CATALOG_OCCUPIED_BUT_AUDIT_UNVERIFIED")
+        catalog_posts.extend(posts)
     # Drain open article candidates before staging another scheduled article.
+    # A single exact older candidate stranded in an occupied slot may allow
+    # reviewed editorial staging only; release authority is never granted.
     # Preserve exact existing-slot reconciliation above and explicit owner run_now.
     if client and not dry_run:
         pending = client.pending_cloud_candidate_numbers()
@@ -570,6 +614,21 @@ def handle_daily(
             # The extra PR stays open/draft. It is not part of the verified 11.
             pending = []
         if pending:
+            if (len(pending) == 1 and os.environ.get("GITHUB_ACTIONS") == "true"
+                    and client.prior_occupied_candidate_is_exact(pending[0], slot, catalog_posts) is True):
+                from scripts.kesher_daily_trend import load_daily_trend
+                from scripts.kesher_cloud_article_generator import load_all_posts
+                try:
+                    trend = load_daily_trend(client, slot, load_all_posts())
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    raise ValueError("DAILY_EDITORIAL_INPUT_REQUIRED: trend intake unavailable or rejected") from exc
+                if trend:
+                    issue_number, post = trend
+                    if checkpoint:
+                        checkpoint(stage_only=True, trend_brief_issue=issue_number, pending_candidate_prs=pending)
+                    result = handle_run_now(slot, client, article_json=post, stage_only=True, checkpoint=checkpoint)
+                    return {**result, "stage_only": True, "contract_complete": False,
+                            "pending_candidate_prs": pending}
             if checkpoint:
                 checkpoint(stage_only=True, phase="backlog_hold", pending_candidate_prs=pending)
             return {"action": "daily", "slot": slot, "status": "backlog_hold_existing_candidates",
@@ -687,6 +746,7 @@ def handle_run_now(
                 "slug": slug,
                 "title": title,
                 "status": "candidate_pr_exists",
+                "publication_authorized": False,
                 "pr_number": existing["number"],
                 "pr_url": existing.get("html_url"),
                 "source_sha256": source_sha,
@@ -742,39 +802,11 @@ def handle_run_now(
             text=True,
         ).strip()
         pr = client.lookup_cloud_candidate(slug, branch) or {"number": 0, "html_url": pr_out, "head": {}}
-        if not stage_only and pr.get("number"):
-            pr_num = str(pr["number"])
-            merged_now = subprocess.run(["gh", "pr", "merge", pr_num, "--squash", "--delete-branch"], cwd=ROOT, check=False)
-            if merged_now.returncode != 0:
-                subprocess.run(["gh", "pr", "merge", pr_num, "--auto", "--squash", "--delete-branch"], cwd=ROOT, check=False)
-            # Bounded wait loop (up to 3 minutes) for merge confirmation
-            pr_merged = False
-            for _ in range(12):
-                st = subprocess.run(
-                    ["gh", "pr", "view", pr_num, "--json", "state", "--jq", ".state"],
-                    cwd=ROOT, capture_output=True, text=True, check=False,
-                ).stdout.strip()
-                if st == "MERGED":
-                    pr_merged = True
-                    break
-                time.sleep(15)
-            if pr_merged:
-                subprocess.run(["gh", "workflow", "run", "deploy.yml", "--ref", "main"], cwd=ROOT, check=False)
-                subprocess.run(
-                    ["gh", "workflow", "run", "kesher-daily-video.yml", "--ref", "main", "-f", "operation=full", "-f", f"target_slug={slug}"],
-                    cwd=ROOT, check=False,
-                )
-                subprocess.run(
-                    ["gh", "workflow", "run", "kesher-short-v4.yml", "--ref", "main", "-f", "operation=full", "-f", f"derive_slug={slug}"],
-                    cwd=ROOT, check=False,
-                )
-                return {
-                    "action": "run_now", "slot": slot, "slug": slug, "title": title,
-                    "status": "merged_and_dispatched_deploy_and_media",
-                    "contract_complete": False, "pr_number": pr["number"],
-                    "pr_url": pr.get("html_url"), "branch": branch,
-                    "source_sha256": source_sha, "article_url": article_url,
-                }
+        # A staged candidate is never publication authority. The existing
+        # controller alone may admit, merge, deploy and start media after
+        # independent review and exact public source verification.
+        if not pr.get("number"):
+            raise RuntimeError("CLOUD_CANDIDATE_PR_READBACK_REQUIRED")
 
 
     return finish_candidate(slot, client, slug, title, source_sha, article_url, branch, pr,
@@ -809,6 +841,7 @@ def finish_candidate(slot, client, slug, title, source_sha, article_url, branch,
     return {
         "action": "run_now", "slot": slot, "slug": slug, "title": title,
         "status": "candidate_pr_pending_ci_and_authority",
+        "publication_authorized": False,
         "contract_complete": False, "pr_number": pr["number"],
         "pr_url": pr.get("html_url"), "branch": branch,
         "pr_head_sha": (pr.get("head") or {}).get("sha"),
@@ -901,7 +934,7 @@ def recover_candidate(slot, client, slug, source_sha, *, checkpoint=None, candid
         # canonical protected pipeline owns CI, review, merge and release.
         return {"action": "audit_candidate" if explicit_adoption_only else "resume", "slot": slot, "slug": slug,
                 "source_sha256": source_sha, "status": "candidate_pr_pending_ci_and_authority",
-                "contract_complete": False, "pr_number": pr["number"],
+                "publication_authorized": False, "contract_complete": False, "pr_number": pr["number"],
                 "pr_url": pr.get("html_url"), "branch": branch, "pr_head_sha": head}
     return finish_candidate(slot, client, slug, title, source_sha,
                             f"https://kesher.saharoni.com/blog/{slug}", branch, pr, checkpoint=checkpoint)
@@ -1044,6 +1077,7 @@ def main():
         "request_issue": os.environ.get("KESHER_REQUEST_ISSUE", ""),
         "request_root": os.environ.get("KESHER_REQUEST_ROOT") or os.environ.get("GITHUB_RUN_ID", ""),
         "recovery_attempt": int(os.environ.get("KESHER_RECOVERY_ATTEMPT", "0")),
+        "quota_deferrals": int(os.environ.get("KESHER_QUOTA_DEFERRALS") or "0"),
         "stage_only": args.stage_only, "dry_run": args.dry_run,
     }
     progress = {**identity, "status": "in_progress", "contract_complete": False}
@@ -1114,11 +1148,16 @@ def main():
         print(json.dumps({k: v for k, v in result.items() if k not in {"candidate_post", "request_payload"}}, ensure_ascii=False, indent=2))
         write_result(out_p, result)
         if live_publish:
-            return 0 if (result.get("contract_complete") is True or result.get("status") == "merged_and_dispatched_deploy_and_media") else 1
+            return 0 if result.get("contract_complete") is True else 1
         return 0
     except Exception as exc:
         print(f"FATAL PUBLISHER ERROR: {exc}", file=sys.stderr)
         err_res = {**progress, "status": "error", "contract_complete": False, "error": str(exc)}
+        from scripts.kesher_autonomous_writer import RouterQuotaWait, RouterAuthBlocked
+        if isinstance(exc, RouterQuotaWait):
+            err_res.update(status="quota_wait", quota_retry_at=exc.retry_at)
+        elif isinstance(exc, RouterAuthBlocked):
+            err_res.update(status="external_action_required")
         write_result(out_p, err_res)
         return 1
 

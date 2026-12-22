@@ -106,7 +106,9 @@ def observe_media(state: dict, target: MediaIdentity, source: dict, *, inventory
             if candidates:
                 reject('DUPLICATE_UPLOAD')  # Missing local binding never authorizes another insert.
             if item and item.get('status') == 'rejected':
-                failure = 'PROVIDER_MEDIA_REJECTED' if next_generation_attempt(state, target) else 'MEDIA_INVALID'
+                # An exhausted or unproven provider rejection must not be rebuilt or uploaded.
+                failure = ('PROVIDER_MEDIA_REJECTED' if (item.get('generation_rejection') or {}).get('reason') in {'voice', 'native_short'}
+                           else 'MEDIA_INVALID')
                 return {'status': 'failed', 'failure_class': failure}
             if item and item.get('technical_verified'):
                 failure = archive_recovery_failure(state, target, item)

@@ -182,6 +182,9 @@ def _eligible(state: dict, target: Identity, observation: dict, tracker: dict, *
         archive_recovery = isinstance(target, MediaIdentity) and failure_class in {'OUTPUT_ARCHIVE_PENDING', 'OUTPUT_ARCHIVE_REBUILD'}
         attempts = sum(1 for row in commands if row['operation'] == operation and row['outcome'] != 'cancelled'
                        and (not archive_recovery or row['inputs'].get('recovery_class') == failure_class))
+        if next_attempt is not None:
+            # Count actual rejected generations, not repeated polling/dispatch of one attempt.
+            attempts = next_attempt - 1
         if isinstance(target, SourceIdentity) and failure_class == 'DEPLOY_FAILED':
             from .article_deploy import deployment_intents
             attempts = sum(row['code_sha'] == inputs['deploy_sha'] for row in deployment_intents(state))

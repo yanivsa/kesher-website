@@ -60,6 +60,35 @@ class RecoveryTest(unittest.TestCase):
         self.assertIsNone(r.retry_identity(receipt(recovery_attempt=3), run(), lambda _:run()))
         self.assertIsNone(r.retry_identity(receipt(request_issue='43'), run(), lambda _:run()))
 
+    def test_quota_wait_preserves_budget_and_utc_deadline(self):
+        data = receipt(error_code=r.QUOTA_WAIT, quota_retry_at='2026-11-25T21:00:00Z')
+        pick = lambda rows, now: r.choose_recovery(rows, lambda _: data, lambda _:run(), lambda _:True,
+                                                   today=date.fromisoformat(SLOT), now=now)
+        self.assertIsNone(pick([run()], NOW))
+        selected = pick([run()], NOW.replace(hour=21))[1]
+        self.assertEqual(selected['recovery_attempt'], '0')
+        self.assertEqual(selected['quota_deferrals'], '1')
+        child = dict(run(), id=11, event='workflow_dispatch', display_title='Kesher Publish recovery #10')
+        later_receipt = dict(data, quota_deferrals=1)
+        selected = r.retry_identity(later_receipt, child, lambda _:run())
+        self.assertEqual(selected['recovery_attempt'], '0')
+        self.assertEqual(selected['quota_deferrals'], '2')
+        self.assertIsNone(r.retry_identity(receipt(error_code=r.AUTH_BLOCKED), run(), lambda _:run()))
+        self.assertIsNone(r.retry_identity(receipt(status='external_action_required'), run(), lambda _:run()))
+
+    def test_missing_child_receipt_never_replays_parent(self):
+        child = dict(run(), id=11, event='workflow_dispatch', display_title='Kesher Publish recovery #10')
+        self.assertIsNone(r.choose_recovery([child, run()], lambda row: receipt() if row['id'] == 10 else None,
+            lambda _:run(), lambda _:True, today=date.fromisoformat(SLOT), now=NOW))
+
+    def test_generic_fifth_retry_and_voice_seventh_retry_are_bounded(self):
+        child = dict(run(), id=11, event='workflow_dispatch', display_title='Kesher Publish recovery #10')
+        self.assertEqual(r.retry_identity(receipt(recovery_attempt=4), child, lambda _:run())['recovery_attempt'], '5')
+        self.assertIsNone(r.retry_identity(receipt(recovery_attempt=5), child, lambda _:run()))
+        self.assertEqual(r.retry_identity(receipt(recovery_attempt=6, error_code=r.VOICE_REJECTED), child,
+                                          lambda _:run())['recovery_attempt'], '7')
+        self.assertIsNone(r.retry_identity(receipt(recovery_attempt=7, error_code=r.VOICE_REJECTED), child, lambda _:run()))
+
     def test_editorial_exhaustion_and_protected_holds_do_not_auto_retry(self):
         daily = dict(run(), event='workflow_dispatch', display_title='Kesher Publish (daily) - '+SLOT)
         data = receipt(action='daily', request_issue='', slug='', source_sha256='',

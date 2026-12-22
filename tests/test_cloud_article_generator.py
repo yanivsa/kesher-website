@@ -403,7 +403,8 @@ class FreeRouterAutonomousWriterTests(unittest.TestCase):
         from scripts import kesher_autonomous_writer as w
         with patch.dict(w.os.environ, {"GEMINI_API_KEY": "test-legacy", "OPENAI_API_KEY": "test-legacy"}, clear=True), \
              patch.object(w, "_call_llm_json") as llm, patch.object(w, "_fetch_pubmed_citations") as research:
-            self.assertIsNone(w.generate_autonomous_article("2026-12-22", topic_brief="נושא"))
+            with self.assertRaisesRegex(w.RouterAuthBlocked,"KESHER_ROUTER_AUTH_BLOCKED"):
+                w.generate_autonomous_article("2026-12-22", topic_brief="נושא")
         llm.assert_not_called()
         research.assert_not_called()
 
@@ -497,7 +498,7 @@ class FreeRouterAutonomousWriterTests(unittest.TestCase):
         citations = [{"url":u, "title":"Verified fixture", "abstract":"Mock evidence for test only"} for u in urls]
         backlog = dict(id="KB-999", title=article["title"], keyword_seed=article["primaryKeyword"], core_category=article["category"])
         for kwargs in ({"topic_brief":article["title"], "idea_id":article["slug"], "primary_keyword":article["primaryKeyword"]}, {}):
-            with self.subTest(kwargs=kwargs), patch.dict(w.os.environ,{"KESHER_ROUTER_TOKEN":"test-scoped"},clear=True), patch.object(w,"_backlog_topic",return_value=backlog), patch.object(w,"_fetch_pubmed_citations",return_value=citations), patch.object(w,"_call_llm_json",side_effect=[plan,article,{"pass":False,"issues":["test hold"]},article,{"pass":True,"issues":[]}]) as llm:
+            with self.subTest(kwargs=kwargs), patch.dict(w.os.environ,{"KESHER_ROUTER_TOKEN":"test-scoped"},clear=True), patch.object(w,"_backlog_topic",return_value=backlog), patch.object(w.time,"sleep"), patch.object(w,"_fetch_pubmed_citations",return_value=citations), patch.object(w,"_call_llm_json",side_effect=[plan,article,{"pass":False,"issues":["test hold"]},article,{"pass":True,"issues":[]}]) as llm:
                 result=w.generate_autonomous_article(slot,existing_posts=posts,**kwargs)
                 self.assertIsNotNone(result)
                 self.assertEqual(result["slug"],plan["slug"])
@@ -506,6 +507,48 @@ class FreeRouterAutonomousWriterTests(unittest.TestCase):
                 self.assertEqual(llm.call_count,5)
                 self.assertIn("previous draft failed", llm.call_args_list[3].args[0])
                 if not kwargs: self.assertEqual(result["editorialBacklogId"],"KB-999")
+
+    def test_explicit_quota_and_auth_are_not_transient_failures(self):
+        import io
+        import urllib.error
+        from scripts import kesher_autonomous_writer as w
+        for code in (401, 403):
+            exc=urllib.error.HTTPError(w.ROUTER_URL,code,"",{},None)
+            self.assertIsInstance(w._router_error(exc),w.RouterAuthBlocked)
+        exc=urllib.error.HTTPError(w.ROUTER_URL,429,"",{"Retry-After":"600"},None)
+        self.assertIsInstance(w._router_error(exc),w.RouterQuotaWait)
+        body={"error":{"code":"no_free_model"},"router":{"attempts":[{"type":"quota"}]}}
+        exc=urllib.error.HTTPError(w.ROUTER_URL,503,"",{},io.BytesIO(json.dumps(body).encode()))
+        self.assertIsInstance(w._router_error(exc),w.RouterQuotaWait)
+        body["router"]["attempts"].append({"type":"upstream"})
+        exc=urllib.error.HTTPError(w.ROUTER_URL,503,"",{},io.BytesIO(json.dumps(body).encode()))
+        self.assertNotIsInstance(w._router_error(exc),w.RouterQuotaWait)
+
+    def test_planning_retries_five_times_without_starting_research(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        with patch.dict(w.os.environ,{"KESHER_ROUTER_TOKEN":"test"},clear=True), patch.object(w.time,"sleep") as pause, patch.object(w,"_call_llm_json",side_effect=w.RouterUnavailable("KESHER_ROUTER_HTTP_503")) as llm, patch.object(w,"_fetch_pubmed_citations") as research:
+            self.assertIsNone(w.generate_autonomous_article("2026-12-22",topic_brief="נושא לבדיקה"))
+        self.assertEqual(llm.call_count,5)
+        self.assertEqual([x.args[0] for x in pause.call_args_list],[5,15,30,60])
+        research.assert_not_called()
+
+    def test_transient_review_failure_reuses_verified_draft(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        slot, posts, packet, _ = DailyTrendInputTests().fixture()
+        article = packet["article"]
+        urls = ["https://pubmed.ncbi.nlm.nih.gov/123/", "https://pubmed.ncbi.nlm.nih.gov/456/"]
+        for old,new in zip(["https://example.org/news","https://example.net/report"],urls):
+            article["content"]=article["content"].replace(old,new)
+        article.update(tags=["הורות","הקשבה","משפחה"],evidence=[{"url":u} for u in urls])
+        plan=dict(slug=article["slug"],keyword=article["primaryKeyword"],category=article["category"],query="parenting communication",links=[p["slug"] for p in posts],duplicate=False)
+        citations=[{"url":u,"title":"Verified fixture","abstract":"Mock evidence for test only"} for u in urls]
+        with patch.dict(w.os.environ,{"KESHER_ROUTER_TOKEN":"test"},clear=True),patch.object(w.time,"sleep"),patch.object(w,"_fetch_pubmed_citations",return_value=citations),patch.object(w,"_call_llm_json",side_effect=[plan,article,w.RouterUnavailable("KESHER_ROUTER_HTTP_503"),{"pass":True,"issues":[]}]) as llm:
+            result=w.generate_autonomous_article(slot,topic_brief=article["title"],idea_id=article["slug"],primary_keyword=article["primaryKeyword"],existing_posts=posts)
+        self.assertIsNotNone(result)
+        self.assertEqual(llm.call_count,4)
+        self.assertEqual(llm.call_args_list[2],llm.call_args_list[3])
 
 
 if __name__ == "__main__":
