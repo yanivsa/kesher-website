@@ -550,6 +550,31 @@ class FreeRouterAutonomousWriterTests(unittest.TestCase):
         self.assertEqual(llm.call_count,4)
         self.assertEqual(llm.call_args_list[2],llm.call_args_list[3])
 
+    def test_segmented_writer_keeps_verified_sections_after_transient_failure(self):
+        from unittest.mock import patch
+        from scripts import kesher_autonomous_writer as w
+        plan={"slug":"children-reading-emotion-skills","keyword":"קריאה משותפת","category":"הדרכת הורים"}
+        links=["/blog/one","/blog/two","/blog/three"]
+        citations=[{"url":f"https://pubmed.ncbi.nlm.nih.gov/{i}/","title":"Fixture","abstract":"Test fixture"} for i in (123,456)]
+        service="/services/parenting"
+        meta={"title":"קריאה משותפת עם ילדים","subcategory":"משפחה","tags":["א","ב","ג"],"excerpt":"תקציר","directAnswer":"תשובה","imageAlt":"תמונה"}
+        def section(index):
+            hrefs=[links[0]] if index==0 else ([links[1]]+[c["url"] for c in citations] if index==1 else [links[2]] if index==2 else [service])
+            return {"content":"<p>קריאה משותפת "+("הקשבה "*240)+"</p><h3>כותרת ראשונה</h3><h3>כותרת שנייה</h3><p>"+" ".join(f'<a href="{url}">מידע נוסף</a>' for url in hrefs)+" "+("משפחה "*5)+"</p>"}
+        args=(plan,"קריאה",citations,links,service,"הדרכת הורים")
+        completed={}
+        with patch.object(w,"_call_llm_json",side_effect=[meta,section(0),w.RouterUnavailable("KESHER_ROUTER_HTTP_503")]) as call:
+            with self.assertRaises(w.RouterUnavailable):w._segmented_draft(*args,completed,"")
+        self.assertEqual(set(completed),{"metadata","0"})
+        first=completed["0"]
+        with patch.object(w,"_call_llm_json",side_effect=[section(1),section(2),section(3)]) as call:
+            result=w._segmented_draft(*args,completed,"")
+            self.assertEqual(call.call_count,3)
+        self.assertTrue(result["content"].startswith(first))
+        self.assertEqual(result["slug"],plan["slug"])
+        self.assertEqual(result["evidence"],[{"url":c["url"]} for c in citations])
+
+
 
 if __name__ == "__main__":
     unittest.main()

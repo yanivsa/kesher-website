@@ -2013,7 +2013,7 @@
           "scripts/kesher_editorial_quality.py": "a4fd48e3771649f37c0a1371ee9141dbd5b41f3e8ec13dcd0485cca4548ae6ca",
           "scripts/kesher_primary_keyword_contract.py": "3e21efa1e47cc6fd347692d15de9263425c76da15e33d79742e6fecd1d076112",
           "scripts/load-posts.cjs": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b",
-          "scripts/kesher_autonomous_writer.py": "4f028f650141ee7523211755746440fbd31206ba0ab6acd5414c805a3b69ed17",
+          "scripts/kesher_autonomous_writer.py": "914f645500f6c7e77838391521ad36fc82c42936d8e0e8665b3daddcbbf1253e",
           ".agents/skills/kesher-editorial/SKILL.md": "5aded15f2f259bb2d536860721f6271529105c1c1edcf2d6fbe1f0f722104176",
           "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585"
         },
@@ -4500,7 +4500,7 @@
           "scripts/kesher_social_plan.py": "babb6562639ac7de2d0c0190406db1872d69d7ef5ff5f9dad3fdc71f5ef0bfbb",
           "scripts/kesher_social_media_assets.py": "8a7bf901ce3fc4427b62d91da9ba806d7c38f31c4e6abc1392d31e49f2efb612",
           "scripts/kesher_social_meta.py": "5408ca731c10e8f50730896ec818c8a3852c9b6b35b59c065452841720d6c4be",
-          "scripts/kesher_autonomous_writer.py": "4f028f650141ee7523211755746440fbd31206ba0ab6acd5414c805a3b69ed17",
+          "scripts/kesher_autonomous_writer.py": "914f645500f6c7e77838391521ad36fc82c42936d8e0e8665b3daddcbbf1253e",
           ".agents/skills/kesher-editorial/SKILL.md": "5aded15f2f259bb2d536860721f6271529105c1c1edcf2d6fbe1f0f722104176",
           "scripts/article_claim_quality.py": "c5bf5977c2ec432e58d6c3d14e4ab75714bcbc701f34b880630fd4e72662f585"
         },
