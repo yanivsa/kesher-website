@@ -2751,7 +2751,7 @@
       "reason": "normalized article PR has required trusted image"
     }
   ],
-  "updated_at": "2026-12-23T16:06:25.095681+00:00",
+  "updated_at": "2026-12-23T16:11:44.760339+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3429,11 +3429,10 @@
         "pr_number": "1700",
         "slot": "2026-12-23"
       },
-      "intent_at": "2026-12-23T16:05:27.454617+00:00",
-      "status": "dispatched",
+      "intent_at": "2026-12-23T16:11:07.521409+00:00",
+      "status": "intent",
       "previous_run_id": null,
-      "observed_active_run_id": 51377168257,
-      "dispatched_at": "2026-12-23T16:05:27.454617+00:00"
+      "observed_active_run_id": null
     }
   },
   "last_child_notification": {
@@ -3446,5 +3445,17 @@
   "processed_child_notifications": [
     "Kesher Normalize Article PR:51376099044",
     "Kesher Trusted Article Image:51376623743"
-  ]
+  ],
+  "video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
+  }
 }
