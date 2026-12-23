@@ -37,10 +37,10 @@
     "quality_content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-23T18:10:52.582381+00:00",
+    "quality_checked_at": "2026-12-23T18:14:12.514636+00:00",
     "quality_violations": [],
     "live": true,
-    "live_verified_at": "2026-12-23T18:11:13.778924+00:00"
+    "live_verified_at": "2026-12-23T18:14:13.642010+00:00"
   },
   "backlog": [
     {
@@ -2894,17 +2894,34 @@
     "attempt_count": 1,
     "status": "running",
     "last_error": null,
-    "next_retry_at": null,
+    "next_retry_at": "2026-12-23T18:19:08.831274+00:00",
     "run_id": 51401291603,
     "processed_run_id": 51389432377,
-    "provider_id": null,
+    "provider_id": "e296c9b3-621e-453f-a2a8-ba62a53abd4d",
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "overview_evidence_required": true,
     "last_run_conclusion": "success",
     "last_dispatch_at": "2026-12-23T18:01:05.413011+00:00",
-    "attempts": 1
+    "attempts": 1,
+    "item_id": "video-20261223-200215-3eca0f23e8",
+    "youtube_id": "PCxsDialgAo",
+    "youtube_url": "https://youtu.be/PCxsDialgAo",
+    "verified": true,
+    "technical_verified": true,
+    "visual_pipeline": "notebooklm-native-signature-v1",
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "duration": 106.958,
+    "content_duration_seconds": 106.958,
+    "signature_duration_seconds": 3.0,
+    "signature_overlay": true,
+    "signature_fullscreen": true,
+    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+    "artifact_id": "e296c9b3-621e-453f-a2a8-ba62a53abd4d",
+    "source_id": "ce9fb6d3-0408-4ea2-8747-059fa92b32ef"
   },
   "short": {
     "attempt_count": 0,
@@ -3537,27 +3554,12 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "kesher-daily-video.yml": {
-      "workflow": "kesher-daily-video.yml",
-      "cycle": "2026-12-23",
-      "inputs": {
-        "operation": "full",
-        "target_slug": "couples-investment-risk-decisions-without-fighting",
-        "target_content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d"
-      },
-      "intent_at": "2026-12-23T18:00:05.493023+00:00",
-      "status": "dispatched",
-      "previous_run_id": 51389432377,
-      "observed_active_run_id": 51401291603,
-      "dispatched_at": "2026-12-23T18:00:05.493023+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 51398921635,
+    "workflow": "Kesher Daily NotebookLM Video Overview",
+    "run_id": 51401291603,
     "conclusion": "success",
-    "source_slug": null,
+    "source_slug": "couples-investment-risk-decisions-without-fighting",
     "slot": "2026-12-23"
   },
   "processed_child_notifications": [
