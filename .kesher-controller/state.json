@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-23",
-  "status": "image_retry_wait",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
-    "status": "running",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -29,7 +29,17 @@
     "deploy_run_id": 51378456418,
     "next_deploy_retry_at": "2026-12-23T16:24:53.170740+00:00",
     "last_normalization_drift_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
-    "normalized_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef"
+    "normalized_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
+    "slug": "couples-investment-risk-decisions-without-fighting",
+    "title": "השקעות בזוגיות: אחד רוצה להשקיע והשני מפחד להפסיד — איך מחליטים בלי לריב?",
+    "url": "https://kesher.saharoni.com/blog/couples-investment-risk-decisions-without-fighting",
+    "published_date": "2026-12-23",
+    "quality_content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
+    "reconciled_existing_article": true,
+    "quality_status": "passed",
+    "quality_checked_at": "2026-12-23T17:50:20.331556+00:00",
+    "quality_violations": [],
+    "live": false
   },
   "backlog": [
     {
@@ -2003,15 +2013,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-21T16:10:59.678290+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-21T16:15:49.399399+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2873,24 +2874,24 @@
       "details": {
         "retry_at": "2026-12-23T17:48:17.037279+00:00"
       }
+    },
+    {
+      "at": "2026-12-23T17:50:22.459793+00:00",
+      "from": "image_retry_wait",
+      "to": "article_deploying",
+      "reason": "deployment already active"
     }
   ],
-  "updated_at": "2026-12-23T17:46:57.313098+00:00",
+  "updated_at": "2026-12-23T17:50:22.459822+00:00",
   "image": {
     "attempt_count": 1,
-    "status": "retry_wait",
-    "last_error": {
-      "code": "IMAGE_OUTPUT_MISSING",
-      "message": "trusted image run 51376623743 completed with conclusion=success but no validated image is present",
-      "retryable": true,
-      "retry_at": "2026-12-23T17:48:17.037279+00:00",
-      "at": "2026-12-23T17:43:17.037310+00:00"
-    },
-    "next_retry_at": "2026-12-23T17:48:17.037279+00:00",
+    "status": "complete",
+    "last_error": null,
+    "next_retry_at": null,
     "processed_run_id": 51376623743,
     "provider_id": "Local",
-    "failure_fingerprint": "IMAGE_OUTPUT_MISSING",
-    "same_failure_streak": 1,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
     "failure_count_by_type": {
       "IMAGE_OUTPUT_MISSING": 1
     },
@@ -2899,7 +2900,8 @@
     "source_id": "local://public/images/fallback/singles/adulthood_morning_coffee.jpg",
     "run_id": 51376623743,
     "last_run_conclusion": "success",
-    "last_failed_run_id": 51376623743
+    "last_failed_run_id": 51376623743,
+    "image_path": "/images/generated/blog/couples-investment-risk-decisions-without-fighting.jpg"
   },
   "long_video": {
     "attempt_count": 0,
@@ -3536,7 +3538,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/couples-investment-risk-decisions-without-fighting",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
