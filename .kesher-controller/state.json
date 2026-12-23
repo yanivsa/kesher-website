@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-23",
-  "status": "blocked",
+  "status": "article_pr_open",
   "article": {
     "attempt_count": 0,
-    "status": "exhausted",
+    "status": "running",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -15,22 +15,20 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "complete",
+    "normalization_status": "pending",
     "pr_number": 1700,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1700",
-    "current_pr_head_sha": "cc61bb59d6317df305261d8de390230fe94d85f2",
+    "current_pr_head_sha": "22fc32ba15031020116878a209ee55af3e4df580",
     "jules_head_sha": "d6eb0236f661c8a022edce75e31f16b9a9920f42",
     "normalization_slot": "2026-12-23",
     "normalization_dispatched_at": "2026-12-23T16:01:32.575485+00:00",
     "normalization_run_id": 51376099044,
-    "normalized_head_sha": "cc61bb59d6317df305261d8de390230fe94d85f2",
-    "image_head_sha": "cc61bb59d6317df305261d8de390230fe94d85f2",
-    "merge_candidate_sha": "cc61bb59d6317df305261d8de390230fe94d85f2",
-    "normalization_drift_count": 0,
-    "merge_dispatch_count": 3,
-    "merge_dispatch_at": "2026-12-23T16:16:29.556938+00:00",
+    "normalization_drift_count": 1,
+    "merge_dispatch_count": 0,
+    "merge_dispatch_at": null,
     "deploy_run_id": 51378456418,
-    "next_deploy_retry_at": "2026-12-23T16:24:53.170740+00:00"
+    "next_deploy_retry_at": "2026-12-23T16:24:53.170740+00:00",
+    "last_normalization_drift_head_sha": "22fc32ba15031020116878a209ee55af3e4df580"
   },
   "backlog": [
     {
@@ -2001,22 +1999,8 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
-    "message": "PR #1700 exceeded maximum auto-merge dispatch budget (3 dispatches)",
-    "at": "2026-12-23T17:36:26.321285+00:00"
-  },
+  "last_error": null,
   "history": [
-    {
-      "at": "2026-12-21T15:55:48.501253+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-21T16:01:14.514803+00:00",
       "from": "article_needed",
@@ -2873,15 +2857,25 @@
       "details": {
         "message": "PR #1700 exceeded maximum auto-merge dispatch budget (3 dispatches)"
       }
+    },
+    {
+      "at": "2026-12-23T17:40:48.586857+00:00",
+      "from": "blocked",
+      "to": "article_pr_open",
+      "reason": "late_article_head_after_merge_exhaustion_recovery",
+      "details": {
+        "pr_number": 1700,
+        "previous_head_sha": "cc61bb59d6317df305261d8de390230fe94d85f2",
+        "current_head_sha": "22fc32ba15031020116878a209ee55af3e4df580"
+      }
     }
   ],
   "updated_at": "2026-12-23T17:36:26.321312+00:00",
   "image": {
     "attempt_count": 1,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 51376623743,
     "processed_run_id": null,
     "provider_id": "Local",
     "failure_fingerprint": null,
@@ -3535,18 +3529,17 @@
     "short_origin_verified": false
   },
   "pending_dispatches": {
-    "auto-merge-article-prs.yml": {
-      "workflow": "auto-merge-article-prs.yml",
+    "normalize-article-pr.yml": {
+      "workflow": "normalize-article-pr.yml",
       "cycle": "2026-12-23",
       "inputs": {
         "pr_number": "1700",
         "slot": "2026-12-23"
       },
-      "intent_at": "2026-12-23T16:15:59.173144+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 51379335650,
-      "dispatched_at": "2026-12-23T16:15:59.173144+00:00"
+      "intent_at": "2026-12-23T17:40:46.435676+00:00",
+      "status": "intent",
+      "previous_run_id": 51376099044,
+      "observed_active_run_id": null
     }
   },
   "last_child_notification": {
