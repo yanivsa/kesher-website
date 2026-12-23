@@ -65,6 +65,30 @@
       "description": "צילום עריכתי מציאותי של שני מבוגרים בשיחה רגועה ליד שולחן עם מחברת פתוחה, לצורך תכנון והסכמות במשפחה",
       "origin_provider": "Adobe Firefly",
       "origin_provenance": "Original generated fictional editorial scene for KESHER 2026-12-07; Adobe generation request 737375f0-4acd-4038-bbb3-04970586922a; JPEG rendition visually inspected; not real clients; exact Git blob 96f0bdf6f1931697669f566dac8657219da43926"
+    },
+    {
+      "category": "dating",
+      "path": "public/images/fallback/dating/dating-cafe-smiling-couple-20261223.jpg",
+      "description": "צילום מציאותי של זוג מחייך בשיחה קרובה בבית קפה, מתאים לנושאי היכרות ובניית קשר",
+      "origin_provider": "Pexels",
+      "origin_provenance": "Pexels photo #8626823 by cottonbro studio (Pexels License, free for commercial use); 1200x675 visually inspected 2026-12-23",
+      "sha256": "83b3f6b8a203e9560b90ff43349ff22a36213e765a403a9fa8501298e74dc6b0"
+    },
+    {
+      "category": "couples",
+      "path": "public/images/fallback/couples/couples-evening-sofa-talk-20261223.jpg",
+      "description": "צילום מציאותי של בני זוג יושבים על ספה בסלון ביתי חמים בשיחה רגועה וקשובה",
+      "origin_provider": "Pexels",
+      "origin_provenance": "Pexels photo #6184473 by Yaroslav Shuraev (Pexels License, free for commercial use); 1200x675 visually inspected 2026-12-23",
+      "sha256": "e3cf74ffc3a209908c14e08f819aa11cce82def2c8b39ab2b7cb4366b54fa7cc"
+    },
+    {
+      "category": "parenting",
+      "path": "public/images/fallback/parenting/parenting-father-daughter-table-20261223.jpg",
+      "description": "צילום מציאותי של אב ובת צעירה יושבים יחד ליד שולחן בפעילות יצירה וציור רגועה בבית",
+      "origin_provider": "Pexels",
+      "origin_provenance": "Pexels photo #8525001 by olia danilevich (Pexels License, free for commercial use); 1200x675 visually inspected 2026-12-23",
+      "sha256": "3d8306436817cce4e5b0af0bc044e65a3396276ee317bb1d363c437b728f1b53"
     }
   ]
 }
