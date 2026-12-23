@@ -40,7 +40,7 @@
     "quality_checked_at": "2026-12-23T18:15:50.679899+00:00",
     "quality_violations": [],
     "live": true,
-    "live_verified_at": "2026-12-23T18:15:51.605277+00:00"
+    "live_verified_at": "2026-12-23T18:16:11.601317+00:00"
   },
   "backlog": [
     {
@@ -2014,33 +2014,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-21T17:06:07.777192+00:00",
-      "from": "article_deploying",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-21T17:10:53.813063+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-21T17:15:57.059735+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-21T17:26:25.171186+00:00",
       "from": "article_needed",
       "to": "article_deploying",
@@ -2861,9 +2834,27 @@
       "from": "long_video_complete",
       "to": "short_running",
       "reason": "Short derive workflow already active"
+    },
+    {
+      "at": "2026-12-23T18:16:11.601345+00:00",
+      "from": "short_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-23T18:16:12.323433+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2026-12-23T18:16:14.967743+00:00",
+      "from": "long_video_complete",
+      "to": "short_running",
+      "reason": "Short derive workflow already active"
     }
   ],
-  "updated_at": "2026-12-23T18:14:44.419747+00:00",
+  "updated_at": "2026-12-23T18:16:14.967761+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
