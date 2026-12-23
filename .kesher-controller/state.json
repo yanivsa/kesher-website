@@ -40,7 +40,7 @@
     "quality_checked_at": "2026-12-23T21:01:09.126576+00:00",
     "quality_violations": [],
     "live": true,
-    "live_verified_at": "2026-12-23T21:01:10.810402+00:00"
+    "live_verified_at": "2026-12-23T21:01:41.551032+00:00"
   },
   "backlog": [
     {
@@ -2014,33 +2014,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-23T17:23:17.117774+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1700 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-23T17:26:26.704517+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1700 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-23T17:28:09.034376+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1700 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
       "at": "2026-12-23T17:31:28.675303+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2649,9 +2622,27 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2026-12-23T21:01:41.551065+00:00",
+      "from": "complete",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-23T21:01:43.129689+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2026-12-23T21:01:44.636435+00:00",
+      "from": "long_video_complete",
+      "to": "complete",
+      "reason": "article, long-form video and derivative Short verified public"
     }
   ],
-  "updated_at": "2026-12-23T20:57:06.878436+00:00",
+  "updated_at": "2026-12-23T21:01:44.636457+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
