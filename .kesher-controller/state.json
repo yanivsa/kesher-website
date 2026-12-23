@@ -28,7 +28,9 @@
     "merge_candidate_sha": "cc61bb59d6317df305261d8de390230fe94d85f2",
     "normalization_drift_count": 0,
     "merge_dispatch_count": 3,
-    "merge_dispatch_at": "2026-12-23T16:16:29.556938+00:00"
+    "merge_dispatch_at": "2026-12-23T16:16:29.556938+00:00",
+    "deploy_run_id": 51378456418,
+    "next_deploy_retry_at": "2026-12-23T16:24:53.170740+00:00"
   },
   "backlog": [
     {
@@ -3411,17 +3413,6 @@
     "short_origin_verified": false
   },
   "pending_dispatches": {
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-23",
-      "inputs": {},
-      "intent_at": "2026-12-22T22:01:00.218847+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 51181207400,
-      "dispatch_head_sha": "4ae65a1c31c9020c06bdf7227933093d2853148a",
-      "dispatched_at": "2026-12-22T22:01:00.218847+00:00"
-    },
     "auto-merge-article-prs.yml": {
       "workflow": "auto-merge-article-prs.yml",
       "cycle": "2026-12-23",
@@ -3437,8 +3428,8 @@
     }
   },
   "last_child_notification": {
-    "workflow": "Kesher Trusted Article Image",
-    "run_id": 51376623743,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 51378456418,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-23"
