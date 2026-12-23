@@ -151,6 +151,59 @@ class PublishRequestWorkflowTests(unittest.TestCase):
                     publisher.handle_daily("2026-12-01", client)
                 create.assert_not_called()
 
+    def test_daily_stages_reviewed_brief_only_behind_one_exact_stranded_candidate(self):
+        from unittest.mock import Mock, patch
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "posts.json"
+            old = {"id": "other-published", "date": "2026-12-21"}
+            catalog.write_text(json.dumps([old]))
+            client = Mock()
+            client.pending_cloud_candidate_numbers.return_value = [1680]
+            client.prior_occupied_candidate_is_exact.return_value = True
+            checkpoint = Mock()
+            post = {"slug": "today-reviewed"}
+            with patch.object(publisher, "POSTS_FILE", catalog), patch.object(publisher, "RECENT_POSTS_FILE", catalog), patch.object(publisher, "run_supervisor_audit", return_value={"complete": False, "article_count": 0}), patch.dict(publisher.os.environ, {"GITHUB_ACTIONS": "true"}), patch("scripts.kesher_cloud_article_generator.load_all_posts", return_value=[old]), patch("scripts.kesher_daily_trend.load_daily_trend", return_value=(1692, post)) as load, patch.object(publisher, "handle_run_now", return_value={"status": "candidate_pr_pending_ci_and_authority", "contract_complete": False}) as create:
+                result = publisher.handle_daily("2026-12-22", client, checkpoint=checkpoint)
+                create.assert_called_once_with("2026-12-22", client, article_json=post, stage_only=True, checkpoint=checkpoint)
+                checkpoint.assert_called_once_with(stage_only=True, trend_brief_issue=1692, pending_candidate_prs=[1680])
+                self.assertFalse(result["contract_complete"])
+                self.assertTrue(result["stage_only"])
+                self.assertEqual(result["pending_candidate_prs"], [1680])
+                create.reset_mock()
+                load.return_value = None
+                self.assertEqual(publisher.handle_daily("2026-12-22", client)["status"], "backlog_hold_existing_candidates")
+                create.assert_not_called()
+                client.pending_cloud_candidate_numbers.return_value = [1680, 1699]
+                load.return_value = (1692, post)
+                self.assertEqual(publisher.handle_daily("2026-12-22", client)["status"], "backlog_hold_existing_candidates")
+                create.assert_not_called()
+
+    def test_prior_occupied_candidate_requires_exact_remote_source_and_inventory(self):
+        from unittest.mock import Mock, MagicMock, patch
+        slug, source, head = "older-candidate", "a"*64, "b"*40
+        pr = {"number": 1680, "state": "open", "merged": False,
+              "body": f"Publication slot: `2026-12-21`\nCanonical article slug: `{slug}`\nNotebookLM source SHA256: `{source}`",
+              "base": {"ref": "main", "repo": {"full_name": publisher.DEFAULT_REPO}},
+              "head": {"ref": f"content/kesher-{slug}-{source[:12]}", "sha": head,
+                       "repo": {"full_name": publisher.DEFAULT_REPO}}}
+        client = publisher.GitHubActionsClient("dummy")
+        posts = [{"id": "other-published", "date": "2026-12-21"}]
+        response = MagicMock(__enter__=Mock(return_value=Mock(read=Mock(return_value=json.dumps(pr).encode()))), __exit__=Mock(return_value=False))
+        receipt = {"status": "candidate_pr_pending_ci_and_authority", "pr_number": 1680,
+                   "pr_head_sha": head, "source_sha256": source}
+        with patch.object(publisher.urllib.request, "urlopen", return_value=response), patch.object(publisher, "recover_candidate", return_value=receipt) as audit, patch.object(client, "pending_cloud_candidate_numbers", return_value=[1680]) as inventory:
+            self.assertTrue(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", posts))
+            audit.assert_called_once_with("2026-12-21", client, slug, source, explicit_adoption_only=True)
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-21", posts))
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", []))
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", posts + [{"id": slug, "date": "2026-12-20"}]))
+            audit.return_value = dict(receipt, pr_head_sha="c"*40)
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", posts))
+            audit.return_value = receipt
+            inventory.return_value = [1680, 1699]
+            self.assertFalse(client.prior_occupied_candidate_is_exact(1680, "2026-12-22", posts))
+
     def test_held_extra_draft_cannot_block_after_exact_backlog_completion(self):
         from unittest.mock import Mock, patch
         import tempfile
