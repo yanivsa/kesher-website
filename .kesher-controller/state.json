@@ -27,7 +27,7 @@
     "merge_dispatch_count": 0,
     "merge_dispatch_at": null,
     "deploy_run_id": 51398921635,
-    "next_deploy_retry_at": null,
+    "next_deploy_retry_at": "2026-12-23T18:05:05.493023+00:00",
     "last_normalization_drift_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
     "normalized_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
     "slug": "couples-investment-risk-decisions-without-fighting",
