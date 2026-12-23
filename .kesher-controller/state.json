@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-23",
-  "status": "short_running",
+  "status": "long_video_complete",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -40,7 +40,7 @@
     "quality_checked_at": "2026-12-23T18:21:00.935111+00:00",
     "quality_violations": [],
     "live": true,
-    "live_verified_at": "2026-12-23T18:21:02.366400+00:00"
+    "live_verified_at": "2026-12-23T18:21:31.549125+00:00"
   },
   "backlog": [
     {
@@ -2014,21 +2014,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-21T17:26:25.171186+00:00",
-      "from": "article_needed",
-      "to": "article_deploying",
-      "reason": "deployment already active"
-    },
-    {
-      "at": "2026-12-21T17:30:53.097508+00:00",
-      "from": "article_deploying",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-21T17:35:58.460521+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2852,9 +2837,21 @@
       "from": "long_video_complete",
       "to": "short_running",
       "reason": "Short derive workflow already active"
+    },
+    {
+      "at": "2026-12-23T18:21:31.549152+00:00",
+      "from": "short_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-23T18:21:32.961234+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
     }
   ],
-  "updated_at": "2026-12-23T18:16:14.967761+00:00",
+  "updated_at": "2026-12-23T18:21:32.961252+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2914,11 +2911,12 @@
     "last_error": null,
     "next_retry_at": null,
     "run_id": 51402301297,
-    "processed_run_id": null,
+    "processed_run_id": 51402301297,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "last_run_conclusion": "success"
   },
   "migration": {
     "v4_short_controller_state": null
@@ -3539,7 +3537,22 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {},
+  "pending_dispatches": {
+    "kesher-short-v4.yml": {
+      "workflow": "kesher-short-v4.yml",
+      "cycle": "2026-12-23",
+      "inputs": {
+        "operation": "derive",
+        "derive_slug": "couples-investment-risk-decisions-without-fighting",
+        "derive_content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
+        "derive_long_item_id": "video-20261223-200215-3eca0f23e8"
+      },
+      "intent_at": "2026-12-23T18:20:57.801995+00:00",
+      "status": "intent",
+      "previous_run_id": 51402301297,
+      "observed_active_run_id": null
+    }
+  },
   "last_child_notification": {
     "workflow": "Kesher Daily NotebookLM Video Overview",
     "run_id": 51401291603,
