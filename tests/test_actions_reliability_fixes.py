@@ -161,6 +161,12 @@ class ActionsReliabilityTests(unittest.TestCase):
 
         short_v4 = (ROOT / ".github/workflows/kesher-short-v4.yml").read_text(encoding="utf-8")
         self.assertIn("Prune terminal Short V4 media blobs before state persistence", short_v4)
+        self.assertIn("steps.stage_social_reel.outputs.ready == 'true'", short_v4)
+        self.assertNotIn("hashFiles(format('{0}/kesher-social-reel-stage/manifest.json', runner.temp))", short_v4)
+        self.assertIn("steps.persist_social_reel.outputs.artifact-id", short_v4)
+        self.assertIn("SOCIAL_REEL_FINAL_HASH_MISMATCH", short_v4)
+        self.assertNotIn("state_dir.rglob(f", short_v4)
+        self.assertIn("short_final_requires_social_archive(item)", short_v4)
         self.assertLess(
             short_v4.index("Prune terminal Short V4 media blobs before state persistence"),
             short_v4.index("Persist latest Short V4 state and exact recovery evidence"),

@@ -201,14 +201,52 @@ def _is_official_kesher_page(page: dict[str, Any], expected_page_id: str = "") -
         )
         if proves_equiv:
             return True, "verified_official_kesher_page_via_public_id_equivalence"
-        return False, f"public_page_id_without_official_equivalence:{page_id}"
+        return False, "public_page_id_without_official_equivalence"
     # Never accept unrelated Page IDs based on name substring matches (e.g. 'Saharoni' or 'קשר').
-    return False, f"unauthorized_page_id:{page_id}:{name}"
+    return False, "unauthorized_page_id"
+
+
+def _discover_unified_login_ig_account(
+    ig_client: MetaGraphClient,
+    *,
+    expected_ig_account_id: str,
+    expected_ig_username: str,
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """Discover the authorized KESHER Instagram asset via Meta Unified Login API (graph.facebook.com)."""
+    probe_errors: list[str] = []
+    try:
+        assigned = ig_client.get(
+            "me/assigned_instagram_accounts",
+            params={"fields": "id,username,name"},
+        )
+        rows = [r for r in (assigned.get("data") or []) if isinstance(r, dict)]
+        if rows:
+            for row in rows:
+                if str(row.get("id") or "").strip() == expected_ig_account_id:
+                    return row, probe_errors
+            # Assigned but unrelated assets are not candidate identities or report data.
+            return None, ["instagram_account_id_mismatch", "instagram_username_mismatch"]
+    except MetaGraphError as exc:
+        probe_errors.append(f"ig_assigned_accounts_probe_failed:{exc}")
+
+    # Fallback: direct node read on the exact authorized Instagram account ID.
+    try:
+        direct = ig_client.get(
+            expected_ig_account_id,
+            params={"fields": "id,username,name,media_count"},
+        )
+        if isinstance(direct, dict) and direct.get("id"):
+            return direct, []
+    except MetaGraphError as exc:
+        probe_errors.append(f"ig_direct_node_probe_failed:{exc}")
+
+    return None, probe_errors
 
 
 def verify_meta_connection(
     client: MetaGraphClient | None,
     *,
+    ig_client: MetaGraphClient | None = None,
     expected_page_id: str = "",
     expected_ig_username: str = INSTAGRAM_USERNAME,
     expected_ig_account_id: str = AUTHORIZED_KESHER_IG_ACCOUNT_ID,
@@ -225,6 +263,7 @@ def verify_meta_connection(
         "instagram_ready": False,
         "secrets_present": {
             "META_FB_PAGE_ACCESS_TOKEN": bool((environ.get("META_FB_PAGE_ACCESS_TOKEN") or "").strip()) or client is not None,
+            "META_IG_ACCESS_TOKEN": bool((environ.get("META_IG_ACCESS_TOKEN") or "").strip()) or ig_client is not None,
             "META_FB_PAGE_ID": bool((environ.get("META_FB_PAGE_ID") or "").strip()),
             "META_IG_BUSINESS_ACCOUNT_ID": bool((environ.get("META_IG_BUSINESS_ACCOUNT_ID") or "").strip()),
             "META_APP_ID": bool((environ.get("META_APP_ID") or "").strip()),
@@ -244,156 +283,198 @@ def verify_meta_connection(
         if not report["secrets_present"][opt]:
             report["missing_optional_secrets"].append(opt)
 
-    if client is None:
+    if client is None and ig_client is None:
         report["errors"].append("META_FB_PAGE_ACCESS_TOKEN is not configured")
         return report
 
-    # 1. Verify /me is the official KESHER Facebook Page (never a personal profile)
-    # Note: `tasks` exists on User->/accounts edges, not directly on Page /me in Graph v22.0.
-    try:
-        me = client.get(
-            "me",
-            params={"fields": "id,name,category,link"},
-        )
-    except MetaGraphError as exc:
-        report["errors"].append(f"meta_me_failed:{exc}")
-        return report
-
-    page_id = str(me.get("id") or "").strip()
     ig_node = None
-    if page_id and me.get("category"):
-        try:
-            ig_lookup = client.get(
-                page_id,
-                params={"fields": "instagram_business_account{id,username,name}"},
-            )
-            if isinstance(ig_lookup.get("instagram_business_account"), dict):
-                ig_node = ig_lookup["instagram_business_account"]
-                me = {**me, "instagram_business_account": ig_node}
-        except MetaGraphError as exc:
-            report["errors"].append(f"ig_link_probe_failed:{exc}")
-
-    page_ok, page_reason = _is_official_kesher_page(me, expected_page_id=expected_page_id)
-    report["facebook_page"] = {
-        "id": page_id,
-        "name": str(me.get("name") or ""),
-        "category": str(me.get("category") or ""),
-        "link": str(me.get("link") or ""),
-        "verified": page_ok,
-        "verification_reason": page_reason,
-    }
-    if not page_ok:
-        report["errors"].append(f"facebook_page_rejected:{page_reason}")
-        return report
-
-    # 2. Optional debug_token scope inspection when META_APP_ID + META_APP_SECRET are set
     app_id = (environ.get("META_APP_ID") or "").strip()
     app_secret = (environ.get("META_APP_SECRET") or "").strip()
-    if app_id and app_secret:
+
+    if client is None:
+        report["errors"].append("META_FB_PAGE_ACCESS_TOKEN is not configured")
+    else:
+        # 1. Verify /me is the official KESHER Facebook Page (never a personal profile)
+        # Note: `tasks` exists on User->/accounts edges, not directly on Page /me in Graph v22.0.
         try:
-            dbg = client.get(
-                "debug_token",
-                params={"input_token": client._token, "access_token": f"{app_id}|{app_secret}"},
+            me = client.get(
+                "me",
+                params={"fields": "id,name,category,link"},
             )
-            data = dbg.get("data") or {}
-            scopes = list(data.get("scopes") or [])
-            report["permissions"]["token_type"] = str(data.get("type") or "")
-            report["permissions"]["is_valid"] = bool(data.get("is_valid"))
-            report["permissions"]["expires_at"] = data.get("expires_at")
-            report["permissions"]["granted_scopes"] = scopes
-            for req_scope in (
-                "pages_show_list",
-                "pages_read_engagement",
-                "pages_manage_posts",
-                "instagram_basic",
-                "instagram_content_publish",
-            ):
-                if req_scope not in scopes:
-                    report["missing_permissions"].append(req_scope)
         except MetaGraphError as exc:
-            report["permissions"]["debug_token_error"] = str(exc)
+            report["errors"].append(f"meta_me_failed:{exc}")
+            return report
 
-    # 3. Probe own-Page published posts & Reels read permissions (read-only, avoids visitor-content /feed scope)
-    try:
-        client.get(f"{page_id}/published_posts", params={"fields": "id,permalink_url,created_time", "limit": "1"})
-        report["permissions"]["fb_published_posts_read"] = True
-        report["permissions"]["pages_read_engagement"] = True
-    except MetaGraphError as exc:
-        report["permissions"]["fb_published_posts_read"] = False
-        report["permissions"]["pages_read_engagement"] = False
-        report["missing_permissions"].append("pages_read_engagement")
-        report["errors"].append(f"fb_published_posts_probe_failed:{exc}")
+        page_id = str(me.get("id") or "").strip()
+        if page_id and me.get("category") and ig_client is None:
+            try:
+                ig_lookup = client.get(
+                    page_id,
+                    params={"fields": "instagram_business_account{id,username,name}"},
+                )
+                if isinstance(ig_lookup.get("instagram_business_account"), dict):
+                    ig_node = ig_lookup["instagram_business_account"]
+                    me = {**me, "instagram_business_account": ig_node}
+            except MetaGraphError as exc:
+                report["errors"].append(f"ig_link_probe_failed:{exc}")
 
-    try:
-        client.get(f"{page_id}/video_reels", params={"fields": "id", "limit": "1"})
-        report["permissions"]["fb_video_reels_read"] = True
-    except MetaGraphError as exc:
-        report["permissions"]["fb_video_reels_read"] = False
-        report["errors"].append(f"fb_reels_probe_failed:{exc}")
+        page_ok, page_reason = _is_official_kesher_page(me, expected_page_id=expected_page_id)
+        report["facebook_page"] = {
+            **({"id": page_id, "name": str(me.get("name") or ""),
+                "category": str(me.get("category") or ""), "link": str(me.get("link") or "")} if page_ok else {}),
+            "verified": page_ok,
+            "verification_reason": page_reason,
+        }
+        if not page_ok:
+            report["errors"].append(f"facebook_page_rejected:{page_reason}")
+            return report
 
-    report["facebook_ready"] = bool(
-        page_ok
-        and report["permissions"].get("fb_published_posts_read") is True
-        and report["permissions"].get("pages_read_engagement") is True
-        and "pages_manage_posts" not in report["missing_permissions"]
-    )
+        # 2. Optional debug_token scope inspection when META_APP_ID + META_APP_SECRET are set
+        if app_id and app_secret:
+            try:
+                dbg = client.get(
+                    "debug_token",
+                    params={"input_token": client._token, "access_token": f"{app_id}|{app_secret}"},
+                )
+                data = dbg.get("data") or {}
+                scopes = list(data.get("scopes") or [])
+                report["permissions"]["token_type"] = str(data.get("type") or "")
+                report["permissions"]["is_valid"] = bool(data.get("is_valid"))
+                report["permissions"]["expires_at"] = data.get("expires_at")
+                report["permissions"]["granted_scopes"] = scopes
+                fb_req_scopes = (
+                    "pages_show_list",
+                    "pages_read_engagement",
+                    "pages_manage_posts",
+                )
+                if ig_client is None:
+                    fb_req_scopes += ("instagram_basic", "instagram_content_publish")
+                for req_scope in fb_req_scopes:
+                    if req_scope not in scopes:
+                        report["missing_permissions"].append(req_scope)
+            except MetaGraphError as exc:
+                report["permissions"]["debug_token_error"] = str(exc)
+                if exc.code in {10, 102, 190, 200} or exc.status in {401, 403}:
+                    report["permissions"]["is_valid"] = False
 
-    # 4. Verify connected Instagram Business account `kesher.saharoni` + exact account ID + publishing capability
+        # 3. Probe own-Page published posts & Reels read permissions (read-only, avoids visitor-content /feed scope)
+        try:
+            client.get(f"{page_id}/published_posts", params={"fields": "id,permalink_url,created_time", "limit": "1"})
+            report["permissions"]["fb_published_posts_read"] = True
+            report["permissions"]["pages_read_engagement"] = True
+        except MetaGraphError as exc:
+            report["permissions"]["fb_published_posts_read"] = False
+            report["permissions"]["pages_read_engagement"] = False
+            report["missing_permissions"].append("pages_read_engagement")
+            report["errors"].append(f"fb_published_posts_probe_failed:{exc}")
+
+        try:
+            client.get(f"{page_id}/video_reels", params={"fields": "id", "limit": "1"})
+            report["permissions"]["fb_video_reels_read"] = True
+        except MetaGraphError as exc:
+            report["permissions"]["fb_video_reels_read"] = False
+            report["errors"].append(f"fb_reels_probe_failed:{exc}")
+
+        report["facebook_ready"] = bool(
+            page_ok
+            and report["permissions"].get("fb_published_posts_read") is True
+            and report["permissions"].get("pages_read_engagement") is True
+            and report["permissions"].get("is_valid") is not False
+            and not any(scope in report["missing_permissions"] for scope in ("pages_show_list", "pages_read_engagement", "pages_manage_posts"))
+        )
+
+    # 4. Verify Instagram Business account `kesher.saharoni` + exact account ID + publishing capability
+    # Uses independent Unified Login `ig_client` when META_IG_ACCESS_TOKEN is configured, otherwise Page-linked `client`.
+    active_ig_client = ig_client if ig_client is not None else client
+    ig_auth_mode = "unified_login_ig_token" if ig_client is not None else "fb_page_linked"
     configured_ig_id = (environ.get("META_IG_BUSINESS_ACCOUNT_ID") or "").strip()
     if configured_ig_id and configured_ig_id != AUTHORIZED_KESHER_IG_ACCOUNT_ID:
         report["errors"].append(f"unauthorized_expected_ig_account_id:{configured_ig_id}")
     elif expected_ig_account_id != AUTHORIZED_KESHER_IG_ACCOUNT_ID:
         report["errors"].append(f"unauthorized_expected_ig_account_id:{expected_ig_account_id}")
-    elif not ig_node or not ig_node.get("id"):
-        report["errors"].append("instagram_business_account_not_linked_to_facebook_page")
-        report["missing_permissions"].append("instagram_basic")
     else:
-        ig_id = str(ig_node["id"]).strip()
-        ig_username = str(ig_node.get("username") or "").strip()
-        ig_handle_match = ig_username.lower() == expected_ig_username.lower()
-        ig_id_match = ig_id == expected_ig_account_id
-        ig_match = bool(ig_handle_match and ig_id_match)
-        report["instagram_business"] = {
-            "id": ig_id,
-            "username": ig_username,
-            "name": str(ig_node.get("name") or ""),
-            "verified": ig_match,
-        }
-        if not ig_handle_match:
-            report["errors"].append(
-                f"instagram_username_mismatch:got_{ig_username}_expected_{expected_ig_username}"
-            )
-        if not ig_id_match:
-            report["errors"].append(
-                f"instagram_account_id_mismatch:got_{ig_id}_expected_{expected_ig_account_id}"
-            )
-        if ig_match:
-            try:
-                ig_info = client.get(ig_id, params={"fields": "id,username,name,media_count"})
-                report["instagram_business"]["media_count"] = ig_info.get("media_count")
-                report["permissions"]["instagram_basic"] = True
-            except MetaGraphError as exc:
-                report["permissions"]["instagram_basic"] = False
-                report["missing_permissions"].append("instagram_basic")
-                report["errors"].append(f"ig_basic_probe_failed:{exc}")
+        if ig_client is not None:
+            if app_id and app_secret:
+                try:
+                    ig_dbg = ig_client.get(
+                        "debug_token",
+                        params={"input_token": ig_client._token, "access_token": f"{app_id}|{app_secret}"},
+                    )
+                    ig_data = ig_dbg.get("data") or {}
+                    ig_scopes = list(ig_data.get("scopes") or [])
+                    report["permissions"]["ig_token_type"] = str(ig_data.get("type") or "")
+                    report["permissions"]["ig_token_valid"] = bool(ig_data.get("is_valid"))
+                    report["permissions"]["ig_token_expires_at"] = ig_data.get("expires_at")
+                    report["permissions"]["ig_granted_scopes"] = ig_scopes
+                    for req_scope in ("instagram_basic", "instagram_content_publish"):
+                        if req_scope not in ig_scopes:
+                            report["missing_permissions"].append(req_scope)
+                except MetaGraphError as exc:
+                    report["permissions"]["ig_debug_token_error"] = str(exc)
+                    if exc.code in {10, 102, 190, 200} or exc.status in {401, 403}:
+                        report["permissions"]["ig_token_valid"] = False
 
-            try:
-                limit_info = client.get(
-                    f"{ig_id}/content_publishing_limit",
-                    params={"fields": "config,quota_usage"},
+            ig_node, ig_probe_errors = _discover_unified_login_ig_account(
+                ig_client,
+                expected_ig_account_id=expected_ig_account_id,
+                expected_ig_username=expected_ig_username,
+            )
+            report["errors"].extend(ig_probe_errors)
+
+        if not ig_node or not ig_node.get("id"):
+            if ig_client is not None:
+                report["errors"].append("instagram_unified_login_account_not_accessible")
+            else:
+                report["errors"].append("instagram_business_account_not_linked_to_facebook_page")
+            report["missing_permissions"].append("instagram_basic")
+        elif active_ig_client is not None:
+            ig_id = str(ig_node["id"]).strip()
+            ig_username = str(ig_node.get("username") or "").strip()
+            ig_handle_match = ig_username.lower() == expected_ig_username.lower()
+            ig_id_match = ig_id == expected_ig_account_id
+            ig_match = bool(ig_handle_match and ig_id_match)
+            report["instagram_business"] = {
+                **({"id": ig_id, "username": ig_username, "name": str(ig_node.get("name") or "")} if ig_match else {}),
+                "verified": ig_match,
+                "auth_mode": ig_auth_mode,
+            }
+            if not ig_handle_match:
+                report["errors"].append(
+                    "instagram_username_mismatch"
                 )
-                report["permissions"]["instagram_content_publish"] = True
-                report["instagram_business"]["publishing_limit"] = limit_info
-            except MetaGraphError as exc:
-                report["permissions"]["instagram_content_publish"] = False
-                report["missing_permissions"].append("instagram_content_publish")
-                report["errors"].append(f"ig_publish_limit_probe_failed:{exc}")
+            if not ig_id_match:
+                report["errors"].append(
+                    "instagram_account_id_mismatch"
+                )
+            if ig_match:
+                try:
+                    ig_info = active_ig_client.get(ig_id, params={"fields": "id,username,name,media_count"})
+                    report["instagram_business"]["media_count"] = ig_info.get("media_count")
+                    report["permissions"]["instagram_basic"] = True
+                except MetaGraphError as exc:
+                    report["permissions"]["instagram_basic"] = False
+                    report["missing_permissions"].append("instagram_basic")
+                    report["errors"].append(f"ig_basic_probe_failed:{exc}")
 
-            report["instagram_ready"] = bool(
-                ig_match
-                and report["permissions"].get("instagram_basic") is True
-                and report["permissions"].get("instagram_content_publish") is True
-            )
+                try:
+                    limit_info = active_ig_client.get(
+                        f"{ig_id}/content_publishing_limit",
+                        params={"fields": "config,quota_usage"},
+                    )
+                    report["permissions"]["instagram_content_publish"] = True
+                    report["instagram_business"]["publishing_limit"] = limit_info
+                except MetaGraphError as exc:
+                    report["permissions"]["instagram_content_publish"] = False
+                    report["missing_permissions"].append("instagram_content_publish")
+                    report["errors"].append(f"ig_publish_limit_probe_failed:{exc}")
+
+                report["instagram_ready"] = bool(
+                    ig_match
+                    and report["permissions"].get("instagram_basic") is True
+                    and report["permissions"].get("instagram_content_publish") is True
+                    and report["permissions"].get("ig_token_valid" if ig_client is not None else "is_valid") is not False
+                    and not any(scope in report["missing_permissions"] for scope in ("instagram_basic", "instagram_content_publish"))
+                )
 
     report["missing_permissions"] = sorted(set(report["missing_permissions"]))
     report["ok"] = bool(report["facebook_ready"] and report["instagram_ready"])
@@ -610,12 +691,28 @@ def save_ledger(path: Path | None, ledger: dict[str, Any]) -> None:
     path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _instagram_quota_remaining(ig_info: dict[str, Any]) -> int | None:
+    """Use the official account's observed quota, never a hard-coded limit."""
+    payload = ig_info.get("publishing_limit")
+    rows = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+        return None
+    row = rows[0]
+    config = row.get("config")
+    total = config.get("quota_total") if isinstance(config, dict) else None
+    used = row.get("quota_usage")
+    if type(total) is not int or type(used) is not int or total < 0 or used < 0:
+        return None
+    return max(0, total - used)
+
+
 def execute_social_distribution(
     *,
     receipt: dict[str, Any],
     post: dict[str, Any],
     ledger: dict[str, Any],
     client: MetaGraphClient | None,
+    ig_client: MetaGraphClient | None = None,
     ledger_path: Path | None = None,
     reel_mp4_path: Path | None = None,
     reel_manifest: dict[str, Any] | None = None,
@@ -650,16 +747,36 @@ def execute_social_distribution(
         result["reason"] = "contract_complete_triad_required"
         return result
 
-    verify = verify_meta_connection(client)
+    verify = verify_meta_connection(client, ig_client=ig_client)
     result["meta_verify"] = verify
-    if not verify.get("facebook_page") or not verify["facebook_page"].get("verified"):
+    fb_verified = bool((verify.get("facebook_page") or {}).get("verified"))
+    ig_verified = bool((verify.get("instagram_business") or {}).get("verified"))
+    if platform_filter == "instagram":
+        if not ig_verified:
+            result["reason"] = "meta_connection_not_verified"
+            return result
+    elif platform_filter == "facebook":
+        if not fb_verified:
+            result["reason"] = "meta_connection_not_verified"
+            return result
+    elif not fb_verified and not ig_verified:
         result["reason"] = "meta_connection_not_verified"
         return result
 
-    page_id = verify["facebook_page"]["id"]
+    page_id = str((verify.get("facebook_page") or {}).get("id") or AUTHORIZED_KESHER_PAGE_ID)
     ig_info = verify.get("instagram_business") or {}
     ig_id = str(ig_info.get("id") or "")
     ig_username = str(ig_info.get("username") or INSTAGRAM_USERNAME)
+    active_ig_client = ig_client if ig_client is not None else client
+    ig_quota_remaining = _instagram_quota_remaining(ig_info)
+
+    def platform_authorized(platform: str) -> bool:
+        if platform == "facebook":
+            return bool(fb_verified and page_id == AUTHORIZED_KESHER_PAGE_ID and verify.get("facebook_ready"))
+        if platform == "instagram":
+            return bool(ig_verified and ig_id == AUTHORIZED_KESHER_IG_ACCOUNT_ID
+                        and ig_username.lower() == INSTAGRAM_USERNAME.lower() and verify.get("instagram_ready"))
+        return False
 
     slots_map: dict[str, Any] = ledger.setdefault("slots", {})
     planned = plan(
@@ -674,13 +791,24 @@ def execute_social_distribution(
     for rev in planned.get("review") or []:
         key = rev["key"]
         prior = slots_map.get(key) or {}
-        if prior.get("state") == "submission_unknown" and client is not None and not dry_run:
+        if prior.get("state") == "submission_unknown" and not dry_run:
             parts = key.split(":", 3)
             plat, _dest, _slug, kind = parts
+            if platform_filter != "all" and plat != platform_filter:
+                result["skipped"].append({"key": key, "reason": f"filtered_platform:{platform_filter}"})
+                continue
+            if slot_kind_filter != "all" and kind != slot_kind_filter:
+                result["skipped"].append({"key": key, "reason": f"filtered_kind:{slot_kind_filter}"})
+                continue
+            expected_destination = AUTHORIZED_KESHER_PAGE_ID if plat == "facebook" else INSTAGRAM_USERNAME
+            if not platform_authorized(plat) or _dest != expected_destination:
+                result["review_required"].append({**rev, "reason": "reconciliation_authority_unavailable"})
+                continue
+            plat_client = client if plat == "facebook" else active_ig_client
             dest_id = page_id if plat == "facebook" else ig_id
-            if dest_id:
+            if plat_client is not None and dest_id:
                 adopted = reconcile_unknown_submission(
-                    client,
+                    plat_client,
                     platform=plat,
                     destination_id=dest_id,
                     kind=kind,
@@ -688,13 +816,18 @@ def execute_social_distribution(
                     caption_prefix=str(prior.get("caption_prefix") or post.get("title") or ""),
                 )
                 if adopted and adopted.get("post_id"):
+                    permalink = adopted.get("permalink_url") or ""
+                    url_live = bool(permalink and verify_public_url_fn(permalink))
                     prior.update(
-                        state="public_verified",
+                        state="public_verified" if url_live else "published_unverified",
                         post_id=adopted["post_id"],
-                        permalink_url=adopted.get("permalink_url") or "",
-                        verified_at=_utc_now(),
-                        last_error=None,
+                        permalink_url=permalink,
+                        public_url_reachable=url_live,
+                        verified_at=_utc_now() if url_live else None,
+                        last_error=None if url_live else "public_permalink_not_verified",
                     )
+                    if not url_live:
+                        result["review_required"].append({"key": key, "reason": "public_permalink_not_verified"})
                     save_ledger(ledger_path, ledger)
                     result["reconciled"].append({"key": key, **adopted})
                     continue
@@ -723,11 +856,18 @@ def execute_social_distribution(
             continue
 
         # Platform permission readiness gate
-        if plat == "facebook" and not verify.get("facebook_ready"):
+        if plat == "facebook" and not platform_authorized(plat):
             result["skipped"].append({"key": key, "reason": "facebook_permissions_missing"})
             continue
-        if plat == "instagram" and not verify.get("instagram_ready"):
+        if plat == "instagram" and not platform_authorized(plat):
             result["skipped"].append({"key": key, "reason": "instagram_permissions_missing"})
+            continue
+
+        # A quota hold belongs only to Instagram. No external mutation or
+        # retry-budget consumption until an official readback reports capacity.
+        if plat == "instagram" and (ig_quota_remaining is None or ig_quota_remaining == 0):
+            reason = "instagram_quota_unverified" if ig_quota_remaining is None else "instagram_quota_exhausted"
+            result["skipped"].append({"key": key, "reason": reason})
             continue
 
         # Caption QA
@@ -785,29 +925,38 @@ def execute_social_distribution(
         existing["caption_prefix"] = caption[:60]
         save_ledger(ledger_path, ledger)
 
+        # Reserve the observed capacity for each attempted Instagram mutation,
+        # even when the outcome is uncertain. Refresh quota on the next run.
+        if plat == "instagram" and ig_quota_remaining is not None:
+            ig_quota_remaining -= 1
         try:
-            assert client is not None
             if plat == "facebook" and kind == "article_post":
+                assert client is not None
                 pub = _publish_facebook_article_post(client, page_id, caption=caption, article_url=receipt["article_url"])
             elif plat == "instagram" and kind == "article_post":
-                pub = _publish_instagram_article_post(client, ig_id, caption=caption, image_url=ig_image_url)
+                assert active_ig_client is not None
+                pub = _publish_instagram_article_post(active_ig_client, ig_id, caption=caption, image_url=ig_image_url)
             elif plat == "facebook" and kind == "reel":
+                assert client is not None
                 assert reel_mp4_path is not None
                 pub = _publish_facebook_reel(client, page_id, caption=caption, mp4_path=reel_mp4_path)
             else:
+                assert active_ig_client is not None
                 assert reel_mp4_path is not None
-                pub = _publish_instagram_reel(client, ig_id, caption=caption, mp4_path=reel_mp4_path)
+                pub = _publish_instagram_reel(active_ig_client, ig_id, caption=caption, mp4_path=reel_mp4_path)
 
             permalink = str(pub.get("permalink_url") or "")
             url_live = verify_public_url_fn(permalink) if permalink else False
             existing.update(
-                state="public_verified" if pub.get("post_id") and permalink else "published_unverified",
+                state="public_verified" if pub.get("post_id") and permalink and url_live else "published_unverified",
                 post_id=pub.get("post_id") or "",
                 permalink_url=permalink,
                 public_url_reachable=url_live,
-                verified_at=_utc_now(),
-                last_error=None,
+                verified_at=_utc_now() if url_live and pub.get("post_id") else None,
+                last_error=None if url_live and pub.get("post_id") else "public_permalink_not_verified",
             )
+            if existing["state"] != "public_verified":
+                result["review_required"].append({"key": key, "reason": "public_permalink_not_verified"})
             save_ledger(ledger_path, ledger)
             result["published"].append({
                 "key": key,
@@ -821,7 +970,7 @@ def execute_social_distribution(
         except MetaGraphError as exc:
             # HTTP 4xx validation/permission errors mean Meta definitively rejected the request
             # (safe to mark failed_retryable); 5xx/network timeout stays submission_unknown!
-            if 400 <= exc.status < 500:
+            if 400 <= exc.status < 500 and exc.status != 408:
                 existing["state"] = "failed_retryable"
             else:
                 existing["state"] = "submission_unknown"
@@ -860,11 +1009,13 @@ def main() -> int:
     args = parser.parse_args()
 
     token = (os.environ.get("META_FB_PAGE_ACCESS_TOKEN") or "").strip()
+    ig_token = (os.environ.get("META_IG_ACCESS_TOKEN") or "").strip()
     expected_page_id = (os.environ.get("META_FB_PAGE_ID") or "").strip()
     client = MetaGraphClient(token) if token else None
+    ig_client = MetaGraphClient(ig_token) if ig_token else None
 
     if args.command == "verify":
-        report = verify_meta_connection(client, expected_page_id=expected_page_id)
+        report = verify_meta_connection(client, ig_client=ig_client, expected_page_id=expected_page_id)
         out = json.dumps(report, ensure_ascii=False, indent=2)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -895,6 +1046,7 @@ def main() -> int:
         post=post,
         ledger=ledger,
         client=client,
+        ig_client=ig_client,
         ledger_path=args.ledger,
         reel_mp4_path=args.reel_mp4 if (args.reel_mp4 and args.reel_mp4.is_file()) else None,
         reel_manifest=reel_manifest,

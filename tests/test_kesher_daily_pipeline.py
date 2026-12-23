@@ -1158,6 +1158,24 @@ class PipelineTestCase(unittest.TestCase):
         self.assertEqual(item["motion_plan_path"], f"{item['id']}-motion-plan.json")
         self.assertTrue((self.state_dir / item["motion_plan_path"]).is_file())
 
+    def test_published_short_retains_final_until_exact_archive_receipt(self) -> None:
+        self.state_dir.mkdir(parents=True, exist_ok=True)
+        final = self.state_dir / "final.mp4"
+        final.write_bytes(b"final")
+        item = {"id": "short", "type": "article_short", "uploaded": True,
+                "youtube_verification": {"privacy_status": "public"},
+                "final_mp4": "final.mp4", "final_sha256": pipeline.sha256_file(final)}
+        state = {"version": 1, "updated_at": pipeline.utc_now(), "items": [item]}
+        for proof in (None, {"artifact_id": "12", "final_sha256": "a" * 64}):
+            item["social_reel_archive"] = proof
+            pipeline.save_state(state)
+            pipeline.prune_uploaded_media()
+            self.assertTrue(final.is_file())
+        item["social_reel_archive"] = {"artifact_id": "12", "final_sha256": item["final_sha256"]}
+        pipeline.save_state(state)
+        pipeline.prune_uploaded_media()
+        self.assertFalse(final.exists())
+
     def test_prune_uploaded_media_keeps_small_review_evidence(self) -> None:
         self.state_dir.mkdir(parents=True, exist_ok=True)
         for name in ("raw.mp4", "final.mp4", "props.json", "manifest.json", "review.png"):
