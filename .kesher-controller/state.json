@@ -40,7 +40,7 @@
     "quality_checked_at": "2026-12-23T18:10:52.582381+00:00",
     "quality_violations": [],
     "live": true,
-    "live_verified_at": "2026-12-23T18:10:53.390117+00:00"
+    "live_verified_at": "2026-12-23T18:11:13.778924+00:00"
   },
   "backlog": [
     {
@@ -2014,24 +2014,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-21T16:35:59.859384+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-21T16:40:58.909143+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-21T16:46:05.022533+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2873,9 +2855,21 @@
       "from": "article_live",
       "to": "video_running",
       "reason": "video workflow already active"
+    },
+    {
+      "at": "2026-12-23T18:11:13.778949+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-23T18:11:14.968273+00:00",
+      "from": "article_live",
+      "to": "video_running",
+      "reason": "video workflow already active"
     }
   ],
-  "updated_at": "2026-12-23T18:06:39.457476+00:00",
+  "updated_at": "2026-12-23T18:11:14.968292+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
