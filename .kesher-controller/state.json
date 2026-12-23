@@ -22,7 +22,7 @@
     "jules_head_sha": "d6eb0236f661c8a022edce75e31f16b9a9920f42",
     "normalization_slot": "2026-12-23",
     "normalization_dispatched_at": "2026-12-23T17:40:54.905502+00:00",
-    "normalization_run_id": 51376099044,
+    "normalization_run_id": 51397173153,
     "normalization_drift_count": 1,
     "merge_dispatch_count": 0,
     "merge_dispatch_at": null,
@@ -3530,26 +3530,12 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "normalize-article-pr.yml": {
-      "workflow": "normalize-article-pr.yml",
-      "cycle": "2026-12-23",
-      "inputs": {
-        "pr_number": "1700",
-        "slot": "2026-12-23"
-      },
-      "intent_at": "2026-12-23T17:40:46.435676+00:00",
-      "status": "dispatched",
-      "previous_run_id": 51376099044,
-      "observed_active_run_id": 51397173153,
-      "dispatched_at": "2026-12-23T17:40:46.435676+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "last_child_notification": {
-    "workflow": "Kesher Daily Article Short V4",
-    "run_id": 51390896937,
+    "workflow": "Kesher Normalize Article PR",
+    "run_id": 51397173153,
     "conclusion": "success",
-    "source_slug": "personal-ai-agent-adhd-couples",
+    "source_slug": null,
     "slot": "2026-12-23"
   },
   "processed_child_notifications": [
