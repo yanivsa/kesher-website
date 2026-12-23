@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-23",
-  "status": "article_deploying",
+  "status": "article_live",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -26,8 +26,8 @@
     "normalization_drift_count": 3,
     "merge_dispatch_count": 0,
     "merge_dispatch_at": null,
-    "deploy_run_id": 51378456418,
-    "next_deploy_retry_at": "2026-12-23T16:24:53.170740+00:00",
+    "deploy_run_id": 51398921635,
+    "next_deploy_retry_at": null,
     "last_normalization_drift_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
     "normalized_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
     "slug": "couples-investment-risk-decisions-without-fighting",
@@ -37,9 +37,10 @@
     "quality_content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-23T17:56:06.470739+00:00",
+    "quality_checked_at": "2026-12-23T18:00:11.693586+00:00",
     "quality_violations": [],
-    "live": false
+    "live": true,
+    "live_verified_at": "2026-12-23T18:00:13.531763+00:00"
   },
   "backlog": [
     {
@@ -2013,15 +2014,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-21T16:15:49.399399+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-21T16:20:57.194910+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2880,9 +2872,15 @@
       "from": "image_retry_wait",
       "to": "article_deploying",
       "reason": "deployment already active"
+    },
+    {
+      "at": "2026-12-23T18:00:13.531792+00:00",
+      "from": "article_deploying",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
     }
   ],
-  "updated_at": "2026-12-23T17:56:08.525035+00:00",
+  "updated_at": "2026-12-23T18:00:13.531799+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2913,7 +2911,8 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "overview_evidence_required": true
   },
   "short": {
     "attempt_count": 0,
@@ -3548,8 +3547,8 @@
   },
   "pending_dispatches": {},
   "last_child_notification": {
-    "workflow": "Kesher Normalize Article PR",
-    "run_id": 51397173153,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 51398921635,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-23"
