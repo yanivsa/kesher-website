@@ -37,10 +37,10 @@
     "quality_content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-23T18:30:59.743886+00:00",
+    "quality_checked_at": "2026-12-23T18:35:51.245420+00:00",
     "quality_violations": [],
     "live": true,
-    "live_verified_at": "2026-12-23T18:31:40.925545+00:00"
+    "live_verified_at": "2026-12-23T18:35:52.276700+00:00"
   },
   "backlog": [
     {
