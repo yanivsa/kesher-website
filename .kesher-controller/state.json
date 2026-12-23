@@ -37,10 +37,10 @@
     "quality_content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-23T18:41:13.456058+00:00",
+    "quality_checked_at": "2026-12-23T18:43:39.425922+00:00",
     "quality_violations": [],
     "live": true,
-    "live_verified_at": "2026-12-23T18:41:15.217648+00:00"
+    "live_verified_at": "2026-12-23T18:43:41.285036+00:00"
   },
   "backlog": [
     {
@@ -3522,26 +3522,10 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "kesher-short-v4.yml": {
-      "workflow": "kesher-short-v4.yml",
-      "cycle": "2026-12-23",
-      "inputs": {
-        "operation": "derive",
-        "derive_slug": "couples-investment-risk-decisions-without-fighting",
-        "derive_content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
-        "derive_long_item_id": "video-20261223-200215-3eca0f23e8"
-      },
-      "intent_at": "2026-12-23T18:20:57.801995+00:00",
-      "status": "dispatched",
-      "previous_run_id": 51402301297,
-      "observed_active_run_id": 51405554167,
-      "dispatched_at": "2026-12-23T18:20:57.801995+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "last_child_notification": {
-    "workflow": "Kesher Daily NotebookLM Video Overview",
-    "run_id": 51401291603,
+    "workflow": "Kesher Daily Article Short V4",
+    "run_id": 51405554167,
     "conclusion": "success",
     "source_slug": "couples-investment-risk-decisions-without-fighting",
     "slot": "2026-12-23"
