@@ -18,18 +18,18 @@
     "normalization_status": "complete",
     "pr_number": 1700,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1700",
-    "current_pr_head_sha": "c69d611a6c2a7cc2ecb7044d189a3882e57e0fca",
+    "current_pr_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
     "jules_head_sha": "d6eb0236f661c8a022edce75e31f16b9a9920f42",
     "normalization_slot": "2026-12-23",
     "normalization_dispatched_at": "2026-12-23T17:40:54.905502+00:00",
     "normalization_run_id": 51397173153,
-    "normalization_drift_count": 2,
+    "normalization_drift_count": 3,
     "merge_dispatch_count": 0,
     "merge_dispatch_at": null,
     "deploy_run_id": 51378456418,
     "next_deploy_retry_at": "2026-12-23T16:24:53.170740+00:00",
-    "last_normalization_drift_head_sha": "c69d611a6c2a7cc2ecb7044d189a3882e57e0fca",
-    "normalized_head_sha": "c69d611a6c2a7cc2ecb7044d189a3882e57e0fca"
+    "last_normalization_drift_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
+    "normalized_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef"
   },
   "backlog": [
     {
@@ -2000,24 +2000,8 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "image",
-    "code": "IMAGE_OUTPUT_MISSING",
-    "message": "trusted image run 51376623743 completed with conclusion=success but no validated image is present",
-    "retryable": true,
-    "retry_at": "2026-12-23T17:48:17.037279+00:00",
-    "at": "2026-12-23T17:43:17.037310+00:00"
-  },
+  "last_error": null,
   "history": [
-    {
-      "at": "2026-12-21T16:07:41.058561+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
     {
       "at": "2026-12-21T16:10:59.678290+00:00",
       "from": "article_needed",
@@ -2880,9 +2864,18 @@
         "failure_streak": 1,
         "run_id": 51376623743
       }
+    },
+    {
+      "at": "2026-12-23T17:46:57.313079+00:00",
+      "from": "image_retry_wait",
+      "to": "image_retry_wait",
+      "reason": "trusted image retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-23T17:48:17.037279+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-23T17:43:17.037324+00:00",
+  "updated_at": "2026-12-23T17:46:57.313098+00:00",
   "image": {
     "attempt_count": 1,
     "status": "retry_wait",
