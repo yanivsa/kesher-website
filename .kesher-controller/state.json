@@ -40,7 +40,7 @@
     "quality_checked_at": "2026-12-23T18:25:58.351886+00:00",
     "quality_violations": [],
     "live": true,
-    "live_verified_at": "2026-12-23T18:25:59.887554+00:00"
+    "live_verified_at": "2026-12-23T18:26:23.097969+00:00"
   },
   "backlog": [
     {
@@ -2014,30 +2014,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-21T17:40:51.506831+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
-      "at": "2026-12-21T17:46:38.095425+00:00",
-      "from": "article_needed",
-      "to": "article_deploying",
-      "reason": "deployment already active"
-    },
-    {
-      "at": "2026-12-21T18:00:57.739443+00:00",
-      "from": "article_deploying",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-21T18:05:56.054240+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2846,9 +2822,27 @@
       "from": "long_video_complete",
       "to": "short_running",
       "reason": "derivative Short dispatched from verified long-form provider identity"
+    },
+    {
+      "at": "2026-12-23T18:26:23.097999+00:00",
+      "from": "short_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-23T18:26:24.014816+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2026-12-23T18:26:27.039618+00:00",
+      "from": "long_video_complete",
+      "to": "short_running",
+      "reason": "Short derive workflow already active"
     }
   ],
-  "updated_at": "2026-12-23T18:21:42.906409+00:00",
+  "updated_at": "2026-12-23T18:26:27.039639+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
