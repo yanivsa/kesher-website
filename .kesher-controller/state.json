@@ -40,7 +40,7 @@
     "quality_checked_at": "2026-12-23T21:05:57.826306+00:00",
     "quality_violations": [],
     "live": true,
-    "live_verified_at": "2026-12-23T21:05:59.074555+00:00"
+    "live_verified_at": "2026-12-23T21:06:19.854380+00:00"
   },
   "backlog": [
     {
@@ -2014,35 +2014,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-23T17:31:28.675303+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1700 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-23T17:36:26.321306+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1700 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-23T17:40:48.586857+00:00",
-      "from": "blocked",
-      "to": "article_pr_open",
-      "reason": "late_article_head_after_merge_exhaustion_recovery",
-      "details": {
-        "pr_number": 1700,
-        "previous_head_sha": "cc61bb59d6317df305261d8de390230fe94d85f2",
-        "current_head_sha": "22fc32ba15031020116878a209ee55af3e4df580"
-      }
-    },
-    {
       "at": "2026-12-23T17:40:54.905533+00:00",
       "from": "article_pr_open",
       "to": "article_normalizing",
@@ -2640,9 +2611,27 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2026-12-23T21:06:19.854408+00:00",
+      "from": "complete",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-23T21:06:20.773934+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2026-12-23T21:06:21.717831+00:00",
+      "from": "long_video_complete",
+      "to": "complete",
+      "reason": "article, long-form video and derivative Short verified public"
     }
   ],
-  "updated_at": "2026-12-23T21:01:44.636457+00:00",
+  "updated_at": "2026-12-23T21:06:21.717864+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
