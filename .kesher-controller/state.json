@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-23",
-  "status": "article_pr_open",
+  "status": "article_normalizing",
   "article": {
     "attempt_count": 0,
     "status": "running",
@@ -15,13 +15,13 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "pending",
+    "normalization_status": "running",
     "pr_number": 1700,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1700",
     "current_pr_head_sha": "22fc32ba15031020116878a209ee55af3e4df580",
     "jules_head_sha": "d6eb0236f661c8a022edce75e31f16b9a9920f42",
     "normalization_slot": "2026-12-23",
-    "normalization_dispatched_at": "2026-12-23T16:01:32.575485+00:00",
+    "normalization_dispatched_at": "2026-12-23T17:40:54.905502+00:00",
     "normalization_run_id": 51376099044,
     "normalization_drift_count": 1,
     "merge_dispatch_count": 0,
@@ -2002,15 +2002,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-21T16:01:14.514803+00:00",
-      "from": "article_needed",
-      "to": "blocked",
-      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "Article deployment exhausted maximum allowed attempts (5)"
-      }
-    },
-    {
       "at": "2026-12-21T16:06:04.833844+00:00",
       "from": "article_needed",
       "to": "blocked",
@@ -2868,9 +2859,19 @@
         "previous_head_sha": "cc61bb59d6317df305261d8de390230fe94d85f2",
         "current_head_sha": "22fc32ba15031020116878a209ee55af3e4df580"
       }
+    },
+    {
+      "at": "2026-12-23T17:40:54.905533+00:00",
+      "from": "article_pr_open",
+      "to": "article_normalizing",
+      "reason": "dirty or stale article PR dispatched to trusted normalizer",
+      "details": {
+        "pr_number": 1700,
+        "slot": "2026-12-23"
+      }
     }
   ],
-  "updated_at": "2026-12-23T17:36:26.321312+00:00",
+  "updated_at": "2026-12-23T17:40:54.905541+00:00",
   "image": {
     "attempt_count": 1,
     "status": "pending",
@@ -3537,9 +3538,10 @@
         "slot": "2026-12-23"
       },
       "intent_at": "2026-12-23T17:40:46.435676+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 51376099044,
-      "observed_active_run_id": null
+      "observed_active_run_id": 51397173153,
+      "dispatched_at": "2026-12-23T17:40:46.435676+00:00"
     }
   },
   "last_child_notification": {
