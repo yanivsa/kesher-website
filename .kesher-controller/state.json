@@ -2893,7 +2893,15 @@
     "last_dispatch_at": "2026-12-23T18:21:42.906375+00:00",
     "artifact_id": "e296c9b3-621e-453f-a2a8-ba62a53abd4d",
     "source_id": "ce9fb6d3-0408-4ea2-8747-059fa92b32ef",
-    "adopted_from_long_item_id": "video-20261223-200215-3eca0f23e8"
+    "adopted_from_long_item_id": "video-20261223-200215-3eca0f23e8",
+    "watchdog": {
+      "identity": "short:couples-investment-risk-decisions-without-fighting:3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d:video-20261223-202448-3eca0f23e8-a2",
+      "hard_started_at": "2026-12-23T18:24:59.856142+00:00",
+      "last_progress_at": "2026-12-23T18:41:09.974564+00:00",
+      "last_fingerprint": "9db3a5efa7c41d36e034b061fa14ba41d56f3ee85d18a9bc7ee0fc68376ff11b",
+      "recovery_count": 0,
+      "last_recovery_at": null
+    }
   },
   "migration": {
     "v4_short_controller_state": null
