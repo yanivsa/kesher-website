@@ -2884,7 +2884,8 @@
     "failure_count_by_type": {},
     "last_dispatch_at": "2026-12-23T16:04:00.005866+00:00",
     "artifact_sha256": "29d3c1ffb81a461ebd6d850d3d07563a491fb35ae5ebdbe0df21d2926c37a6cc",
-    "source_id": "local://public/images/fallback/singles/adulthood_morning_coffee.jpg"
+    "source_id": "local://public/images/fallback/singles/adulthood_morning_coffee.jpg",
+    "run_id": 51376623743
   },
   "long_video": {
     "attempt_count": 0,
