@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-23",
-  "status": "complete",
+  "cycle": "2026-12-24",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -15,32 +15,7 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "complete",
-    "pr_number": 1700,
-    "pr_url": "https://github.com/yanivsa/kesher-website/pull/1700",
-    "current_pr_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
-    "jules_head_sha": "d6eb0236f661c8a022edce75e31f16b9a9920f42",
-    "normalization_slot": "2026-12-23",
-    "normalization_dispatched_at": "2026-12-23T17:40:54.905502+00:00",
-    "normalization_run_id": 51397173153,
-    "normalization_drift_count": 3,
-    "merge_dispatch_count": 0,
-    "merge_dispatch_at": null,
-    "deploy_run_id": 51398921635,
-    "next_deploy_retry_at": null,
-    "last_normalization_drift_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
-    "normalized_head_sha": "257ed7f906d6a6091fbda188a6f221f58d561eef",
-    "slug": "couples-investment-risk-decisions-without-fighting",
-    "title": "השקעות בזוגיות: אחד רוצה להשקיע והשני מפחד להפסיד — איך מחליטים בלי לריב?",
-    "url": "https://kesher.saharoni.com/blog/couples-investment-risk-decisions-without-fighting",
-    "published_date": "2026-12-23",
-    "quality_content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
-    "reconciled_existing_article": true,
-    "quality_status": "passed",
-    "quality_checked_at": "2026-12-23T21:55:51.059817+00:00",
-    "quality_violations": [],
-    "live": true,
-    "live_verified_at": "2026-12-23T21:56:09.088302+00:00"
+    "normalization_status": "pending"
   },
   "backlog": [
     {
@@ -2014,126 +1989,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-23T19:11:13.310150+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-23T19:16:20.045304+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-23T19:16:21.225296+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-23T19:16:22.290578+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-23T19:21:19.725142+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-23T19:21:20.964495+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-23T19:21:22.172498+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-23T19:26:29.246109+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-23T19:26:30.369203+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-23T19:26:31.610132+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-23T19:31:17.561577+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-23T19:31:18.781502+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-23T19:31:20.078790+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-23T19:36:12.901214+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-23T19:36:13.674263+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-23T19:36:14.691055+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-23T19:41:49.022286+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-23T19:41:50.923076+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-23T19:41:52.576405+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-23T19:46:54.470229+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
       "at": "2026-12-23T19:46:56.344168+00:00",
       "from": "article_live",
       "to": "complete",
@@ -2612,204 +2467,62 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2026-12-23T22:01:08.791049+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-23T22:01:08.791053+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-23T22:01:08.791852+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-23T21:56:10.523813+00:00",
+  "updated_at": "2026-12-23T22:01:08.791025+00:00",
   "image": {
-    "attempt_count": 1,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "processed_run_id": 51376623743,
-    "provider_id": "Local",
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {
-      "IMAGE_OUTPUT_MISSING": 1
-    },
-    "last_dispatch_at": "2026-12-23T16:04:00.005866+00:00",
-    "artifact_sha256": "29d3c1ffb81a461ebd6d850d3d07563a491fb35ae5ebdbe0df21d2926c37a6cc",
-    "source_id": "local://public/images/fallback/singles/adulthood_morning_coffee.jpg",
-    "run_id": 51376623743,
-    "last_run_conclusion": "success",
-    "last_failed_run_id": 51376623743,
-    "image_path": "/images/generated/blog/couples-investment-risk-decisions-without-fighting.jpg"
+    "failure_count_by_type": {}
   },
   "long_video": {
-    "attempt_count": 1,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 51401291603,
-    "processed_run_id": 51389432377,
-    "provider_id": "e296c9b3-621e-453f-a2a8-ba62a53abd4d",
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "overview_evidence_required": true,
-    "last_run_conclusion": "success",
-    "last_dispatch_at": "2026-12-23T18:01:05.413011+00:00",
-    "attempts": 1,
-    "item_id": "video-20261223-200215-3eca0f23e8",
-    "youtube_id": "PCxsDialgAo",
-    "youtube_url": "https://youtu.be/PCxsDialgAo",
-    "verified": true,
-    "technical_verified": true,
-    "visual_pipeline": "notebooklm-native-signature-v1",
-    "codec": "h264",
-    "width": 1280,
-    "height": 720,
-    "duration": 106.958,
-    "content_duration_seconds": 106.958,
-    "signature_duration_seconds": 3.0,
-    "signature_overlay": true,
-    "signature_fullscreen": true,
-    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "artifact_id": "e296c9b3-621e-453f-a2a8-ba62a53abd4d",
-    "source_id": "ce9fb6d3-0408-4ea2-8747-059fa92b32ef"
+    "failure_count_by_type": {}
   },
   "short": {
-    "attempt_count": 1,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 51405554167,
-    "processed_run_id": 51402301297,
-    "provider_id": "a540df1d-adb2-4874-bfff-c151b13816e9",
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "last_run_conclusion": "success",
-    "last_dispatch_at": "2026-12-23T18:21:42.906375+00:00",
-    "artifact_id": "a540df1d-adb2-4874-bfff-c151b13816e9",
-    "source_id": "d11e0301-2611-44df-922f-6f0d1e8bcf15",
-    "adopted_from_long_item_id": null,
-    "watchdog": {
-      "identity": "short:couples-investment-risk-decisions-without-fighting:3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d:video-20261223-202448-3eca0f23e8-a2",
-      "hard_started_at": "2026-12-23T18:24:59.856142+00:00",
-      "last_progress_at": "2026-12-23T18:41:09.974564+00:00",
-      "last_fingerprint": "9db3a5efa7c41d36e034b061fa14ba41d56f3ee85d18a9bc7ee0fc68376ff11b",
-      "recovery_count": 0,
-      "last_recovery_at": null
-    },
-    "source": {
-      "id": "couples-investment-risk-decisions-without-fighting",
-      "slug": "couples-investment-risk-decisions-without-fighting",
-      "title": "השקעות בזוגיות: אחד רוצה להשקיע והשני מפחד להפסיד — איך מחליטים בלי לריב?",
-      "date": "2026-12-23",
-      "category": "ייעוץ זוגי",
-      "subcategory": "כסף וזוגיות",
-      "excerpt": "כשאחד מבני הזוג רוצה להשקיע והשני חושש להפסיד, הוויכוח הוא לרוב על ביטחון ואמון ולא רק על מספרים. כך מקבלים החלטות כלכליות משותפות בלי להיגרר למאבק כוח.",
-      "canonical_url": "https://kesher.saharoni.com/blog/couples-investment-risk-decisions-without-fighting",
-      "content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
-      "video_title": "השקעות בזוגיות: אחד רוצה להשקיע והשני מפחד להפסיד — איך מחליטים בלי לריב?",
-      "short_title": "השקעות בזוגיות: אחד רוצה להשקיע והשני מפחד להפסיד — איך מחליטים בלי לריב?",
-      "short_hook": "",
-      "youtube_metadata": {
-        "title": "השקעות בזוגיות: אחד רוצה להשקיע והשני מפחד להפסיד — איך מחליטים בלי לריב?",
-        "description": "כשאחד מבני הזוג רוצה להשקיע והשני חושש להפסיד, הוויכוח הוא לרוב על ביטחון ואמון ולא רק על מספרים. כך מקבלים החלטות כלכליות משותפות בלי להיגרר למאבק כוח.\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/couples-investment-risk-decisions-without-fighting\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
-        "tags": [
-          "ייעוץ זוגי",
-          "כסף וזוגיות"
-        ]
-      },
-      "short_youtube_metadata": {
-        "title": "בקצרה: השקעות בזוגיות: אחד רוצה להשקיע והשני מפחד להפסיד — איך מחליטים בלי לריב?",
-        "description": "כשאחד מבני הזוג רוצה להשקיע והשני חושש להפסיד, הוויכוח הוא לרוב על ביטחון ואמון ולא רק על מספרים. כך מקבלים החלטות כלכליות משותפות בלי להיגרר למאבק כוח.\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/couples-investment-risk-decisions-without-fighting\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
-        "tags": [
-          "ייעוץ זוגי",
-          "כסף וזוגיות"
-        ]
-      }
-    },
-    "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
-    "task_id": "a540df1d-adb2-4874-bfff-c151b13816e9",
-    "raw_sha256": "3727cf0c3a7909dfbc9c9498e4797bf6e394fe1608bb5269bd63b9feb5f7cf47",
-    "final_sha256": "4e8a1b6d62c1a8fac7f65eb9ab3a539636f45e31aa2f4f59443af263d540c9cc",
-    "provider_raw_media": {
-      "codec": "h264",
-      "audio_codec": "aac",
-      "width": 720,
-      "height": 1280,
-      "duration": 83.933,
-      "format": "mov,mp4,m4a,3gp,3g2,mj2"
-    },
-    "media": {
-      "codec": "h264",
-      "audio_codec": "aac",
-      "width": 720,
-      "height": 1280,
-      "duration": 83.933,
-      "format": "mov,mp4,m4a,3gp,3g2,mj2"
-    },
-    "provider_video_format": "short",
-    "provider_native_short": true,
-    "provider_native_short_verified": true,
-    "provider_short_fallback_used": false,
-    "fresh_generation_attempt": 2,
-    "overview_provider_identity": {
-      "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
-      "source_id": "ce9fb6d3-0408-4ea2-8747-059fa92b32ef",
-      "task_id": "e296c9b3-621e-453f-a2a8-ba62a53abd4d",
-      "artifact_id": "e296c9b3-621e-453f-a2a8-ba62a53abd4d",
-      "raw_sha256": "eea9d830b3b852fa71537305148f0037ef2ebe67172da02e6945440aceefd623"
-    },
-    "shared_provider_identity": null,
-    "short_start_seconds": 0.0,
-    "short_duration_seconds": 83.933,
-    "audio_provenance": {
-      "schema_version": 1,
-      "mode": "stream_copy",
-      "raw_sha256": "3727cf0c3a7909dfbc9c9498e4797bf6e394fe1608bb5269bd63b9feb5f7cf47",
-      "final_sha256": "4e8a1b6d62c1a8fac7f65eb9ab3a539636f45e31aa2f4f59443af263d540c9cc",
-      "raw_audio_sha256": "29027aa63cf84880b4606582814116b542cb2042f11ea56a3d4d974bc11f1d5e",
-      "final_audio_sha256": "29027aa63cf84880b4606582814116b542cb2042f11ea56a3d4d974bc11f1d5e",
-      "raw_timing": {
-        "codec": "aac",
-        "sample_rate": 44100,
-        "channels": 1,
-        "start_seconds": 0.0,
-        "duration_seconds": 83.986576
-      },
-      "final_timing": {
-        "codec": "aac",
-        "sample_rate": 44100,
-        "channels": 1,
-        "start_seconds": 0.0,
-        "duration_seconds": 83.986576
-      }
-    },
-    "signature_overlay": true,
-    "signature_provenance": {
-      "schema_version": 1,
-      "final_sha256": "4e8a1b6d62c1a8fac7f65eb9ab3a539636f45e31aa2f4f59443af263d540c9cc",
-      "raw_sha256": "3727cf0c3a7909dfbc9c9498e4797bf6e394fe1608bb5269bd63b9feb5f7cf47",
-      "asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-      "segment_sha256": "b97234234fe509efe446169e8c7166bad77bdd4c5d3cfa9f3cd8f0a3b548f15c",
-      "source_duration_seconds": 83.933,
-      "final_duration_seconds": 83.933,
-      "start_seconds": 80.933,
-      "end_seconds": 83.933,
-      "audio_source_sha256": "3727cf0c3a7909dfbc9c9498e4797bf6e394fe1608bb5269bd63b9feb5f7cf47"
-    },
-    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "item_id": "video-20261223-202448-3eca0f23e8-a2",
-    "type": "article_short",
-    "youtube_id": "1GIMtZRzjpI",
-    "youtube_url": "https://youtu.be/1GIMtZRzjpI",
-    "verified": true,
-    "portrait_verified": true,
-    "signature_verified": true,
-    "signature_asset": "signature-mask.svg",
-    "signature_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "visual_pipeline": "notebooklm-native-short-signature-v1",
-    "technical_verified": true,
-    "signature_duration_seconds": 3.0,
-    "signature_fullscreen": true,
-    "signature_video_sha256": "b97234234fe509efe446169e8c7166bad77bdd4c5d3cfa9f3cd8f0a3b548f15c",
-    "source_mode": "direct-short",
-    "width": 720,
-    "height": 1280
+    "failure_count_by_type": {}
   },
   "migration": {
     "v4_short_controller_state": null
@@ -3420,52 +3133,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/couples-investment-risk-decisions-without-fighting",
-    "overview_youtube_url": "https://youtu.be/PCxsDialgAo",
-    "short_youtube_url": "https://youtu.be/1GIMtZRzjpI",
-    "overview_edit_verified": true,
-    "short_portrait_verified": true,
-    "short_signature_verified": true,
-    "short_origin_verified": true
-  },
-  "pending_dispatches": {},
-  "last_child_notification": {
-    "workflow": "Kesher Daily Article Short V4",
-    "run_id": 51405554167,
-    "conclusion": "success",
-    "source_slug": "couples-investment-risk-decisions-without-fighting",
-    "slot": "2026-12-23"
-  },
-  "processed_child_notifications": [
-    "Kesher Normalize Article PR:51376099044",
-    "Kesher Trusted Article Image:51376623743",
-    "Deploy to Cloudflare Pages:51378456418",
-    "Kesher Daily NotebookLM Video Overview:51381391030",
-    "Kesher Daily Article Short V4:51381396666",
-    "Kesher Daily NotebookLM Video Overview:51387850948",
-    "Kesher Daily NotebookLM Video Overview:51389432377",
-    "Kesher Daily Article Short V4:51390896937",
-    "Kesher Normalize Article PR:51397173153",
-    "Deploy to Cloudflare Pages:51398921635",
-    "Kesher Daily NotebookLM Video Overview:51401291603",
-    "Kesher Daily Article Short V4:51405554167"
-  ],
-  "interventions": {
-    "v5|couples-investment-risk-decisions-without-fighting|3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d|short": {
-      "pipeline_id": "v5",
-      "slug": "couples-investment-risk-decisions-without-fighting",
-      "content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
-      "stage": "short",
-      "strike_count": 1,
-      "last_check_token": "2026-12-23T21",
-      "last_fingerprint": "30faa2cc6a7b0fa9d3577a9218553a45ef30c1bb369689ac11da1a4c99c28a47",
-      "last_controller_action_token": null,
-      "controller_action_observed": false,
-      "last_observed_at": "2026-12-23T19:05:50.611516+00:00",
-      "last_action": "observe_controller",
-      "direct_takeover_required": false
-    }
-  }
+  "active_idea": null
 }
