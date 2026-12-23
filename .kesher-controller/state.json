@@ -3543,5 +3543,21 @@
     "Deploy to Cloudflare Pages:51398921635",
     "Kesher Daily NotebookLM Video Overview:51401291603",
     "Kesher Daily Article Short V4:51405554167"
-  ]
+  ],
+  "interventions": {
+    "v5|couples-investment-risk-decisions-without-fighting|3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d|short": {
+      "pipeline_id": "v5",
+      "slug": "couples-investment-risk-decisions-without-fighting",
+      "content_sha256": "3eca0f23e8d4fb5d7d4a5632ba4c37c06ac944054ad0804fd1e67ccde196864d",
+      "stage": "short",
+      "strike_count": 1,
+      "last_check_token": "2026-12-23T21",
+      "last_fingerprint": "30faa2cc6a7b0fa9d3577a9218553a45ef30c1bb369689ac11da1a4c99c28a47",
+      "last_controller_action_token": null,
+      "controller_action_observed": false,
+      "last_observed_at": "2026-12-23T19:05:50.611516+00:00",
+      "last_action": "observe_controller",
+      "direct_takeover_required": false
+    }
+  }
 }
