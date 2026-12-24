@@ -43,8 +43,11 @@
     "updatedAt": "2026-12-24",
     "author": "שירה סהרוני",
     "controllerManaged": true,
-    "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageProvider": "Local",
+    "imageIsFallback": true,
+    "image": "/images/generated/blog/family-holiday-budget-without-disappointing-kids.jpg",
+    "imageAlt": "צילום מציאותי של אב ובת צעירה יושבים יחד ליד שולחן בפעילות יצירה וציור רגועה בבית",
+    "imageSourceUrl": "local://public/images/fallback/parenting/parenting-father-daughter-table-20261223.jpg"
   },
   {
     "directAnswer": "פערים סביב השקעות בזוגיות משקפים לרוב צרכים רגשיים שונים של ביטחון מול צמיחה. כדי להחליט בלי לריב, הגדירו קודם כרית ביטחון נזילה מוסכמת, חלקו את הכסף לשלוש קופסאות לפי טווח ורמת סיכון, וקבעו כללי שיחה ותקרת סכום ללא החלטות חד-צדדיות.",
