@@ -21,7 +21,8 @@
     "current_pr_head_sha": "9b8d217c5d5755fadb2030645de9869a73797ef9",
     "jules_head_sha": "9b8d217c5d5755fadb2030645de9869a73797ef9",
     "normalization_slot": "2026-12-24",
-    "normalization_dispatched_at": "2026-12-24T00:01:32.585944+00:00"
+    "normalization_dispatched_at": "2026-12-24T00:01:32.585944+00:00",
+    "normalization_run_id": 51468979713
   },
   "backlog": [
     {
@@ -3165,19 +3166,12 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "normalize-article-pr.yml": {
-      "workflow": "normalize-article-pr.yml",
-      "cycle": "2026-12-24",
-      "inputs": {
-        "pr_number": "1703",
-        "slot": "2026-12-24"
-      },
-      "intent_at": "2026-12-24T00:00:54.109033+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 51468979713,
-      "dispatched_at": "2026-12-24T00:00:54.109033+00:00"
-    }
+  "pending_dispatches": {},
+  "last_child_notification": {
+    "workflow": "Kesher Normalize Article PR",
+    "run_id": 51468979713,
+    "conclusion": "success",
+    "source_slug": null,
+    "slot": "2026-12-24"
   }
 }
