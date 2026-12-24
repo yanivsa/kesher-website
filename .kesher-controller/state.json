@@ -3485,12 +3485,12 @@
   "active_idea": null,
   "deliverables": {
     "article_url": "https://kesher.saharoni.com/blog/family-holiday-budget-without-disappointing-kids",
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
+    "overview_youtube_url": "https://youtu.be/ADxEljJX9Mw",
+    "short_youtube_url": "https://youtu.be/o6ce3Ppwo5Q",
+    "overview_edit_verified": true,
+    "short_portrait_verified": true,
+    "short_signature_verified": true,
+    "short_origin_verified": true
   },
   "pending_dispatches": {
     "auto-merge-article-prs.yml": {
