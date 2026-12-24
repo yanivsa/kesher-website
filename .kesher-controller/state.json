@@ -36,12 +36,12 @@
     "quality_content_sha256": "ffe95c24e717e866ab7f4aa788137816d9bb865c19bec64ff4c5060b42146130",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-24T18:56:17.908229+00:00",
+    "quality_checked_at": "2026-12-24T19:01:14.810542+00:00",
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-24T02:08:18.996445+00:00",
     "next_deploy_retry_at": null,
-    "live_verified_at": "2026-12-24T18:56:41.322176+00:00"
+    "live_verified_at": "2026-12-24T19:01:16.036885+00:00"
   },
   "backlog": [
     {
