@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-24",
-  "status": "blocked",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
-    "status": "exhausted",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -28,7 +28,17 @@
     "merge_candidate_sha": "c9a5000d2a6bc1a267b7990014d0f5d14384a162",
     "normalization_drift_count": 0,
     "merge_dispatch_count": 3,
-    "merge_dispatch_at": "2026-12-24T00:16:18.042315+00:00"
+    "merge_dispatch_at": "2026-12-24T00:16:18.042315+00:00",
+    "slug": "family-holiday-budget-without-disappointing-kids",
+    "title": "תקציב חגים למשפחה: איך עוברים את החגים בלי חובות ובלי לאכזב את הילדים?",
+    "url": "https://kesher.saharoni.com/blog/family-holiday-budget-without-disappointing-kids",
+    "published_date": "2026-12-24",
+    "quality_content_sha256": "ffe95c24e717e866ab7f4aa788137816d9bb865c19bec64ff4c5060b42146130",
+    "reconciled_existing_article": true,
+    "quality_status": "passed",
+    "quality_checked_at": "2026-12-24T02:08:14.231047+00:00",
+    "quality_violations": [],
+    "live": false
   },
   "backlog": [
     {
@@ -1999,12 +2009,7 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
-    "message": "PR #1703 exceeded maximum auto-merge dispatch budget (3 dispatches)",
-    "at": "2026-12-24T02:06:04.470154+00:00"
-  },
+  "last_error": null,
   "history": [
     {
       "at": "2026-12-23T20:01:24.481644+00:00",
@@ -2695,7 +2700,8 @@
     "failure_count_by_type": {},
     "last_dispatch_at": "2026-12-24T00:03:47.966578+00:00",
     "artifact_sha256": "3d8306436817cce4e5b0af0bc044e65a3396276ee317bb1d363c437b728f1b53",
-    "source_id": "local://public/images/fallback/parenting/parenting-father-daughter-table-20261223.jpg"
+    "source_id": "local://public/images/fallback/parenting/parenting-father-daughter-table-20261223.jpg",
+    "image_path": "/images/generated/blog/family-holiday-budget-without-disappointing-kids.jpg"
   },
   "long_video": {
     "attempt_count": 0,
@@ -3353,6 +3359,16 @@
       "previous_run_id": null,
       "observed_active_run_id": 51471363103,
       "dispatched_at": "2026-12-24T00:15:47.854561+00:00"
+    },
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-24",
+      "inputs": {},
+      "intent_at": "2026-12-24T02:08:12.123569+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "42890fdae535d158bcb8276b89621374635408b9"
     }
   },
   "last_child_notification": {
