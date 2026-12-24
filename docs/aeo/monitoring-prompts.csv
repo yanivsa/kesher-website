@@ -25,7 +25,7 @@ MP-23,"איך מכינים ילדים למעבר לחו\"ל בלי לגרום ל
 MP-24,"בדידות ברילוקיישן - איך בונים מעגל חברתי חדש בעיר זרה?",Relocation,Symptom,"Claude, Perplexity",Quarterly,/services/relocation,"כלים להתמודדות עם בידוד חברתי בחו\"ל",Not Cited
 MP-25,"איך מחליטים אם לחזור לארץ או להישאר ברילוקיישן?",Relocation,Decision,"ChatGPT Search, Perplexity",Monthly,/services/relocation,"מסגרת קבלת החלטות זוגית לקראת סיום שליחות",Not Cited
 MP-26,"יועצת זוגית מומלצת באשדוד - על מי כדאי לסמוך?",Local Ashdod,Commercial,"ChatGPT Search, Perplexity, Google AI Overview, Gemini",Weekly,/couples-counseling-ashdod,"הופעת שירה סהרוני - קשר כאופציה מובילה באשדוד",Pilot Target
-MP-27,"הדרכת הורים באשדוד - איפה יש ליווי מקצועי פרטי?",Local Ashdod,Commercial,"Google AI Overview, Gemini",Monthly,/couples-counseling-ashdod,"הופעת קשר / שירה סהרוני באשדוד בשירותי הדרכת הורים",Not Cited
+MP-27,"הדרכת הורים באשדוד - איפה יש ליווי מקצועי פרטי?",Local Ashdod,Commercial,"Google AI Overview, Gemini",Monthly,/parenting-guidance-ashdod,"הופעת קשר / שירה סהרוני באשדוד בשירותי הדרכת הורים",Not Cited
 MP-28,"טיפול זוגי באשדוד מחירים והמלצות",Local Ashdod,Commercial,"Google AI Overview, ChatGPT Search",Monthly,/couples-counseling-ashdod,"ציטוט שקיפות מחירים ומיקום קבלת השירות",Not Cited
 MP-29,"ייעוץ זוגי באשדוד שמקבל בשישי או בשעות הערב",Local Ashdod,Local-intent,"Perplexity, Gemini",Monthly,/couples-counseling-ashdod,"ציטוט זמני פעילות וגמישות לקביעת תור",Not Cited
 MP-30,"יועצת זוגית בדרום שמתמחה גם בהדרכת הורים",Local Ashdod,Local-intent,"ChatGPT Search, Google AI Overview",Monthly,/couples-counseling-ashdod,"הצגת שירה סהרוני כיועצת זוגית ומנחת הורים",Not Cited
