@@ -1,16 +1,20 @@
 [
   {
+    "id": "family-holiday-budget-without-disappointing-kids",
+    "title": "תקציב חגים למשפחה: איך עוברים את החגים בלי חובות ובלי לאכזב את הילדים?",
+    "date": "2026-12-24",
+    "category": "הדרכת הורים",
+    "subcategory": "כלכלת המשפחה והורות",
+    "excerpt": "איך בונים תקציב חגים למשפחה שמונע כניסה לחובות, מפחית מתח הורי ומאפשר לילדים להרגיש שותפים ומרוצים גם בלי הוצאות מוגזמות."
+  },
+  {
     "id": "couples-investment-risk-decisions-without-fighting",
     "title": "השקעות בזוגיות: אחד רוצה להשקיע והשני מפחד להפסיד — איך מחליטים בלי לריב?",
     "date": "2026-12-23",
     "category": "ייעוץ זוגי",
     "subcategory": "כסף וזוגיות",
     "excerpt": "כשאחד מבני הזוג רוצה להשקיע והשני חושש להפסיד, הוויכוח הוא לרוב על ביטחון ואמון ולא רק על מספרים. כך מקבלים החלטות כלכליות משותפות בלי להיגרר למאבק כוח.",
-    "imageProvider": "Pexels",
-    "imageIsFallback": false,
-    "image": "/images/generated/blog/couples-investment-risk-decisions-without-fighting.jpg",
-    "imageAlt": "בני זוג יושבים יחד ליד שולחן ביתי עם מחשב נייד ומסמכים כלכליים לשיחה רגועה על החלטות השקעה וסיכון",
-    "imageSourceUrl": "https://www.pexels.com/photo/couple-people-coffee-desk-6963018/"
+    "image": "/images/generated/blog/couples-investment-risk-decisions-without-fighting.jpg"
   },
   {
     "id": "online-gaming-safety-parenting-boundaries",
