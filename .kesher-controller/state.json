@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-24",
-  "status": "article_needed",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 0,
+    "deploy_attempts": 1,
     "normalization_status": "complete",
     "pr_number": 1703,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1703",
@@ -38,7 +38,9 @@
     "quality_status": "passed",
     "quality_checked_at": "2026-12-24T02:08:14.231047+00:00",
     "quality_violations": [],
-    "live": false
+    "live": false,
+    "last_deploy_dispatch_at": "2026-12-24T02:08:18.996445+00:00",
+    "next_deploy_retry_at": "2026-12-24T02:13:12.123569+00:00"
   },
   "backlog": [
     {
@@ -2012,12 +2014,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-23T20:01:24.481644+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
       "at": "2026-12-23T20:01:25.706611+00:00",
       "from": "long_video_complete",
       "to": "complete",
@@ -2684,9 +2680,19 @@
       "details": {
         "message": "PR #1703 exceeded maximum auto-merge dispatch budget (3 dispatches)"
       }
+    },
+    {
+      "at": "2026-12-24T02:08:18.996491+00:00",
+      "from": "article_needed",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 404,
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2026-12-24T02:06:04.470195+00:00",
+  "updated_at": "2026-12-24T02:08:18.996498+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3338,7 +3344,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/family-holiday-budget-without-disappointing-kids",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
@@ -3365,10 +3371,11 @@
       "cycle": "2026-12-24",
       "inputs": {},
       "intent_at": "2026-12-24T02:08:12.123569+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "42890fdae535d158bcb8276b89621374635408b9"
+      "observed_active_run_id": 51488682501,
+      "dispatch_head_sha": "42890fdae535d158bcb8276b89621374635408b9",
+      "dispatched_at": "2026-12-24T02:08:12.123569+00:00"
     }
   },
   "last_child_notification": {
