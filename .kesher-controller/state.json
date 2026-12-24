@@ -3178,23 +3178,10 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "kesher-article-image.yml": {
-      "workflow": "kesher-article-image.yml",
-      "cycle": "2026-12-24",
-      "inputs": {
-        "pr_number": "1703"
-      },
-      "intent_at": "2026-12-24T00:03:05.985057+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatched_at": "2026-12-24T00:03:05.985057+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "last_child_notification": {
-    "workflow": "Kesher Normalize Article PR",
-    "run_id": 51468979713,
+    "workflow": "Kesher Trusted Article Image",
+    "run_id": 51469339778,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-24"
