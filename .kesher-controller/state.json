@@ -36,12 +36,12 @@
     "quality_content_sha256": "ffe95c24e717e866ab7f4aa788137816d9bb865c19bec64ff4c5060b42146130",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-24T02:31:04.606042+00:00",
+    "quality_checked_at": "2026-12-24T02:35:50.581158+00:00",
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-24T02:08:18.996445+00:00",
     "next_deploy_retry_at": null,
-    "live_verified_at": "2026-12-24T02:31:40.370223+00:00"
+    "live_verified_at": "2026-12-24T02:35:51.984299+00:00"
   },
   "backlog": [
     {
@@ -2717,11 +2717,28 @@
     "next_retry_at": null,
     "run_id": 51490608419,
     "processed_run_id": null,
-    "provider_id": null,
+    "provider_id": "7f079948-40d7-4357-b414-728dd2256871",
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "overview_evidence_required": true
+    "overview_evidence_required": true,
+    "item_id": "video-20261224-042236-ffe95c24e7",
+    "youtube_id": "ADxEljJX9Mw",
+    "youtube_url": "https://youtu.be/ADxEljJX9Mw",
+    "verified": true,
+    "technical_verified": true,
+    "visual_pipeline": "notebooklm-native-signature-v1",
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "duration": 125.583,
+    "content_duration_seconds": 125.583,
+    "signature_duration_seconds": 3.0,
+    "signature_overlay": true,
+    "signature_fullscreen": true,
+    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+    "artifact_id": "7f079948-40d7-4357-b414-728dd2256871",
+    "source_id": "759c1777-bc3a-43f5-a0f7-397553f01547"
   },
   "short": {
     "attempt_count": 0,
