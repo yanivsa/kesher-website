@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-24",
-  "status": "waiting_for_article_window",
+  "status": "article_normalizing",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -15,11 +15,13 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "pending",
+    "normalization_status": "running",
     "pr_number": 1703,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1703",
     "current_pr_head_sha": "9b8d217c5d5755fadb2030645de9869a73797ef9",
-    "jules_head_sha": "9b8d217c5d5755fadb2030645de9869a73797ef9"
+    "jules_head_sha": "9b8d217c5d5755fadb2030645de9869a73797ef9",
+    "normalization_slot": "2026-12-24",
+    "normalization_dispatched_at": "2026-12-24T00:01:32.585944+00:00"
   },
   "backlog": [
     {
@@ -2495,9 +2497,19 @@
       "from": "article_needed",
       "to": "waiting_for_article_window",
       "reason": "publication slot has not opened"
+    },
+    {
+      "at": "2026-12-24T00:01:32.585976+00:00",
+      "from": "waiting_for_article_window",
+      "to": "article_normalizing",
+      "reason": "dirty or stale article PR dispatched to trusted normalizer",
+      "details": {
+        "pr_number": 1703,
+        "slot": "2026-12-24"
+      }
     }
   ],
-  "updated_at": "2026-12-23T22:31:22.415509+00:00",
+  "updated_at": "2026-12-24T00:01:32.585984+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3153,18 +3165,6 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
-  },
   "pending_dispatches": {
     "normalize-article-pr.yml": {
       "workflow": "normalize-article-pr.yml",
@@ -3174,9 +3174,10 @@
         "slot": "2026-12-24"
       },
       "intent_at": "2026-12-24T00:00:54.109033+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 51468979713,
+      "dispatched_at": "2026-12-24T00:00:54.109033+00:00"
     }
   }
 }
