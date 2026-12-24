@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-24",
-  "status": "complete",
+  "cycle": "2026-12-25",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -14,34 +14,8 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 1,
-    "normalization_status": "complete",
-    "pr_number": 1703,
-    "pr_url": "https://github.com/yanivsa/kesher-website/pull/1703",
-    "current_pr_head_sha": "c9a5000d2a6bc1a267b7990014d0f5d14384a162",
-    "jules_head_sha": "9b8d217c5d5755fadb2030645de9869a73797ef9",
-    "normalization_slot": "2026-12-24",
-    "normalization_dispatched_at": "2026-12-24T00:01:32.585944+00:00",
-    "normalization_run_id": 51468979713,
-    "normalized_head_sha": "c9a5000d2a6bc1a267b7990014d0f5d14384a162",
-    "image_head_sha": "c9a5000d2a6bc1a267b7990014d0f5d14384a162",
-    "merge_candidate_sha": "c9a5000d2a6bc1a267b7990014d0f5d14384a162",
-    "normalization_drift_count": 0,
-    "merge_dispatch_count": 3,
-    "merge_dispatch_at": "2026-12-24T00:16:18.042315+00:00",
-    "slug": "family-holiday-budget-without-disappointing-kids",
-    "title": "תקציב חגים למשפחה: איך עוברים את החגים בלי חובות ובלי לאכזב את הילדים?",
-    "url": "https://kesher.saharoni.com/blog/family-holiday-budget-without-disappointing-kids",
-    "published_date": "2026-12-24",
-    "quality_content_sha256": "ffe95c24e717e866ab7f4aa788137816d9bb865c19bec64ff4c5060b42146130",
-    "reconciled_existing_article": true,
-    "quality_status": "passed",
-    "quality_checked_at": "2026-12-24T21:55:52.348670+00:00",
-    "quality_violations": [],
-    "live": true,
-    "last_deploy_dispatch_at": "2026-12-24T02:08:18.996445+00:00",
-    "next_deploy_retry_at": null,
-    "live_verified_at": "2026-12-24T21:56:29.386201+00:00"
+    "deploy_attempts": 0,
+    "normalization_status": "pending"
   },
   "backlog": [
     {
@@ -2015,126 +1989,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-24T19:11:23.890650+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T19:16:36.356008+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T19:16:37.657198+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T19:16:38.911539+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T19:21:25.228471+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T19:21:26.402325+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T19:21:27.606895+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T19:26:07.033782+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T19:26:07.803134+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T19:26:08.455121+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T19:31:33.677749+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T19:31:34.837604+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T19:31:36.162868+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T19:36:13.904629+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T19:36:14.931562+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T19:36:15.897656+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T19:41:08.895349+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T19:41:09.571254+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T19:41:10.216962+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T19:46:38.396146+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
       "at": "2026-12-24T19:46:39.767470+00:00",
       "from": "article_live",
       "to": "complete",
@@ -2613,187 +2467,62 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2026-12-24T22:00:53.594154+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-24T22:00:53.594158+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-24T22:00:53.594970+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-24T21:56:32.294406+00:00",
+  "updated_at": "2026-12-24T22:00:53.594133+00:00",
   "image": {
-    "attempt_count": 1,
-    "status": "complete",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": 51469339778,
-    "processed_run_id": null,
-    "provider_id": "Local",
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "last_dispatch_at": "2026-12-24T00:03:47.966578+00:00",
-    "artifact_sha256": "3d8306436817cce4e5b0af0bc044e65a3396276ee317bb1d363c437b728f1b53",
-    "source_id": "local://public/images/fallback/parenting/parenting-father-daughter-table-20261223.jpg",
-    "image_path": "/images/generated/blog/family-holiday-budget-without-disappointing-kids.jpg"
-  },
-  "long_video": {
     "attempt_count": 0,
-    "status": "complete",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": 51490608419,
-    "processed_run_id": null,
-    "provider_id": "7f079948-40d7-4357-b414-728dd2256871",
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "overview_evidence_required": true,
-    "item_id": "video-20261224-042236-ffe95c24e7",
-    "youtube_id": "ADxEljJX9Mw",
-    "youtube_url": "https://youtu.be/ADxEljJX9Mw",
-    "verified": true,
-    "technical_verified": true,
-    "visual_pipeline": "notebooklm-native-signature-v1",
-    "codec": "h264",
-    "width": 1280,
-    "height": 720,
-    "duration": 125.583,
-    "content_duration_seconds": 125.583,
-    "signature_duration_seconds": 3.0,
-    "signature_overlay": true,
-    "signature_fullscreen": true,
-    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "artifact_id": "7f079948-40d7-4357-b414-728dd2256871",
-    "source_id": "759c1777-bc3a-43f5-a0f7-397553f01547"
-  },
-  "short": {
-    "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
     "processed_run_id": null,
-    "provider_id": "7eb33570-d437-4625-abbf-a6a5d70e100b",
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "source": {
-      "id": "family-holiday-budget-without-disappointing-kids",
-      "slug": "family-holiday-budget-without-disappointing-kids",
-      "title": "תקציב חגים למשפחה: איך עוברים את החגים בלי חובות ובלי לאכזב את הילדים?",
-      "date": "2026-12-24",
-      "category": "הדרכת הורים",
-      "subcategory": "כלכלת המשפחה והורות",
-      "excerpt": "איך בונים תקציב חגים למשפחה שמונע כניסה לחובות, מפחית מתח הורי ומאפשר לילדים להרגיש שותפים ומרוצים גם בלי הוצאות מוגזמות.",
-      "canonical_url": "https://kesher.saharoni.com/blog/family-holiday-budget-without-disappointing-kids",
-      "content_sha256": "ffe95c24e717e866ab7f4aa788137816d9bb865c19bec64ff4c5060b42146130",
-      "video_title": "תקציב חגים למשפחה: איך עוברים את החגים בלי חובות ובלי לאכזב את הילדים?",
-      "short_title": "תקציב חגים למשפחה: איך עוברים את החגים בלי חובות ובלי לאכזב את הילדים?",
-      "short_hook": "",
-      "youtube_metadata": {
-        "title": "תקציב חגים למשפחה: איך עוברים את החגים בלי חובות ובלי לאכזב את הילדים?",
-        "description": "איך בונים תקציב חגים למשפחה שמונע כניסה לחובות, מפחית מתח הורי ומאפשר לילדים להרגיש שותפים ומרוצים גם בלי הוצאות מוגזמות.\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/family-holiday-budget-without-disappointing-kids\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
-        "tags": [
-          "הדרכת הורים",
-          "כלכלת המשפחה והורות"
-        ]
-      },
-      "short_youtube_metadata": {
-        "title": "בקצרה: תקציב חגים למשפחה: איך עוברים את החגים בלי חובות ובלי לאכזב את הילדים?",
-        "description": "איך בונים תקציב חגים למשפחה שמונע כניסה לחובות, מפחית מתח הורי ומאפשר לילדים להרגיש שותפים ומרוצים גם בלי הוצאות מוגזמות.\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/family-holiday-budget-without-disappointing-kids\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
-        "tags": [
-          "הדרכת הורים",
-          "כלכלת המשפחה והורות"
-        ]
-      }
-    },
-    "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
-    "task_id": "7eb33570-d437-4625-abbf-a6a5d70e100b",
-    "raw_sha256": "8ba588429e99c0c92a3ab8b72803c19cfcf96d1a41096d11715a5cdeb296a36e",
-    "final_sha256": "8ad74a3c36f819a47f6f3105399e83219f9ae0419349e3d4fe715241d2544f57",
-    "provider_raw_media": {
-      "codec": "h264",
-      "audio_codec": "aac",
-      "width": 720,
-      "height": 1280,
-      "duration": 78.367,
-      "format": "mov,mp4,m4a,3gp,3g2,mj2"
-    },
-    "media": {
-      "codec": "h264",
-      "audio_codec": "aac",
-      "width": 720,
-      "height": 1280,
-      "duration": 78.4,
-      "format": "mov,mp4,m4a,3gp,3g2,mj2"
-    },
-    "provider_video_format": "short",
-    "provider_native_short": true,
-    "provider_native_short_verified": true,
-    "provider_short_fallback_used": false,
-    "fresh_generation_attempt": 1,
-    "overview_provider_identity": {
-      "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
-      "source_id": "759c1777-bc3a-43f5-a0f7-397553f01547",
-      "task_id": "7f079948-40d7-4357-b414-728dd2256871",
-      "artifact_id": "7f079948-40d7-4357-b414-728dd2256871",
-      "raw_sha256": "df4b305c440db25c0717a57da90cd4c87e09e4a967f9802a41697da031dc04b3"
-    },
-    "shared_provider_identity": null,
-    "adopted_from_long_item_id": null,
-    "short_start_seconds": 0.0,
-    "short_duration_seconds": 78.367,
-    "audio_provenance": {
-      "schema_version": 1,
-      "mode": "stream_copy",
-      "raw_sha256": "8ba588429e99c0c92a3ab8b72803c19cfcf96d1a41096d11715a5cdeb296a36e",
-      "final_sha256": "8ad74a3c36f819a47f6f3105399e83219f9ae0419349e3d4fe715241d2544f57",
-      "raw_audio_sha256": "0b87817cbbf2169e2d0bf046830d69d7940e43bb6cbc9ea4845cab5d6cff6b53",
-      "final_audio_sha256": "0b87817cbbf2169e2d0bf046830d69d7940e43bb6cbc9ea4845cab5d6cff6b53",
-      "raw_timing": {
-        "codec": "aac",
-        "sample_rate": 44100,
-        "channels": 1,
-        "start_seconds": 0.0,
-        "duration_seconds": 78.437007
-      },
-      "final_timing": {
-        "codec": "aac",
-        "sample_rate": 44100,
-        "channels": 1,
-        "start_seconds": 0.0,
-        "duration_seconds": 78.437007
-      }
-    },
-    "signature_overlay": true,
-    "signature_provenance": {
-      "schema_version": 1,
-      "final_sha256": "8ad74a3c36f819a47f6f3105399e83219f9ae0419349e3d4fe715241d2544f57",
-      "raw_sha256": "8ba588429e99c0c92a3ab8b72803c19cfcf96d1a41096d11715a5cdeb296a36e",
-      "asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-      "segment_sha256": "60aa93212a85b269610626ad01de0eb0ca8e9e673e52ee0a1a1716e2c00e02e7",
-      "source_duration_seconds": 78.367,
-      "final_duration_seconds": 78.4,
-      "start_seconds": 75.4,
-      "end_seconds": 78.4,
-      "audio_source_sha256": "8ba588429e99c0c92a3ab8b72803c19cfcf96d1a41096d11715a5cdeb296a36e"
-    },
-    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "item_id": "video-20261224-042346-ffe95c24e7",
-    "type": "article_short",
-    "youtube_id": "o6ce3Ppwo5Q",
-    "youtube_url": "https://youtu.be/o6ce3Ppwo5Q",
-    "verified": true,
-    "portrait_verified": true,
-    "signature_verified": true,
-    "signature_asset": "signature-mask.svg",
-    "signature_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "visual_pipeline": "notebooklm-native-short-signature-v1",
-    "technical_verified": true,
-    "signature_duration_seconds": 3.0,
-    "signature_fullscreen": true,
-    "signature_video_sha256": "60aa93212a85b269610626ad01de0eb0ca8e9e673e52ee0a1a1716e2c00e02e7",
-    "source_mode": "direct-short",
-    "width": 720,
-    "height": 1280,
-    "artifact_id": "7eb33570-d437-4625-abbf-a6a5d70e100b",
-    "source_id": "f7b01a4e-c734-4dab-9f86-e15a8e5bbfae"
+    "failure_count_by_type": {}
+  },
+  "long_video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
+  },
+  "short": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
   },
   "migration": {
     "v4_short_controller_state": null
@@ -3404,51 +3133,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/family-holiday-budget-without-disappointing-kids",
-    "overview_youtube_url": "https://youtu.be/ADxEljJX9Mw",
-    "short_youtube_url": "https://youtu.be/o6ce3Ppwo5Q",
-    "overview_edit_verified": true,
-    "short_portrait_verified": true,
-    "short_signature_verified": true,
-    "short_origin_verified": true
-  },
-  "pending_dispatches": {
-    "auto-merge-article-prs.yml": {
-      "workflow": "auto-merge-article-prs.yml",
-      "cycle": "2026-12-24",
-      "inputs": {
-        "pr_number": "1703",
-        "slot": "2026-12-24"
-      },
-      "intent_at": "2026-12-24T00:15:47.854561+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 51471363103,
-      "dispatched_at": "2026-12-24T00:15:47.854561+00:00"
-    },
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-24",
-      "inputs": {},
-      "intent_at": "2026-12-24T02:08:12.123569+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 51488682501,
-      "dispatch_head_sha": "42890fdae535d158bcb8276b89621374635408b9",
-      "dispatched_at": "2026-12-24T02:08:12.123569+00:00"
-    }
-  },
-  "last_child_notification": {
-    "workflow": "Kesher Trusted Article Image",
-    "run_id": 51469339778,
-    "conclusion": "success",
-    "source_slug": null,
-    "slot": "2026-12-24"
-  },
-  "processed_child_notifications": [
-    "Kesher Normalize Article PR:51468979713",
-    "Kesher Trusted Article Image:51469339778"
-  ]
+  "active_idea": null
 }
