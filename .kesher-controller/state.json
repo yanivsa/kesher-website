@@ -15,7 +15,16 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "pending"
+    "normalization_status": "pending",
+    "slug": "ai-chatbot-emotional-reliance-couples",
+    "title": "בינה מלאכותית בזוגיות: כשפורקים לצ'אטבוט במקום לבן או בת הזוג",
+    "url": "https://kesher.saharoni.com/blog/ai-chatbot-emotional-reliance-couples",
+    "published_date": "2026-12-25",
+    "quality_content_sha256": "1deacb5bd58a716462f5ac14735aa5d1d6b1b0d37af4bada41f1279ee21ed64d",
+    "quality_status": "passed",
+    "quality_checked_at": "2026-12-25T01:35:05.158664+00:00",
+    "quality_violations": [],
+    "live": false
   },
   "backlog": [
     {
@@ -3148,5 +3157,17 @@
     "short_portrait_verified": false,
     "short_signature_verified": false,
     "short_origin_verified": false
+  },
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-25",
+      "inputs": {},
+      "intent_at": "2026-12-25T01:34:59.832607+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "8c69531f1e26f8c9169db165f8290a30416c2066"
+    }
   }
 }
