@@ -1997,9 +1997,9 @@
         "article_title": "בינה מלאכותית בזוגיות: כשפורקים לצ'אטבוט במקום לבן או בת הזוג",
         "article_url": "https://kesher.saharoni.com/blog/ai-chatbot-emotional-reliance-couples",
         "article_live": false,
-        "article_deploy_status": "running",
+        "article_deploy_status": "exhausted",
         "article_last_deploy_dispatch_at": "2026-12-25T22:01:46.922305+00:00",
-        "last_error": null
+        "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
       }
     }
   ],
