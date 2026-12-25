@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 1,
+    "deploy_attempts": 2,
     "normalization_status": "pending",
     "slug": "ai-chatbot-emotional-reliance-couples",
     "title": "בינה מלאכותית בזוגיות: כשפורקים לצ'אטבוט במקום לבן או בת הזוג",
@@ -25,8 +25,8 @@
     "quality_checked_at": "2026-12-25T02:10:55.886566+00:00",
     "quality_violations": [],
     "live": false,
-    "last_deploy_dispatch_at": "2026-12-25T01:35:12.194961+00:00",
-    "next_deploy_retry_at": "2026-12-25T01:39:59.832607+00:00",
+    "last_deploy_dispatch_at": "2026-12-25T02:11:03.586308+00:00",
+    "next_deploy_retry_at": "2026-12-25T02:15:52.392305+00:00",
     "deploy_run_id": 51702748386
   },
   "backlog": [
@@ -2513,9 +2513,19 @@
         "http_status": 404,
         "attempt": 1
       }
+    },
+    {
+      "at": "2026-12-25T02:11:03.586353+00:00",
+      "from": "article_deploying",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 200,
+        "attempt": 2
+      }
     }
   ],
-  "updated_at": "2026-12-25T02:05:51.278955+00:00",
+  "updated_at": "2026-12-25T02:11:03.586360+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3177,10 +3187,11 @@
       "cycle": "2026-12-25",
       "inputs": {},
       "intent_at": "2026-12-25T02:10:52.392305+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 51702748386,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "189e4eb54155530e0c7de0da07a610d9446dd840"
+      "observed_active_run_id": 51707292073,
+      "dispatch_head_sha": "189e4eb54155530e0c7de0da07a610d9446dd840",
+      "dispatched_at": "2026-12-25T02:10:52.392305+00:00"
     }
   },
   "deploy_history": [
