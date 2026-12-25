@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-25",
-  "status": "waiting_for_article_window",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 0,
+    "deploy_attempts": 1,
     "normalization_status": "pending",
     "slug": "ai-chatbot-emotional-reliance-couples",
     "title": "בינה מלאכותית בזוגיות: כשפורקים לצ'אטבוט במקום לבן או בת הזוג",
@@ -24,7 +24,9 @@
     "quality_status": "passed",
     "quality_checked_at": "2026-12-25T01:35:05.158664+00:00",
     "quality_violations": [],
-    "live": false
+    "live": false,
+    "last_deploy_dispatch_at": "2026-12-25T01:35:12.194961+00:00",
+    "next_deploy_retry_at": "2026-12-25T01:39:59.832607+00:00"
   },
   "backlog": [
     {
@@ -2500,9 +2502,19 @@
       "from": "article_needed",
       "to": "waiting_for_article_window",
       "reason": "publication slot has not opened"
+    },
+    {
+      "at": "2026-12-25T01:35:12.195007+00:00",
+      "from": "waiting_for_article_window",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 404,
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2026-12-25T01:31:03.896882+00:00",
+  "updated_at": "2026-12-25T01:35:12.195013+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3150,7 +3162,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/ai-chatbot-emotional-reliance-couples",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
@@ -3164,10 +3176,11 @@
       "cycle": "2026-12-25",
       "inputs": {},
       "intent_at": "2026-12-25T01:34:59.832607+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "8c69531f1e26f8c9169db165f8290a30416c2066"
+      "observed_active_run_id": 51702748386,
+      "dispatch_head_sha": "8c69531f1e26f8c9169db165f8290a30416c2066",
+      "dispatched_at": "2026-12-25T01:34:59.832607+00:00"
     }
   }
 }
