@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-25",
-  "status": "article_deploying",
+  "cycle": "2026-12-26",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,89 +14,10 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 2,
-    "normalization_status": "pending",
-    "slug": "ai-chatbot-emotional-reliance-couples",
-    "title": "בינה מלאכותית בזוגיות: כשפורקים לצ'אטבוט במקום לבן או בת הזוג",
-    "url": "https://kesher.saharoni.com/blog/ai-chatbot-emotional-reliance-couples",
-    "published_date": "2026-12-25",
-    "quality_content_sha256": "1deacb5bd58a716462f5ac14735aa5d1d6b1b0d37af4bada41f1279ee21ed64d",
-    "quality_status": "passed",
-    "quality_checked_at": "2026-12-25T21:55:53.956149+00:00",
-    "quality_violations": [],
-    "live": false,
-    "last_deploy_dispatch_at": "2026-12-25T02:11:03.586308+00:00",
-    "next_deploy_retry_at": "2026-12-25T02:15:52.392305+00:00",
-    "deploy_run_id": 51707292073
+    "deploy_attempts": 0,
+    "normalization_status": "pending"
   },
   "backlog": [
-    {
-      "cycle": "2026-10-04",
-      "status": "quarantined_ambiguous_identity",
-      "article": {
-        "attempt_count": 3,
-        "status": "running",
-        "last_error": null,
-        "next_retry_at": "2026-10-04T10:44:32.335079+00:00",
-        "run_id": 37195963244,
-        "processed_run_id": 37195963244,
-        "provider_id": null,
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "attempts": 3,
-        "deploy_attempts": 0,
-        "normalization_status": "complete",
-        "quality_status": "passed",
-        "quality_content_sha256": "199f8fed9193df4a0413df34afbfd962e8d827c08f8bfd74a30e1eb9a7c49d22",
-        "quality_checked_at": "2026-10-04T00:45:00.091137+00:00",
-        "quality_violations": [],
-        "last_dispatch_at": "2026-10-04T10:37:29.816007+00:00",
-        "last_run_conclusion": "success",
-        "last_worker_result": {
-          "schema_version": 1,
-          "slot": "2026-10-04",
-          "outcome": "PR_CREATED",
-          "retryable": false,
-          "message": "",
-          "session_id": "sessions/2556970304191877836",
-          "pr_url": "https://github.com/yanivsa/kesher-website/pull/1045",
-          "github_run_id": "37195963244",
-          "completed_at": "2026-10-04T10:41:40.948815+00:00"
-        },
-        "watchdog": {
-          "identity": "2026-10-04",
-          "session_id": "sessions/8912115024517976935",
-          "last_progress_at": "2026-10-04T04:30:08.097222+00:00",
-          "last_fingerprint": "ce0ac65c646ac0384aba548fbbdd17f77f57c65f249b15ec34fd49b13ad7214c",
-          "last_nudge_at": null,
-          "nudge_count": 0,
-          "worker_restart_count": 0,
-          "last_restart_at": null,
-          "last_restart_run_id": null
-        },
-        "pr_number": 1045,
-        "pr_url": "https://github.com/yanivsa/kesher-website/pull/1045",
-        "normalization_slot": "2026-10-04",
-        "normalization_dispatched_at": "2026-10-04T10:28:40.189297+00:00",
-        "last_jules_session_id": "sessions/2556970304191877836"
-      },
-      "archived_at": "2026-10-12T08:21:33.774217+00:00",
-      "media": {
-        "status": "quarantined_ambiguous_identity",
-        "long_status": "quarantined_ambiguous_identity",
-        "quarantined": true,
-        "quarantined_at": "2026-10-16T22:46:21.347983+00:00",
-        "quarantine_reason": "BACKLOG_ARTICLE_IDENTITY_AMBIGUOUS",
-        "last_error": "BACKLOG_ARTICLE_IDENTITY_AMBIGUOUS: 2026-10-04",
-        "ambiguous_candidate_slugs": [
-          "jealousy-in-relationships"
-        ],
-        "ambiguous_candidate_count": 1
-      },
-      "quarantined": true,
-      "last_error": "BACKLOG_ARTICLE_IDENTITY_AMBIGUOUS: 2026-10-04"
-    },
     {
       "cycle": "2026-10-13",
       "status": "blocked",
@@ -1996,46 +1917,84 @@
         "article_deploy_status": "exhausted",
         "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
       }
+    },
+    {
+      "cycle": "2026-12-25",
+      "status": "article_deploying",
+      "exact_slug": "ai-chatbot-emotional-reliance-couples",
+      "content_sha256": null,
+      "article": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "attempts": 0,
+        "deploy_attempts": 2,
+        "normalization_status": "pending",
+        "slug": "ai-chatbot-emotional-reliance-couples",
+        "title": "בינה מלאכותית בזוגיות: כשפורקים לצ'אטבוט במקום לבן או בת הזוג",
+        "url": "https://kesher.saharoni.com/blog/ai-chatbot-emotional-reliance-couples",
+        "published_date": "2026-12-25",
+        "quality_content_sha256": "1deacb5bd58a716462f5ac14735aa5d1d6b1b0d37af4bada41f1279ee21ed64d",
+        "quality_status": "passed",
+        "quality_checked_at": "2026-12-25T21:55:53.956149+00:00",
+        "quality_violations": [],
+        "live": false,
+        "last_deploy_dispatch_at": "2026-12-25T02:11:03.586308+00:00",
+        "next_deploy_retry_at": "2026-12-25T02:15:52.392305+00:00",
+        "deploy_run_id": 51707292073
+      },
+      "long_video": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "short": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "media_identities": {
+        "long_video_id": null,
+        "short_video_id": null
+      },
+      "counters": {
+        "article_attempts": 0,
+        "article_generation_attempts": 0,
+        "merge_dispatch_count": 0,
+        "deploy_attempts": 2,
+        "long_attempts": 0,
+        "short_attempts": 0
+      },
+      "terminal_state": {
+        "blocked": false,
+        "article_exhausted": false
+      },
+      "archived_at": "2026-12-25T22:01:08.598190+00:00"
     }
   ],
   "last_error": null,
   "history": [
-    {
-      "at": "2026-12-24T19:46:39.767470+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T19:46:41.071266+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T19:51:30.567432+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T19:51:32.075934+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T19:51:33.616927+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T19:56:45.265919+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
     {
       "at": "2026-12-24T19:56:46.973044+00:00",
       "from": "article_live",
@@ -2523,9 +2482,27 @@
         "http_status": 200,
         "attempt": 2
       }
+    },
+    {
+      "at": "2026-12-25T22:01:08.598225+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-25T22:01:08.598231+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-25T22:01:08.599504+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-25T02:16:03.231265+00:00",
+  "updated_at": "2026-12-25T22:01:08.598207+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3171,39 +3148,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/ai-chatbot-emotional-reliance-couples",
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
-  },
-  "pending_dispatches": {
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-25",
-      "inputs": {},
-      "intent_at": "2026-12-25T02:10:52.392305+00:00",
-      "status": "completed_success",
-      "previous_run_id": 51702748386,
-      "observed_active_run_id": 51707292073,
-      "dispatch_head_sha": "189e4eb54155530e0c7de0da07a610d9446dd840",
-      "dispatched_at": "2026-12-25T02:10:52.392305+00:00",
-      "conclusion": "success"
-    }
-  },
-  "deploy_history": [
-    {
-      "workflow": "deploy.yml",
-      "superseded_sha": "8c69531f1e26f8c9169db165f8290a30416c2066",
-      "current_sha": "189e4eb54155530e0c7de0da07a610d9446dd840",
-      "superseded_at": "2026-12-25T02:10:58.349114+00:00",
-      "superseded_status": "completed_success",
-      "superseded_run_id": 51702748386,
-      "reason": "deploy for SHA 8c69531f1e26f8c9169db165f8290a30416c2066 superseded by newer main SHA 189e4eb54155530e0c7de0da07a610d9446dd840"
-    }
-  ]
+  "active_idea": null
 }
