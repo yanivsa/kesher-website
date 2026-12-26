@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-26",
-  "status": "blocked",
+  "cycle": "2026-12-27",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
-    "status": "exhausted",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -15,79 +15,9 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "complete",
-    "pr_number": 1713,
-    "pr_url": "https://github.com/yanivsa/kesher-website/pull/1713",
-    "current_pr_head_sha": "5571491ed49d87d594f585910e36c5c60f000680",
-    "jules_head_sha": "a648aa69997564a4ebb4d7459eb9672ac75a5b66",
-    "normalization_slot": "2026-12-26",
-    "normalization_dispatched_at": "2026-12-26T15:46:34.810292+00:00",
-    "normalization_run_id": 51970366125,
-    "normalized_head_sha": "5571491ed49d87d594f585910e36c5c60f000680",
-    "image_head_sha": "5571491ed49d87d594f585910e36c5c60f000680",
-    "merge_candidate_sha": "5571491ed49d87d594f585910e36c5c60f000680",
-    "normalization_drift_count": 0,
-    "merge_dispatch_count": 3,
-    "merge_dispatch_at": "2026-12-26T16:01:25.624825+00:00"
+    "normalization_status": "pending"
   },
   "backlog": [
-    {
-      "cycle": "2026-10-13",
-      "status": "blocked",
-      "article": {
-        "attempt_count": 3,
-        "status": "exhausted",
-        "last_error": null,
-        "next_retry_at": "2026-10-13T02:03:26.301129+00:00",
-        "run_id": 38334771930,
-        "processed_run_id": 38334771930,
-        "provider_id": null,
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "attempts": 3,
-        "deploy_attempts": 0,
-        "normalization_status": "complete",
-        "last_dispatch_at": "2026-10-13T01:59:50.556946+00:00",
-        "pr_number": 1111,
-        "pr_url": "https://github.com/yanivsa/kesher-website/pull/1111",
-        "normalization_slot": "2026-10-13",
-        "normalization_dispatched_at": "2026-10-12T22:26:39.583126+00:00",
-        "normalization_run_id": 38316685719,
-        "last_run_conclusion": "success",
-        "last_worker_result": {
-          "schema_version": 1,
-          "slot": "2026-10-13",
-          "outcome": "ARTICLE_ALREADY_PUBLISHED",
-          "retryable": false,
-          "message": "Article already exists in main",
-          "session_id": "",
-          "pr_url": "",
-          "github_run_id": "38334771930",
-          "completed_at": "2026-10-13T02:00:19.973087+00:00"
-        },
-        "last_jules_session_id": "sessions/5127100728681762820"
-      },
-      "archived_at": "2026-10-13T21:50:46.806353+00:00",
-      "media": {
-        "source_slug": "when-everyone-around-you-gets-married",
-        "source_content_sha256": "667857b17833c378ca3a8f4614b8934c04744d201a53761b781b331b921125e3",
-        "article_title": "כשכולם סביבכם מתחתנים: למה החתונות של החברים כל כך מכאיבות – ומה עושים עם הלבד",
-        "article_url": "https://kesher.saharoni.com/blog/when-everyone-around-you-gets-married",
-        "article_live": true,
-        "article_deploy_status": "complete",
-        "long_status": "complete",
-        "long_resume_count": 3,
-        "long_last_dispatch_at": "2026-10-16T22:16:26.303873+00:00",
-        "long_item_id": "video-20261016-072105-667857b178-a3",
-        "long_youtube_url": "https://youtu.be/Sr_a20Vcywo",
-        "long_youtube_id": "Sr_a20Vcywo",
-        "short_status": "exhausted",
-        "short_dispatch_count": 4,
-        "short_last_dispatch_at": "2026-10-16T22:36:19.784212+00:00",
-        "last_error": "BACKLOG_SHORT_ATTEMPTS_EXHAUSTED"
-      }
-    },
     {
       "cycle": "2026-10-14",
       "status": "blocked",
@@ -2014,143 +1944,85 @@
         "article_last_deploy_dispatch_at": "2026-12-25T22:01:46.922305+00:00",
         "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
       }
+    },
+    {
+      "cycle": "2026-12-26",
+      "status": "blocked",
+      "exact_slug": null,
+      "content_sha256": null,
+      "article": {
+        "attempt_count": 0,
+        "status": "exhausted",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "attempts": 0,
+        "deploy_attempts": 0,
+        "normalization_status": "complete",
+        "pr_number": 1713,
+        "pr_url": "https://github.com/yanivsa/kesher-website/pull/1713",
+        "current_pr_head_sha": "5571491ed49d87d594f585910e36c5c60f000680",
+        "jules_head_sha": "a648aa69997564a4ebb4d7459eb9672ac75a5b66",
+        "normalization_slot": "2026-12-26",
+        "normalization_dispatched_at": "2026-12-26T15:46:34.810292+00:00",
+        "normalization_run_id": 51970366125,
+        "normalized_head_sha": "5571491ed49d87d594f585910e36c5c60f000680",
+        "image_head_sha": "5571491ed49d87d594f585910e36c5c60f000680",
+        "merge_candidate_sha": "5571491ed49d87d594f585910e36c5c60f000680",
+        "normalization_drift_count": 0,
+        "merge_dispatch_count": 3,
+        "merge_dispatch_at": "2026-12-26T16:01:25.624825+00:00"
+      },
+      "long_video": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "short": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "media_identities": {
+        "long_video_id": null,
+        "short_video_id": null
+      },
+      "counters": {
+        "article_attempts": 0,
+        "article_generation_attempts": 0,
+        "merge_dispatch_count": 3,
+        "deploy_attempts": 0,
+        "long_attempts": 0,
+        "short_attempts": 0
+      },
+      "terminal_state": {
+        "blocked": true,
+        "article_exhausted": true
+      },
+      "archived_at": "2026-12-26T22:00:50.001075+00:00"
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
-    "message": "PR #1713 exceeded maximum auto-merge dispatch budget (3 dispatches)",
-    "at": "2026-12-26T21:56:12.961667+00:00"
-  },
+  "last_error": null,
   "history": [
-    {
-      "at": "2026-12-24T21:36:30.892891+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T21:36:32.330575+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T21:41:09.783718+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T21:41:10.646641+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T21:41:11.362417+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T21:46:08.114026+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T21:46:09.168577+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T21:46:10.218225+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T21:51:18.734579+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T21:51:19.936063+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T21:51:20.960442+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T21:56:29.386219+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-24T21:56:30.882217+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-24T21:56:32.294389+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-24T22:00:53.594154+00:00",
-      "from": null,
-      "to": "article_needed",
-      "reason": "controller state initialized at schema v3"
-    },
-    {
-      "at": "2026-12-24T22:00:53.594158+00:00",
-      "from": "article_needed",
-      "to": "article_needed",
-      "reason": "controller state migrated from schema 3 to schema v4"
-    },
-    {
-      "at": "2026-12-24T22:00:53.594970+00:00",
-      "from": "article_needed",
-      "to": "v5_migrated",
-      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
-    },
-    {
-      "at": "2026-12-24T22:01:05.222808+00:00",
-      "from": "article_needed",
-      "to": "waiting_for_article_window",
-      "reason": "publication slot has not opened"
-    },
-    {
-      "at": "2026-12-25T01:35:12.195007+00:00",
-      "from": "waiting_for_article_window",
-      "to": "article_deploying",
-      "reason": "public article check failed; recovery deploy dispatched",
-      "details": {
-        "http_status": 404,
-        "attempt": 1
-      }
-    },
-    {
-      "at": "2026-12-25T02:11:03.586353+00:00",
-      "from": "article_deploying",
-      "to": "article_deploying",
-      "reason": "public article check failed; recovery deploy dispatched",
-      "details": {
-        "http_status": 200,
-        "attempt": 2
-      }
-    },
     {
       "at": "2026-12-25T22:01:08.598225+00:00",
       "from": null,
@@ -2857,23 +2729,38 @@
       "details": {
         "message": "PR #1713 exceeded maximum auto-merge dispatch budget (3 dispatches)"
       }
+    },
+    {
+      "at": "2026-12-26T22:00:50.001105+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-26T22:00:50.001110+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-26T22:00:50.002525+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-26T21:56:12.961689+00:00",
+  "updated_at": "2026-12-26T22:00:50.001093+00:00",
   "image": {
-    "attempt_count": 1,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 51970643419,
+    "run_id": null,
     "processed_run_id": null,
-    "provider_id": "Local",
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "last_dispatch_at": "2026-12-26T15:48:58.525775+00:00",
-    "artifact_sha256": "e3cf74ffc3a209908c14e08f819aa11cce82def2c8b39ab2b7cb4366b54fa7cc",
-    "source_id": "local://public/images/fallback/couples/couples-evening-sofa-talk-20261223.jpg"
+    "failure_count_by_type": {}
   },
   "long_video": {
     "attempt_count": 0,
@@ -3508,51 +3395,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": null,
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
-  },
-  "pending_dispatches": {
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-26",
-      "inputs": {},
-      "intent_at": "2026-12-25T22:01:06.547010+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 51854430766,
-      "dispatch_head_sha": "189e4eb54155530e0c7de0da07a610d9446dd840",
-      "dispatched_at": "2026-12-25T22:01:06.547010+00:00"
-    },
-    "auto-merge-article-prs.yml": {
-      "workflow": "auto-merge-article-prs.yml",
-      "cycle": "2026-12-26",
-      "inputs": {
-        "pr_number": "1713",
-        "slot": "2026-12-26"
-      },
-      "intent_at": "2026-12-26T16:00:52.627066+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 51972106328,
-      "dispatched_at": "2026-12-26T16:00:52.627066+00:00"
-    }
-  },
-  "last_child_notification": {
-    "workflow": "Kesher Trusted Article Image",
-    "run_id": 51970643419,
-    "conclusion": "success",
-    "source_slug": null,
-    "slot": "2026-12-26"
-  },
-  "processed_child_notifications": [
-    "Kesher Normalize Article PR:51970366125",
-    "Kesher Trusted Article Image:51970643419"
-  ]
+  "active_idea": null
 }
