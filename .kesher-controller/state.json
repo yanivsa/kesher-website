@@ -2020,15 +2020,9 @@
     "stage": "article",
     "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
     "message": "PR #1713 exceeded maximum auto-merge dispatch budget (3 dispatches)",
-    "at": "2026-12-26T18:51:12.575968+00:00"
+    "at": "2026-12-26T18:56:06.754619+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-24T20:31:19.600654+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
     {
       "at": "2026-12-24T20:36:06.590061+00:00",
       "from": "complete",
@@ -2743,9 +2737,18 @@
       "details": {
         "message": "PR #1713 exceeded maximum auto-merge dispatch budget (3 dispatches)"
       }
+    },
+    {
+      "at": "2026-12-26T18:56:06.754635+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "PR #1713 exceeded maximum auto-merge dispatch budget (3 dispatches)"
+      }
     }
   ],
-  "updated_at": "2026-12-26T18:51:12.575990+00:00",
+  "updated_at": "2026-12-26T18:56:06.754640+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
