@@ -36,8 +36,11 @@
     "updatedAt": "2026-12-26",
     "author": "שירה סהרוני",
     "controllerManaged": true,
-    "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageProvider": "Local",
+    "imageIsFallback": true,
+    "image": "/images/generated/blog/social-media-age-limits-parental-mediation.jpg",
+    "imageAlt": "צילום מציאותי של בני זוג יושבים על ספה בסלון ביתי חמים בשיחה רגועה וקשובה",
+    "imageSourceUrl": "local://public/images/fallback/couples/couples-evening-sofa-talk-20261223.jpg"
   },
   {
     "primaryKeyword": "בינה מלאכותית בזוגיות",
