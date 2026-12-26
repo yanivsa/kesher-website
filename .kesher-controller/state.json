@@ -2018,7 +2018,8 @@
         "blocked": true,
         "article_exhausted": true
       },
-      "archived_at": "2026-12-26T22:00:50.001075+00:00"
+      "archived_at": "2026-12-26T22:00:50.001075+00:00",
+      "media": {}
     }
   ],
   "last_error": null,
