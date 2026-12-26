@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-26",
-  "status": "article_normalizing",
+  "status": "article_image_running",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -2534,12 +2534,22 @@
         "pr_number": 1713,
         "slot": "2026-12-26"
       }
+    },
+    {
+      "at": "2026-12-26T15:48:58.525806+00:00",
+      "from": "article_normalizing",
+      "to": "article_image_running",
+      "reason": "controller dispatched one trusted image worker attempt",
+      "details": {
+        "attempt": 1,
+        "pr_number": 1713
+      }
     }
   ],
-  "updated_at": "2026-12-26T15:46:34.810327+00:00",
+  "updated_at": "2026-12-26T15:48:58.525814+00:00",
   "image": {
-    "attempt_count": 0,
-    "status": "pending",
+    "attempt_count": 1,
+    "status": "running",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2547,7 +2557,8 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "last_dispatch_at": "2026-12-26T15:48:58.525775+00:00"
   },
   "long_video": {
     "attempt_count": 0,
@@ -3211,9 +3222,10 @@
         "pr_number": "1713"
       },
       "intent_at": "2026-12-26T15:48:22.343662+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 51970643419,
+      "dispatched_at": "2026-12-26T15:48:22.343662+00:00"
     }
   },
   "last_child_notification": {
@@ -3222,17 +3234,5 @@
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-26"
-  },
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
   }
 }
