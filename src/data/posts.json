@@ -44,7 +44,9 @@
     "controllerManaged": true,
     "imageProvider": "Local",
     "imageIsFallback": true,
-    "imageSourceUrl": "local://public/images/fallback/couples/couples-evening-sofa-talk-20261223.jpg"
+    "imageSourceUrl": "local://public/images/fallback/couples/couples-evening-sofa-talk-20261223.jpg",
+    "image": "/images/generated/blog/long-term-couples-burnout-twenty-years.jpg",
+    "imageAlt": "צילום מציאותי של בני זוג יושבים על ספה בסלון ביתי חמים בשיחה רגועה וקשובה"
   },
   {
     "serviceUrl": "/services/parenting",
