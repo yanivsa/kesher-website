@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-27",
-  "status": "short_running",
+  "status": "complete",
   "article": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -43,7 +43,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-27T20:09:35.869631+00:00",
-    "live_verified_at": "2026-12-27T21:25:53.593867+00:00"
+    "live_verified_at": "2026-12-27T21:26:10.572747+00:00"
   },
   "backlog": [
     {
@@ -2053,33 +2053,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-26T16:26:41.428609+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1713 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-26T16:31:02.740449+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1713 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-26T16:36:15.203397+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1713 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
       "at": "2026-12-26T16:41:31.025512+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2878,9 +2851,27 @@
       "from": "long_video_complete",
       "to": "short_running",
       "reason": "Short derive workflow already active"
+    },
+    {
+      "at": "2026-12-27T21:26:10.572771+00:00",
+      "from": "short_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-27T21:26:11.290019+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2026-12-27T21:26:11.994780+00:00",
+      "from": "long_video_complete",
+      "to": "complete",
+      "reason": "article, long-form video and derivative Short verified public"
     }
   ],
-  "updated_at": "2026-12-27T21:21:42.334676+00:00",
+  "updated_at": "2026-12-27T21:26:11.994805+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2931,12 +2922,12 @@
   },
   "short": {
     "attempt_count": 1,
-    "status": "running",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 52172129012,
     "processed_run_id": 52161279326,
-    "provider_id": "a53451cd-81e9-414b-98f9-dbf0dff9437f",
+    "provider_id": "214437f3-2a70-410e-80ba-041d9fb02ee0",
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
@@ -2950,9 +2941,127 @@
     },
     "last_run_conclusion": "success",
     "last_dispatch_at": "2026-12-27T21:11:27.046067+00:00",
-    "artifact_id": "a53451cd-81e9-414b-98f9-dbf0dff9437f",
-    "source_id": "a155eb80-8994-4abe-ba5f-959169edfbb2",
-    "adopted_from_long_item_id": "video-20261227-223647-bc1ac6f095-a3"
+    "artifact_id": "214437f3-2a70-410e-80ba-041d9fb02ee0",
+    "source_id": "be41c802-87cf-48a9-b411-155d2aee875e",
+    "adopted_from_long_item_id": null,
+    "source": {
+      "id": "long-term-couples-burnout-twenty-years",
+      "slug": "long-term-couples-burnout-twenty-years",
+      "title": "שחיקה בזוגיות אחרי שנים יחד: למה 'משבר 20 השנים' מפתיע זוגות ואיך יוצאים ממנו?",
+      "date": "2026-12-27",
+      "category": "ייעוץ זוגי",
+      "subcategory": "זוגיות ארוכת שנים",
+      "excerpt": "יותר מרבע מהפרידות קורות אחרי עשרים שנות נישואין ויותר — לעיתים בלי ריב אחד גדול. איך מזהים שחיקה שקטה בזוגיות ותיקה ומה באמת עוזר להחזיר קרבה ושותפות?",
+      "canonical_url": "https://kesher.saharoni.com/blog/long-term-couples-burnout-twenty-years",
+      "content_sha256": "bc1ac6f095c82a74c3643dfcfbf27cdf62b9c13ca672823d95d25b18cac0346d",
+      "video_title": "שחיקה בזוגיות אחרי שנים יחד: למה 'משבר 20 השנים' מפתיע זוגות ואיך יוצאים ממנו?",
+      "short_title": "שחיקה בזוגיות אחרי שנים יחד: למה 'משבר 20 השנים' מפתיע זוגות ואיך יוצאים ממנו?",
+      "short_hook": "",
+      "youtube_metadata": {
+        "title": "שחיקה בזוגיות אחרי שנים יחד: למה 'משבר 20 השנים' מפתיע זוגות ואיך יוצאים ממנו?",
+        "description": "יותר מרבע מהפרידות קורות אחרי עשרים שנות נישואין ויותר — לעיתים בלי ריב אחד גדול. איך מזהים שחיקה שקטה בזוגיות ותיקה ומה באמת עוזר להחזיר קרבה ושותפות?\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/long-term-couples-burnout-twenty-years\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
+        "tags": [
+          "ייעוץ זוגי",
+          "זוגיות ארוכת שנים"
+        ]
+      },
+      "short_youtube_metadata": {
+        "title": "בקצרה: שחיקה בזוגיות אחרי שנים יחד: למה 'משבר 20 השנים' מפתיע זוגות ואיך יוצאים ממנו?",
+        "description": "יותר מרבע מהפרידות קורות אחרי עשרים שנות נישואין ויותר — לעיתים בלי ריב אחד גדול. איך מזהים שחיקה שקטה בזוגיות ותיקה ומה באמת עוזר להחזיר קרבה ושותפות?\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/long-term-couples-burnout-twenty-years\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
+        "tags": [
+          "ייעוץ זוגי",
+          "זוגיות ארוכת שנים"
+        ]
+      }
+    },
+    "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
+    "task_id": "214437f3-2a70-410e-80ba-041d9fb02ee0",
+    "raw_sha256": "560599afb58b4baeef905bf56b9a0391a40d40878eab4579e265bf4d3ca31618",
+    "final_sha256": "a49de89d2c60fe7203624364700124d2e7797ba4d4c410c130f63d25a476f219",
+    "provider_raw_media": {
+      "codec": "h264",
+      "audio_codec": "aac",
+      "width": 720,
+      "height": 1280,
+      "duration": 72.767,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "media": {
+      "codec": "h264",
+      "audio_codec": "aac",
+      "width": 720,
+      "height": 1280,
+      "duration": 72.8,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "provider_video_format": "short",
+    "provider_native_short": true,
+    "provider_native_short_verified": true,
+    "provider_short_fallback_used": false,
+    "fresh_generation_attempt": 2,
+    "overview_provider_identity": {
+      "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
+      "source_id": "a155eb80-8994-4abe-ba5f-959169edfbb2",
+      "task_id": "a53451cd-81e9-414b-98f9-dbf0dff9437f",
+      "artifact_id": "a53451cd-81e9-414b-98f9-dbf0dff9437f",
+      "raw_sha256": "de605d3666e02f7673ea94f9f5ccab9b7387eeadea11296ec213dd95626ade5e"
+    },
+    "shared_provider_identity": null,
+    "short_start_seconds": 0.0,
+    "short_duration_seconds": 72.767,
+    "audio_provenance": {
+      "schema_version": 1,
+      "mode": "stream_copy",
+      "raw_sha256": "560599afb58b4baeef905bf56b9a0391a40d40878eab4579e265bf4d3ca31618",
+      "final_sha256": "a49de89d2c60fe7203624364700124d2e7797ba4d4c410c130f63d25a476f219",
+      "raw_audio_sha256": "c9dbfff5bba08f5a64d5350a3052f9ed1bb9eb8ff910c869e70ff4eda94fa84f",
+      "final_audio_sha256": "c9dbfff5bba08f5a64d5350a3052f9ed1bb9eb8ff910c869e70ff4eda94fa84f",
+      "raw_timing": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 1,
+        "start_seconds": 0.0,
+        "duration_seconds": 72.840998
+      },
+      "final_timing": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 1,
+        "start_seconds": 0.0,
+        "duration_seconds": 72.840998
+      }
+    },
+    "signature_overlay": true,
+    "signature_provenance": {
+      "schema_version": 1,
+      "final_sha256": "a49de89d2c60fe7203624364700124d2e7797ba4d4c410c130f63d25a476f219",
+      "raw_sha256": "560599afb58b4baeef905bf56b9a0391a40d40878eab4579e265bf4d3ca31618",
+      "asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+      "segment_sha256": "d0804a43d6d6a8dbf049eb28b31a27089b66738f1f0d093875a7bffb201be164",
+      "source_duration_seconds": 72.767,
+      "final_duration_seconds": 72.8,
+      "start_seconds": 69.8,
+      "end_seconds": 72.8,
+      "audio_source_sha256": "560599afb58b4baeef905bf56b9a0391a40d40878eab4579e265bf4d3ca31618"
+    },
+    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+    "item_id": "video-20261227-231313-bc1ac6f095-a2",
+    "type": "article_short",
+    "youtube_id": "IjMKv5f4PlA",
+    "youtube_url": "https://youtu.be/IjMKv5f4PlA",
+    "verified": true,
+    "portrait_verified": true,
+    "signature_verified": true,
+    "signature_asset": "signature-mask.svg",
+    "signature_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+    "visual_pipeline": "notebooklm-native-short-signature-v1",
+    "technical_verified": true,
+    "signature_duration_seconds": 3.0,
+    "signature_fullscreen": true,
+    "signature_video_sha256": "d0804a43d6d6a8dbf049eb28b31a27089b66738f1f0d093875a7bffb201be164",
+    "source_mode": "direct-short",
+    "width": 720,
+    "height": 1280
   },
   "migration": {
     "v4_short_controller_state": null
