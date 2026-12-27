@@ -2959,7 +2959,15 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "watchdog": {
+      "identity": "short:long-term-couples-burnout-twenty-years:bc1ac6f095c82a74c3643dfcfbf27cdf62b9c13ca672823d95d25b18cac0346d:video-20261227-222252-bc1ac6f095",
+      "hard_started_at": "2026-12-27T20:23:04.765091+00:00",
+      "last_progress_at": "2026-12-27T20:45:48.366953+00:00",
+      "last_fingerprint": "0b3162faef906512e66d41720bcd371e7b7382641f9876f37af55776d854b11d",
+      "recovery_count": 0,
+      "last_recovery_at": null
+    }
   },
   "migration": {
     "v4_short_controller_state": null
