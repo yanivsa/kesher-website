@@ -15,22 +15,21 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "running",
+    "normalization_status": "complete",
     "deploy_run_id": 52154986692,
     "next_deploy_retry_at": "2026-12-27T12:12:23.835629+00:00",
     "pr_number": 1718,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1718",
-    "current_pr_head_sha": "fac79152d8afa9f765e89a978079159e2bdfca86",
+    "current_pr_head_sha": "e5946594961eb1c55d250e63dbeda89de56c963b",
     "jules_head_sha": "916170a3cb1d96d7a75f5fc2320ea623174c31a9",
     "normalization_slot": "2026-12-27",
     "normalization_dispatched_at": "2026-12-27T19:56:32.123862+00:00",
     "normalization_run_id": 52161352889,
-    "normalized_head_sha": "fac79152d8afa9f765e89a978079159e2bdfca86",
-    "image_head_sha": "fac79152d8afa9f765e89a978079159e2bdfca86",
-    "merge_candidate_sha": "fac79152d8afa9f765e89a978079159e2bdfca86",
-    "normalization_drift_count": 0,
-    "merge_dispatch_count": 2,
-    "merge_dispatch_at": "2026-12-27T19:51:36.162095+00:00"
+    "normalization_drift_count": 1,
+    "merge_dispatch_count": 0,
+    "merge_dispatch_at": null,
+    "last_normalization_drift_head_sha": "e5946594961eb1c55d250e63dbeda89de56c963b",
+    "normalized_head_sha": "e5946594961eb1c55d250e63dbeda89de56c963b"
   },
   "backlog": [
     {
@@ -2810,10 +2809,9 @@
   "updated_at": "2026-12-27T19:56:32.123895+00:00",
   "image": {
     "attempt_count": 1,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 52161674277,
     "processed_run_id": null,
     "provider_id": "Local",
     "failure_fingerprint": null,
@@ -3474,19 +3472,6 @@
     "slot": "2026-12-27"
   },
   "pending_dispatches": {
-    "auto-merge-article-prs.yml": {
-      "workflow": "auto-merge-article-prs.yml",
-      "cycle": "2026-12-27",
-      "inputs": {
-        "pr_number": "1718",
-        "slot": "2026-12-27"
-      },
-      "intent_at": "2026-12-27T19:50:56.125757+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 52162552973,
-      "dispatched_at": "2026-12-27T19:50:56.125757+00:00"
-    },
     "normalize-article-pr.yml": {
       "workflow": "normalize-article-pr.yml",
       "cycle": "2026-12-27",
@@ -3499,11 +3484,36 @@
       "previous_run_id": 52161352889,
       "observed_active_run_id": 52163123508,
       "dispatched_at": "2026-12-27T19:55:53.217790+00:00"
+    },
+    "kesher-article-image.yml": {
+      "workflow": "kesher-article-image.yml",
+      "cycle": "2026-12-27",
+      "inputs": {
+        "pr_number": "1718",
+        "recovery_only": "true",
+        "expected_head_sha": "e5946594961eb1c55d250e63dbeda89de56c963b"
+      },
+      "intent_at": "2026-12-27T19:57:12.952395+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null
     }
   },
   "processed_child_notifications": [
     "Kesher Normalize Article PR:52161352889",
     "Kesher Trusted Article Image:52161674277",
     "Kesher Daily Article Short V4:52161279326"
-  ]
+  ],
+  "video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": "2026-12-27T12:20:21.702431+00:00",
+    "run_id": 52156407876,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
+  }
 }
