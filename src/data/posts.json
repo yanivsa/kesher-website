@@ -30,8 +30,11 @@
     "updatedAt": "2026-12-28",
     "author": "שירה סהרוני",
     "controllerManaged": true,
-    "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageProvider": "Local",
+    "imageIsFallback": true,
+    "image": "/images/generated/blog/teen-dating-parental-boundaries-guidance.jpg",
+    "imageAlt": "צילום מציאותי של זוג מחייך בשיחה קרובה בבית קפה, מתאים לנושאי היכרות ובניית קשר",
+    "imageSourceUrl": "local://public/images/fallback/dating/dating-cafe-smiling-couple-20261223.jpg"
   },
   {
     "slug": "couples-gratitude-relationship-power",
