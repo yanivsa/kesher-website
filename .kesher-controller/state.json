@@ -2775,8 +2775,8 @@
     "attempt_count": 0,
     "status": "pending",
     "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
+    "next_retry_at": "2026-12-27T12:20:21.702431+00:00",
+    "run_id": 52105929750,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
@@ -3415,10 +3415,10 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 52104989174,
+    "workflow": "Kesher Daily NotebookLM Video Overview",
+    "run_id": 52105929750,
     "conclusion": "success",
-    "source_slug": null,
+    "source_slug": "emotional-flooding-five-second-pause-couples",
     "slot": "2026-12-27"
   }
 }
