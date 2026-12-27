@@ -26,8 +26,8 @@
     "normalization_dispatched_at": "2026-12-27T19:56:32.123862+00:00",
     "normalization_run_id": 52163123508,
     "normalization_drift_count": 0,
-    "merge_dispatch_count": 1,
-    "merge_dispatch_at": "2026-12-27T20:00:37.474077+00:00",
+    "merge_dispatch_count": 2,
+    "merge_dispatch_at": "2026-12-27T20:06:37.831077+00:00",
     "last_normalization_drift_head_sha": "e5946594961eb1c55d250e63dbeda89de56c963b",
     "normalized_head_sha": "7e2d2cb9b47a2fa2a3b08fc0b6dd64396a8b7e70",
     "image_head_sha": "7e2d2cb9b47a2fa2a3b08fc0b6dd64396a8b7e70",
@@ -3502,9 +3502,10 @@
         "slot": "2026-12-27"
       },
       "intent_at": "2026-12-27T20:05:55.476951+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 52164338479,
+      "dispatched_at": "2026-12-27T20:05:55.476951+00:00"
     }
   },
   "processed_child_notifications": [
@@ -3513,17 +3514,5 @@
     "Kesher Daily Article Short V4:52161279326",
     "Kesher Normalize Article PR:52163123508",
     "Kesher Trusted Article Image:52163314358"
-  ],
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": "2026-12-27T12:20:21.702431+00:00",
-    "run_id": 52156407876,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
-  }
+  ]
 }
