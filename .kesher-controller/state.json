@@ -3444,26 +3444,13 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Kesher Normalize Article PR",
-    "run_id": 52161352889,
+    "workflow": "Kesher Trusted Article Image",
+    "run_id": 52161674277,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-27"
   },
-  "pending_dispatches": {
-    "kesher-article-image.yml": {
-      "workflow": "kesher-article-image.yml",
-      "cycle": "2026-12-27",
-      "inputs": {
-        "pr_number": "1718"
-      },
-      "intent_at": "2026-12-27T19:43:33.404955+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 52161674277,
-      "dispatched_at": "2026-12-27T19:43:33.404955+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "processed_child_notifications": [
     "Kesher Normalize Article PR:52161352889"
   ]
