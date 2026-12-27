@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-27",
-  "status": "long_video_complete",
+  "status": "short_running",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -2053,16 +2053,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-26T15:46:34.810320+00:00",
-      "from": "waiting_for_article_window",
-      "to": "article_normalizing",
-      "reason": "dirty or stale article PR dispatched to trusted normalizer",
-      "details": {
-        "pr_number": 1713,
-        "slot": "2026-12-26"
-      }
-    },
-    {
       "at": "2026-12-26T15:48:58.525806+00:00",
       "from": "article_normalizing",
       "to": "article_image_running",
@@ -2898,9 +2888,15 @@
       "from": "article_live",
       "to": "complete",
       "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2026-12-27T21:11:27.046096+00:00",
+      "from": "long_video_complete",
+      "to": "short_running",
+      "reason": "derivative Short dispatched from verified long-form provider identity"
     }
   ],
-  "updated_at": "2026-12-27T21:11:21.203886+00:00",
+  "updated_at": "2026-12-27T21:11:27.046104+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2950,13 +2946,13 @@
     "source_id": "a155eb80-8994-4abe-ba5f-959169edfbb2"
   },
   "short": {
-    "attempt_count": 0,
-    "status": "pending",
+    "attempt_count": 1,
+    "status": "running",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 52161279326,
     "processed_run_id": 52161279326,
-    "provider_id": null,
+    "provider_id": "a53451cd-81e9-414b-98f9-dbf0dff9437f",
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
@@ -2968,7 +2964,11 @@
       "recovery_count": 0,
       "last_recovery_at": null
     },
-    "last_run_conclusion": "success"
+    "last_run_conclusion": "success",
+    "last_dispatch_at": "2026-12-27T21:11:27.046067+00:00",
+    "artifact_id": "a53451cd-81e9-414b-98f9-dbf0dff9437f",
+    "source_id": "a155eb80-8994-4abe-ba5f-959169edfbb2",
+    "adopted_from_long_item_id": "video-20261227-223647-bc1ac6f095-a3"
   },
   "migration": {
     "v4_short_controller_state": null
@@ -3618,9 +3618,10 @@
         "derive_long_item_id": "video-20261227-223647-bc1ac6f095-a3"
       },
       "intent_at": "2026-12-27T21:11:01.870662+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 52161279326,
-      "observed_active_run_id": null
+      "observed_active_run_id": 52172129012,
+      "dispatched_at": "2026-12-27T21:11:01.870662+00:00"
     }
   },
   "processed_child_notifications": [
