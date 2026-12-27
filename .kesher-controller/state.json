@@ -43,7 +43,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-27T20:09:35.869631+00:00",
-    "live_verified_at": "2026-12-27T20:40:51.972068+00:00"
+    "live_verified_at": "2026-12-27T20:41:21.178610+00:00"
   },
   "backlog": [
     {
@@ -2053,18 +2053,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-25T22:01:08.598225+00:00",
-      "from": null,
-      "to": "article_needed",
-      "reason": "controller state initialized at schema v3"
-    },
-    {
-      "at": "2026-12-25T22:01:08.598231+00:00",
-      "from": "article_needed",
-      "to": "article_needed",
-      "reason": "controller state migrated from schema 3 to schema v4"
-    },
-    {
       "at": "2026-12-25T22:01:08.599504+00:00",
       "from": "article_needed",
       "to": "v5_migrated",
@@ -2898,9 +2886,21 @@
       "from": "article_live",
       "to": "video_running",
       "reason": "video workflow already active"
+    },
+    {
+      "at": "2026-12-27T20:41:21.178642+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-27T20:41:22.857906+00:00",
+      "from": "article_live",
+      "to": "video_running",
+      "reason": "video workflow already active"
     }
   ],
-  "updated_at": "2026-12-27T20:36:30.158519+00:00",
+  "updated_at": "2026-12-27T20:41:22.857931+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
