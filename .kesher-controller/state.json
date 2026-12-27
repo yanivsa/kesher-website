@@ -3463,5 +3463,8 @@
       "observed_active_run_id": 52161674277,
       "dispatched_at": "2026-12-27T19:43:33.404955+00:00"
     }
-  }
+  },
+  "processed_child_notifications": [
+    "Kesher Normalize Article PR:52161352889"
+  ]
 }
