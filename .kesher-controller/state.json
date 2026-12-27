@@ -24,7 +24,7 @@
     "jules_head_sha": "916170a3cb1d96d7a75f5fc2320ea623174c31a9",
     "normalization_slot": "2026-12-27",
     "normalization_dispatched_at": "2026-12-27T19:56:32.123862+00:00",
-    "normalization_run_id": 52161352889,
+    "normalization_run_id": 52163123508,
     "normalization_drift_count": 1,
     "merge_dispatch_count": 0,
     "merge_dispatch_at": null,
@@ -3479,26 +3479,13 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Kesher Daily Article Short V4",
-    "run_id": 52161279326,
+    "workflow": "Kesher Normalize Article PR",
+    "run_id": 52163123508,
     "conclusion": "success",
-    "source_slug": "social-media-age-limits-parental-mediation",
+    "source_slug": null,
     "slot": "2026-12-27"
   },
   "pending_dispatches": {
-    "normalize-article-pr.yml": {
-      "workflow": "normalize-article-pr.yml",
-      "cycle": "2026-12-27",
-      "inputs": {
-        "pr_number": "1718",
-        "slot": "2026-12-27"
-      },
-      "intent_at": "2026-12-27T19:55:53.217790+00:00",
-      "status": "dispatched",
-      "previous_run_id": 52161352889,
-      "observed_active_run_id": 52163123508,
-      "dispatched_at": "2026-12-27T19:55:53.217790+00:00"
-    },
     "kesher-article-image.yml": {
       "workflow": "kesher-article-image.yml",
       "cycle": "2026-12-27",
