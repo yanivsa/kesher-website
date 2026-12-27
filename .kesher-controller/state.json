@@ -2841,7 +2841,7 @@
     "evidence_rebind_head_sha": "e5946594961eb1c55d250e63dbeda89de56c963b",
     "evidence_rebind_dispatched_at": "2026-12-27T19:58:15.371450+00:00",
     "evidence_rebind_mode": "reattach_prior_trusted_artifact",
-    "run_id": 52163314358
+    "run_id": 52161674277
   },
   "long_video": {
     "attempt_count": 0,
