@@ -31,9 +31,56 @@ const local = [
 export default function ServicesHub() {
   const url = SITE_CONFIG.url + '/services';
   const image = '/images/shira-saharoni-about.webp';
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: 'כל השירותים – ייעוץ זוגי, הדרכת הורים וגישור',
+        description: 'הכירו את שירותי שירה סהרוני: ייעוץ זוגי, הדרכת הורים, גישור, תיאום הורי וליווי במעברי חיים. פגישות באשדוד ובאונליין בהתאם לשירות.',
+        inLanguage: 'he-IL',
+        isPartOf: { '@id': `${SITE_CONFIG.url}/#website` },
+        about: { '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business` },
+        publisher: { '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business` },
+        author: { '@type': 'Person', '@id': `${SITE_CONFIG.url}/#shira` },
+        mainEntity: { '@id': `${url}#catalog` },
+      },
+      {
+        '@type': 'OfferCatalog',
+        '@id': `${url}#catalog`,
+        name: 'שירותי קשר – ייעוץ זוגי, הדרכת הורים וגישור',
+        url,
+        provider: { '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business` },
+        itemListElement: groups.map((group) => ({
+          '@type': 'OfferCatalog',
+          name: group.title,
+          description: group.description,
+          itemListElement: group.links.map(([name, path]) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name,
+              url: `${SITE_CONFIG.url}${path}`,
+              provider: { '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business` },
+            },
+          })),
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'דף הבית', item: SITE_CONFIG.url },
+          { '@type': 'ListItem', position: 2, name: 'כל השירותים', item: url },
+        ],
+      },
+    ],
+  };
   return <div className={styles.page} dir="rtl">
     <MetaTags title="כל השירותים – ייעוץ זוגי, הדרכת הורים וגישור" description="הכירו את שירותי שירה סהרוני: ייעוץ זוגי, הדרכת הורים, גישור, תיאום הורי וליווי במעברי חיים. פגישות באשדוד ובאונליין בהתאם לשירות." canonical={url} image={image} />
-    <SchemaOrg data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'דף הבית', item: SITE_CONFIG.url }, { '@type': 'ListItem', position: 2, name: 'כל השירותים', item: url }] }} />
+    <SchemaOrg data={schemaData} />
     <div className="container">
       <nav className={styles.crumb} aria-label="נתיב ניווט"><Link to="/">דף הבית</Link><span aria-hidden="true"> / </span><span aria-current="page">כל השירותים</span></nav>
       <section className={styles.hero}>
