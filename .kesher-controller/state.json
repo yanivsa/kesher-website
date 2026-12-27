@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-27",
-  "status": "long_video_running",
+  "status": "long_video_complete",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -43,7 +43,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-27T20:09:35.869631+00:00",
-    "live_verified_at": "2026-12-27T21:11:04.887570+00:00"
+    "live_verified_at": "2026-12-27T21:11:20.573341+00:00"
   },
   "backlog": [
     {
@@ -2053,18 +2053,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-25T22:01:08.599504+00:00",
-      "from": "article_needed",
-      "to": "v5_migrated",
-      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
-    },
-    {
-      "at": "2026-12-25T22:01:36.416329+00:00",
-      "from": "article_needed",
-      "to": "waiting_for_article_window",
-      "reason": "publication slot has not opened"
-    },
-    {
       "at": "2026-12-26T15:46:34.810320+00:00",
       "from": "waiting_for_article_window",
       "to": "article_normalizing",
@@ -2898,9 +2886,21 @@
       "from": "article_live",
       "to": "video_running",
       "reason": "video workflow already active"
+    },
+    {
+      "at": "2026-12-27T21:11:20.573370+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-27T21:11:21.203865+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
     }
   ],
-  "updated_at": "2026-12-27T20:41:22.857931+00:00",
+  "updated_at": "2026-12-27T21:11:21.203886+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2921,9 +2921,9 @@
   },
   "long_video": {
     "attempt_count": 0,
-    "status": "rejected",
+    "status": "complete",
     "last_error": null,
-    "next_retry_at": "2026-12-27T12:20:21.702431+00:00",
+    "next_retry_at": null,
     "run_id": 52167845565,
     "processed_run_id": null,
     "provider_id": "a53451cd-81e9-414b-98f9-dbf0dff9437f",
@@ -2955,7 +2955,7 @@
     "last_error": null,
     "next_retry_at": null,
     "run_id": 52161279326,
-    "processed_run_id": null,
+    "processed_run_id": 52161279326,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
@@ -2967,7 +2967,8 @@
       "last_fingerprint": "0b3162faef906512e66d41720bcd371e7b7382641f9876f37af55776d854b11d",
       "recovery_count": 0,
       "last_recovery_at": null
-    }
+    },
+    "last_run_conclusion": "success"
   },
   "migration": {
     "v4_short_controller_state": null
@@ -3606,6 +3607,20 @@
       "observed_active_run_id": 52164698428,
       "dispatch_head_sha": "36d83cb993022ef6f52dd897e8f56a3b4c131990",
       "dispatched_at": "2026-12-27T20:09:23.412035+00:00"
+    },
+    "kesher-short-v4.yml": {
+      "workflow": "kesher-short-v4.yml",
+      "cycle": "2026-12-27",
+      "inputs": {
+        "operation": "derive",
+        "derive_slug": "long-term-couples-burnout-twenty-years",
+        "derive_content_sha256": "bc1ac6f095c82a74c3643dfcfbf27cdf62b9c13ca672823d95d25b18cac0346d",
+        "derive_long_item_id": "video-20261227-223647-bc1ac6f095-a3"
+      },
+      "intent_at": "2026-12-27T21:11:01.870662+00:00",
+      "status": "intent",
+      "previous_run_id": 52161279326,
+      "observed_active_run_id": null
     }
   },
   "processed_child_notifications": [
