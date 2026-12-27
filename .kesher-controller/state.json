@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-28",
-  "status": "article_image_running",
+  "status": "article_pr_open",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -18,12 +18,17 @@
     "normalization_status": "complete",
     "pr_number": 1721,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1721",
-    "current_pr_head_sha": "61820387c4bae0c401e995132fd733b1853f542c",
+    "current_pr_head_sha": "f0e228161fd67c3adf01fa1185bceffeaaac18fc",
     "jules_head_sha": "e9e24da1579806ddf7b3f7a1d89d4b0bcd38cc40",
     "normalization_slot": "2026-12-28",
     "normalization_dispatched_at": "2026-12-27T23:46:26.999244+00:00",
     "normalization_run_id": 52190202147,
-    "normalized_head_sha": "61820387c4bae0c401e995132fd733b1853f542c"
+    "normalized_head_sha": "f0e228161fd67c3adf01fa1185bceffeaaac18fc",
+    "image_head_sha": "f0e228161fd67c3adf01fa1185bceffeaaac18fc",
+    "merge_candidate_sha": "f0e228161fd67c3adf01fa1185bceffeaaac18fc",
+    "normalization_drift_count": 0,
+    "merge_dispatch_count": 0,
+    "merge_dispatch_at": null
   },
   "backlog": [
     {
@@ -2670,21 +2675,29 @@
         "attempt": 1,
         "pr_number": 1721
       }
+    },
+    {
+      "at": "2026-12-27T23:51:03.217734+00:00",
+      "from": "article_image_running",
+      "to": "article_pr_open",
+      "reason": "normalized article PR has required trusted image"
     }
   ],
-  "updated_at": "2026-12-27T23:49:00.758670+00:00",
+  "updated_at": "2026-12-27T23:51:03.217756+00:00",
   "image": {
     "attempt_count": 1,
-    "status": "running",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 52190480376,
     "processed_run_id": null,
-    "provider_id": null,
+    "provider_id": "Local",
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "last_dispatch_at": "2026-12-27T23:49:00.758631+00:00"
+    "last_dispatch_at": "2026-12-27T23:49:00.758631+00:00",
+    "artifact_sha256": "83b3f6b8a203e9560b90ff43349ff22a36213e765a403a9fa8501298e74dc6b0",
+    "source_id": "local://public/images/fallback/dating/dating-cafe-smiling-couple-20261223.jpg"
   },
   "long_video": {
     "attempt_count": 0,
@@ -3329,7 +3342,20 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {},
+  "pending_dispatches": {
+    "auto-merge-article-prs.yml": {
+      "workflow": "auto-merge-article-prs.yml",
+      "cycle": "2026-12-28",
+      "inputs": {
+        "pr_number": "1721",
+        "slot": "2026-12-28"
+      },
+      "intent_at": "2026-12-27T23:50:21.199502+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null
+    }
+  },
   "last_child_notification": {
     "workflow": "Kesher Trusted Article Image",
     "run_id": 52190480376,
@@ -3339,5 +3365,17 @@
   },
   "processed_child_notifications": [
     "Kesher Normalize Article PR:52190202147"
-  ]
+  ],
+  "video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
+  }
 }
