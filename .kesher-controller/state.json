@@ -2776,7 +2776,7 @@
     "status": "pending",
     "last_error": null,
     "next_retry_at": "2026-12-27T12:20:21.702431+00:00",
-    "run_id": 52105929750,
+    "run_id": 52106938357,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
@@ -3415,8 +3415,8 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Kesher Daily Article Short V4",
-    "run_id": 52105932366,
+    "workflow": "Kesher Daily NotebookLM Video Overview",
+    "run_id": 52106938357,
     "conclusion": "success",
     "source_slug": "emotional-flooding-five-second-pause-couples",
     "slot": "2026-12-27"
