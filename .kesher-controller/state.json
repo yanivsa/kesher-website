@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-27",
-  "status": "article_pr_open",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -31,7 +31,17 @@
     "last_normalization_drift_head_sha": "e5946594961eb1c55d250e63dbeda89de56c963b",
     "normalized_head_sha": "7e2d2cb9b47a2fa2a3b08fc0b6dd64396a8b7e70",
     "image_head_sha": "7e2d2cb9b47a2fa2a3b08fc0b6dd64396a8b7e70",
-    "merge_candidate_sha": "7e2d2cb9b47a2fa2a3b08fc0b6dd64396a8b7e70"
+    "merge_candidate_sha": "7e2d2cb9b47a2fa2a3b08fc0b6dd64396a8b7e70",
+    "slug": "long-term-couples-burnout-twenty-years",
+    "title": "שחיקה בזוגיות אחרי שנים יחד: למה 'משבר 20 השנים' מפתיע זוגות ואיך יוצאים ממנו?",
+    "url": "https://kesher.saharoni.com/blog/long-term-couples-burnout-twenty-years",
+    "published_date": "2026-12-27",
+    "quality_content_sha256": "bc1ac6f095c82a74c3643dfcfbf27cdf62b9c13ca672823d95d25b18cac0346d",
+    "merge_run_id": 52164338479,
+    "quality_status": "passed",
+    "quality_checked_at": "2026-12-27T20:08:19.246958+00:00",
+    "quality_violations": [],
+    "live": false
   },
   "backlog": [
     {
@@ -2822,9 +2832,15 @@
       "from": "article_image_rebinding",
       "to": "article_pr_open",
       "reason": "normalized article PR has required trusted image"
+    },
+    {
+      "at": "2026-12-27T20:08:20.974383+00:00",
+      "from": "article_pr_open",
+      "to": "article_deploying",
+      "reason": "deployment already active"
     }
   ],
-  "updated_at": "2026-12-27T20:06:33.406366+00:00",
+  "updated_at": "2026-12-27T20:08:20.974405+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3478,7 +3494,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/long-term-couples-burnout-twenty-years",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
@@ -3487,27 +3503,13 @@
     "short_origin_verified": false
   },
   "last_child_notification": {
-    "workflow": "Kesher Trusted Article Image",
-    "run_id": 52163314358,
+    "workflow": "Auto-merge Kesher article PRs",
+    "run_id": 52164338479,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-27"
   },
-  "pending_dispatches": {
-    "auto-merge-article-prs.yml": {
-      "workflow": "auto-merge-article-prs.yml",
-      "cycle": "2026-12-27",
-      "inputs": {
-        "pr_number": "1718",
-        "slot": "2026-12-27"
-      },
-      "intent_at": "2026-12-27T20:05:55.476951+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 52164338479,
-      "dispatched_at": "2026-12-27T20:05:55.476951+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "processed_child_notifications": [
     "Kesher Normalize Article PR:52161352889",
     "Kesher Trusted Article Image:52161674277",
