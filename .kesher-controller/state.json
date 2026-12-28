@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-29",
-  "status": "image_retry_wait",
+  "status": "article_image_running",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -2595,12 +2595,22 @@
       "details": {
         "retry_at": "2026-12-28T23:21:16.006696+00:00"
       }
+    },
+    {
+      "at": "2026-12-28T23:26:12.967260+00:00",
+      "from": "image_retry_wait",
+      "to": "article_image_running",
+      "reason": "controller dispatched one trusted image worker attempt",
+      "details": {
+        "attempt": 2,
+        "pr_number": 1740
+      }
     }
   ],
-  "updated_at": "2026-12-28T23:21:16.356670+00:00",
+  "updated_at": "2026-12-28T23:26:12.967267+00:00",
   "image": {
-    "attempt_count": 1,
-    "status": "retry_wait",
+    "attempt_count": 2,
+    "status": "running",
     "last_error": {
       "code": "IMAGE_WORKFLOW_FAILED",
       "message": "trusted image run 52405547355 completed with conclusion=failure but no validated image is present",
@@ -2608,7 +2618,7 @@
       "retry_at": "2026-12-28T23:21:16.006696+00:00",
       "at": "2026-12-28T23:16:16.006719+00:00"
     },
-    "next_retry_at": "2026-12-28T23:21:16.006696+00:00",
+    "next_retry_at": null,
     "run_id": 52405547355,
     "processed_run_id": 52405547355,
     "provider_id": null,
@@ -2617,7 +2627,7 @@
     "failure_count_by_type": {
       "IMAGE_WORKFLOW_FAILED": 1
     },
-    "last_dispatch_at": "2026-12-28T23:09:07.922122+00:00",
+    "last_dispatch_at": "2026-12-28T23:26:12.967239+00:00",
     "last_run_conclusion": "failure",
     "last_failed_run_id": 52405547355
   },
@@ -3272,9 +3282,10 @@
         "pr_number": "1740"
       },
       "intent_at": "2026-12-28T23:25:48.114822+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 52405547355,
-      "observed_active_run_id": null
+      "observed_active_run_id": 52408175706,
+      "dispatched_at": "2026-12-28T23:25:48.114822+00:00"
     }
   },
   "last_child_notification": {
@@ -3286,17 +3297,5 @@
   },
   "processed_child_notifications": [
     "Kesher Normalize Article PR:52405114889"
-  ],
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
-  }
+  ]
 }
