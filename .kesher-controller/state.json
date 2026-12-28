@@ -2827,8 +2827,8 @@
     "attempt_count": 0,
     "status": "pending",
     "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
+    "next_retry_at": "2026-12-28T02:05:01.715746+00:00",
+    "run_id": 52205119895,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
@@ -3482,10 +3482,10 @@
     }
   },
   "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 52203747851,
+    "workflow": "Kesher Daily NotebookLM Video Overview",
+    "run_id": 52205119895,
     "conclusion": "success",
-    "source_slug": null,
+    "source_slug": "couples-gratitude-relationship-power",
     "slot": "2026-12-28"
   },
   "processed_child_notifications": [
