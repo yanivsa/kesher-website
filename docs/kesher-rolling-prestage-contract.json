@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "phase": 2,
+  "as_of": "2026-12-28",
+  "purpose": "Protected fail-closed contract for pre-staging NotebookLM Overview (16:9) and Short (9:16) media from locked rolling inventory articles prior to publication day.",
+  "default_enabled": false,
+  "activation_env_flag": "KESHER_ROLLING_PRESTAGE_ENABLED",
+  "canary_max_items_per_run": 1,
+  "required_privacy_status_on_prestage": "private",
+  "default_israel_publish_hour": 7,
+  "required_qa_gates": [
+    "visual_status",
+    "semantic_status",
+    "metadata_status",
+    "female_hebrew_voice_verified",
+    "native_portrait_short_verified"
+  ],
+  "release_invariants": {
+    "require_public_article_http_200": true,
+    "require_live_sha256_match": true,
+    "require_both_media_formats": ["overview_16_9", "short_9_16"],
+    "require_contract_complete_true": true,
+    "forbid_unlisted_as_private_storage": true,
+    "forbid_additional_cron": true
+  },
+  "hold_slugs": [
+    "grandparents-sharing-child-photos-consent",
+    "winter-potty-training-clothes-kindergarten"
+  ]
+}
