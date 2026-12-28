@@ -2049,14 +2049,7 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "image",
-    "code": "IMAGE_WORKFLOW_FAILED",
-    "message": "trusted image run 52405547355 completed with conclusion=failure but no validated image is present",
-    "retryable": true,
-    "retry_at": "2026-12-28T23:21:16.006696+00:00",
-    "at": "2026-12-28T23:16:16.006719+00:00"
-  },
+  "last_error": null,
   "history": [
     {
       "at": "2026-12-28T19:41:19.881850+00:00",
@@ -2593,9 +2586,18 @@
         "failure_streak": 1,
         "run_id": 52405547355
       }
+    },
+    {
+      "at": "2026-12-28T23:21:16.356652+00:00",
+      "from": "image_retry_wait",
+      "to": "image_retry_wait",
+      "reason": "trusted image retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-28T23:21:16.006696+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-28T23:16:16.006730+00:00",
+  "updated_at": "2026-12-28T23:21:16.356670+00:00",
   "image": {
     "attempt_count": 1,
     "status": "retry_wait",
