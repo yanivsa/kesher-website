@@ -28,7 +28,9 @@
     "merge_candidate_sha": "f0e228161fd67c3adf01fa1185bceffeaaac18fc",
     "normalization_drift_count": 0,
     "merge_dispatch_count": 3,
-    "merge_dispatch_at": "2026-12-28T00:01:40.854600+00:00"
+    "merge_dispatch_at": "2026-12-28T00:01:40.854600+00:00",
+    "deploy_run_id": 52203747851,
+    "next_deploy_retry_at": "2026-12-28T01:53:31.183244+00:00"
   },
   "backlog": [
     {
@@ -3480,8 +3482,8 @@
     }
   },
   "last_child_notification": {
-    "workflow": "Kesher Trusted Article Image",
-    "run_id": 52190480376,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 52203747851,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-28"
