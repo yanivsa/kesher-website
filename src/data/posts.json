@@ -59,7 +59,8 @@
     "image": "/images/blog/adhd-hyperfocus-screen-time-transitions.jpg",
     "imageAlt": "ילד עם אוזניות שקוע בטאבלט, ולידו אם רגועה וטיימר חזותי על השולחן",
     "imageProvider": "ChatGPT",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "youtubeVideoId": "2fS6RuJPZPY"
   },
   {
     "serviceUrl": "/services/parenting",
