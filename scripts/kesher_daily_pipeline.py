@@ -2210,6 +2210,36 @@ def _youtube_error_summary(response: Any) -> str:
     return ""
 
 
+def resolve_upload_status_payload(
+    item: dict[str, Any],
+    *,
+    env: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """Build YouTube video status payload; default public, fail-closed private+publishAt for pre-staging."""
+    policy = item.get("prestage_upload_policy")
+    if not policy:
+        return {
+            "privacyStatus": "public",
+            "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True,
+        }
+    source_env = os.environ if env is None else env
+    enabled = str(source_env.get("KESHER_ROLLING_PRESTAGE_ENABLED") or "").strip().lower() in {"true", "1", "yes"}
+    if not enabled:
+        raise PipelineError("PRESTAGE_DISABLED: KESHER_ROLLING_PRESTAGE_ENABLED is required for pre-staged private upload")
+    if not isinstance(policy, dict) or policy.get("privacyStatus") != "private":
+        raise PipelineError("PRESTAGE_POLICY_INVALID: prestage_upload_policy must require privacyStatus='private'")
+    publish_at = str(policy.get("publishAt") or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", publish_at):
+        raise PipelineError("PRESTAGE_POLICY_INVALID: prestage_upload_policy requires UTC ISO-8601 publishAt")
+    return {
+        "privacyStatus": "private",
+        "publishAt": publish_at,
+        "selfDeclaredMadeForKids": False,
+        "containsSyntheticMedia": True,
+    }
+
+
 def start_resumable_upload(state: dict[str, Any], item: dict[str, Any], token: str, video_path: Path) -> str:
     from scripts.kesher_runtime.media_state import CanonicalMediaState
     from scripts.kesher_runtime.legacy_retirement import media_mutation
@@ -2224,11 +2254,7 @@ def start_resumable_upload(state: dict[str, Any], item: dict[str, Any], token: s
             "defaultLanguage": "he",
             "defaultAudioLanguage": "he",
         },
-        "status": {
-            "privacyStatus": "public",
-            "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": True,
-        },
+        "status": resolve_upload_status_payload(item),
     }
     def create_session():
         response = requests.post(
