@@ -60,7 +60,8 @@
     "imageAlt": "ילד עם אוזניות שקוע בטאבלט, ולידו אם רגועה וטיימר חזותי על השולחן",
     "imageProvider": "ChatGPT",
     "imageIsFallback": false,
-    "youtubeVideoId": "2fS6RuJPZPY"
+    "youtubeVideoId": "2fS6RuJPZPY",
+    "youtubeShortId": "lIlUiqfJagY"
   },
   {
     "serviceUrl": "/services/parenting",
