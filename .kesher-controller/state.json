@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-28",
-  "status": "article_needed",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 0,
+    "deploy_attempts": 1,
     "normalization_status": "complete",
     "pr_number": 1721,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1721",
@@ -30,7 +30,7 @@
     "merge_dispatch_count": 3,
     "merge_dispatch_at": "2026-12-28T00:01:40.854600+00:00",
     "deploy_run_id": 52203747851,
-    "next_deploy_retry_at": "2026-12-28T01:53:31.183244+00:00",
+    "next_deploy_retry_at": "2026-12-28T03:18:05.060177+00:00",
     "slug": "teen-dating-parental-boundaries-guidance",
     "title": "אהבה ראשונה בגיל ההתבגרות: איך הורים מציבים גבולות בלי לגרום למתבגרים להסתיר?",
     "url": "https://kesher.saharoni.com/blog/teen-dating-parental-boundaries-guidance",
@@ -40,7 +40,8 @@
     "quality_status": "passed",
     "quality_checked_at": "2026-12-28T03:13:09.006959+00:00",
     "quality_violations": [],
-    "live": false
+    "live": false,
+    "last_deploy_dispatch_at": "2026-12-28T03:13:15.114382+00:00"
   },
   "backlog": [
     {
@@ -2069,12 +2070,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-26T22:01:09.157223+00:00",
-      "from": "article_needed",
-      "to": "waiting_for_article_window",
-      "reason": "publication slot has not opened"
-    },
-    {
       "at": "2026-12-27T19:41:28.247138+00:00",
       "from": "waiting_for_article_window",
       "to": "article_normalizing",
@@ -2819,9 +2814,19 @@
       "details": {
         "message": "PR #1721 exceeded maximum auto-merge dispatch budget (3 dispatches)"
       }
+    },
+    {
+      "at": "2026-12-28T03:13:15.114427+00:00",
+      "from": "article_needed",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 404,
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2026-12-28T03:11:08.424286+00:00",
+  "updated_at": "2026-12-28T03:13:15.114434+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3473,7 +3478,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/teen-dating-parental-boundaries-guidance",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
@@ -3500,10 +3505,11 @@
       "cycle": "2026-12-28",
       "inputs": {},
       "intent_at": "2026-12-28T03:13:05.060177+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 52203747851,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "fb02879f5f5ce25fac7592af6a9816e177d27079"
+      "observed_active_run_id": 52215192227,
+      "dispatch_head_sha": "fb02879f5f5ce25fac7592af6a9816e177d27079",
+      "dispatched_at": "2026-12-28T03:13:05.060177+00:00"
     }
   },
   "last_child_notification": {
