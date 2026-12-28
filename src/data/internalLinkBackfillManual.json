@@ -142,5 +142,65 @@
         "after": "."
       }
     ]
+  },
+  {
+    "source": "aliyah-homesickness-balance",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples-aliyah-relocation",
+        "anchor": "ייעוץ זוגי לעולים ולזוגות ברילוקיישן",
+        "before": "כאשר פערי ההסתגלות והגעגוע לארץ יוצרים מתח מתמשך בבית, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "marriage-prep-financial-expectations-2026-08-24",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/premarital-first-year",
+        "anchor": "הכנה לנישואין וייעוץ זוגי לשנה הראשונה",
+        "before": "כדי לתאם ציפיות כלכליות ורגשיות בצורה רגועה כבר לפני החתונה או בשנה הראשונה, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "couples-communication-distance",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לחידוש התקשורת והקרבה",
+        "before": "אם השתיקה והריחוק הרגשי חוזרים שוב ושוב וקשה לשבור את המעגל לבד, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "parenting-teen-social-anxiety",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/parenting",
+        "anchor": "הדרכת הורים לבני נוער וחיזוק הביטחון החברתי",
+        "before": "אם החרדה החברתית וההימנעות כבר מצמצמות את עולמו של המתבגר ואתם מחפשים כלים מותאמים לבית, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "toddler-independence-morning-struggles",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/parenting",
+        "anchor": "הדרכת הורים לבניית שגרה וגבולות רגועים",
+        "before": "כדי להפוך את מאבקי הבוקר והעצמאות של הפעוט לשגרה רגועה יותר בלי צעקות, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
   }
 ]
