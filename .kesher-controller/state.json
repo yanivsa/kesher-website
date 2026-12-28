@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-29",
-  "status": "article_image_running",
+  "status": "image_retry_wait",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -2049,7 +2049,14 @@
       }
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "stage": "image",
+    "code": "IMAGE_WORKFLOW_FAILED",
+    "message": "trusted image run 52405547355 completed with conclusion=failure but no validated image is present",
+    "retryable": true,
+    "retry_at": "2026-12-28T23:21:16.006696+00:00",
+    "at": "2026-12-28T23:16:16.006719+00:00"
+  },
   "history": [
     {
       "at": "2026-12-28T19:41:19.881850+00:00",
@@ -2574,21 +2581,43 @@
         "attempt": 1,
         "pr_number": 1740
       }
+    },
+    {
+      "at": "2026-12-28T23:16:16.006725+00:00",
+      "from": "article_image_running",
+      "to": "image_retry_wait",
+      "reason": "IMAGE_WORKFLOW_FAILED",
+      "details": {
+        "message": "trusted image run 52405547355 completed with conclusion=failure but no validated image is present",
+        "retry_at": "2026-12-28T23:21:16.006696+00:00",
+        "failure_streak": 1,
+        "run_id": 52405547355
+      }
     }
   ],
-  "updated_at": "2026-12-28T23:09:07.922157+00:00",
+  "updated_at": "2026-12-28T23:16:16.006730+00:00",
   "image": {
     "attempt_count": 1,
-    "status": "running",
-    "last_error": null,
-    "next_retry_at": null,
+    "status": "retry_wait",
+    "last_error": {
+      "code": "IMAGE_WORKFLOW_FAILED",
+      "message": "trusted image run 52405547355 completed with conclusion=failure but no validated image is present",
+      "retryable": true,
+      "retry_at": "2026-12-28T23:21:16.006696+00:00",
+      "at": "2026-12-28T23:16:16.006719+00:00"
+    },
+    "next_retry_at": "2026-12-28T23:21:16.006696+00:00",
     "run_id": 52405547355,
-    "processed_run_id": null,
+    "processed_run_id": 52405547355,
     "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "last_dispatch_at": "2026-12-28T23:09:07.922122+00:00"
+    "failure_fingerprint": "IMAGE_WORKFLOW_FAILED",
+    "same_failure_streak": 1,
+    "failure_count_by_type": {
+      "IMAGE_WORKFLOW_FAILED": 1
+    },
+    "last_dispatch_at": "2026-12-28T23:09:07.922122+00:00",
+    "last_run_conclusion": "failure",
+    "last_failed_run_id": 52405547355
   },
   "long_video": {
     "attempt_count": 0,
