@@ -42,7 +42,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-28T03:13:15.114382+00:00",
-    "live_verified_at": "2026-12-28T03:35:53.244410+00:00"
+    "live_verified_at": "2026-12-28T03:36:13.073987+00:00"
   },
   "backlog": [
     {
@@ -2071,22 +2071,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-27T19:58:15.371477+00:00",
-      "from": "article_normalizing",
-      "to": "article_image_rebinding",
-      "reason": "prior trusted image artifact proved against current normalized article and must be reattached",
-      "details": {
-        "pr_number": 1718,
-        "head_sha": "e5946594961eb1c55d250e63dbeda89de56c963b"
-      }
-    },
-    {
-      "at": "2026-12-27T20:00:33.266978+00:00",
-      "from": "article_image_rebinding",
-      "to": "article_pr_open",
-      "reason": "normalized article PR has required trusted image"
-    },
-    {
       "at": "2026-12-27T20:08:20.974383+00:00",
       "from": "article_pr_open",
       "to": "article_deploying",
@@ -2813,9 +2797,21 @@
       "from": "article_live",
       "to": "video_running",
       "reason": "video workflow already active"
+    },
+    {
+      "at": "2026-12-28T03:36:13.074016+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-28T03:36:14.305502+00:00",
+      "from": "article_live",
+      "to": "video_running",
+      "reason": "video workflow already active"
     }
   ],
-  "updated_at": "2026-12-28T03:31:13.285126+00:00",
+  "updated_at": "2026-12-28T03:36:14.305526+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2834,16 +2830,17 @@
   },
   "long_video": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "rejected",
     "last_error": null,
     "next_retry_at": "2026-12-28T02:05:01.715746+00:00",
-    "run_id": 52216825413,
+    "run_id": 52217731090,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "overview_evidence_required": true
+    "overview_evidence_required": true,
+    "item_id": "video-20261228-052729-cde9f00593"
   },
   "short": {
     "attempt_count": 0,
