@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-28",
-  "status": "long_video_running",
+  "status": "complete",
   "article": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -42,7 +42,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-28T03:13:15.114382+00:00",
-    "live_verified_at": "2026-12-28T03:55:51.230927+00:00"
+    "live_verified_at": "2026-12-28T03:56:19.137653+00:00"
   },
   "backlog": [
     {
@@ -2071,24 +2071,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-27T20:31:11.249717+00:00",
-      "from": "long_video_running",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-27T20:31:12.458607+00:00",
-      "from": "article_live",
-      "to": "video_running",
-      "reason": "video workflow already active"
-    },
-    {
-      "at": "2026-12-27T20:36:28.253134+00:00",
-      "from": "long_video_running",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
       "at": "2026-12-27T20:36:30.158491+00:00",
       "from": "article_live",
       "to": "video_running",
@@ -2805,9 +2787,27 @@
       "from": "article_live",
       "to": "video_running",
       "reason": "video workflow already active"
+    },
+    {
+      "at": "2026-12-28T03:56:19.137683+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-28T03:56:20.231469+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2026-12-28T03:56:21.362975+00:00",
+      "from": "long_video_complete",
+      "to": "complete",
+      "reason": "article, long-form video and derivative Short verified public"
     }
   ],
-  "updated_at": "2026-12-28T03:51:40.870071+00:00",
+  "updated_at": "2026-12-28T03:56:21.362997+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2826,9 +2826,9 @@
   },
   "long_video": {
     "attempt_count": 0,
-    "status": "rejected",
+    "status": "complete",
     "last_error": null,
-    "next_retry_at": "2026-12-28T02:05:01.715746+00:00",
+    "next_retry_at": null,
     "run_id": 52218946654,
     "processed_run_id": null,
     "provider_id": "f8819a2e-38b6-4a93-a04f-06b85458126d",
@@ -2856,15 +2856,136 @@
   },
   "short": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": 52205122579,
     "processed_run_id": null,
-    "provider_id": null,
+    "provider_id": "343c1d6a-2936-435e-b9e6-587b46d57e71",
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "source": {
+      "id": "teen-dating-parental-boundaries-guidance",
+      "slug": "teen-dating-parental-boundaries-guidance",
+      "title": "אהבה ראשונה בגיל ההתבגרות: איך הורים מציבים גבולות בלי לגרום למתבגרים להסתיר?",
+      "date": "2026-12-28",
+      "category": "הדרכת הורים",
+      "subcategory": "גיל ההתבגרות",
+      "excerpt": "75% מההורים מוכנים לארח את בן או בת הזוג של המתבגר, אך כמעט מחצית מודים שאין להם כללים ברורים. איך מלווים אהבה ראשונה בגיל ההתבגרות בפתיחות, עם גבולות בטוחים ובלי לעורר הסתרה?",
+      "canonical_url": "https://kesher.saharoni.com/blog/teen-dating-parental-boundaries-guidance",
+      "content_sha256": "cde9f00593fd80d6a02978c754f7660757c6f962d85757e29ec6c6e5df9c1bdd",
+      "video_title": "אהבה ראשונה בגיל ההתבגרות: איך הורים מציבים גבולות בלי לגרום למתבגרים להסתיר?",
+      "short_title": "אהבה ראשונה בגיל ההתבגרות: איך הורים מציבים גבולות בלי לגרום למתבגרים להסתיר?",
+      "short_hook": "",
+      "youtube_metadata": {
+        "title": "אהבה ראשונה בגיל ההתבגרות: איך הורים מציבים גבולות בלי לגרום למתבגרים להסתיר?",
+        "description": "75% מההורים מוכנים לארח את בן או בת הזוג של המתבגר, אך כמעט מחצית מודים שאין להם כללים ברורים. איך מלווים אהבה ראשונה בגיל ההתבגרות בפתיחות, עם גבולות בטוחים ובלי לעורר הסתרה?\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/teen-dating-parental-boundaries-guidance\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
+        "tags": [
+          "הדרכת הורים",
+          "גיל ההתבגרות"
+        ]
+      },
+      "short_youtube_metadata": {
+        "title": "בקצרה: אהבה ראשונה בגיל ההתבגרות: איך הורים מציבים גבולות בלי לגרום למתבגרים להסתיר?",
+        "description": "75% מההורים מוכנים לארח את בן או בת הזוג של המתבגר, אך כמעט מחצית מודים שאין להם כללים ברורים. איך מלווים אהבה ראשונה בגיל ההתבגרות בפתיחות, עם גבולות בטוחים ובלי לעורר הסתרה?\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/teen-dating-parental-boundaries-guidance\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
+        "tags": [
+          "הדרכת הורים",
+          "גיל ההתבגרות"
+        ]
+      }
+    },
+    "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
+    "task_id": "343c1d6a-2936-435e-b9e6-587b46d57e71",
+    "raw_sha256": "7ca2c1e38ba46d0823e8ac4d768e9d13dd40dceab5e152913e40ed91c5e44a7f",
+    "final_sha256": "377edd215fd7820eb0373d06cf1120ce9cf5c716f782049e355f5bcfb8a9c031",
+    "provider_raw_media": {
+      "codec": "h264",
+      "audio_codec": "aac",
+      "width": 720,
+      "height": 1280,
+      "duration": 78.633,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "media": {
+      "codec": "h264",
+      "audio_codec": "aac",
+      "width": 720,
+      "height": 1280,
+      "duration": 78.633,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "provider_video_format": "short",
+    "provider_native_short": true,
+    "provider_native_short_verified": true,
+    "provider_short_fallback_used": false,
+    "fresh_generation_attempt": 1,
+    "overview_provider_identity": {
+      "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
+      "source_id": "f53cbef2-53be-4019-a1c0-90030a8ae0e9",
+      "task_id": "f8819a2e-38b6-4a93-a04f-06b85458126d",
+      "artifact_id": "f8819a2e-38b6-4a93-a04f-06b85458126d",
+      "raw_sha256": "86f5adaf6b0076bc688e1d620b8ac335745fda197c1a5116fb3dcca8a0a30fb4"
+    },
+    "shared_provider_identity": null,
+    "adopted_from_long_item_id": null,
+    "short_start_seconds": 0.0,
+    "short_duration_seconds": 78.633,
+    "audio_provenance": {
+      "schema_version": 1,
+      "mode": "stream_copy",
+      "raw_sha256": "7ca2c1e38ba46d0823e8ac4d768e9d13dd40dceab5e152913e40ed91c5e44a7f",
+      "final_sha256": "377edd215fd7820eb0373d06cf1120ce9cf5c716f782049e355f5bcfb8a9c031",
+      "raw_audio_sha256": "f89e5da226d38d451efa5c736cdd32a53e980f5ac0fb920b2fc394bfcdc7ad45",
+      "final_audio_sha256": "f89e5da226d38d451efa5c736cdd32a53e980f5ac0fb920b2fc394bfcdc7ad45",
+      "raw_timing": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 1,
+        "start_seconds": 0.0,
+        "duration_seconds": 78.715646
+      },
+      "final_timing": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 1,
+        "start_seconds": 0.0,
+        "duration_seconds": 78.715646
+      }
+    },
+    "signature_overlay": true,
+    "signature_provenance": {
+      "schema_version": 1,
+      "final_sha256": "377edd215fd7820eb0373d06cf1120ce9cf5c716f782049e355f5bcfb8a9c031",
+      "raw_sha256": "7ca2c1e38ba46d0823e8ac4d768e9d13dd40dceab5e152913e40ed91c5e44a7f",
+      "asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+      "segment_sha256": "93c6ef90687d806f2884c6705558b439d2c454ff367d7fb896c3541ff9ca7481",
+      "source_duration_seconds": 78.633,
+      "final_duration_seconds": 78.633,
+      "start_seconds": 75.633,
+      "end_seconds": 78.633,
+      "audio_source_sha256": "7ca2c1e38ba46d0823e8ac4d768e9d13dd40dceab5e152913e40ed91c5e44a7f"
+    },
+    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+    "item_id": "video-20261228-052735-cde9f00593",
+    "type": "article_short",
+    "youtube_id": "6RlFh76D914",
+    "youtube_url": "https://youtu.be/6RlFh76D914",
+    "verified": true,
+    "portrait_verified": true,
+    "signature_verified": true,
+    "signature_asset": "signature-mask.svg",
+    "signature_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
+    "visual_pipeline": "notebooklm-native-short-signature-v1",
+    "technical_verified": true,
+    "signature_duration_seconds": 3.0,
+    "signature_fullscreen": true,
+    "signature_video_sha256": "93c6ef90687d806f2884c6705558b439d2c454ff367d7fb896c3541ff9ca7481",
+    "source_mode": "direct-short",
+    "width": 720,
+    "height": 1280,
+    "artifact_id": "343c1d6a-2936-435e-b9e6-587b46d57e71",
+    "source_id": "b59a97e5-d04f-47a8-8b65-012cfab4978a"
   },
   "migration": {
     "v4_short_controller_state": null
