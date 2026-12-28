@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "as_of": "2026-12-28",
+  "purpose": "Read-only editorial stock index; not a publication queue or authorization.",
+  "targets": {
+    "full_articles": 60,
+    "approved_heroes": 30,
+    "approved_unreleased_native_media_pairs": 14
+  },
+  "entries": [
+    {
+      "issue": 1728,
+      "backlog_id": "KB-059",
+      "slot": "2026-12-30",
+      "slug": "children-independent-study-habits"
+    },
+    {
+      "issue": 1728,
+      "backlog_id": "KB-295",
+      "slot": "2027-01-03",
+      "slug": "gifted-children-learning-motivation"
+    },
+    {
+      "issue": 1728,
+      "backlog_id": "KB-294",
+      "slot": "2027-01-05",
+      "slug": "adhd-study-habits-task-initiation"
+    },
+    {
+      "issue": 1730,
+      "backlog_id": "KB-085",
+      "slot": "2027-01-10",
+      "slug": "couples-different-sleep-schedules"
+    },
+    {
+      "issue": 1730,
+      "backlog_id": "KB-106",
+      "slot": "2027-01-12",
+      "slug": "teen-first-paycheck-money-independence"
+    },
+    {
+      "issue": 1730,
+      "backlog_id": "KB-184",
+      "slot": "2027-01-14",
+      "slug": null
+    },
+    {
+      "issue": 1730,
+      "backlog_id": "KB-296",
+      "slot": "2027-01-18",
+      "slug": null
+    },
+    {
+      "issue": 1730,
+      "backlog_id": "KB-244",
+      "slot": "2027-01-20",
+      "slug": null
+    },
+    {
+      "issue": 1730,
+      "backlog_id": "KB-194",
+      "slot": "2027-01-24",
+      "slug": null
+    },
+    {
+      "issue": 1730,
+      "backlog_id": "KB-299",
+      "slot": "2027-02-02",
+      "slug": null
+    }
+  ]
+}
