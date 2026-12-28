@@ -63,3 +63,10 @@ The initial authoring PR contains the article data only. Hero image generation, 
 ## Safety and completion
 
 Never weaken a validator to make an article pass. Fix the content or the underlying defect. Never create a second article PR for the same active slot while a viable exact PR exists. A merged article is not Done: publication requires independent public verification, and the full KESHER cycle requires the matching overview video and Short for the same immutable SourceIdentity.
+
+
+## Required reader-first Israeli editorial pass (2026-12-28)
+
+Before drafting or revising any daily, manual, TrendBrief, IssueOps or full article_json candidate, read the repository-pinned [Hebrew Content Writer](../../.agents/skills/hebrew-content-writer/SKILL.md), [KESHER editorial skill](../../.agents/skills/kesher-editorial/SKILL.md), including its reader-first Israeli editing section, and [AEO-KESHER](../../.agents/skills/aeo-kesher/SKILL.md). The KESHER skill is the editorial source of truth; the existing executable and release contracts remain unchanged. ChatGPT is the editorial owner under #1463; do not invoke retired generators.
+
+Before stage_only, compare the intended reader question and original value against the nearest existing article, edit aloud for natural Israeli Hebrew, remove generic filler and repeated structure, verify substantive source-to-claim support and limitations, and give a context-specific practical example or tool. Preserve natural primary keyword placement, semantic slug, relevant live links and metadata consistency. In the existing editorial evidence record, capture the closest article and distinction, practical contribution, two actual before/after edits, verified source limitations and link review. Do not imply human or Shira review without evidence. Never optimize for AI-detector scores or claim ranking guarantees. This is a writing/editing requirement, not an additional automated publishing gate or scheduler; retain exact-source and media identity.
