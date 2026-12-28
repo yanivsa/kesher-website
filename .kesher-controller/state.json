@@ -2058,7 +2058,7 @@
     "stage": "article",
     "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
     "message": "PR #1721 exceeded maximum auto-merge dispatch budget (3 dispatches)",
-    "at": "2026-12-28T00:16:13.950917+00:00"
+    "at": "2026-12-28T00:21:34.789889+00:00"
   },
   "history": [
     {
@@ -2713,9 +2713,18 @@
       "details": {
         "message": "PR #1721 exceeded maximum auto-merge dispatch budget (3 dispatches)"
       }
+    },
+    {
+      "at": "2026-12-28T00:21:34.789908+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "PR #1721 exceeded maximum auto-merge dispatch budget (3 dispatches)"
+      }
     }
   ],
-  "updated_at": "2026-12-28T00:16:13.950945+00:00",
+  "updated_at": "2026-12-28T00:21:34.789912+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
