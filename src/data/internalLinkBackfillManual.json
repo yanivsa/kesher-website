@@ -82,5 +82,65 @@
         "after": " — בלי לנסות לחלק כל דבר בדיוק חצי-חצי."
       }
     ]
+  },
+  {
+    "source": "how-to-identify-a-gifted-child-parents-guide",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/gifted-parenting",
+        "anchor": "הדרכת הורים לילדים מחוננים",
+        "before": "אם אתם מתלבטים איך לתמוך בילד מול פערים רגשיים, שעמום בכיתה או פרפקציוניזם, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "early-habits-building-calm-mornings-children",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/parenting",
+        "anchor": "הדרכת הורים לבניית שגרה וגבולות",
+        "before": "כשהבקרים הופכים למאבק חוזר ורוצים לבנות יחד שגרה רגועה ומותאמת לבית, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "school-entry-readiness-emotional-regulation-skills",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/parenting",
+        "anchor": "הדרכת הורים לקראת המעבר לכיתה א'",
+        "before": "אם אתם רוצים ליווי ממוקד בחיזוק הוויסות הרגשי וההכנה לכיתה א', אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "first-year-boundaries-origin-families",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/premarital-first-year",
+        "anchor": "ייעוץ זוגי לפני נישואין ובשנה הראשונה",
+        "before": "כדי לבסס גבולות ברורים מול משפחות המוצא ולבנות שפה זוגית משותפת כבר בתחילת הדרך, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "couples-communication-distractions-presence",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לחיזוק התקשורת והקרבה",
+        "before": "אם המסכים וההסחות כבר יצרו ריחוק שקשה לשבור לבד, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
   }
 ]
