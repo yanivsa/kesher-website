@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-28",
-  "status": "blocked",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
-    "status": "exhausted",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -30,7 +30,17 @@
     "merge_dispatch_count": 3,
     "merge_dispatch_at": "2026-12-28T00:01:40.854600+00:00",
     "deploy_run_id": 52203747851,
-    "next_deploy_retry_at": "2026-12-28T01:53:31.183244+00:00"
+    "next_deploy_retry_at": "2026-12-28T01:53:31.183244+00:00",
+    "slug": "teen-dating-parental-boundaries-guidance",
+    "title": "אהבה ראשונה בגיל ההתבגרות: איך הורים מציבים גבולות בלי לגרום למתבגרים להסתיר?",
+    "url": "https://kesher.saharoni.com/blog/teen-dating-parental-boundaries-guidance",
+    "published_date": "2026-12-28",
+    "quality_content_sha256": "cde9f00593fd80d6a02978c754f7660757c6f962d85757e29ec6c6e5df9c1bdd",
+    "reconciled_existing_article": true,
+    "quality_status": "passed",
+    "quality_checked_at": "2026-12-28T03:13:09.006959+00:00",
+    "quality_violations": [],
+    "live": false
   },
   "backlog": [
     {
@@ -2056,12 +2066,7 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
-    "message": "PR #1721 exceeded maximum auto-merge dispatch budget (3 dispatches)",
-    "at": "2026-12-28T03:11:08.424263+00:00"
-  },
+  "last_error": null,
   "history": [
     {
       "at": "2026-12-26T22:01:09.157223+00:00",
@@ -2830,7 +2835,8 @@
     "failure_count_by_type": {},
     "last_dispatch_at": "2026-12-27T23:49:00.758631+00:00",
     "artifact_sha256": "83b3f6b8a203e9560b90ff43349ff22a36213e765a403a9fa8501298e74dc6b0",
-    "source_id": "local://public/images/fallback/dating/dating-cafe-smiling-couple-20261223.jpg"
+    "source_id": "local://public/images/fallback/dating/dating-cafe-smiling-couple-20261223.jpg",
+    "image_path": "/images/generated/blog/teen-dating-parental-boundaries-guidance.jpg"
   },
   "long_video": {
     "attempt_count": 0,
@@ -3488,6 +3494,16 @@
       "previous_run_id": null,
       "observed_active_run_id": 52191883774,
       "dispatched_at": "2026-12-28T00:01:01.570486+00:00"
+    },
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-28",
+      "inputs": {},
+      "intent_at": "2026-12-28T03:13:05.060177+00:00",
+      "status": "intent",
+      "previous_run_id": 52203747851,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "fb02879f5f5ce25fac7592af6a9816e177d27079"
     }
   },
   "last_child_notification": {
