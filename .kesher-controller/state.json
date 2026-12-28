@@ -38,11 +38,11 @@
     "quality_content_sha256": "cde9f00593fd80d6a02978c754f7660757c6f962d85757e29ec6c6e5df9c1bdd",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-28T18:25:55.243015+00:00",
+    "quality_checked_at": "2026-12-28T18:30:47.550265+00:00",
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2026-12-28T03:13:15.114382+00:00",
-    "live_verified_at": "2026-12-28T18:26:34.742611+00:00"
+    "live_verified_at": "2026-12-28T18:30:48.620693+00:00"
   },
   "backlog": [
     {
