@@ -146,17 +146,28 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-slug", required=True)
     parser.add_argument("--candidate", type=Path)
-    parser.add_argument("--expected-post-sha256")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--expected-post-sha256")
+    group.add_argument("--predecessor", type=Path, help="Frozen exact prior post JSON; never substitute a newly read baseline")
     args = parser.parse_args()
-    if bool(args.candidate) != bool(args.expected_post_sha256):
-        parser.error("candidate and expected-post-sha256 must be supplied together")
+    if bool(args.candidate) != bool(args.expected_post_sha256 or args.predecessor):
+        parser.error("candidate requires one exact prior digest or frozen predecessor")
     catalog = load_catalog()
     if args.candidate:
         candidate = json.loads(args.candidate.read_text(encoding="utf-8"),
                                object_pairs_hook=_unique_object,
                                parse_constant=_invalid_constant)
+        expected = args.expected_post_sha256
+        if args.predecessor:
+            predecessor = json.loads(args.predecessor.read_text(encoding="utf-8"),
+                                     object_pairs_hook=_unique_object,
+                                     parse_constant=_invalid_constant)
+            if not isinstance(predecessor, dict):
+                raise ValueError("REVISION_PREDECESSOR_MUST_BE_OBJECT")
+            exact_post([predecessor], args.target_slug)
+            expected = digest(predecessor)
         report = review_revision(catalog, args.target_slug, candidate,
-                                 expected_post_sha256=args.expected_post_sha256)
+                                 expected_post_sha256=expected)
     else:
         report = baseline(catalog, args.target_slug)
     print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
