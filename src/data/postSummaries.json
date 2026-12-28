@@ -1,5 +1,23 @@
 [
   {
+    "id": "teen-dating-parental-boundaries-guidance",
+    "title": "אהבה ראשונה בגיל ההתבגרות: איך הורים מציבים גבולות בלי לגרום למתבגרים להסתיר?",
+    "date": "2026-12-28",
+    "category": "הדרכת הורים",
+    "subcategory": "גיל ההתבגרות",
+    "excerpt": "75% מההורים מוכנים לארח את בן או בת הזוג של המתבגר, אך כמעט מחצית מודים שאין להם כללים ברורים. איך מלווים אהבה ראשונה בגיל ההתבגרות בפתיחות, עם גבולות בטוחים ובלי לעורר הסתרה?",
+    "image": "/images/generated/blog/teen-dating-parental-boundaries-guidance.jpg"
+  },
+  {
+    "id": "couples-gratitude-relationship-power",
+    "title": "הכרת תודה בזוגיות: למה לפעמים גם כשאומרים תודה, עדיין מרגישים מובנים מאליהם?",
+    "date": "2026-12-24",
+    "category": "ייעוץ זוגי",
+    "subcategory": "תקשורת זוגית",
+    "excerpt": "תודה על ארוחת הערב היא התחלה טובה, אבל מה קורה כשאחד מבני הזוג קובע והשני תמיד מתגמש? מחקרים על הכרת תודה ומאזן כוחות מציעים דרך לחבר הערכה לשותפות אמיתית.",
+    "image": "/images/blog/couples-gratitude-relationship-power.jpg"
+  },
+  {
     "id": "long-term-couples-burnout-twenty-years",
     "title": "שחיקה בזוגיות אחרי שנים יחד: למה 'משבר 20 השנים' מפתיע זוגות ואיך יוצאים ממנו?",
     "date": "2026-12-27",
@@ -34,15 +52,6 @@
     "subcategory": "תקשורת זוגית",
     "excerpt": "אחרי ויכוח זוגי קל לפרוק לצ'אטבוט שמסכים איתנו מיד, אבל המחיר הוא ריחוק שקט. איך מזהים שהבינה המלאכותית מחליפה שיחה זוגית ומחזירים את הקרבה הביתה?",
     "image": "/images/blog/ai-chatbot-emotional-reliance-couples.jpg"
-  },
-  {
-    "id": "couples-gratitude-relationship-power",
-    "title": "הכרת תודה בזוגיות: למה לפעמים גם כשאומרים תודה, עדיין מרגישים מובנים מאליהם?",
-    "date": "2026-12-24",
-    "category": "ייעוץ זוגי",
-    "subcategory": "תקשורת זוגית",
-    "excerpt": "תודה על ארוחת הערב היא התחלה טובה, אבל מה קורה כשאחד מבני הזוג קובע והשני תמיד מתגמש? מחקרים על הכרת תודה ומאזן כוחות מציעים דרך לחבר הערכה לשותפות אמיתית.",
-    "image": "/images/blog/couples-gratitude-relationship-power.jpg"
   },
   {
     "id": "family-holiday-budget-without-disappointing-kids",
