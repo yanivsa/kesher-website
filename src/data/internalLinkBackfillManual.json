@@ -442,5 +442,65 @@
         "after": "."
       }
     ]
+  },
+  {
+    "source": "exhausted-couple-communication",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לחיזוק הקרבה והתקשורת בשגרת היומיום",
+        "before": "כשהעייפות והשחיקה הופכות למרחק קבוע וקשה לחזור לדבר בפתיחות לבד, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "mental-load-couples",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לבניית שותפות וחלוקת אחריות הוגנת",
+        "before": "כשהעומס המנטלי חוזר שוב ושוב לאותם ויכוחים ותחושת בדידות בבית, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "relocation-language-barrier-isolation",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples-aliyah-relocation",
+        "anchor": "ייעוץ זוגי לעולים ולמשפחות ברילוקיישן",
+        "before": "כשפערי השפה והבדידות בחו\"ל יוצרים מתח ותלות מתמשכת בתוך הקשר, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "marriage-preparation-money-fights",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/premarital-first-year",
+        "anchor": "הכנה לנישואים וייעוץ זוגי לשנה הראשונה",
+        "before": "כשפערים בהרגלי כסף וחיסכון מציפים חיכוכים חוזרים לפני החתונה או בתחילת הדרך המשותפת, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "managing-personal-boundaries-marriage",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/premarital-first-year",
+        "anchor": "ייעוץ זוגי לזוגות צעירים ובניית גבולות בשנה הראשונה",
+        "before": "כשהמעבר למגורים משותפים מקשה למצוא איזון בין קרבה למרחב אישי, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
   }
 ]
