@@ -3443,20 +3443,7 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-30",
-      "inputs": {},
-      "intent_at": "2026-12-29T22:00:50.082598+00:00",
-      "status": "completed_success",
-      "previous_run_id": null,
-      "observed_active_run_id": 52623114589,
-      "dispatch_head_sha": "f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993",
-      "dispatched_at": "2026-12-29T22:00:50.082598+00:00",
-      "conclusion": "success"
-    }
-  },
+  "pending_dispatches": {},
   "last_child_notification": {
     "workflow": "Kesher Daily NotebookLM Video Overview",
     "run_id": 52623158911,
@@ -3466,5 +3453,17 @@
   },
   "processed_child_notifications": [
     "Kesher Daily NotebookLM Video Overview:52623158911"
+  ],
+  "deploy_history": [
+    {
+      "workflow": "deploy.yml",
+      "superseded_sha": "f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993",
+      "current_sha": "6ea889eff2a9cdafdd5efc74714f17d1c6833b08",
+      "superseded_at": "2026-12-29T22:21:31.975955+00:00",
+      "superseded_status": "completed_success",
+      "superseded_run_id": 52623114589,
+      "superseded_conclusion": "success",
+      "reason": "deploy for SHA f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993 superseded by newer main SHA 6ea889eff2a9cdafdd5efc74714f17d1c6833b08"
+    }
   ]
 }
