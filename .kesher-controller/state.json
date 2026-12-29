@@ -2053,21 +2053,9 @@
     "stage": "image",
     "code": "IMAGE_ATTEMPTS_EXHAUSTED",
     "message": "image exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-29T09:06:21.598074+00:00"
+    "at": "2026-12-29T09:11:28.613141+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-28T23:16:16.006725+00:00",
-      "from": "article_image_running",
-      "to": "image_retry_wait",
-      "reason": "IMAGE_WORKFLOW_FAILED",
-      "details": {
-        "message": "trusted image run 52405547355 completed with conclusion=failure but no validated image is present",
-        "retry_at": "2026-12-28T23:21:16.006696+00:00",
-        "failure_streak": 1,
-        "run_id": 52405547355
-      }
-    },
     {
       "at": "2026-12-28T23:21:16.356652+00:00",
       "from": "image_retry_wait",
@@ -2966,9 +2954,18 @@
       "details": {
         "message": "image exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-29T09:11:28.613157+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "image exhausted 3 total controller dispatch attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-29T09:06:21.598096+00:00",
+  "updated_at": "2026-12-29T09:11:28.613163+00:00",
   "image": {
     "attempt_count": 3,
     "status": "exhausted",
