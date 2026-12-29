@@ -262,5 +262,65 @@
         "after": "."
       }
     ]
+  },
+  {
+    "source": "newlyweds-domestic-duties-sharing",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/premarital-first-year",
+        "anchor": "הכנה לנישואין וייעוץ זוגי לשנה הראשונה",
+        "before": "כדי לבנות חלוקת אחריות הוגנת ותקשורת זוגית יציבה כבר בתחילת החיים המשותפים, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "relocation-relationship-adjustments-2026",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples-aliyah-relocation",
+        "anchor": "ייעוץ זוגי לעולים ולזוגות ברילוקיישן",
+        "before": "כאשר פערי ההסתגלות והעומס סביב המעבר לחו\"ל יוצרים מתח מתמשך בקשר, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "listening-vs-fixing-relationship-communication",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לחיזוק ההקשבה והקרבה",
+        "before": "אם אתם מרגישים ששיחות חשובות נתקעות שוב ושוב בפער בין הקשבה לפתרונות, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "screens-relationship-intimacy",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי להחזרת הקרבה והאינטימיות",
+        "before": "כשהטלפונים והשחיקה היומיומית מרחיקים אתכם זה מזו וקשה להחזיר את הנוכחות המשותפת לבד, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "parenting-style-differences",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/parenting",
+        "anchor": "הדרכת הורים לבניית שפה חינוכית משותפת",
+        "before": "כאשר חילוקי הדעות על גבולות וחינוך יוצרים מתח קבוע בבית ורוצים לבנות חזית הורית רגועה יותר, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
   }
 ]
