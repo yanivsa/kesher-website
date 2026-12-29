@@ -2057,18 +2057,9 @@
     "stage": "image",
     "code": "IMAGE_ATTEMPTS_EXHAUSTED",
     "message": "image exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-29T21:36:32.056376+00:00"
+    "at": "2026-12-29T21:41:10.264415+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-29T13:31:31.708954+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
     {
       "at": "2026-12-29T13:36:15.854427+00:00",
       "from": "blocked",
@@ -2961,9 +2952,18 @@
       "details": {
         "message": "image exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-29T21:41:10.264428+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "image exhausted 3 total controller dispatch attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-29T21:36:32.056401+00:00",
+  "updated_at": "2026-12-29T21:41:10.264433+00:00",
   "image": {
     "attempt_count": 3,
     "status": "exhausted",
