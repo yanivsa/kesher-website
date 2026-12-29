@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-29",
-  "status": "image_retry_wait",
+  "status": "blocked",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -2049,7 +2049,12 @@
       }
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "stage": "image",
+    "code": "IMAGE_ATTEMPTS_EXHAUSTED",
+    "message": "image exhausted 3 total controller dispatch attempts",
+    "at": "2026-12-29T00:17:22.006873+00:00"
+  },
   "history": [
     {
       "at": "2026-12-28T19:41:19.881850+00:00",
@@ -2675,12 +2680,21 @@
       "details": {
         "retry_at": "2026-12-29T00:11:28.005347+00:00"
       }
+    },
+    {
+      "at": "2026-12-29T00:17:22.006887+00:00",
+      "from": "image_retry_wait",
+      "to": "blocked",
+      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "image exhausted 3 total controller dispatch attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-29T00:04:56.265185+00:00",
+  "updated_at": "2026-12-29T00:17:22.006894+00:00",
   "image": {
     "attempt_count": 3,
-    "status": "retry_wait",
+    "status": "exhausted",
     "last_error": {
       "code": "IMAGE_WORKFLOW_FAILED",
       "message": "trusted image run 52411875900 completed with conclusion=failure but no validated image is present",
