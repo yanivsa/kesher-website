@@ -38,7 +38,9 @@
     "author": "שירה סהרוני",
     "controllerManaged": true,
     "imageProvider": "Gemini",
-    "imageIsFallback": false
+    "imageIsFallback": false,
+    "image": "/images/blog/year-end-parenting-reflection-without-guilt.jpg",
+    "imageAlt": "הורים יושבים יחד בערב שקט בסלון ביתי עם מחברת פתוחה וכוסות תה לשיחת סיכום שנה רגועה בהורות"
   },
   {
     "id": "adhd-hyperfocus-screen-time-transitions",
