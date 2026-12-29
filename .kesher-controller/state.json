@@ -15,19 +15,18 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "complete",
+    "normalization_status": "pending",
     "pr_number": 1740,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1740",
-    "current_pr_head_sha": "019b70f838800aef7d487a8b4be7bf41e97c6416",
+    "current_pr_head_sha": "f54b6871d8898a26bbb80359af720b583a11c7b2",
     "jules_head_sha": "ed92f2a635bf930bc8b4aa9d3012f33924b2d36e",
     "normalization_slot": "2026-12-29",
     "normalization_dispatched_at": "2026-12-29T21:21:12.085545+00:00",
     "normalization_run_id": 52616402089,
-    "normalization_drift_count": 2,
-    "last_normalization_drift_head_sha": "941318070bd997d0d56034f7d3983a3997395dc1",
+    "normalization_drift_count": 3,
+    "last_normalization_drift_head_sha": "f54b6871d8898a26bbb80359af720b583a11c7b2",
     "merge_dispatch_count": 0,
-    "merge_dispatch_at": null,
-    "normalized_head_sha": "019b70f838800aef7d487a8b4be7bf41e97c6416"
+    "merge_dispatch_at": null
   },
   "backlog": [
     {
@@ -3641,6 +3640,18 @@
       "previous_run_id": 52408175706,
       "observed_active_run_id": 52411875900,
       "dispatched_at": "2026-12-28T23:50:49.841963+00:00"
+    },
+    "normalize-article-pr.yml": {
+      "workflow": "normalize-article-pr.yml",
+      "cycle": "2026-12-29",
+      "inputs": {
+        "pr_number": "1740",
+        "slot": "2026-12-29"
+      },
+      "intent_at": "2026-12-29T21:30:53.864476+00:00",
+      "status": "intent",
+      "previous_run_id": 52616402089,
+      "observed_active_run_id": null
     }
   },
   "last_child_notification": {
@@ -3653,5 +3664,17 @@
   "processed_child_notifications": [
     "Kesher Normalize Article PR:52405114889",
     "Kesher Normalize Article PR:52616402089"
-  ]
+  ],
+  "video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
+  }
 }
