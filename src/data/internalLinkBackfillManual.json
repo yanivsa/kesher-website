@@ -382,5 +382,65 @@
         "after": "."
       }
     ]
+  },
+  {
+    "source": "navigating-new-relationships-dating-balance",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לבניית תקשורת וקצב נכון בקשר",
+        "before": "כשרוצים לבדוק צרכים, גבולות וציפיות כבר בשלבי ההיכרות הראשונים ולבנות קשר בריא מהיסוד, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "couples-communication-life-transitions",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי בתקופות מעבר ושינויי חיים",
+        "before": "כשהשגרה המשתנה מטלטלת את התקשורת והאיזון בבית וקשה למצוא שוב את החיבור לבד, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "dating-communication-early-stages",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לתקשורת וביטחון רגשי בקשר",
+        "before": "אם דפוסי הלחץ או אי-הוודאות חוזרים על עצמם בתחילת קשר ומקשים להבין איך להגיב ברוגע, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "boundaries-extended-family",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי להצבת גבולות ושמירה על הקשר",
+        "before": "כשמעורבות ההורים והמשפחה המורחבת יוצרת שוב ושוב מתח וחיכוכים ביניכם, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "unspoken-expectations-in-relationships",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לתיאום ציפיות והפחתת אכזבות",
+        "before": "כשהפער בין מה שמרגישים למה שנאמר בפועל יוצר שוב ושוב אכזבה ותחושת לבד בזוגיות, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
   }
 ]
