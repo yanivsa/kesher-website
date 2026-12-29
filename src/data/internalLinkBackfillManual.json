@@ -322,5 +322,65 @@
         "after": "."
       }
     ]
+  },
+  {
+    "source": "aliyah-partners-different-adjustment-pace",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples-aliyah-relocation",
+        "anchor": "ייעוץ זוגי לעולים ולזוגות ברילוקיישן",
+        "before": "כשאחד מבני הזוג כבר מרגיש בבית בישראל והשני עדיין מתקשה להסתגל, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "premarital-counseling-divorced-parents",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/premarital-first-year",
+        "anchor": "הכנה לנישואין וייעוץ זוגי לשנה הראשונה",
+        "before": "כדי להיכנס לנישואין בביטחון ולבנות דפוס זוגי חדש שלא משחזר את העבר, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "asking-for-help-without-yelling",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לשיפור התקשורת והשותפות",
+        "before": "אם בקשות יומיומיות בבית הופכות שוב ושוב לוויכוחים ולהרגשה שאתם לא באותו צד, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "i-told-you-so-criticism-in-relationships",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי להפחתת ביקורת וחיזוק האמון",
+        "before": "כשהביקורת וההתגוננות משתלטות על השיח הזוגי וקשה לעצור את המעגל לבד, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "when-children-say-i-hate-you",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/parenting",
+        "anchor": "הדרכת הורים לוויסות רגשי וסמכות הורית רגועה",
+        "before": "כדי לדעת איך להציב גבולות ברורים ולהישאר עוגן רגוע גם ברגעי התפרצות ומילים קשות, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
   }
 ]
