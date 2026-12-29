@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-29",
-  "status": "article_deploy_wait",
+  "cycle": "2026-12-30",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -15,131 +15,9 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "complete",
-    "pr_number": 1740,
-    "pr_url": "https://github.com/yanivsa/kesher-website/pull/1740",
-    "current_pr_head_sha": "449f7887d636baf4593e38c4304c4c07ccec5978",
-    "jules_head_sha": "ed92f2a635bf930bc8b4aa9d3012f33924b2d36e",
-    "normalization_slot": "2026-12-29",
-    "normalization_dispatched_at": "2026-12-29T21:31:24.784446+00:00",
-    "normalization_run_id": 52618130029,
-    "normalization_drift_count": 3,
-    "last_normalization_drift_head_sha": "f54b6871d8898a26bbb80359af720b583a11c7b2",
-    "merge_dispatch_count": 0,
-    "merge_dispatch_at": null,
-    "normalized_head_sha": "449f7887d636baf4593e38c4304c4c07ccec5978",
-    "slug": "year-end-parenting-reflection-without-guilt",
-    "title": "סיכום שנה בהורות: איך בודקים מה השתפר בלי להלקות את עצמנו?",
-    "url": "https://kesher.saharoni.com/blog/year-end-parenting-reflection-without-guilt",
-    "published_date": "2026-12-29",
-    "quality_content_sha256": "50b07917f4a06197b8f9ed50f4d52db3335036f7e40a31399c767e9409b2f3cf",
-    "reconciled_existing_article": true,
-    "quality_status": "passed",
-    "quality_checked_at": "2026-12-29T21:55:56.960878+00:00",
-    "quality_violations": [],
-    "live": false,
-    "deploy_run_id": 52620587225,
-    "next_deploy_retry_at": "2026-12-29T21:59:02.242407+00:00"
+    "normalization_status": "pending"
   },
   "backlog": [
-    {
-      "cycle": "2026-10-14",
-      "status": "blocked",
-      "article": {
-        "attempt_count": 2,
-        "status": "exhausted",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 38577726207,
-        "processed_run_id": 38473663768,
-        "provider_id": null,
-        "failure_fingerprint": "JULES_TIMEOUT_SESSION_ACTIVE",
-        "same_failure_streak": 1,
-        "failure_count_by_type": {
-          "JULES_TIMEOUT_SESSION_ACTIVE": 1
-        },
-        "attempts": 1,
-        "deploy_attempts": 0,
-        "normalization_status": "complete",
-        "last_dispatch_at": "2026-10-14T14:07:34.372586+00:00",
-        "pr_number": 1113,
-        "pr_url": "https://github.com/yanivsa/kesher-website/pull/1113",
-        "normalization_slot": "2026-10-14",
-        "normalization_dispatched_at": "2026-10-14T04:44:54.198480+00:00",
-        "normalization_run_id": 38491499100,
-        "merge_dispatch_at": "2026-10-14T10:46:11.575204+00:00",
-        "merge_dispatch_count": 6,
-        "merge_run_id": 38551874076,
-        "last_run_conclusion": "failure",
-        "last_worker_result": {
-          "schema_version": 1,
-          "slot": "2026-10-14",
-          "outcome": "JULES_TIMEOUT_SESSION_ACTIVE",
-          "retryable": true,
-          "message": "Jules session exceeded the worker timeout and was left active for safe same-session recovery; Jules diagnostic: Code reviewed — **Analysis and Reasoning:** 1. **User's Goal:** The user wants to autonomously generate and publish exactly one new Hebrew article for the `2026-10-14` slot, adhering strictly to comprehensive editorial, structural, and procedural policies, including omitting image metadata and updating all generated summary/sitemap files. 2. **Evaluation of the Solution:** * **Core Functionality & Completeness:** The patch correctly creates a single article object in `src/data/posts.json`, sets the correct date (`2026-10-14`), chooses a valid approved subcategory (\"מציאת זוגיות\"), and correctly omits `image`…",
-          "session_id": "sessions/7288980310060902366",
-          "pr_url": "",
-          "github_run_id": "38473663768",
-          "completed_at": "2026-10-13T22:30:49.149533+00:00",
-          "diagnostic": {
-            "source": {
-              "name": "sources/github/yanivsa/kesher-website",
-              "owner": "yanivsa",
-              "repo": "kesher-website",
-              "default_branch": "main",
-              "main_available": true
-            },
-            "activity_count": 26,
-            "change_set_count": 23,
-            "change_set_fingerprints": [],
-            "last_agent_message": "",
-            "last_progress": "Code reviewed — **Analysis and Reasoning:** 1. **User's Goal:** The user wants to autonomously generate and publish exactly one new Hebrew article for the `2026-10-14` slot, adhering strictly to comprehensive editorial, structural, and procedural policies, including omitting image metadata and updating all generated summary/sitemap files. 2. **Evaluation of the Solution:** * **Core Functionality & Completeness:** The patch correctly creates a single article object in `src/data/posts.json`, sets the correct date (`2026-10-14`), chooses a valid approved subcategory (\"מציאת זוגיות\"), and correctly omits `image`…",
-            "last_description": "",
-            "session_failed_reason": ""
-          }
-        },
-        "last_jules_session_id": "sessions/7288980310060902366",
-        "last_failed_run_id": 38473663768,
-        "resume_dispatches": 1,
-        "watchdog": {
-          "identity": "2026-10-14",
-          "session_id": null,
-          "last_progress_at": "2026-10-14T14:07:33+00:00",
-          "last_fingerprint": null,
-          "last_nudge_at": null,
-          "nudge_count": 0,
-          "worker_restart_count": 0,
-          "last_restart_at": null,
-          "last_restart_run_id": null
-        }
-      },
-      "archived_at": "2026-10-14T22:13:36.864685+00:00",
-      "media": {
-        "source_slug": "dating-apps-burnout-finding-a-partner",
-        "source_content_sha256": "8474a80ca2a28172e3e6936feaefe4e00d85dcff3973ba51b6c13675a2e38a8b",
-        "article_title": "קשה למצוא זוגיות? למה אפליקציות הכרויות גורמות לשחיקה ומה אפשר לעשות",
-        "article_url": "https://kesher.saharoni.com/blog/dating-apps-burnout-finding-a-partner",
-        "article_live": true,
-        "article_deploy_status": "complete",
-        "long_status": "complete",
-        "seed_dispatch_count": 1,
-        "long_last_dispatch_at": "2026-10-15T22:08:26.429483+00:00",
-        "long_resume_count": 1,
-        "long_item_id": "video-20261016-004908-8474a80ca2",
-        "long_youtube_url": "https://www.youtube.com/watch?v=ueFxnU4Yl18",
-        "long_youtube_id": "ueFxnU4Yl18",
-        "short_status": "complete",
-        "short_dispatch_count": 4,
-        "short_last_dispatch_at": "2026-10-16T00:44:37.214724+00:00",
-        "short_item_id": "video-20261016-025930-8474a80ca2",
-        "short_youtube_url": "https://www.youtube.com/watch?v=Hl6CArrj98I",
-        "short_youtube_id": "Hl6CArrj98I",
-        "short_width": 1080,
-        "short_height": 1920,
-        "complete": true,
-        "completed_at": "2026-10-16T00:48:26.040760+00:00"
-      }
-    },
     {
       "cycle": "2026-10-15",
       "status": "blocked",
@@ -2063,190 +1941,96 @@
         "complete": true,
         "completed_at": "2026-12-27T21:26:17.089154+00:00"
       }
+    },
+    {
+      "cycle": "2026-12-29",
+      "status": "article_deploy_wait",
+      "exact_slug": "year-end-parenting-reflection-without-guilt",
+      "content_sha256": null,
+      "article": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "attempts": 0,
+        "deploy_attempts": 0,
+        "normalization_status": "complete",
+        "pr_number": 1740,
+        "pr_url": "https://github.com/yanivsa/kesher-website/pull/1740",
+        "current_pr_head_sha": "449f7887d636baf4593e38c4304c4c07ccec5978",
+        "jules_head_sha": "ed92f2a635bf930bc8b4aa9d3012f33924b2d36e",
+        "normalization_slot": "2026-12-29",
+        "normalization_dispatched_at": "2026-12-29T21:31:24.784446+00:00",
+        "normalization_run_id": 52618130029,
+        "normalization_drift_count": 3,
+        "last_normalization_drift_head_sha": "f54b6871d8898a26bbb80359af720b583a11c7b2",
+        "merge_dispatch_count": 0,
+        "merge_dispatch_at": null,
+        "normalized_head_sha": "449f7887d636baf4593e38c4304c4c07ccec5978",
+        "slug": "year-end-parenting-reflection-without-guilt",
+        "title": "סיכום שנה בהורות: איך בודקים מה השתפר בלי להלקות את עצמנו?",
+        "url": "https://kesher.saharoni.com/blog/year-end-parenting-reflection-without-guilt",
+        "published_date": "2026-12-29",
+        "quality_content_sha256": "50b07917f4a06197b8f9ed50f4d52db3335036f7e40a31399c767e9409b2f3cf",
+        "reconciled_existing_article": true,
+        "quality_status": "passed",
+        "quality_checked_at": "2026-12-29T21:55:56.960878+00:00",
+        "quality_violations": [],
+        "live": false,
+        "deploy_run_id": 52620587225,
+        "next_deploy_retry_at": "2026-12-29T21:59:02.242407+00:00"
+      },
+      "long_video": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "short": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "media_identities": {
+        "long_video_id": null,
+        "short_video_id": null
+      },
+      "counters": {
+        "article_attempts": 0,
+        "article_generation_attempts": 0,
+        "merge_dispatch_count": 0,
+        "deploy_attempts": 0,
+        "long_attempts": 0,
+        "short_attempts": 0
+      },
+      "terminal_state": {
+        "blocked": false,
+        "article_exhausted": false
+      },
+      "archived_at": "2026-12-29T22:00:51.589423+00:00"
     }
   ],
   "last_error": null,
   "history": [
-    {
-      "at": "2026-12-29T13:51:14.773213+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T13:56:45.268474+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:01:48.599445+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:06:44.270611+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:11:32.885317+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:16:29.765525+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:21:13.110797+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:26:45.197286+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:32:34.279006+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:36:16.967344+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:41:26.031266+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:46:42.651183+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:52:05.350968+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T14:56:12.305397+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T15:01:19.399840+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T15:06:25.825800+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T15:11:19.574523+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T15:16:27.444776+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T15:21:13.907352+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T15:26:13.224153+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
     {
       "at": "2026-12-29T15:31:14.270517+00:00",
       "from": "blocked",
@@ -2965,26 +2749,38 @@
       "details": {
         "retry_at": "2026-12-29T21:59:02.242407+00:00"
       }
+    },
+    {
+      "at": "2026-12-29T22:00:51.589457+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-29T22:00:51.589461+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-29T22:00:51.590784+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-29T21:56:00.378027+00:00",
+  "updated_at": "2026-12-29T22:00:51.589445+00:00",
   "image": {
-    "attempt_count": 3,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 52411875900,
-    "processed_run_id": 52411875900,
+    "run_id": null,
+    "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {
-      "IMAGE_WORKFLOW_FAILED": 3
-    },
-    "last_dispatch_at": "2026-12-28T23:51:37.269367+00:00",
-    "last_run_conclusion": "failure",
-    "last_failed_run_id": 52411875900,
-    "image_path": "/images/blog/year-end-parenting-reflection-without-guilt.jpg"
+    "failure_count_by_type": {}
   },
   "long_video": {
     "attempt_count": 0,
@@ -3619,40 +3415,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/year-end-parenting-reflection-without-guilt",
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
-  },
-  "pending_dispatches": {
-    "kesher-article-image.yml": {
-      "workflow": "kesher-article-image.yml",
-      "cycle": "2026-12-29",
-      "inputs": {
-        "pr_number": "1740"
-      },
-      "intent_at": "2026-12-28T23:50:49.841963+00:00",
-      "status": "dispatched",
-      "previous_run_id": 52408175706,
-      "observed_active_run_id": 52411875900,
-      "dispatched_at": "2026-12-28T23:50:49.841963+00:00"
-    }
-  },
-  "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 52620587225,
-    "conclusion": "success",
-    "source_slug": null,
-    "slot": "2026-12-29"
-  },
-  "processed_child_notifications": [
-    "Kesher Normalize Article PR:52405114889",
-    "Kesher Normalize Article PR:52616402089",
-    "Kesher Normalize Article PR:52618130029"
-  ]
+  "active_idea": null
 }
