@@ -15,7 +15,8 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "pending"
+    "normalization_status": "pending",
+    "deploy_run_id": 52623114589
   },
   "backlog": [
     {
@@ -3448,11 +3449,12 @@
       "cycle": "2026-12-30",
       "inputs": {},
       "intent_at": "2026-12-29T22:00:50.082598+00:00",
-      "status": "dispatched",
+      "status": "completed_success",
       "previous_run_id": null,
       "observed_active_run_id": 52623114589,
       "dispatch_head_sha": "f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993",
-      "dispatched_at": "2026-12-29T22:00:50.082598+00:00"
+      "dispatched_at": "2026-12-29T22:00:50.082598+00:00",
+      "conclusion": "success"
     }
   }
 }
