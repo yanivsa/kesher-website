@@ -18,12 +18,16 @@
     "normalization_status": "complete",
     "pr_number": 1740,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1740",
-    "current_pr_head_sha": "ee3327f4af9de292963fdb4e2d87f29c0c4142dc",
+    "current_pr_head_sha": "9853ffd6aba3ca235dcec4d234ffef9abc4b64cb",
     "jules_head_sha": "ed92f2a635bf930bc8b4aa9d3012f33924b2d36e",
     "normalization_slot": "2026-12-29",
     "normalization_dispatched_at": "2026-12-28T23:06:21.375752+00:00",
     "normalization_run_id": 52405114889,
-    "normalized_head_sha": "ee3327f4af9de292963fdb4e2d87f29c0c4142dc"
+    "normalization_drift_count": 1,
+    "last_normalization_drift_head_sha": "9853ffd6aba3ca235dcec4d234ffef9abc4b64cb",
+    "merge_dispatch_count": 0,
+    "merge_dispatch_at": null,
+    "normalized_head_sha": "9853ffd6aba3ca235dcec4d234ffef9abc4b64cb"
   },
   "backlog": [
     {
@@ -2053,18 +2057,9 @@
     "stage": "image",
     "code": "IMAGE_ATTEMPTS_EXHAUSTED",
     "message": "image exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-29T19:11:26.255255+00:00"
+    "at": "2026-12-29T19:16:33.121445+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-29T10:36:11.443386+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
     {
       "at": "2026-12-29T10:41:27.482847+00:00",
       "from": "blocked",
@@ -2955,9 +2950,18 @@
       "details": {
         "message": "image exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-29T19:16:33.121457+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "image exhausted 3 total controller dispatch attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-29T19:11:26.255277+00:00",
+  "updated_at": "2026-12-29T19:16:33.121462+00:00",
   "image": {
     "attempt_count": 3,
     "status": "exhausted",
