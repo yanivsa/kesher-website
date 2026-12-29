@@ -202,5 +202,65 @@
         "after": "."
       }
     ]
+  },
+  {
+    "source": "aliyah-couples-cultural-gaps-identity",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples-aliyah-relocation",
+        "anchor": "ייעוץ זוגי לעולים ולזוגות ברילוקיישן",
+        "before": "כאשר פערי התרבות, השפה והזהות בעלייה יוצרים תסכול ומרחק בזוגיות, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "premarital-questions-before-wedding",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/premarital-first-year",
+        "anchor": "הכנה לנישואין וייעוץ זוגי לשנה הראשונה",
+        "before": "כדי לבנות בסיס זוגי יציב ולתאם ציפיות בצורה פתוחה עוד לפני החופה או בתחילת הדרך המשותפת, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "mental-load-relationship-invisible-labor",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי לבניית שותפות ותקשורת בריאה",
+        "before": "כשהעומס המנטלי וחלוקת האחריות בבית הופכים למקור קבוע למרמור ולריחוק, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "surviving-the-after-work-transition",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/parenting",
+        "anchor": "הדרכת הורים לבניית שגרה רגועה וגבולות בבית",
+        "before": "אם המעבר מהעבודה לבית ושעות אחר הצהריים הופכים שוב ושוב למתח ולצעקות, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "bedtime-battles-emotional-regulation",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/parenting",
+        "anchor": "הדרכת הורים לוויסות רגשי ושגרת ערב רגועה",
+        "before": "כדי להחליף את מלחמות ההשכבה והערב בטקס רגוע וברור לכל המשפחה, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
   }
 ]
