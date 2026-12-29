@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-29",
-  "status": "blocked",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -27,7 +27,17 @@
     "last_normalization_drift_head_sha": "f54b6871d8898a26bbb80359af720b583a11c7b2",
     "merge_dispatch_count": 0,
     "merge_dispatch_at": null,
-    "normalized_head_sha": "449f7887d636baf4593e38c4304c4c07ccec5978"
+    "normalized_head_sha": "449f7887d636baf4593e38c4304c4c07ccec5978",
+    "slug": "year-end-parenting-reflection-without-guilt",
+    "title": "סיכום שנה בהורות: איך בודקים מה השתפר בלי להלקות את עצמנו?",
+    "url": "https://kesher.saharoni.com/blog/year-end-parenting-reflection-without-guilt",
+    "published_date": "2026-12-29",
+    "quality_content_sha256": "50b07917f4a06197b8f9ed50f4d52db3335036f7e40a31399c767e9409b2f3cf",
+    "reconciled_existing_article": true,
+    "quality_status": "passed",
+    "quality_checked_at": "2026-12-29T21:46:00.908654+00:00",
+    "quality_violations": [],
+    "live": false
   },
   "backlog": [
     {
@@ -2053,22 +2063,8 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "image",
-    "code": "IMAGE_ATTEMPTS_EXHAUSTED",
-    "message": "image exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-29T21:41:10.264415+00:00"
-  },
+  "last_error": null,
   "history": [
-    {
-      "at": "2026-12-29T13:36:15.854427+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
     {
       "at": "2026-12-29T13:41:45.270804+00:00",
       "from": "blocked",
@@ -2961,31 +2957,32 @@
       "details": {
         "message": "image exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-29T21:46:02.429233+00:00",
+      "from": "article_needed",
+      "to": "article_deploying",
+      "reason": "deployment already active"
     }
   ],
-  "updated_at": "2026-12-29T21:41:10.264433+00:00",
+  "updated_at": "2026-12-29T21:46:02.429246+00:00",
   "image": {
     "attempt_count": 3,
-    "status": "exhausted",
-    "last_error": {
-      "code": "IMAGE_WORKFLOW_FAILED",
-      "message": "trusted image run 52411875900 completed with conclusion=failure but no validated image is present",
-      "retryable": true,
-      "retry_at": "2026-12-29T00:11:28.005347+00:00",
-      "at": "2026-12-28T23:56:28.005381+00:00"
-    },
-    "next_retry_at": "2026-12-29T00:11:28.005347+00:00",
+    "status": "complete",
+    "last_error": null,
+    "next_retry_at": null,
     "run_id": 52411875900,
     "processed_run_id": 52411875900,
     "provider_id": null,
-    "failure_fingerprint": "IMAGE_WORKFLOW_FAILED",
-    "same_failure_streak": 3,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
     "failure_count_by_type": {
       "IMAGE_WORKFLOW_FAILED": 3
     },
     "last_dispatch_at": "2026-12-28T23:51:37.269367+00:00",
     "last_run_conclusion": "failure",
-    "last_failed_run_id": 52411875900
+    "last_failed_run_id": 52411875900,
+    "image_path": "/images/blog/year-end-parenting-reflection-without-guilt.jpg"
   },
   "long_video": {
     "attempt_count": 0,
@@ -3622,7 +3619,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/year-end-parenting-reflection-without-guilt",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
