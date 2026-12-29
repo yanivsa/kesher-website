@@ -40,7 +40,8 @@
     "imageProvider": "Gemini",
     "imageIsFallback": false,
     "image": "/images/blog/year-end-parenting-reflection-without-guilt.jpg",
-    "imageAlt": "הורים יושבים יחד בערב שקט בסלון ביתי עם מחברת פתוחה וכוסות תה לשיחת סיכום שנה רגועה בהורות"
+    "imageAlt": "הורים יושבים יחד בערב שקט בסלון ביתי עם מחברת פתוחה וכוסות תה לשיחת סיכום שנה רגועה בהורות",
+    "youtubeVideoId": "EbUUeYXqAoU"
   },
   {
     "id": "adhd-hyperfocus-screen-time-transitions",
