@@ -2026,7 +2026,14 @@
         "blocked": false,
         "article_exhausted": false
       },
-      "archived_at": "2026-12-29T22:00:51.589423+00:00"
+      "archived_at": "2026-12-29T22:00:51.589423+00:00",
+      "media": {
+        "source_slug": "year-end-parenting-reflection-without-guilt",
+        "source_content_sha256": "50b07917f4a06197b8f9ed50f4d52db3335036f7e40a31399c767e9409b2f3cf",
+        "article_title": "סיכום שנה בהורות: איך בודקים מה השתפר בלי להלקות את עצמנו?",
+        "article_url": "https://kesher.saharoni.com/blog/year-end-parenting-reflection-without-guilt",
+        "article_live": false
+      }
     }
   ],
   "last_error": null,
@@ -3430,5 +3437,17 @@
     "short_portrait_verified": false,
     "short_signature_verified": false,
     "short_origin_verified": false
+  },
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-30",
+      "inputs": {},
+      "intent_at": "2026-12-29T22:00:50.082598+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993"
+    }
   }
 }
