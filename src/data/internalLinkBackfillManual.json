@@ -420,13 +420,13 @@
     ]
   },
   {
-    "source": "child-after-school-restraint-collapse",
+    "source": "boundaries-extended-family",
     "afterHeadingIncludes": "",
     "items": [
       {
-        "href": "/services/parenting",
-        "anchor": "הדרכת הורים לוויסות רגשי והתפרצויות אחרי המסגרת",
-        "before": "כשההתפרקויות היומיומיות בבית הופכות למאבק מתיש ואתם מחפשים תגובה רגועה וברורה שבאמת עוזרת לילד, אפשר לקרוא גם על ",
+        "href": "/services/couples",
+        "anchor": "ייעוץ זוגי להצבת גבולות ושמירה על הקשר",
+        "before": "כשמעורבות ההורים והמשפחה המורחבת יוצרת שוב ושוב מתח וחיכוכים ביניכם, אפשר לקרוא גם על ",
         "after": "."
       }
     ]
