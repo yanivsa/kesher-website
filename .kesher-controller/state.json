@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-29",
-  "status": "article_normalizing",
+  "status": "blocked",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -15,10 +15,10 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "running",
+    "normalization_status": "complete",
     "pr_number": 1740,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1740",
-    "current_pr_head_sha": "941318070bd997d0d56034f7d3983a3997395dc1",
+    "current_pr_head_sha": "019b70f838800aef7d487a8b4be7bf41e97c6416",
     "jules_head_sha": "ed92f2a635bf930bc8b4aa9d3012f33924b2d36e",
     "normalization_slot": "2026-12-29",
     "normalization_dispatched_at": "2026-12-29T21:21:12.085545+00:00",
@@ -26,7 +26,8 @@
     "normalization_drift_count": 2,
     "last_normalization_drift_head_sha": "941318070bd997d0d56034f7d3983a3997395dc1",
     "merge_dispatch_count": 0,
-    "merge_dispatch_at": null
+    "merge_dispatch_at": null,
+    "normalized_head_sha": "019b70f838800aef7d487a8b4be7bf41e97c6416"
   },
   "backlog": [
     {
@@ -2052,17 +2053,13 @@
       }
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "stage": "image",
+    "code": "IMAGE_ATTEMPTS_EXHAUSTED",
+    "message": "image exhausted 3 total controller dispatch attempts",
+    "at": "2026-12-29T21:23:43.841863+00:00"
+  },
   "history": [
-    {
-      "at": "2026-12-29T12:51:25.766095+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
     {
       "at": "2026-12-29T12:56:26.761973+00:00",
       "from": "blocked",
@@ -2954,9 +2951,18 @@
         "pr_number": 1740,
         "slot": "2026-12-29"
       }
+    },
+    {
+      "at": "2026-12-29T21:23:43.841878+00:00",
+      "from": "article_normalizing",
+      "to": "blocked",
+      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "image exhausted 3 total controller dispatch attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-29T21:21:12.085577+00:00",
+  "updated_at": "2026-12-29T21:23:43.841884+00:00",
   "image": {
     "attempt_count": 3,
     "status": "exhausted",
