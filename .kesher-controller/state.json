@@ -3443,7 +3443,18 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {},
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2026-12-30",
+      "inputs": {},
+      "intent_at": "2026-12-29T22:21:01.458586+00:00",
+      "status": "intent",
+      "previous_run_id": 52623114589,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "6ea889eff2a9cdafdd5efc74714f17d1c6833b08"
+    }
+  },
   "last_child_notification": {
     "workflow": "Kesher Daily NotebookLM Video Overview",
     "run_id": 52623158911,
