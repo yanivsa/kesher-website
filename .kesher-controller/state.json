@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-29",
-  "status": "article_deploying",
+  "status": "article_deploy_wait",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -35,9 +35,11 @@
     "quality_content_sha256": "50b07917f4a06197b8f9ed50f4d52db3335036f7e40a31399c767e9409b2f3cf",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-29T21:50:51.922471+00:00",
+    "quality_checked_at": "2026-12-29T21:54:04.992535+00:00",
     "quality_violations": [],
-    "live": false
+    "live": false,
+    "deploy_run_id": 52620587225,
+    "next_deploy_retry_at": "2026-12-29T21:59:02.242407+00:00"
   },
   "backlog": [
     {
@@ -2066,15 +2068,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-29T13:41:45.270804+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
       "at": "2026-12-29T13:46:49.027049+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2963,9 +2956,18 @@
       "from": "article_needed",
       "to": "article_deploying",
       "reason": "deployment already active"
+    },
+    {
+      "at": "2026-12-29T21:54:07.007208+00:00",
+      "from": "article_deploying",
+      "to": "article_deploy_wait",
+      "reason": "deploy retry backoff is active",
+      "details": {
+        "retry_at": "2026-12-29T21:59:02.242407+00:00"
+      }
     }
   ],
-  "updated_at": "2026-12-29T21:50:53.323534+00:00",
+  "updated_at": "2026-12-29T21:54:07.007217+00:00",
   "image": {
     "attempt_count": 3,
     "status": "complete",
@@ -3642,8 +3644,8 @@
     }
   },
   "last_child_notification": {
-    "workflow": "Kesher Normalize Article PR",
-    "run_id": 52618130029,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 52620587225,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-29"
