@@ -35,7 +35,7 @@
     "quality_content_sha256": "50b07917f4a06197b8f9ed50f4d52db3335036f7e40a31399c767e9409b2f3cf",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-29T21:46:00.908654+00:00",
+    "quality_checked_at": "2026-12-29T21:47:08.491085+00:00",
     "quality_violations": [],
     "live": false
   },
@@ -2965,7 +2965,7 @@
       "reason": "deployment already active"
     }
   ],
-  "updated_at": "2026-12-29T21:46:02.429246+00:00",
+  "updated_at": "2026-12-29T21:47:10.040564+00:00",
   "image": {
     "attempt_count": 3,
     "status": "complete",
