@@ -2053,19 +2053,9 @@
     "stage": "image",
     "code": "IMAGE_ATTEMPTS_EXHAUSTED",
     "message": "image exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-29T08:56:11.465925+00:00"
+    "at": "2026-12-29T09:01:19.815505+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-28T23:06:21.375782+00:00",
-      "from": "waiting_for_article_window",
-      "to": "article_normalizing",
-      "reason": "dirty or stale article PR dispatched to trusted normalizer",
-      "details": {
-        "pr_number": 1740,
-        "slot": "2026-12-29"
-      }
-    },
     {
       "at": "2026-12-28T23:09:07.922150+00:00",
       "from": "article_normalizing",
@@ -2968,9 +2958,18 @@
       "details": {
         "message": "image exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-29T09:01:19.815520+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "image exhausted 3 total controller dispatch attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-29T08:56:11.465947+00:00",
+  "updated_at": "2026-12-29T09:01:19.815527+00:00",
   "image": {
     "attempt_count": 3,
     "status": "exhausted",
