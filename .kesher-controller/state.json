@@ -2053,7 +2053,7 @@
     "stage": "image",
     "code": "IMAGE_ATTEMPTS_EXHAUSTED",
     "message": "image exhausted 3 total controller dispatch attempts",
-    "at": "2026-12-29T00:26:43.870395+00:00"
+    "at": "2026-12-29T00:31:32.299846+00:00"
   },
   "history": [
     {
@@ -2707,9 +2707,18 @@
       "details": {
         "message": "image exhausted 3 total controller dispatch attempts"
       }
+    },
+    {
+      "at": "2026-12-29T00:31:32.299860+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "image exhausted 3 total controller dispatch attempts"
+      }
     }
   ],
-  "updated_at": "2026-12-29T00:26:43.870412+00:00",
+  "updated_at": "2026-12-29T00:31:32.299865+00:00",
   "image": {
     "attempt_count": 3,
     "status": "exhausted",
