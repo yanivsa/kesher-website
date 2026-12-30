@@ -16,7 +16,7 @@
     "attempts": 0,
     "deploy_attempts": 0,
     "normalization_status": "complete",
-    "deploy_run_id": 52652649751,
+    "deploy_run_id": 52777178504,
     "pr_number": 1751,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1751",
     "current_pr_head_sha": "83fc2854504cd481d1329a8ea16e179c5ebd6713",
@@ -37,11 +37,11 @@
     "quality_content_sha256": "0d98e5af5328b1c1245e03cb05bae251234780299420139cc72711796f67419c",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-30T15:16:01.145489+00:00",
+    "quality_checked_at": "2026-12-30T15:18:55.195616+00:00",
     "quality_violations": [],
     "live": true,
     "next_deploy_retry_at": null,
-    "live_verified_at": "2026-12-30T15:16:30.015393+00:00"
+    "live_verified_at": "2026-12-30T15:18:56.572485+00:00"
   },
   "backlog": [
     {
@@ -3481,22 +3481,11 @@
       "previous_run_id": null,
       "observed_active_run_id": 52644984958,
       "dispatched_at": "2026-12-30T00:20:49.323587+00:00"
-    },
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2026-12-30",
-      "inputs": {},
-      "intent_at": "2026-12-30T01:50:50.584286+00:00",
-      "status": "dispatched",
-      "previous_run_id": 52652649751,
-      "observed_active_run_id": 52657966229,
-      "dispatch_head_sha": "55953ee45a8b29594efd9d54a35b4f8302059a29",
-      "dispatched_at": "2026-12-30T01:50:50.584286+00:00"
     }
   },
   "last_child_notification": {
-    "workflow": "Kesher Trusted Article Image",
-    "run_id": 52714975974,
+    "workflow": "Deploy to Cloudflare Pages",
+    "run_id": 52777178504,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-30"
