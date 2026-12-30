@@ -45,6 +45,19 @@ export function renderAdvanced(w,fonts=''){
  }).join('');
  return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="author" content="מערכת אתר קשר"><meta name="description" content="'+esc(w.intro)+'"><title>'+esc(w.title)+'</title><style>'+fonts+css+'</style></head><body>'+sections+'</body></html>';
 }
+export function advancedReadingContent(w){
+ if(w.format==='cards'){
+  const cards=w.cards.map(([title,text,hint])=>({title,text:text+'\n'+hint}));
+  return {cards,sections:[...cards.map(c=>({heading:c.title,text:c.text})),{heading:'שימוש בטוח',text:w.note}]};
+ }
+ const sections=w.pages.flatMap(p=>p.blocks.flatMap(b=>{
+  if(b.type==='steps')return b.items.map(([heading,text])=>({heading,text}));
+  if(b.type==='write')return [{heading:b.title,text:b.text}];
+  if(b.type==='table')return [{heading:'טבלה למילוי',text:[b.headers.join(' | '),...b.rows.map(r=>r.map(x=>x||'___').join(' | '))].join('\n')}];
+  throw Error('Unknown reading block');
+ }));
+ return {sections:[...sections,{heading:'שימוש בטוח',text:w.note}]};
+}
 export async function generateAdvanced(){
  const out=await mkdtemp(join(tmpdir(),'kesher-advanced-review-'));
  const fonts=await fontCSS(); const browser=await chromium.launch({headless:true}); const records=[];
@@ -63,7 +76,7 @@ export async function generateAdvanced(){
    command('pdftoppm',['-f','1','-l','1','-scale-to','1000','-png','-singlefile',pdfPath,prefix]);
    await writeFile(prefix+'.html',html);
    const pdf=await readFile(pdfPath),png=await readFile(prefix+'.png');
-   records.push({slug:w.slug,filename,title:w.title,format:w.format,version:w.version,status:'awaiting-review',review:null,pages:w.expectedPages,bytes:pdf.length,sourceSha256:sha(JSON.stringify(w)),pdfSha256:sha(pdf),previewSha256:sha(png),checks});
+   records.push({slug:w.slug,filename,title:w.title,format:w.format,version:w.version,status:'awaiting-review',review:null,pages:w.expectedPages,bytes:pdf.length,sourceSha256:sha(JSON.stringify(w)),pdfSha256:sha(pdf),previewSha256:sha(png),category:w.category,audience:w.audience,minutes:w.minutes,description:w.intro,instructions:[w.intro],article:w.article,reference:w.reference,referenceLabel:w.referenceLabel,service:w.category==='זוגיות'?'/services/couples':'/services/parenting',...advancedReadingContent(w),checks});
   }
   await writeFile(join(out,'review-manifest.json'),JSON.stringify({status:'awaiting-review',resources:records},null,2)+'\n');
   return out;
