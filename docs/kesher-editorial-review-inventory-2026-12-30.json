@@ -42,13 +42,18 @@
         "date": "2026-12-30",
         "verified_abstracts": [
           "https://pubmed.ncbi.nlm.nih.gov/38227295/",
-          "https://pubmed.ncbi.nlm.nih.gov/29710097/"
+          "https://pubmed.ncbi.nlm.nih.gov/29710097/",
+          "https://link.springer.com/article/10.1007/s11423-023-10337-7"
         ],
-        "needs_recheck": [
-          "https://doi.org/10.1007/s11423-023-10337-7"
+        "notes": "Parental homework autonomy support associated with achievement (not causal); broad self-regulation intervention review, not proof of specific apps; gamification meta-analysis small intrinsic motivation effect, minimal competence effect.",
+        "live_link_readback": [
+          "https://kesher.saharoni.com/blog/prepare-for-first-grade",
+          "https://kesher.saharoni.com/blog/child-refuses-homework",
+          "https://kesher.saharoni.com/blog/gifted-children-perfectionism-tears",
+          "https://kesher.saharoni.com/services/parenting"
         ],
         "intake_window_start": "2026-12-31",
-        "status": "hold_until_allowed_window_and_remaining_source_review"
+        "status": "structural_and_source_readback_done_pending_due_window_and_canonical_review"
       }
     },
     {
