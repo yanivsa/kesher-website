@@ -30,6 +30,18 @@ class PublishRequestWorkflowTests(unittest.TestCase):
         self.assertNotIn("schedule", on_block)
         self.assertNotIn("push", on_block)
 
+    def test_social_reel_installs_lockfile_probe_before_distribution(self):
+        workflow = yaml.safe_load(self.workflow_path.read_text(encoding="utf-8"))
+        steps = workflow["jobs"]["publish"]["steps"]
+        names = [step.get("name") for step in steps]
+        install = steps[names.index("Install pinned Reel probe dependency")]
+        self.assertLess(names.index(install["name"]), names.index("Execute QA-gated organic social distribution"))
+        self.assertIn("action == 'social_publish'", install["if"])
+        self.assertIn("social_slot_kind != 'article_post'", install["if"])
+        self.assertNotIn("env", install)
+        for required in ("npm ci", "@ffprobe-installer/ffprobe", "test -x", "$GITHUB_PATH", "command -v ffprobe", "ffprobe -version"):
+            self.assertIn(required, install["run"])
+
     def test_resume_resolves_existing_recent_article_without_recovery_or_effects(self):
         from unittest.mock import Mock, patch
         from scripts.kesher_daily_pipeline import source_metadata

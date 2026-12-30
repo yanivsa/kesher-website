@@ -336,6 +336,19 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      - name: Install pinned Reel probe dependency
+        if: ${{ steps.params.outputs.action == 'social_publish' && inputs.social_slot_kind != 'article_post' }}
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          ffprobe_path="$(node -p "require('@ffprobe-installer/ffprobe').path")"
+          test -x "$ffprobe_path"
+          ffprobe_dir="$(dirname "$ffprobe_path")"
+          echo "$ffprobe_dir" >> "$GITHUB_PATH"
+          export PATH="$ffprobe_dir:$PATH"
+          command -v ffprobe
+          ffprobe -version
+
       - name: Restore durable KESHER social ledger and verified Reel source
         if: ${{ steps.params.outputs.action == 'social_publish' }}
         continue-on-error: true
