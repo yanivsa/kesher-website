@@ -6,6 +6,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { additionalWorksheets } from './printables-pilot-additional.mjs';
+
 export const worksheets = [
   {
     slug: 'weekly-couple-check-in', category: 'זוגיות', format: 'worksheet', version: '0.1', status: 'draft',
@@ -43,7 +45,8 @@ export const worksheets = [
     ],
     checkIn: 'נבדוק את ההסכם שוב בתאריך: ________________',
     note: 'אין כלל אחד שמתאים לכל ילד. הסכמות יש להתאים לצרכים, גיל ובטיחות. אין צורך לחתום או לשתף פרטים אישיים. הכלי אינו תחליף להדרכה מקצועית.',
-  }
+  },
+  ...additionalWorksheets
 ];
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -65,15 +68,29 @@ h2 {font-size:13pt;margin:0;display:flex;align-items:center;gap:8px}
 .num {font-size:10pt;color:#345b48;border:1px solid #789181;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
 .hint {font-size:10.5pt;margin:3px 32px 0 0;color:#46564a}
 .line {height:11mm;border-bottom:1px solid #b8c9bd;margin-inline-start:32px}
+.worktable{width:100%;border-collapse:collapse;table-layout:fixed;margin:8px 0 12px;font-size:10pt;break-inside:avoid}
+.worktable th,.worktable td{border:1px solid #9cae9f;padding:5px 7px;text-align:right;vertical-align:middle;overflow-wrap:anywhere}
+.worktable th{background:#edf2eb;font-weight:700}
+.worktable th:first-child{width:23%}
+.worktable td{height:14mm}
+.routine{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.routine li{display:flex;align-items:center;gap:9px;border:1px solid #9cae9f;border-radius:6px;min-height:21mm;padding:8px 10px;font-size:13pt;font-weight:700;break-inside:avoid}
+.tick{display:inline-block;width:9mm;height:9mm;border:1.5px solid #345b48;flex:none}
+.step{font-size:10pt;color:#46564a}
 .check {border:1px solid #cbd9ce;padding:10px 12px;border-radius:6px;margin-top:7px;font-weight:700;font-size:11pt}
 footer {margin-top:auto;border-top:1px solid #cbd9ce;padding-top:9px;font-size:9pt;line-height:1.4}
 footer p {margin:3px 0}
 a {color:#345b48;text-decoration:underline;text-underline-offset:2px}
 .domain {direction:ltr;unicode-bidi:isolate;display:inline-block}
 `;
+function renderActivity(w) {
+  if (w.table) return '<table class="worktable"><caption style="text-align:right;font-weight:700;margin-bottom:4px">ממלאים יחד או לבד, לפי הצורך</caption><thead><tr>'+w.table.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+w.table.rows.map(r=>'<tr>'+r.map((c,i)=>i===0?'<th scope="row">'+esc(c)+'</th>':'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  if(w.checklist) return '<ol class="routine">'+w.checklist.map((item,i)=>'<li><span class="tick" aria-hidden="true"></span><span class="step">'+(i+1)+'.</span><span>'+esc(item)+'</span></li>').join('')+'</ol>';
+  return '';
+}
 export function renderWorksheet(w, fonts = '') {
   if (w.status !== 'draft' || !/^[a-z0-9-]+$/.test(w.slug) || !w.article.startsWith('https://kesher.saharoni.com/blog/')) throw new Error('Invalid pilot source');
-  return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="author" content="KESHER"><meta name="description" content="'+esc(w.title)+'"><title>'+esc(w.title)+'</title><style>'+fonts+CSS+'</style></head><body><main class="sheet"><header><div><div class="brand">קשר | שירה סהרוני</div><div class="sub">ייעוץ זוגי, הדרכת הורים וגישור</div></div><span class="draft">טיוטה לבדיקה · '+esc(w.version)+'</span></header><h1>'+esc(w.title)+'</h1><p class="meta">'+esc(w.audience)+' · '+w.minutes+' דקות · תאריך: __________</p><div class="intro">'+esc(w.intro)+'</div><p class="example">'+esc(w.example)+'</p>'+w.prompts.map(([n,title,hint,count])=>'<section><h2><span class="num">'+esc(n)+'</span>'+esc(title)+'</h2><p class="hint">'+esc(hint)+'</p>'+'<div class="line" aria-hidden="true"></div>'.repeat(count)+'</section>').join('')+'<div class="check">'+esc(w.checkIn)+'</div><footer><p>'+esc(w.note)+'</p><p><a href="'+esc(w.article)+'">'+esc(w.articleLabel)+'</a> · <span class="domain">kesher.saharoni.com</span></p><p><a href="'+esc(w.reference)+'">'+esc(w.referenceLabel)+'</a></p></footer></main></body></html>';
+  return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="author" content="KESHER"><meta name="description" content="'+esc(w.title)+'"><title>'+esc(w.title)+'</title><style>'+fonts+CSS+'</style></head><body><main class="sheet"><header><div><div class="brand">קשר | שירה סהרוני</div><div class="sub">ייעוץ זוגי, הדרכת הורים וגישור</div></div><span class="draft">טיוטה לבדיקה · '+esc(w.version)+'</span></header><h1>'+esc(w.title)+'</h1><p class="meta">'+esc(w.audience)+' · '+w.minutes+' דקות · תאריך: __________</p><div class="intro">'+esc(w.intro)+'</div><p class="example">'+esc(w.example)+'</p>'+renderActivity(w)+w.prompts.map(([n,title,hint,count])=>'<section><h2><span class="num">'+esc(n)+'</span>'+esc(title)+'</h2><p class="hint">'+esc(hint)+'</p>'+'<div class="line" aria-hidden="true"></div>'.repeat(count)+'</section>').join('')+'<div class="check">'+esc(w.checkIn)+'</div><footer><p>'+esc(w.note)+'</p><p><a href="'+esc(w.article)+'">'+esc(w.articleLabel)+'</a> · <span class="domain">kesher.saharoni.com</span></p><p><a href="'+esc(w.reference)+'">'+esc(w.referenceLabel)+'</a></p></footer></main></body></html>';
 }
 async function fontCSS() {
   // Require an explicitly installed, licensed font rather than silently falling back.
