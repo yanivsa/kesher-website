@@ -40,7 +40,7 @@
     "quality_checked_at": "2026-12-30T15:18:55.195616+00:00",
     "quality_violations": [],
     "live": true,
-    "next_deploy_retry_at": null,
+    "next_deploy_retry_at": "2026-12-30T15:23:51.472762+00:00",
     "live_verified_at": "2026-12-30T15:18:56.572485+00:00"
   },
   "backlog": [
