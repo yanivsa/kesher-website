@@ -2826,7 +2826,7 @@
       "reason": "normalized article PR has required trusted image"
     }
   ],
-  "updated_at": "2026-12-30T00:16:24.247817+00:00",
+  "updated_at": "2026-12-30T00:21:26.654893+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -3505,11 +3505,10 @@
         "pr_number": "1751",
         "slot": "2026-12-30"
       },
-      "intent_at": "2026-12-30T00:15:52.299904+00:00",
-      "status": "dispatched",
+      "intent_at": "2026-12-30T00:20:49.323587+00:00",
+      "status": "intent",
       "previous_run_id": null,
-      "observed_active_run_id": 52644230989,
-      "dispatched_at": "2026-12-30T00:15:52.299904+00:00"
+      "observed_active_run_id": null
     }
   },
   "last_child_notification": {
@@ -3535,5 +3534,17 @@
       "superseded_conclusion": "success",
       "reason": "deploy for SHA f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993 superseded by newer main SHA 6ea889eff2a9cdafdd5efc74714f17d1c6833b08"
     }
-  ]
+  ],
+  "video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": "2026-12-29T22:17:46.411842+00:00",
+    "run_id": 52623158911,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
+  }
 }
