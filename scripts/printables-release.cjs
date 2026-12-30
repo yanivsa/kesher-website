@@ -22,6 +22,7 @@ function validateRelease(items, verifyAssets = true) {
     if (!Array.isArray(p.instructions) || !p.instructions.length || !p.instructions.every(nonempty) || !Array.isArray(p.sections) || !p.sections.length || !p.sections.every(s=>s && nonempty(s.heading) && nonempty(s.text))) throw new Error('Missing accessible HTML equivalent: '+p.slug);
     if (!Array.isArray(p.sources) || !p.sources.length || !p.sources.every(s=>s && nonempty(s.label) && typeof s.url==='string' && /^https:\/\//.test(s.url))) throw new Error('Missing professional sources: '+p.slug);
     if (!['sourceSha256','pdfSha256','previewSha256'].every(k=>typeof p[k]==='string' && /^[a-f0-9]{64}$/.test(p[k]))) throw new Error('Missing printable fingerprints: '+p.slug);
+    if (p.cards !== undefined && (!Array.isArray(p.cards) || p.cards.length < 2 || p.cards.length > 60 || !p.cards.every(c=>c && nonempty(c.title) && nonempty(c.text)))) throw new Error('Invalid approved card deck: '+p.slug);
     if (verifyAssets) {
       const pdf = fs.readFileSync(assetPath(p.pdf));
       const png = fs.readFileSync(assetPath(p.preview));
