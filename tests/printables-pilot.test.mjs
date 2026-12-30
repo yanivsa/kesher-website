@@ -35,6 +35,16 @@ describe('isolated printable drafts', () => {
     expect(renderWorksheet(map)).toContain('scope="row"');
     expect(renderWorksheet(morning)).toContain('<ol class="routine">');
   });
+  it('renders private release candidates without claiming professional approval', () => {
+    for (const w of worksheets) {
+      const html = renderWorksheet(w, '', { releaseCandidate: true });
+      expect(html).toContain('גרסה 1.0');
+      expect(html).not.toContain('טיוטה לבדיקה');
+      expect(html).toContain('class="brandMark"');
+      expect(w.status).toBe('draft');
+      expect(html).toContain('href="' + w.article + '"');
+    }
+  });
   it('refuses non-draft records and external article links', () => {
     expect(() => renderWorksheet({...worksheets[0], status:'published'})).toThrow();
     expect(() => renderWorksheet({...worksheets[0], article:'https://example.org/'})).toThrow();

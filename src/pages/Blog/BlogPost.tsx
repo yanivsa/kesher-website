@@ -16,6 +16,7 @@ import SignatureMark from '../../components/Signature/SignatureMark';
 import LandingCalloutBanner from '../../components/LandingCalloutBanner/LandingCalloutBanner';
 import { getLandingTargetForPost } from '../../utils/landingCalloutHelper';
 import { getArticleNextStep } from '../../lib/articleNextStep';
+import { printablesForArticle, printablePath } from '../../features/printables/registry';
 import { SITE_CONFIG } from '../../constants/siteConfig';
 import { PARENTING_COORDINATION_CONTACT_URL, PARENTING_COORDINATION_WHATSAPP_MESSAGE } from '../../lib/parentingCoordination';
 import { getImageDimensions } from '../../data/imageDimensions';
@@ -165,6 +166,7 @@ const BlogPost: React.FC = () => {
     ...configuredRelatedPostIds,
     ...(isGiftedArticle && post.id !== giftedPillarId ? [giftedPillarId] : []),
   ])).filter((relatedId) => relatedId !== post.id);
+  const relatedPrintables = printablesForArticle(post.id);
   const relatedPosts = relatedPostIds.flatMap((relatedId) => {
     const relatedPost = posts.find((candidate) => candidate.id === relatedId);
     return relatedPost ? [relatedPost] : [];
@@ -246,6 +248,13 @@ const BlogPost: React.FC = () => {
             </>
           )}
           <div className={styles.content} data-kesher-article-body dangerouslySetInnerHTML={{ __html: safeContent }} />
+          {relatedPrintables.length > 0 && (
+            <section className={styles.evidenceSection} aria-label="כלים מעשיים להורדה">
+              <h3 className={styles.evidenceHeading}>מקריאה לתרגול: דפי עבודה בחינם</h3>
+              <ul className={styles.evidenceList}>{relatedPrintables.map(p => <li key={p.slug} className={styles.evidenceItem}><Link to={printablePath(p.slug)} className={styles.evidenceLink}>{p.title}</Link></li>)}</ul>
+              <p>כלים להדפסה, ללא הרשמה וללא מסירת מידע אישי.</p>
+            </section>
+          )}
           {relatedPosts.length > 0 && (
             <section className={styles.evidenceSection} aria-label="מאמרים נוספים בנושא">
               <h3 className={styles.evidenceHeading}>להעמקה בנושא</h3>

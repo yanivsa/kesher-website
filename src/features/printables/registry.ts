@@ -35,3 +35,5 @@ export const filterPrintables = (items: readonly PublishedPrintable[], category:
   const term = query.trim().toLocaleLowerCase('he');
   return items.filter(p => (!category || p.category === category) && (!term || [p.title, p.description, p.audience, p.category].join(' ').toLocaleLowerCase('he').includes(term)));
 };
+
+export const printablesForArticle = (articleId: string) => publishedPrintables.filter(p => p.article === '/blog/' + articleId);

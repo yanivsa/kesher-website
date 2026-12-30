@@ -1,9 +1,10 @@
 // Pilot only: drafts are never placed in public/ or connected to publishing.
 import { chromium } from 'playwright';
+import { existsSync, realpathSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { readFile, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { additionalWorksheets } from './printables-pilot-additional.mjs';
@@ -56,6 +57,8 @@ const CSS = `
 body {margin:0;color:#263c32;font:12pt/1.45 "Kesher Hebrew",sans-serif;direction:rtl}
 .sheet {min-height:269mm;display:flex;flex-direction:column;}
 header {border-top:5px solid #345b48;padding:10px 0 9px;border-bottom:1px solid #cbd9ce;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brandGroup {display:flex;align-items:center;gap:10px}
+.brandMark {display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:12px 12px 12px 4px;background:#355b52;color:#fff;font-size:18pt;font-weight:700}
 .brand {font-size:17pt;font-weight:700}
 .sub {font-size:10pt;color:#46564a}
 .draft {font-size:9pt;border:1px solid #789181;border-radius:4px;padding:4px 7px;white-space:nowrap}
@@ -88,9 +91,9 @@ function renderActivity(w) {
   if(w.checklist) return '<ol class="routine">'+w.checklist.map((item,i)=>'<li><span class="tick" aria-hidden="true"></span><span class="step">'+(i+1)+'.</span><span>'+esc(item)+'</span></li>').join('')+'</ol>';
   return '';
 }
-export function renderWorksheet(w, fonts = '') {
+export function renderWorksheet(w, fonts = '', { releaseCandidate = false } = {}) {
   if (w.status !== 'draft' || !/^[a-z0-9-]+$/.test(w.slug) || !w.article.startsWith('https://kesher.saharoni.com/blog/')) throw new Error('Invalid pilot source');
-  return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="author" content="KESHER"><meta name="description" content="'+esc(w.title)+'"><title>'+esc(w.title)+'</title><style>'+fonts+CSS+'</style></head><body><main class="sheet"><header><div><div class="brand">קשר | שירה סהרוני</div><div class="sub">ייעוץ זוגי, הדרכת הורים וגישור</div></div><span class="draft">טיוטה לבדיקה · '+esc(w.version)+'</span></header><h1>'+esc(w.title)+'</h1><p class="meta">'+esc(w.audience)+' · '+w.minutes+' דקות · תאריך: __________</p><div class="intro">'+esc(w.intro)+'</div><p class="example">'+esc(w.example)+'</p>'+renderActivity(w)+w.prompts.map(([n,title,hint,count])=>'<section><h2><span class="num">'+esc(n)+'</span>'+esc(title)+'</h2><p class="hint">'+esc(hint)+'</p>'+'<div class="line" aria-hidden="true"></div>'.repeat(count)+'</section>').join('')+'<div class="check">'+esc(w.checkIn)+'</div><footer><p>'+esc(w.note)+'</p><p><a href="'+esc(w.article)+'">'+esc(w.articleLabel)+'</a> · <span class="domain">kesher.saharoni.com</span></p><p><a href="'+esc(w.reference)+'">'+esc(w.referenceLabel)+'</a></p></footer></main></body></html>';
+  return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="author" content="KESHER"><meta name="description" content="'+esc(w.title)+'"><title>'+esc(w.title)+'</title><style>'+fonts+CSS+'</style></head><body><main class="sheet"><header><div class="brandGroup"><span class="brandMark" aria-hidden="true">ש</span><div><div class="brand">קשר | שירה סהרוני</div><div class="sub">ייעוץ זוגי, הדרכת הורים וגישור</div></div></div><span class="draft">'+(releaseCandidate ? 'גרסה 1.0' : 'טיוטה לבדיקה · '+esc(w.version))+'</span></header><h1>'+esc(w.title)+'</h1><p class="meta">'+esc(w.audience)+' · '+w.minutes+' דקות · תאריך: __________</p><div class="intro">'+esc(w.intro)+'</div><p class="example">'+esc(w.example)+'</p>'+renderActivity(w)+w.prompts.map(([n,title,hint,count])=>'<section><h2><span class="num">'+esc(n)+'</span>'+esc(title)+'</h2><p class="hint">'+esc(hint)+'</p>'+'<div class="line" aria-hidden="true"></div>'.repeat(count)+'</section>').join('')+'<div class="check">'+esc(w.checkIn)+'</div><footer><p>'+esc(w.note)+'</p><p><a href="'+esc(w.article)+'">'+esc(w.articleLabel)+'</a> · <span class="domain">kesher.saharoni.com</span></p><p><a href="'+esc(w.reference)+'">'+esc(w.referenceLabel)+'</a></p></footer></main></body></html>';
 }
 async function fontCSS() {
   // Require an explicitly installed, licensed font rather than silently falling back.
@@ -102,13 +105,13 @@ async function fontCSS() {
   }));
   return faces.join('\n');
 }
-export async function generatePilot() {
+export async function generatePilot({ releaseCandidate = false } = {}) {
   const out = await mkdtemp(join(tmpdir(),'kesher-printables-'));
   const fonts = await fontCSS();
   const browser = await chromium.launch({headless:true});
   try {
     for(const w of worksheets) {
-      const html = renderWorksheet(w,fonts);
+      const html = renderWorksheet(w,fonts,{ releaseCandidate });
       const page = await browser.newPage({viewport:{width:695,height:1024}});
       try {
         await page.setContent(html,{waitUntil:'load'});
@@ -124,6 +127,6 @@ export async function generatePilot() {
     return out;
   } finally { await browser.close(); }
 }
-if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
-  console.log(await generatePilot());
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href) {
+  console.log(await generatePilot({ releaseCandidate: process.argv.includes('--release-candidate') }));
 }
