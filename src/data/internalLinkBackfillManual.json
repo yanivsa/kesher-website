@@ -502,5 +502,29 @@
         "after": "."
       }
     ]
+  },
+  {
+    "source": "relocation-couple-conversations-before-moving",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/couples-aliyah-relocation",
+        "anchor": "ייעוץ זוגי לרילוקיישן ולהכנה למעבר משותף לחו\"ל",
+        "before": "כשההתארגנות לקראת רילוקיישן מעלה פערים בציפיות, בחששות או בחלוקת האחריות, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
+  },
+  {
+    "source": "breaking-the-yelling-cycle",
+    "afterHeadingIncludes": "",
+    "items": [
+      {
+        "href": "/services/parenting",
+        "anchor": "הדרכת הורים להצבת גבולות רגועה ושיפור שיתוף הפעולה בלי צעקות",
+        "before": "כשמעגל הצעקות חוזר על עצמו בשגרת היום-יום וקשה לייצר הקשבה בבית, אפשר לקרוא גם על ",
+        "after": "."
+      }
+    ]
   }
 ]
