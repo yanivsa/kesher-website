@@ -92,7 +92,7 @@ export async function generatePilot() {
   try {
     for(const w of worksheets) {
       const html = renderWorksheet(w,fonts);
-      const page = await browser.newPage({viewport:{width:794,height:1123}});
+      const page = await browser.newPage({viewport:{width:695,height:1024}});
       try {
         await page.setContent(html,{waitUntil:'load'});
         await page.evaluate(()=>document.fonts.ready);
