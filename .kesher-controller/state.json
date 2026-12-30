@@ -37,11 +37,11 @@
     "quality_content_sha256": "0d98e5af5328b1c1245e03cb05bae251234780299420139cc72711796f67419c",
     "reconciled_existing_article": true,
     "quality_status": "passed",
-    "quality_checked_at": "2026-12-30T19:30:54.831012+00:00",
+    "quality_checked_at": "2026-12-30T19:35:56.817068+00:00",
     "quality_violations": [],
     "live": true,
     "next_deploy_retry_at": null,
-    "live_verified_at": "2026-12-30T19:31:17.636725+00:00"
+    "live_verified_at": "2026-12-30T19:35:57.797307+00:00"
   },
   "backlog": [
     {
