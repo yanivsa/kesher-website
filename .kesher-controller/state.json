@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-30",
-  "status": "article_live",
+  "status": "long_video_running",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -40,8 +40,8 @@
     "quality_checked_at": "2026-12-30T01:22:17.232771+00:00",
     "quality_violations": [],
     "live": true,
-    "next_deploy_retry_at": "2026-12-30T01:27:14.276111+00:00",
-    "live_verified_at": "2026-12-30T01:22:18.356998+00:00"
+    "next_deploy_retry_at": null,
+    "live_verified_at": "2026-12-30T01:22:39.489659+00:00"
   },
   "backlog": [
     {
@@ -2938,9 +2938,15 @@
       "from": "article_deploying",
       "to": "article_live",
       "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-30T01:22:40.725958+00:00",
+      "from": "article_live",
+      "to": "video_running",
+      "reason": "video workflow already active"
     }
   ],
-  "updated_at": "2026-12-30T01:22:18.357033+00:00",
+  "updated_at": "2026-12-30T01:22:40.725978+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2962,7 +2968,7 @@
     "status": "pending",
     "last_error": null,
     "next_retry_at": "2026-12-29T22:17:46.411842+00:00",
-    "run_id": 52623158911,
+    "run_id": 52653422932,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
