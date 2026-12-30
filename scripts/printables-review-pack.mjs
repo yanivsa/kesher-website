@@ -24,7 +24,7 @@ export function reviewRecord(w, pdf, preview, checks, { releaseCandidate = false
     ],review:null,checks
   };
 }
-export function checkPdf(info,text,urls,fonts,w) {
+export function checkPdf(info,text,urls,fonts,w,expectedPages=1) {
   const pages=Number(info.match(/^Pages:\s+(\d+)/m)?.[1]);
   const size=info.match(/^Page size:\s+([\d.]+)\s+x\s+([\d.]+)\s+pts/m);
   const a4=!!size && Math.abs(Number(size[1])-595.28)<2 && Math.abs(Number(size[2])-841.89)<2;
@@ -34,7 +34,7 @@ export function checkPdf(info,text,urls,fonts,w) {
   const embeddedHebrew=fonts.split('\n').some(l=>/NotoSansHebrew/i.test(l)&&/\byes\s+(?:yes|no)\s+yes\s+\d+\s+\d+\s*$/.test(l));
   const tagged=/^Tagged:\s+yes/im.test(info);
   const safe=/^JavaScript:\s+no/im.test(info)&&/^Encrypted:\s+no/im.test(info);
-  return {pages,a4,hebrew,links,embeddedHebrew,tagged,safe,passed:pages===1&&a4&&hebrew&&links&&embeddedHebrew&&tagged&&safe};
+  return {pages,a4,hebrew,links,embeddedHebrew,tagged,safe,passed:pages===expectedPages&&a4&&hebrew&&links&&embeddedHebrew&&tagged&&safe};
 }
 export async function prepareReviewPack({ releaseCandidate = false, wave = '1' } = {}) {
   const out=await generatePilot({ releaseCandidate, wave });
