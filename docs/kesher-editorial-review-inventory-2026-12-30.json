@@ -1632,6 +1632,296 @@
         ],
         "latin_tokens": []
       }
+    },
+    {
+      "slug": "shavuot-family-recipes-children-tradition",
+      "title": "שבועות עם ילדים: איך מתכון משפחתי הופך למסורת שהילדים שותפים לה?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "שבועות עם ילדים",
+      "backlog_id": "KB-227",
+      "backlog_mapping_state": "angle_review_required",
+      "source": {
+        "issue": 1772,
+        "comment_id": 8233308178,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-06",
+      "suggested_editorial_date": "2027-06-02",
+      "proposed_pilot_date": null,
+      "word_count": 1000,
+      "internal_links": [
+        "/blog/family-chores-quality-time-with-kids",
+        "/blog/siblings-fairness-vs-equality",
+        "/blog/family-emotion-labeling-child-resilience",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "professional_review_hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "backlog_mapping_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1000,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "summer-day-camp-adhd-child-preparation",
+      "title": "קייטנה לילד עם הפרעת קשב: מה כדאי לברר לפני שנרשמים ואיך מכינים אותו ליום הראשון?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "קייטנה לילד עם הפרעת קשב",
+      "backlog_id": null,
+      "backlog_mapping_state": "mapping_required",
+      "source": {
+        "issue": 1772,
+        "comment_id": 8233353855,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-06",
+      "suggested_editorial_date": "2027-06-08",
+      "proposed_pilot_date": null,
+      "word_count": 1003,
+      "internal_links": [
+        "/blog/adhd-morning-routine",
+        "/blog/separation-anxiety-morning-dropoff",
+        "/blog/adhd-peer-rejection-emotional-regulation",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "professional_review_hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "backlog_mapping_review",
+        "professional_and_semantic_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1003,
+        "h3_count": 7,
+        "flags": [
+          "keyword_opening_review"
+        ],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "gifted-child-summer-enrichment-program-choice",
+      "title": "קייטנת העשרה לילדים מחוננים: איך בוחרים מסגרת קיץ שמעניינת את הילד ולא רק מרשימה את ההורים?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "קייטנת העשרה לילדים מחוננים",
+      "backlog_id": null,
+      "backlog_mapping_state": "mapping_required",
+      "source": {
+        "issue": 1772,
+        "comment_id": 8233407296,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-06",
+      "suggested_editorial_date": "2027-06-15",
+      "proposed_pilot_date": null,
+      "word_count": 1004,
+      "internal_links": [
+        "/blog/gifted-child-bored-at-school-parent-guide",
+        "/blog/gifted-children-social-difficulties",
+        "/blog/gifted-child-pressure-to-achieve-parent-guide",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "professional_review_hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "backlog_mapping_review",
+        "professional_and_semantic_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "first-grade-fine-motor-skills-play",
+      "title": "מוטוריקה עדינה לפני כיתה א׳: איך מחזקים מיומנויות ידיים כשהילד לא אוהב לצייר?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "מוטוריקה עדינה לפני כיתה א׳",
+      "backlog_id": "KB-257",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1772,
+        "comment_id": 8233452349,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-06",
+      "suggested_editorial_date": "2027-06-22",
+      "proposed_pilot_date": null,
+      "word_count": 1005,
+      "internal_links": [
+        "/blog/first-grade-readiness",
+        "/blog/prepare-for-first-grade",
+        "/blog/child-perfectionism-fear-of-failure",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "professional_review_hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "professional_and_semantic_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1005,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "child-homesick-family-vacation",
+      "title": "געגועים הביתה בחופשה משפחתית: מה עושים כשהילד רוצה לחזור כבר ביום הראשון?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "געגועים הביתה בחופשה משפחתית",
+      "backlog_id": "KB-197",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1772,
+        "comment_id": 8233499738,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-06",
+      "suggested_editorial_date": "2027-06-29",
+      "proposed_pilot_date": null,
+      "word_count": 1001,
+      "internal_links": [
+        "/blog/family-emotion-labeling-child-resilience",
+        "/blog/siblings-fairness-vs-equality",
+        "/blog/hanukkah-holiday-children-family-routines",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1001,
+        "h3_count": 7,
+        "flags": [
+          "keyword_opening_review"
+        ],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "self-employed-family-vacation-work-boundaries",
+      "title": "חופשה משפחתית לעצמאים: איך נשארים זמינים לעסק בלי שהמשפחה תרגיש בעדיפות שנייה?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "חופשה משפחתית לעצמאים",
+      "backlog_id": "KB-129",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1772,
+        "comment_id": 8233549963,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-07",
+      "suggested_editorial_date": "2027-07-06",
+      "proposed_pilot_date": null,
+      "word_count": 1001,
+      "internal_links": [
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/blog/couples-communication-distractions-presence",
+        "/blog/exhausted-couple-communication",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1001,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "family-vacation-grandparents-sharing-responsibility",
+      "title": "חופשה עם סבא וסבתא: איך מחלקים אחריות בלי להפוך את העזרה שלהם לחובה?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "חופשה עם סבא וסבתא",
+      "backlog_id": "KB-199",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1772,
+        "comment_id": 8233597618,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-07",
+      "suggested_editorial_date": "2027-07-13",
+      "proposed_pilot_date": null,
+      "word_count": 1004,
+      "internal_links": [
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/blog/parenting-style-differences",
+        "/blog/boundaries-extended-family",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     }
   ],
   "preflight_scope": "Read-only JS structural checks on all original issue drafts and exact current packet; approximates selected gates, not canonical Python validation, source relevance review, live HTTP, image approval, CI or release authorization. Flags require review; zero flags is not approval.",
@@ -1649,5 +1939,13 @@
     "unique_total": 38,
     "professional_review_holds": 3,
     "scope": "Source references and structural readback only; not approved, no dates assigned, no change to existing pilot rows. No canonical validator or live HTTP verification."
+  },
+  "stock_extension_group06": {
+    "date": "2026-12-30",
+    "issue": 1772,
+    "added": 7,
+    "unique_total": 45,
+    "additional_holds": 4,
+    "scope": "Review references only, no scheduled release; preferred dates are editorial suggestions, not runtime slots. Existing pilot dates untouched; no canonical validator or live HTTP verification."
   }
 }

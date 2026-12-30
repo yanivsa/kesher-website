@@ -1,0 +1,15 @@
+{
+  "status": "approved-by-owner-attestation",
+  "date": "2026-12-30",
+  "version": "1.0",
+  "scope": "wave-1",
+  "attestation": "Owner Yaniv confirmed professional approval in chat on 2026-12-30; exact wave-one final-layout candidates are the release scope. The individual professional reviewer was not identified; do not attribute the review directly to Shira.",
+  "pdfSha256": {
+    "weekly-couple-check-in": "541e99457d400a3099ddfe1806914bc2ccd9789cda5c915b5d9e2e3323e3f721",
+    "family-screen-agreement": "2f20d0ba0bf66b97f84643dbdf944729cf349c8b05fbf441777d8ff498d677b4",
+    "screen-transition-tracker": "46c00da8ee75562c0ab0fb359fc11bb39f9e8b158b370142e3816de2d74e46b0",
+    "morning-routine-checklist": "bcc083cec7d71029ba84c9a128dc1ea441f7e0dfeee332fadacdcdffe30af0c2",
+    "household-mental-load-map": "cf3bc1578d711550da241052506a6361a91d98ad4b3969ad87a505c57d1911cb",
+    "prepare-for-family-disagreement": "a093a466aa8e85ded80c488cdb8ee233a5a92cd07b25b4b79d8852f7ed5927ce"
+  }
+}
