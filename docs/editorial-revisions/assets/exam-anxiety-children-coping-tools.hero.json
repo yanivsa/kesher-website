@@ -1,0 +1,21 @@
+{
+  "status": "REVIEW_ONLY_HERO_NOT_RELEASE_AUTHORIZED",
+  "slug": "exam-anxiety-children-coping-tools",
+  "candidate_source_sha256": "19c16851a848cf9b835afdfbcae21d3c4043f010c5cb42bb77e04f7e632be970",
+  "provider": "Adobe Firefly",
+  "generation_request_id": "117c805e-1e3c-4351-ac7e-2d74d959e6cf",
+  "generation_asset": "urn:aaid:ps:US:7c431544-a527-40fe-a6ba-834ba14b3bb3",
+  "crop_request_id": "40fcb6af-a0ac-4ed9-ba55-019c4ecff425",
+  "crop_asset": "urn:aaid:ps:US:a7baed4d-bda4-4923-b6c7-a506e9db6403",
+  "file": "docs/editorial-revisions/assets/exam-anxiety-children-coping-tools.hero.jpg",
+  "git_blob_sha": "0d9c6c49fdde06fdeaaa43d43d6de611b729f794",
+  "width": 1200,
+  "height": 675,
+  "format": "JPEG",
+  "derivative": "Center crop and JPEG export, retrieved using Adobe inline asset preview.",
+  "proposed_alt": "ילד מתרגל לקראת מבחן ליד שולחן כתיבה, ואמו יושבת לצדו ותומכת בו ברוגע.",
+  "visual_review": "ChatGPT inspected original and cropped output: relevant fictional mother and school-age child at worksheet, no overlay or brand, natural scene. Not actual clients or Shira.",
+  "license_review_required": true,
+  "independent_pixel_and_catalog_review_required": true,
+  "publication_authorized": false
+}
