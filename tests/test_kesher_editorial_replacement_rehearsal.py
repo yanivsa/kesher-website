@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.kesher_editorial_replacement_rehearsal import rehearse
+from scripts.kesher_editorial_replacement_rehearsal import rehearse, release_quality_review
 from scripts.kesher_runtime.identity import digest
 
 
@@ -97,6 +97,27 @@ class ReplacementRehearsalTests(unittest.TestCase):
                                 expected_bindings_sha256=digest(b),predecessor=old,candidate=new)
                 self.assertEqual(r["slug"],slug)
                 self.assertTrue(r["rollback_verified_in_memory"])
+
+    def test_full_historical_quality_reports_missing_links_and_generic_hero(self):
+        new=dict(self.new, controllerManaged=True, imageSourceUrl="curated://public/images/fallback/parenting.jpg")
+        r=release_quality_review(self.rows,new)
+        self.assertIn("three_distinct_internal_links_required",r["editorial_errors"])
+        self.assertTrue(r["generic_or_unknown_hero_provenance"])
+        self.assertFalse(r["hero_approved"])
+        self.assertFalse(r["publication_authorized"])
+
+    def test_revised_exam_pilot_passes_editorial_checks_but_not_hero_approval(self):
+        folder=Path(__file__).resolve().parents[1]/"docs/editorial-revisions"
+        p=json.loads((folder/"exam-anxiety-children-coping-tools.json").read_text())
+        ids=["child-refuses-homework","gifted-children-perfectionism-tears",
+             "gifted-adhd-executive-functions-struggle"]
+        r=release_quality_review([p]+[{"id":i} for i in ids],p)
+        self.assertEqual(r["editorial_errors"],[])
+        self.assertEqual(len(r["internal_blog_targets"]),3)
+        self.assertTrue(r["generic_or_unknown_hero_provenance"])
+        self.assertFalse(r["hero_approved"])
+        self.assertIn("missing_internal_target:/blog/child-refuses-homework",
+                      release_quality_review([p],p)["editorial_errors"])
 
 
 if __name__=="__main__":
