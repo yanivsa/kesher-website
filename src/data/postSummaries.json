@@ -1,5 +1,95 @@
 [
   {
+    "id": "teen-new-years-eve-party-boundaries",
+    "title": "מסיבות סילבסטר לבני נוער: איך מציבים גבולות בלי להרוס את הבילוי?",
+    "date": "2026-12-30",
+    "category": "הדרכת הורים",
+    "subcategory": "גבולות בגיל ההתבגרות",
+    "excerpt": "המתבגר רוצה לצאת למסיבת סילבסטר? כך מתאמים שעת חזרה, מציבים גבולות סביב אלכוהול ולחץ חברתי, ושומרים על האפשרות להתקשר הביתה בכל מצב.",
+    "image": "/images/generated/blog/teen-new-years-eve-party-boundaries.jpg"
+  },
+  {
+    "id": "year-end-couples-review-without-complaints",
+    "title": "סיכום שנה זוגי: איך מסתכלים על השנה שעברה בלי להפוך את השיחה לרשימת תלונות?",
+    "date": "2026-12-30",
+    "category": "ייעוץ זוגי",
+    "subcategory": "תקשורת וקרבה בזוגיות",
+    "excerpt": "רוצים לעשות סיכום שנה זוגי בלי לגלוש לפנקסנות ותלונות? כך בונים שיחה קצרה של 30 דקות שמתחילה בהערכה הדדית ובוחרת צעד אחד משותף להמשך.",
+    "image": "/images/generated/blog/year-end-couples-review-without-complaints.jpg"
+  },
+  {
+    "id": "year-end-parenting-reflection-without-guilt",
+    "title": "סיכום שנה בהורות: איך בודקים מה השתפר בלי להלקות את עצמנו?",
+    "date": "2026-12-29",
+    "category": "הדרכת הורים",
+    "subcategory": "חמלה עצמית והורות מודעת",
+    "excerpt": "בסוף השנה הראש קופץ מיד לרגעים שבהם איבדנו סבלנות. איך עושים סיכום שנה בהורות שמזהה התקדמות אמיתית, מפחית אשמה ובוחר שינוי קטן אחד שאפשר להתמיד בו?",
+    "image": "/images/blog/year-end-parenting-reflection-without-guilt.jpg"
+  },
+  {
+    "id": "adhd-hyperfocus-screen-time-transitions",
+    "title": "הפרעת קשב וזמן מסך: למה הילד לא מגיב כשמגיע הזמן לכבות?",
+    "date": "2026-12-28",
+    "category": "הדרכת הורים",
+    "subcategory": "הפרעת קשב ותפקודים ניהוליים",
+    "excerpt": "הילד שקוע במשחק ולא מגיב כשזמן המסך מסתיים? הכירו את מיקוד היתר ואת הקושי בהערכת זמן, ונסו התראה חזותית, פנייה קרובה ונקודת עצירה מוסכמת.",
+    "image": "/images/blog/adhd-hyperfocus-screen-time-transitions.jpg"
+  },
+  {
+    "id": "teen-dating-parental-boundaries-guidance",
+    "title": "אהבה ראשונה בגיל ההתבגרות: איך הורים מציבים גבולות בלי לגרום למתבגרים להסתיר?",
+    "date": "2026-12-28",
+    "category": "הדרכת הורים",
+    "subcategory": "גיל ההתבגרות",
+    "excerpt": "75% מההורים מוכנים לארח את בן או בת הזוג של המתבגר, אך כמעט מחצית מודים שאין להם כללים ברורים. איך מלווים אהבה ראשונה בגיל ההתבגרות בפתיחות, עם גבולות בטוחים ובלי לעורר הסתרה?",
+    "image": "/images/generated/blog/teen-dating-parental-boundaries-guidance.jpg"
+  },
+  {
+    "id": "couples-gratitude-relationship-power",
+    "title": "הכרת תודה בזוגיות: למה לפעמים גם כשאומרים תודה, עדיין מרגישים מובנים מאליהם?",
+    "date": "2026-12-24",
+    "category": "ייעוץ זוגי",
+    "subcategory": "תקשורת זוגית",
+    "excerpt": "תודה על ארוחת הערב היא התחלה טובה, אבל מה קורה כשאחד מבני הזוג קובע והשני תמיד מתגמש? מחקרים על הכרת תודה ומאזן כוחות מציעים דרך לחבר הערכה לשותפות אמיתית.",
+    "image": "/images/blog/couples-gratitude-relationship-power.jpg"
+  },
+  {
+    "id": "long-term-couples-burnout-twenty-years",
+    "title": "שחיקה בזוגיות אחרי שנים יחד: למה 'משבר 20 השנים' מפתיע זוגות ואיך יוצאים ממנו?",
+    "date": "2026-12-27",
+    "category": "ייעוץ זוגי",
+    "subcategory": "זוגיות ארוכת שנים",
+    "excerpt": "יותר מרבע מהפרידות קורות אחרי עשרים שנות נישואין ויותר — לעיתים בלי ריב אחד גדול. איך מזהים שחיקה שקטה בזוגיות ותיקה ומה באמת עוזר להחזיר קרבה ושותפות?",
+    "image": "/images/generated/blog/long-term-couples-burnout-twenty-years.jpg"
+  },
+  {
+    "id": "social-media-age-limits-parental-mediation",
+    "title": "רשתות חברתיות לילדים: למה הגבלת גיל בחוק לא מספיקה בלי תיווך הורי בבית?",
+    "date": "2026-12-26",
+    "category": "הדרכת הורים",
+    "subcategory": "מסכים ובטיחות ברשת",
+    "excerpt": "גל החקיקה העולמי להגבלת רשתות חברתיות לילדים נותן להורים גיבוי חשוב, אך הנתונים והמחקרים מראים שרק שילוב של גבולות יזומים, דוגמה אישית ושיח סקרני מגן באמת על הילדים.",
+    "image": "/images/generated/blog/social-media-age-limits-parental-mediation.jpg"
+  },
+  {
+    "id": "emotional-flooding-five-second-pause-couples",
+    "title": "הצפה רגשית בזוגיות: הכוח של עצירה ל-5 שניות באמצע ריב",
+    "date": "2026-12-25",
+    "category": "ייעוץ זוגי",
+    "subcategory": "תקשורת זוגית",
+    "excerpt": "כשעולה הדופק באמצע ריב זוגי, המוח עובר להישרדות ומפסיק להקשיב. מה המחקר מגלה על הצפה רגשית בזוגיות, ואיך עצירה של 5 שניות ומילת עצירה מצילות את השיחה?",
+    "image": "/images/blog/emotional-flooding-five-second-pause-couples.jpg"
+  },
+  {
+    "id": "ai-chatbot-emotional-reliance-couples",
+    "title": "בינה מלאכותית בזוגיות: כשפורקים לצ'אטבוט במקום לבן או בת הזוג",
+    "date": "2026-12-25",
+    "category": "ייעוץ זוגי",
+    "subcategory": "תקשורת זוגית",
+    "excerpt": "אחרי ויכוח זוגי קל לפרוק לצ'אטבוט שמסכים איתנו מיד, אבל המחיר הוא ריחוק שקט. איך מזהים שהבינה המלאכותית מחליפה שיחה זוגית ומחזירים את הקרבה הביתה?",
+    "image": "/images/blog/ai-chatbot-emotional-reliance-couples.jpg"
+  },
+  {
     "id": "family-holiday-budget-without-disappointing-kids",
     "title": "תקציב חגים למשפחה: איך עוברים את החגים בלי חובות ובלי לאכזב את הילדים?",
     "date": "2026-12-24",
