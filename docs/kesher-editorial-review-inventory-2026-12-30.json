@@ -31,7 +31,25 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1069,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "research_recheck": {
+        "date": "2026-12-30",
+        "verified_abstracts": [
+          "https://pubmed.ncbi.nlm.nih.gov/38227295/",
+          "https://pubmed.ncbi.nlm.nih.gov/29710097/"
+        ],
+        "needs_recheck": [
+          "https://doi.org/10.1007/s11423-023-10337-7"
+        ],
+        "intake_window_start": "2026-12-31",
+        "status": "hold_until_allowed_window_and_remaining_source_review"
+      }
     },
     {
       "slug": "gifted-children-learning-motivation",
@@ -59,7 +77,13 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1044,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "adhd-study-habits-task-initiation",
@@ -87,7 +111,13 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1008,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "couples-different-sleep-schedules",
@@ -115,7 +145,13 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1012,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "teen-first-paycheck-money-independence",
@@ -143,7 +179,13 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1010,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "grandparents-sharing-child-photos-consent",
@@ -172,7 +214,13 @@
         "exact_source_approval",
         "release_authority",
         "explicit_overlap_hold"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1008,
+        "h3_count": 6,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "tu-bishvat-children-growing-responsibility",
@@ -200,7 +248,13 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1013,
+        "h3_count": 6,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "winter-potty-training-clothes-kindergarten",
@@ -229,7 +283,13 @@
         "exact_source_approval",
         "release_authority",
         "explicit_overlap_hold"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1017,
+        "h3_count": 8,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "family-vacation-with-friends-agreements",
@@ -257,7 +317,13 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1010,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "family-day-child-feels-less-important",
@@ -285,7 +351,13 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1015,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "family-dinner-conversation-with-children",
@@ -313,7 +385,15 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1006,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "choosing-high-school-major-parent-support",
@@ -341,7 +421,15 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "child-refuses-hug-kiss-family-boundaries",
@@ -369,7 +457,15 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1007,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "children-sharing-bedroom-privacy-boundaries",
@@ -397,7 +493,13 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "couples-separate-friendships-social-time",
@@ -426,7 +528,13 @@
         "exact_source_approval",
         "release_authority",
         "explicit_overlap_hold"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1007,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "working-from-home-children-parent-availability",
@@ -454,7 +562,15 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1012,
+        "h3_count": 8,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "child-bored-despite-many-toys",
@@ -482,7 +598,15 @@
         "hero_provenance",
         "exact_source_approval",
         "release_authority"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1039,
+        "h3_count": 8,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "purim-costume-child-sensory-sensitivity",
@@ -511,7 +635,15 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1013,
+        "h3_count": 8,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "gifted-children-academic-acceleration-decisions",
@@ -540,7 +672,13 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1000,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "job-loss-couples-support-without-control",
@@ -569,7 +707,15 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "purim-mishloach-manot-child-exclusion",
@@ -598,7 +744,18 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [
+          "latin_visible_prose",
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": [
+          "ADHD"
+        ]
+      }
     },
     {
       "slug": "passover-seder-children-participation-patience",
@@ -627,7 +784,15 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1001,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "passover-seder-couples-different-traditions",
@@ -656,7 +821,15 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1002,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "passover-vacation-adhd-children-routine",
@@ -685,7 +858,19 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1008,
+        "h3_count": 7,
+        "flags": [
+          "latin_visible_prose",
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": [
+          "ADHD",
+          "CDC"
+        ]
+      }
     },
     {
       "slug": "personal-ai-agent-couple-messages-authenticity",
@@ -715,7 +900,32 @@
         "release_authority",
         "current_product_fact_check",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1002,
+        "h3_count": 7,
+        "flags": [
+          "latin_visible_prose",
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": [
+          "Dots",
+          "ChatGPT",
+          "Gemini",
+          "AI"
+        ]
+      },
+      "current_packet": {
+        "issue": 1760,
+        "slot": "2026-12-31",
+        "structural_preflight": {
+          "word_count": 1008,
+          "h3_count": 7,
+          "flags": [],
+          "latin_tokens": []
+        },
+        "status": "intake_pending_not_approved"
+      }
     },
     {
       "slug": "ai-agents-gifted-children-research-projects",
@@ -745,7 +955,20 @@
         "release_authority",
         "current_product_fact_check",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1002,
+        "h3_count": 7,
+        "flags": [
+          "latin_visible_prose",
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": [
+          "AI",
+          "Dots",
+          "ChatGPT"
+        ]
+      }
     },
     {
       "slug": "ai-agent-family-budget-purchase-approvals",
@@ -775,7 +998,20 @@
         "release_authority",
         "current_product_fact_check",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1002,
+        "h3_count": 7,
+        "flags": [
+          "latin_visible_prose",
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": [
+          "AI",
+          "Dots",
+          "Gemini"
+        ]
+      }
     },
     {
       "slug": "shared-new-experiences-couples-relationship-boredom",
@@ -804,7 +1040,13 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1002,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "first-grade-asking-teacher-for-help",
@@ -834,7 +1076,15 @@
         "release_authority",
         "explicit_overlap_hold",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1003,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "independence-day-children-noise-sensitive-celebrations",
@@ -863,7 +1113,15 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     },
     {
       "slug": "lag-baomer-teens-peer-pressure-parent-agreements",
@@ -892,7 +1150,17 @@
         "exact_source_approval",
         "release_authority",
         "verify_backlog_mapping_or_custom_intake"
-      ]
+      ],
+      "structural_preflight": {
+        "word_count": 1053,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
     }
-  ]
+  ],
+  "preflight_scope": "Read-only JS structural checks on all original issue drafts and exact current packet; approximates selected gates, not canonical Python validation, source relevance review, live HTTP, image approval, CI or release authorization. Flags require review; zero flags is not approval.",
+  "preflight_checked_at": "2026-12-30"
 }
