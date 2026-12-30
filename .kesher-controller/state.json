@@ -2060,9 +2060,9 @@
         "article_title": "סיכום שנה בהורות: איך בודקים מה השתפר בלי להלקות את עצמנו?",
         "article_url": "https://kesher.saharoni.com/blog/year-end-parenting-reflection-without-guilt",
         "article_live": false,
-        "article_deploy_status": "running",
+        "article_deploy_status": "exhausted",
         "article_last_deploy_dispatch_at": "2026-12-30T01:51:27.197247+00:00",
-        "last_error": null
+        "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
       }
     }
   ],
