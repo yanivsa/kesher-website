@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { wave2Worksheets } from './printables-wave2.mjs';
 import { additionalWorksheets } from './printables-pilot-additional.mjs';
 
 export const worksheets = [
@@ -105,12 +106,18 @@ async function fontCSS() {
   }));
   return faces.join('\n');
 }
-export async function generatePilot({ releaseCandidate = false } = {}) {
+export const worksheetsForWave = (wave = '1') => {
+  if (wave === '1') return worksheets;
+  if (wave === '2') return wave2Worksheets;
+  throw new Error('Unknown printable wave: ' + wave);
+};
+export async function generatePilot({ releaseCandidate = false, wave = '1' } = {}) {
+  const selected = worksheetsForWave(wave);
   const out = await mkdtemp(join(tmpdir(),'kesher-printables-'));
   const fonts = await fontCSS();
   const browser = await chromium.launch({headless:true});
   try {
-    for(const w of worksheets) {
+    for(const w of selected) {
       const html = renderWorksheet(w,fonts,{ releaseCandidate });
       const page = await browser.newPage({viewport:{width:695,height:1024}});
       try {
@@ -123,10 +130,10 @@ export async function generatePilot({ releaseCandidate = false } = {}) {
         await writeFile(join(out,w.slug+'.html'),html,'utf8');
       } finally { await page.close(); }
     }
-    await writeFile(join(out,'manifest.json'),JSON.stringify(worksheets,null,2),'utf8');
+    await writeFile(join(out,'manifest.json'),JSON.stringify(selected,null,2),'utf8');
     return out;
   } finally { await browser.close(); }
 }
 if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href) {
-  console.log(await generatePilot({ releaseCandidate: process.argv.includes('--release-candidate') }));
+  console.log(await generatePilot({ releaseCandidate: process.argv.includes('--release-candidate'), wave: process.argv.includes('--wave-2') ? '2' : '1' }));
 }

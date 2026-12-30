@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { generatePilot, worksheets } from './printables-pilot.mjs';
+import { generatePilot, worksheetsForWave } from './printables-pilot.mjs';
 
 const sha256 = data => createHash('sha256').update(data).digest('hex');
 const run = (cmd,args) => execFileSync(cmd,args,{encoding:'utf8',maxBuffer:8*1024*1024});
@@ -36,10 +36,10 @@ export function checkPdf(info,text,urls,fonts,w) {
   const safe=/^JavaScript:\s+no/im.test(info)&&/^Encrypted:\s+no/im.test(info);
   return {pages,a4,hebrew,links,embeddedHebrew,tagged,safe,passed:pages===1&&a4&&hebrew&&links&&embeddedHebrew&&tagged&&safe};
 }
-export async function prepareReviewPack({ releaseCandidate = false } = {}) {
-  const out=await generatePilot({ releaseCandidate });
+export async function prepareReviewPack({ releaseCandidate = false, wave = '1' } = {}) {
+  const out=await generatePilot({ releaseCandidate, wave });
   const records=[];
-  for(const w of worksheets){
+  for(const w of worksheetsForWave(wave)){
     const pdfPath=join(out,w.slug+'.pdf');
     const checks=checkPdf(run('pdfinfo',[pdfPath]),run('pdftotext',[pdfPath,'-']),run('pdfinfo',['-url',pdfPath]),run('pdffonts',[pdfPath]),w);
     if(!checks.passed) throw new Error(w.slug+' failed PDF checks: '+JSON.stringify(checks));
@@ -50,4 +50,4 @@ export async function prepareReviewPack({ releaseCandidate = false } = {}) {
   await writeFile(join(out,'review-manifest.json'),JSON.stringify({status:'awaiting-review',resources:records},null,2)+'\n','utf8');
   return out;
 }
-if(process.argv[1] && existsSync(process.argv[1]) && import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href) console.log(await prepareReviewPack({ releaseCandidate: process.argv.includes('--release-candidate') }));
+if(process.argv[1] && existsSync(process.argv[1]) && import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href) console.log(await prepareReviewPack({ releaseCandidate: process.argv.includes('--release-candidate'), wave: process.argv.includes('--wave-2') ? '2' : '1' }));
