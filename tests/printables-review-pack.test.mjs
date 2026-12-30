@@ -19,6 +19,10 @@ describe('printable review pack',()=>{
   const a=reviewRecord(w,Buffer.from('pdf'),Buffer.from('png'),checks);
   expect(a.status).toBe('awaiting-review');
   expect(a.review).toBeNull();
+  const final = reviewRecord(w,Buffer.from('pdf'),Buffer.from('png'),checks,{releaseCandidate:true});
+  expect(final.version).toBe('1.0');
+  expect(final.review).toBeNull();
+  expect(final.sourceSha256).toBe(a.sourceSha256);
   expect(a.sourceSha256).toMatch(/^[a-f0-9]{64}$/);
   expect(a.pdfSha256).not.toBe(reviewRecord(w,Buffer.from('another'),Buffer.from('png'),checks).pdfSha256);
   expect(()=>reviewRecord(w,Buffer.from('pdf'),Buffer.from('png'),{passed:false})).toThrow();
