@@ -16,6 +16,7 @@ export interface PublishedPrintable {
   pdf: string;
   preview: string;
   instructions: string[];
+  cards?: { title: string; text: string }[];
   sections: { heading: string; text: string }[];
   article: string;
   articleLabel: string;
