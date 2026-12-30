@@ -41,7 +41,7 @@
     "quality_violations": [],
     "live": true,
     "next_deploy_retry_at": null,
-    "live_verified_at": "2026-12-30T01:46:11.057908+00:00"
+    "live_verified_at": "2026-12-30T01:46:38.394041+00:00"
   },
   "backlog": [
     {
@@ -2069,33 +2069,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-29T16:16:08.999058+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T16:21:27.773081+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T16:26:51.529595+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
       "at": "2026-12-29T16:31:20.036308+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2917,9 +2890,27 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2026-12-30T01:46:38.394064+00:00",
+      "from": "complete",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-30T01:46:40.422875+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2026-12-30T01:46:42.154338+00:00",
+      "from": "long_video_complete",
+      "to": "complete",
+      "reason": "article, long-form video and derivative Short verified public"
     }
   ],
-  "updated_at": "2026-12-30T01:41:38.053661+00:00",
+  "updated_at": "2026-12-30T01:46:42.154357+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
