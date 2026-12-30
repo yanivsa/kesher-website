@@ -28,8 +28,8 @@
     "image_head_sha": "83fc2854504cd481d1329a8ea16e179c5ebd6713",
     "merge_candidate_sha": "83fc2854504cd481d1329a8ea16e179c5ebd6713",
     "normalization_drift_count": 0,
-    "merge_dispatch_count": 2,
-    "merge_dispatch_at": "2026-12-30T00:16:28.091134+00:00"
+    "merge_dispatch_count": 3,
+    "merge_dispatch_at": "2026-12-30T00:21:31.107134+00:00"
   },
   "backlog": [
     {
@@ -3506,9 +3506,10 @@
         "slot": "2026-12-30"
       },
       "intent_at": "2026-12-30T00:20:49.323587+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 52644984958,
+      "dispatched_at": "2026-12-30T00:20:49.323587+00:00"
     }
   },
   "last_child_notification": {
@@ -3534,17 +3535,5 @@
       "superseded_conclusion": "success",
       "reason": "deploy for SHA f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993 superseded by newer main SHA 6ea889eff2a9cdafdd5efc74714f17d1c6833b08"
     }
-  ],
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": "2026-12-29T22:17:46.411842+00:00",
-    "run_id": 52623158911,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
-  }
+  ]
 }
