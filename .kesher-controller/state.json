@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-30",
-  "status": "waiting_for_article_window",
+  "status": "article_normalizing",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -15,12 +15,14 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "pending",
+    "normalization_status": "running",
     "deploy_run_id": 52626477211,
     "pr_number": 1751,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1751",
     "current_pr_head_sha": "e237141c5765588bc7e957519e3677217744d634",
-    "jules_head_sha": "e237141c5765588bc7e957519e3677217744d634"
+    "jules_head_sha": "e237141c5765588bc7e957519e3677217744d634",
+    "normalization_slot": "2026-12-30",
+    "normalization_dispatched_at": "2026-12-30T00:06:36.403060+00:00"
   },
   "backlog": [
     {
@@ -2789,9 +2791,19 @@
       "from": "article_needed",
       "to": "waiting_for_article_window",
       "reason": "publication slot has not opened"
+    },
+    {
+      "at": "2026-12-30T00:06:36.403092+00:00",
+      "from": "waiting_for_article_window",
+      "to": "article_normalizing",
+      "reason": "dirty or stale article PR dispatched to trusted normalizer",
+      "details": {
+        "pr_number": 1751,
+        "slot": "2026-12-30"
+      }
     }
   ],
-  "updated_at": "2026-12-29T22:33:45.572758+00:00",
+  "updated_at": "2026-12-30T00:06:36.403099+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3468,9 +3480,10 @@
         "slot": "2026-12-30"
       },
       "intent_at": "2026-12-30T00:05:50.236400+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 52642694522,
+      "dispatched_at": "2026-12-30T00:05:50.236400+00:00"
     }
   },
   "last_child_notification": {
@@ -3494,17 +3507,5 @@
       "superseded_conclusion": "success",
       "reason": "deploy for SHA f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993 superseded by newer main SHA 6ea889eff2a9cdafdd5efc74714f17d1c6833b08"
     }
-  ],
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": "2026-12-29T22:17:46.411842+00:00",
-    "run_id": 52623158911,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
-  }
+  ]
 }
