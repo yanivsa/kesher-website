@@ -1,6 +1,6 @@
 // Pilot only: drafts are never placed in public/ or connected to publishing.
 import { chromium } from 'playwright';
-import { realpathSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { readFile, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -127,6 +127,6 @@ export async function generatePilot({ releaseCandidate = false } = {}) {
     return out;
   } finally { await browser.close(); }
 }
-if (process.argv[1] && import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href) {
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href) {
   console.log(await generatePilot({ releaseCandidate: process.argv.includes('--release-candidate') }));
 }
