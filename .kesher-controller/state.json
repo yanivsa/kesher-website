@@ -41,7 +41,7 @@
     "quality_violations": [],
     "live": true,
     "next_deploy_retry_at": null,
-    "live_verified_at": "2026-12-30T01:31:00.256220+00:00"
+    "live_verified_at": "2026-12-30T01:31:33.271392+00:00"
   },
   "backlog": [
     {
@@ -2069,24 +2069,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-29T15:41:41.348575+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T15:46:41.402537+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
       "at": "2026-12-29T15:51:29.479711+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2938,9 +2920,21 @@
       "from": "article_live",
       "to": "video_running",
       "reason": "video workflow already active"
+    },
+    {
+      "at": "2026-12-30T01:31:33.271423+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-30T01:31:35.531685+00:00",
+      "from": "article_live",
+      "to": "video_running",
+      "reason": "video workflow already active"
     }
   ],
-  "updated_at": "2026-12-30T01:26:25.271074+00:00",
+  "updated_at": "2026-12-30T01:31:35.531710+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
@@ -2959,16 +2953,17 @@
   },
   "long_video": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "rejected",
     "last_error": null,
     "next_retry_at": "2026-12-29T22:17:46.411842+00:00",
-    "run_id": 52653422932,
+    "run_id": 52654529387,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "overview_evidence_required": true
+    "overview_evidence_required": true,
+    "item_id": "video-20261230-031949-0d98e5af53"
   },
   "short": {
     "attempt_count": 0,
