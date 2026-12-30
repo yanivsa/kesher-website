@@ -16,6 +16,13 @@ describe('printable release gate',()=>{
     expect(printableRoutes(validateRelease([example],false))).toEqual(['/tools/printables','/tools/printables/test-resource']);
     expect(()=>validateRelease([{...example,status:'draft'}],false)).toThrow();
   });
+  it('validates optional interactive cards only in a published resource',()=>{
+    const cards=[{title:'אחד',text:'שאלה ראשונה'},{title:'שניים',text:'שאלה שנייה'}];
+    expect(validateRelease([{...example,cards}],false)).toHaveLength(1);
+    for(const bad of [[],[{title:'',text:'שאלה'}],cards.map(x=>({...x,text:''}))]){
+      expect(()=>validateRelease([{...example,cards:bad}],false)).toThrow();
+    }
+  });
   it('requires real review metadata and prevents duplicates, traversal and missing accessible text',()=>{
     for(const patch of [{review:null},{review:{reviewer:'',date:'2026-12-30'}},{slug:'../bad'},{pdf:'/elsewhere.pdf'},{sections:[]},{bytes:0},{pdfSha256:''},{previewSha256:'bad'},{updatedAt:'2026-02-31'}]){
       expect(()=>validateRelease([{...example,...patch}],false)).toThrow();
