@@ -1,5 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const root = path.resolve(__dirname, '..');
 const manifest = require('../src/features/printables/published.json');
 const categories = new Set(['זוגיות','הדרכת הורים','ADHD','גישור','מחוננים','משפחה','ויסות רגשי','כלכלת המשפחה','מעברים']);
@@ -19,9 +21,11 @@ function validateRelease(items, verifyAssets = true) {
     if (!/^\/blog\/[a-z0-9-]+$/.test(p.article) || !/^\/services\/[a-z0-9-]+$/.test(p.service)) throw new Error('Invalid related route: '+p.slug);
     if (!Array.isArray(p.instructions) || !p.instructions.length || !p.instructions.every(nonempty) || !Array.isArray(p.sections) || !p.sections.length || !p.sections.every(s=>s && nonempty(s.heading) && nonempty(s.text))) throw new Error('Missing accessible HTML equivalent: '+p.slug);
     if (!Array.isArray(p.sources) || !p.sources.length || !p.sources.every(s=>s && nonempty(s.label) && typeof s.url==='string' && /^https:\/\//.test(s.url))) throw new Error('Missing professional sources: '+p.slug);
+    if (!['sourceSha256','pdfSha256','previewSha256'].every(k=>typeof p[k]==='string' && /^[a-f0-9]{64}$/.test(p[k]))) throw new Error('Missing printable fingerprints: '+p.slug);
     if (verifyAssets) {
       const pdf = fs.readFileSync(assetPath(p.pdf));
       const png = fs.readFileSync(assetPath(p.preview));
+      if (sha256(pdf)!==p.pdfSha256 || sha256(png)!==p.previewSha256) throw new Error('Printable asset fingerprint mismatch: '+p.slug);
       if (pdf.subarray(0,5).toString()!=='%PDF-' || pdf.length!==p.bytes || png.subarray(0,8).toString('hex')!=='89504e470d0a1a0a') throw new Error('Invalid or stale printable files: '+p.slug);
     }
   }
