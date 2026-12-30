@@ -89,6 +89,38 @@
       "origin_provider": "Pexels",
       "origin_provenance": "Pexels photo #8525001 by olia danilevich (Pexels License, free for commercial use); 1200x675 visually inspected 2026-12-23",
       "sha256": "3d8306436817cce4e5b0af0bc044e65a3396276ee317bb1d363c437b728f1b53"
+    },
+    {
+      "category": "couples",
+      "path": "public/images/fallback/couples/couples_morning_kitchen_talk.jpg",
+      "description": "צילום מציאותי של בני זוג בשיחת בוקר רגועה במטבח ביתי מואר עם כוס קפה, המבטא קרבה ותקשורת יומיומית",
+      "origin_provider": "Pexels",
+      "origin_provenance": "https://www.pexels.com/photo/4045743/",
+      "sha256": "6188811300653002ec15f3a156a1c1d14e81b507b9b595c1b0315220a252a603"
+    },
+    {
+      "category": "dating",
+      "path": "public/images/fallback/dating/dating_bakery_coffee_talk.jpg",
+      "description": "צילום מציאותי של בני זוג מחייכים עם כוסות קפה בבית קפה חמים, המתאים להיכרות ודייטים ראשונים",
+      "origin_provider": "Pexels",
+      "origin_provenance": "https://www.pexels.com/photo/smiling-young-couple-talking-in-cafe-drinking-coffee-together-5910782/",
+      "sha256": "4e72c7fa2757cb8176b6620d2a72508c52c6e5cb6f8cd6ab4014f69a7b8621a9"
+    },
+    {
+      "category": "parenting",
+      "path": "public/images/fallback/parenting/parenting_sofa_reading_together.jpg",
+      "description": "צילום מציאותי של אם ובת קוראות יחד בשלווה על ספה ביתית חמימה, המדגיש קשר הורי רגוע וזמן איכות",
+      "origin_provider": "Pexels",
+      "origin_provenance": "https://www.pexels.com/photo/mother-and-daughter-reading-books-on-a-sofa-5979674/",
+      "sha256": "de8836741cec8828f76dfcf3b7773c0927f5fd026d1d2a44e1f40985d027faf2"
+    },
+    {
+      "category": "singles",
+      "path": "public/images/fallback/singles/singles_sunlit_desk_journaling.jpg",
+      "description": "צילום מציאותי של אישה כותבת במחברת עם כוס קפה ליד שולחן ביתי שטוף שמש, המתאים להתבוננות אישית ורווקות",
+      "origin_provider": "Pexels",
+      "origin_provenance": "https://www.pexels.com/photo/woman-writing-on-her-notebook-while-holding-a-cup-7616800/",
+      "sha256": "d47895000b71e9793cd49b3f2fdc1d8e2e80a1c7087cdc38ab7dc17c8f9024fe"
     }
   ]
 }
