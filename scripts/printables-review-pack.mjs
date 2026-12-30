@@ -14,6 +14,8 @@ export function reviewRecord(w, pdf, preview, checks, { releaseCandidate = false
     slug:w.slug,title:w.title,category:w.category,version:releaseCandidate?'1.0':w.version,status:'awaiting-review',
     sourceSha256:sha256(JSON.stringify(w)),pdfSha256:sha256(pdf),previewSha256:sha256(preview),
     bytes:pdf.length,pages:checks.pages,article:w.article,reference:w.reference,
+    audience:w.audience,minutes:w.minutes,description:w.intro,articleLabel:w.articleLabel,service:w.service,referenceLabel:w.referenceLabel,
+    intendedPdfPath:'/printables/'+w.slug+'.pdf',intendedPreviewPath:'/printables/'+w.slug+'.png',
     instructions:[w.intro,w.example],sections:[
       ...(w.table?[{heading:'טבלה למילוי',text:[w.table.headers.join(' | '),...w.table.rows.map(r=>r.map(c=>c||'___').join(' | '))].join('\n')}]:[]),
       ...(w.checklist?[{heading:'פעולות לסימון',text:w.checklist.join('\n')}]:[]),
