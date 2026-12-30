@@ -1,10 +1,10 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-30",
-  "status": "complete",
+  "cycle": "2026-12-31",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -15,33 +15,7 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "complete",
-    "deploy_run_id": 52777178504,
-    "pr_number": 1751,
-    "pr_url": "https://github.com/yanivsa/kesher-website/pull/1751",
-    "current_pr_head_sha": "83fc2854504cd481d1329a8ea16e179c5ebd6713",
-    "jules_head_sha": "e237141c5765588bc7e957519e3677217744d634",
-    "normalization_slot": "2026-12-30",
-    "normalization_dispatched_at": "2026-12-30T00:06:36.403060+00:00",
-    "normalization_run_id": 52642694522,
-    "normalized_head_sha": "83fc2854504cd481d1329a8ea16e179c5ebd6713",
-    "image_head_sha": "83fc2854504cd481d1329a8ea16e179c5ebd6713",
-    "merge_candidate_sha": "83fc2854504cd481d1329a8ea16e179c5ebd6713",
-    "normalization_drift_count": 0,
-    "merge_dispatch_count": 3,
-    "merge_dispatch_at": "2026-12-30T00:21:31.107134+00:00",
-    "slug": "year-end-couples-review-without-complaints",
-    "title": "סיכום שנה זוגי: איך מסתכלים על השנה שעברה בלי להפוך את השיחה לרשימת תלונות?",
-    "url": "https://kesher.saharoni.com/blog/year-end-couples-review-without-complaints",
-    "published_date": "2026-12-30",
-    "quality_content_sha256": "0d98e5af5328b1c1245e03cb05bae251234780299420139cc72711796f67419c",
-    "reconciled_existing_article": true,
-    "quality_status": "passed",
-    "quality_checked_at": "2026-12-30T21:56:21.426507+00:00",
-    "quality_violations": [],
-    "live": true,
-    "next_deploy_retry_at": null,
-    "live_verified_at": "2026-12-30T21:56:50.326798+00:00"
+    "normalization_status": "pending"
   },
   "backlog": [
     {
@@ -2069,126 +2043,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-30T19:11:12.034847+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-30T19:16:22.753010+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-30T19:16:23.622067+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-30T19:16:24.449314+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-30T19:21:12.053409+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-30T19:21:12.799141+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-30T19:21:13.460158+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-30T19:26:23.561162+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-30T19:26:24.350300+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-30T19:26:25.237511+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-30T19:31:17.636753+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-30T19:31:18.886566+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-30T19:31:20.199712+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-30T19:36:15.478784+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-30T19:36:16.159411+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-30T19:36:16.901382+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-30T19:41:38.903437+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2026-12-30T19:41:40.671554+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
-      "at": "2026-12-30T19:41:42.696599+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2026-12-30T19:46:17.293317+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
       "at": "2026-12-30T19:46:18.254076+00:00",
       "from": "article_live",
       "to": "complete",
@@ -2667,187 +2521,62 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2026-12-30T22:00:50.409201+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-30T22:00:50.409207+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-30T22:00:50.410473+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-30T21:56:54.082679+00:00",
+  "updated_at": "2026-12-30T22:00:50.409178+00:00",
   "image": {
-    "attempt_count": 1,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 52643066141,
+    "run_id": null,
     "processed_run_id": null,
-    "provider_id": "Local",
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "last_dispatch_at": "2026-12-30T00:08:58.047298+00:00",
-    "artifact_sha256": "29d3c1ffb81a461ebd6d850d3d07563a491fb35ae5ebdbe0df21d2926c37a6cc",
-    "source_id": "local://public/images/fallback/singles/adulthood_morning_coffee.jpg",
-    "image_path": "/images/generated/blog/year-end-couples-review-without-complaints.jpg"
+    "failure_count_by_type": {}
   },
   "long_video": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 52654529387,
+    "run_id": null,
     "processed_run_id": null,
-    "provider_id": "2ccc3476-fb12-4f81-b765-0fb8cc98ad37",
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "overview_evidence_required": true,
-    "item_id": "video-20261230-032754-0d98e5af53-a2",
-    "youtube_id": "JtFPn9i_oUY",
-    "youtube_url": "https://youtu.be/JtFPn9i_oUY",
-    "verified": true,
-    "technical_verified": true,
-    "visual_pipeline": "notebooklm-native-signature-v1",
-    "codec": "h264",
-    "width": 1280,
-    "height": 720,
-    "duration": 106.958,
-    "content_duration_seconds": 106.958,
-    "signature_duration_seconds": 3.0,
-    "signature_overlay": true,
-    "signature_fullscreen": true,
-    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "artifact_id": "2ccc3476-fb12-4f81-b765-0fb8cc98ad37",
-    "source_id": "50bee644-5bdc-4752-90e3-b29798662bf2"
+    "failure_count_by_type": {}
   },
   "short": {
     "attempt_count": 0,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 52625468119,
+    "run_id": null,
     "processed_run_id": null,
-    "provider_id": "41bb4e20-29da-4f13-8c69-908a09d9745f",
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "source": {
-      "id": "year-end-couples-review-without-complaints",
-      "slug": "year-end-couples-review-without-complaints",
-      "title": "סיכום שנה זוגי: איך מסתכלים על השנה שעברה בלי להפוך את השיחה לרשימת תלונות?",
-      "date": "2026-12-30",
-      "category": "ייעוץ זוגי",
-      "subcategory": "תקשורת וקרבה בזוגיות",
-      "excerpt": "רוצים לעשות סיכום שנה זוגי בלי לגלוש לפנקסנות ותלונות? כך בונים שיחה קצרה של 30 דקות שמתחילה בהערכה הדדית ובוחרת צעד אחד משותף להמשך.",
-      "canonical_url": "https://kesher.saharoni.com/blog/year-end-couples-review-without-complaints",
-      "content_sha256": "0d98e5af5328b1c1245e03cb05bae251234780299420139cc72711796f67419c",
-      "video_title": "סיכום שנה זוגי: איך מסתכלים על השנה שעברה בלי להפוך את השיחה לרשימת תלונות?",
-      "short_title": "סיכום שנה זוגי: איך מסתכלים על השנה שעברה בלי להפוך את השיחה לרשימת תלונות?",
-      "short_hook": "",
-      "youtube_metadata": {
-        "title": "סיכום שנה זוגי: איך מסתכלים על השנה שעברה בלי להפוך את השיחה לרשימת תלונות?",
-        "description": "רוצים לעשות סיכום שנה זוגי בלי לגלוש לפנקסנות ותלונות? כך בונים שיחה קצרה של 30 דקות שמתחילה בהערכה הדדית ובוחרת צעד אחד משותף להמשך.\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/year-end-couples-review-without-complaints\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
-        "tags": [
-          "ייעוץ זוגי",
-          "תקשורת וקרבה בזוגיות"
-        ]
-      },
-      "short_youtube_metadata": {
-        "title": "בקצרה: סיכום שנה זוגי: איך מסתכלים על השנה שעברה בלי להפוך את השיחה לרשימת תלונות?",
-        "description": "רוצים לעשות סיכום שנה זוגי בלי לגלוש לפנקסנות ותלונות? כך בונים שיחה קצרה של 30 דקות שמתחילה בהערכה הדדית ובוחרת צעד אחד משותף להמשך.\n\nלקריאת המאמר המלא:\nhttps://kesher.saharoni.com/blog/year-end-couples-review-without-complaints\n\nלאתר קשר:\nhttps://kesher.saharoni.com\n\nלתיאום פגישה:\nhttps://kesher.saharoni.com/appointment",
-        "tags": [
-          "ייעוץ זוגי",
-          "תקשורת וקרבה בזוגיות"
-        ]
-      }
-    },
-    "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
-    "task_id": "41bb4e20-29da-4f13-8c69-908a09d9745f",
-    "raw_sha256": "8dcbb6621066a0c96b02a5947ae253334fdd4dcd1ac5440a1febe4389e8c3f8b",
-    "final_sha256": "b1badd5f9484a477a99e07d3a66f4bc5160df059bdd17110feb4f8d39df8add6",
-    "provider_raw_media": {
-      "codec": "h264",
-      "audio_codec": "aac",
-      "width": 720,
-      "height": 1280,
-      "duration": 84.2,
-      "format": "mov,mp4,m4a,3gp,3g2,mj2"
-    },
-    "media": {
-      "codec": "h264",
-      "audio_codec": "aac",
-      "width": 720,
-      "height": 1280,
-      "duration": 84.2,
-      "format": "mov,mp4,m4a,3gp,3g2,mj2"
-    },
-    "provider_video_format": "short",
-    "provider_native_short": true,
-    "provider_native_short_verified": true,
-    "provider_short_fallback_used": false,
-    "fresh_generation_attempt": 1,
-    "overview_provider_identity": {
-      "notebook_id": "cb535ed5-e750-4a24-841d-4d225d1be9f3",
-      "source_id": "50bee644-5bdc-4752-90e3-b29798662bf2",
-      "task_id": "2ccc3476-fb12-4f81-b765-0fb8cc98ad37",
-      "artifact_id": "2ccc3476-fb12-4f81-b765-0fb8cc98ad37",
-      "raw_sha256": "82cadcbd4a427d5242a7f680d2579ad2a987d963c3c5e7a6182a94c40743355b"
-    },
-    "shared_provider_identity": null,
-    "adopted_from_long_item_id": null,
-    "short_start_seconds": 0.0,
-    "short_duration_seconds": 84.2,
-    "audio_provenance": {
-      "schema_version": 1,
-      "mode": "stream_copy",
-      "raw_sha256": "8dcbb6621066a0c96b02a5947ae253334fdd4dcd1ac5440a1febe4389e8c3f8b",
-      "final_sha256": "b1badd5f9484a477a99e07d3a66f4bc5160df059bdd17110feb4f8d39df8add6",
-      "raw_audio_sha256": "b8f01e1db3bb8a3fd765311f4e90f648c1e05a75b4b4e4470b2df259e5e7699f",
-      "final_audio_sha256": "b8f01e1db3bb8a3fd765311f4e90f648c1e05a75b4b4e4470b2df259e5e7699f",
-      "raw_timing": {
-        "codec": "aac",
-        "sample_rate": 44100,
-        "channels": 1,
-        "start_seconds": 0.0,
-        "duration_seconds": 84.265215
-      },
-      "final_timing": {
-        "codec": "aac",
-        "sample_rate": 44100,
-        "channels": 1,
-        "start_seconds": 0.0,
-        "duration_seconds": 84.265215
-      }
-    },
-    "signature_overlay": true,
-    "signature_provenance": {
-      "schema_version": 1,
-      "final_sha256": "b1badd5f9484a477a99e07d3a66f4bc5160df059bdd17110feb4f8d39df8add6",
-      "raw_sha256": "8dcbb6621066a0c96b02a5947ae253334fdd4dcd1ac5440a1febe4389e8c3f8b",
-      "asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-      "segment_sha256": "50a0d82559e7b84c299a9e7965a2ae9f8bd52d0cfe977ecddd99cfd3221cdb7f",
-      "source_duration_seconds": 84.2,
-      "final_duration_seconds": 84.2,
-      "start_seconds": 81.2,
-      "end_seconds": 84.2,
-      "audio_source_sha256": "8dcbb6621066a0c96b02a5947ae253334fdd4dcd1ac5440a1febe4389e8c3f8b"
-    },
-    "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "item_id": "video-20261230-032734-0d98e5af53",
-    "type": "article_short",
-    "youtube_id": "AQ-EZdTrNKI",
-    "youtube_url": "https://youtu.be/AQ-EZdTrNKI",
-    "verified": true,
-    "portrait_verified": true,
-    "signature_verified": true,
-    "signature_asset": "signature-mask.svg",
-    "signature_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642",
-    "visual_pipeline": "notebooklm-native-short-signature-v1",
-    "technical_verified": true,
-    "signature_duration_seconds": 3.0,
-    "signature_fullscreen": true,
-    "signature_video_sha256": "50a0d82559e7b84c299a9e7965a2ae9f8bd52d0cfe977ecddd99cfd3221cdb7f",
-    "source_mode": "direct-short",
-    "width": 720,
-    "height": 1280,
-    "artifact_id": "41bb4e20-29da-4f13-8c69-908a09d9745f",
-    "source_id": "aa4aa025-5bbf-4e60-9db1-8cd898968ba9"
+    "failure_count_by_type": {}
   },
   "migration": {
     "v4_short_controller_state": null
@@ -3458,56 +3187,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": "https://kesher.saharoni.com/blog/year-end-couples-review-without-complaints",
-    "overview_youtube_url": "https://youtu.be/JtFPn9i_oUY",
-    "short_youtube_url": "https://youtu.be/AQ-EZdTrNKI",
-    "overview_edit_verified": true,
-    "short_portrait_verified": true,
-    "short_signature_verified": true,
-    "short_origin_verified": true
-  },
-  "pending_dispatches": {
-    "auto-merge-article-prs.yml": {
-      "workflow": "auto-merge-article-prs.yml",
-      "cycle": "2026-12-30",
-      "inputs": {
-        "pr_number": "1751",
-        "slot": "2026-12-30"
-      },
-      "intent_at": "2026-12-30T00:20:49.323587+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 52644984958,
-      "dispatched_at": "2026-12-30T00:20:49.323587+00:00"
-    }
-  },
-  "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 52777178504,
-    "conclusion": "success",
-    "source_slug": null,
-    "slot": "2026-12-30"
-  },
-  "processed_child_notifications": [
-    "Kesher Daily NotebookLM Video Overview:52623158911",
-    "Kesher Normalize Article PR:52642694522",
-    "Kesher Trusted Article Image:52643066141",
-    "Deploy to Cloudflare Pages:52652649751",
-    "Kesher Trusted Article Image:52714975974",
-    "Deploy to Cloudflare Pages:52777178504"
-  ],
-  "deploy_history": [
-    {
-      "workflow": "deploy.yml",
-      "superseded_sha": "f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993",
-      "current_sha": "6ea889eff2a9cdafdd5efc74714f17d1c6833b08",
-      "superseded_at": "2026-12-29T22:21:31.975955+00:00",
-      "superseded_status": "completed_success",
-      "superseded_run_id": 52623114589,
-      "superseded_conclusion": "success",
-      "reason": "deploy for SHA f0eb686f2a1ec5bfbd8de7a954bc9615a0b33993 superseded by newer main SHA 6ea889eff2a9cdafdd5efc74714f17d1c6833b08"
-    }
-  ]
+  "active_idea": null
 }
