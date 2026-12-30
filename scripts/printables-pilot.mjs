@@ -18,8 +18,8 @@ export const worksheets = [
     intro: 'בחרו רגע שקט שבו שניכם רוצים לדבר. הקדישו 3 דקות להערכה, 8 דקות להקשבה ו־4 דקות להחלטה משותפת. כל אחד מדבר בתורו; השני מקשיב ומשקף לפני שהוא מציע פתרון.',
     example: 'למשל: שמחתי ששאלת איך עבר עליי היום. השבוע הייתי רוצה שנמצא ערב אחד בלי טלפונים.',
     prompts: [
-      ['01','רגע טוב שהיה לנו השבוע','כל אחד משתף בדבר אחד שהעריך אצל השני.',2],
-      ['02','מה הייתי רוצה שתבין או תביני עליי?','דברו על צורך או רגש אחד, בלי האשמות. אפשר לשאול: האם הבנתי אותך נכון?',2],
+      ['01','רגע טוב שהיה לנו השבוע','כל אחד משתף בדבר אחד שהעריך אצל השני.',3],
+      ['02','מה הייתי רוצה שתבין או תביני עליי?','דברו על צורך או רגש אחד, בלי האשמות. אפשר לשאול: האם הבנתי אותך נכון?',3],
       ['03','מה נעשה אחרת בשבוע הקרוב?','בחרו שינוי אחד קטן ומעשי. מי יעשה מה, ומתי?',3],
     ],
     checkIn: 'המועד לשיחה הבאה: __________________',
@@ -64,7 +64,7 @@ section {break-inside:avoid;margin:0 0 9px}
 h2 {font-size:13pt;margin:0;display:flex;align-items:center;gap:8px}
 .num {font-size:10pt;color:#345b48;border:1px solid #789181;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
 .hint {font-size:10.5pt;margin:3px 32px 0 0;color:#46564a}
-.line {height:8mm;border-bottom:1px solid #b8c9bd;margin-inline-start:32px}
+.line {height:11mm;border-bottom:1px solid #b8c9bd;margin-inline-start:32px}
 .check {border:1px solid #cbd9ce;padding:10px 12px;border-radius:6px;margin-top:7px;font-weight:700;font-size:11pt}
 footer {margin-top:auto;border-top:1px solid #cbd9ce;padding-top:9px;font-size:9pt;line-height:1.4}
 footer p {margin:3px 0}
