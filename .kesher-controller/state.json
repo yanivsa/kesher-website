@@ -41,7 +41,7 @@
     "quality_violations": [],
     "live": true,
     "next_deploy_retry_at": null,
-    "live_verified_at": "2026-12-30T01:36:20.818557+00:00"
+    "live_verified_at": "2026-12-30T01:36:59.980118+00:00"
   },
   "backlog": [
     {
@@ -2069,24 +2069,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-29T15:51:29.479711+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
-      "at": "2026-12-29T15:56:22.553468+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "IMAGE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "image exhausted 3 total controller dispatch attempts"
-      }
-    },
-    {
       "at": "2026-12-29T16:01:14.947596+00:00",
       "from": "blocked",
       "to": "blocked",
@@ -2932,9 +2914,21 @@
       "from": "article_live",
       "to": "video_running",
       "reason": "video workflow already active"
+    },
+    {
+      "at": "2026-12-30T01:36:59.980148+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2026-12-30T01:37:02.303868+00:00",
+      "from": "article_live",
+      "to": "video_running",
+      "reason": "video workflow already active"
     }
   ],
-  "updated_at": "2026-12-30T01:31:35.531710+00:00",
+  "updated_at": "2026-12-30T01:37:02.303896+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
