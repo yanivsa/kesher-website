@@ -1,0 +1,898 @@
+{
+  "schema": "kesher-editorial-review-inventory-v1",
+  "checked_at": "2026-12-30",
+  "purpose": "Review inventory only; not a runtime release queue, schedule, approval or publication request. Public repository: references to already public issues only, never unpublished article bodies or secrets. Proposed dates require reconciliation with live catalog, active requests, source approval and canonical authority. No early release.",
+  "timezone": "Asia/Jerusalem",
+  "source_issue": 1756,
+  "rows": [
+    {
+      "slug": "children-independent-study-habits",
+      "title": "הרגלי למידה אצל ילדים: איך מעבירים את האחריות בהדרגה בלי להפוך למורים פרטיים?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1728,
+        "comment_id": null,
+        "json_block_index": 0
+      },
+      "original_target": "2026-12-30",
+      "proposed_pilot_date": "2027-01-01",
+      "word_count": 1069,
+      "internal_links": [
+        "/blog/prepare-for-first-grade",
+        "/blog/child-refuses-homework",
+        "/blog/gifted-children-perfectionism-tears",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "gifted-children-learning-motivation",
+      "title": "מוטיבציה ללמידה אצל ילדים מחוננים: מה עושים כשהחומר קל אבל ההתמדה קשה?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1728,
+        "comment_id": null,
+        "json_block_index": 1
+      },
+      "original_target": "2027-01-03",
+      "proposed_pilot_date": "2027-01-03",
+      "word_count": 1044,
+      "internal_links": [
+        "/blog/gifted-children-perfectionism-tears",
+        "/blog/gifted-adhd-executive-functions-struggle",
+        "/blog/gifted-children-framework-preparation",
+        "/services/gifted-parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "adhd-study-habits-task-initiation",
+      "title": "הרגלי למידה עם הפרעת קשב: איך עוזרים לילד להתחיל, להתמיד ולסיים משימה?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1728,
+        "comment_id": null,
+        "json_block_index": 2
+      },
+      "original_target": "2027-01-05",
+      "proposed_pilot_date": "2027-01-05",
+      "word_count": 1008,
+      "internal_links": [
+        "/blog/child-refuses-homework",
+        "/blog/adhd-morning-conflict-dopamine-myth",
+        "/blog/adhd-waiting-mode",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "couples-different-sleep-schedules",
+      "title": "שעות שינה שונות בזוגיות: איך שומרים על הקרבה כשאחד נרדם והשני רק מתחיל את הערב?",
+      "category": "ייעוץ זוגי",
+      "source": {
+        "issue": 1730,
+        "comment_id": null,
+        "json_block_index": 0
+      },
+      "original_target": "2027-01-10",
+      "proposed_pilot_date": "2027-01-10",
+      "word_count": 1012,
+      "internal_links": [
+        "/blog/exhausted-couple-communication",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/blog/why-couples-fight-at-night-fatigue",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "teen-first-paycheck-money-independence",
+      "title": "משכורת ראשונה של מתבגר: איך מלמדים לנהל כסף בלי לנהל לו את הארנק?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1730,
+        "comment_id": null,
+        "json_block_index": 1
+      },
+      "original_target": "2027-01-12",
+      "proposed_pilot_date": "2027-01-12",
+      "word_count": 1010,
+      "internal_links": [
+        "/blog/allowance-kids-guide",
+        "/blog/money-fights-communication",
+        "/blog/talking-money-with-kids-by-age",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "grandparents-sharing-child-photos-consent",
+      "title": "סבא וסבתא מפרסמים תמונות של הילדים: איך מציבים גבול בלי לפגוע בקשר המשפחתי?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1730,
+        "comment_id": null,
+        "json_block_index": 2
+      },
+      "original_target": "2027-01-14",
+      "proposed_pilot_date": null,
+      "word_count": 1008,
+      "internal_links": [
+        "/blog/boundaries-extended-family",
+        "/blog/boundaries-without-punishments",
+        "/blog/money-fights-communication",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "explicit_overlap_hold"
+      ]
+    },
+    {
+      "slug": "tu-bishvat-children-growing-responsibility",
+      "title": "ט״ו בשבט עם ילדים: איך עציץ קטן יכול להפוך לתרגול של אחריות?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1730,
+        "comment_id": null,
+        "json_block_index": 3
+      },
+      "original_target": "2027-01-18",
+      "proposed_pilot_date": null,
+      "word_count": 1013,
+      "internal_links": [
+        "/blog/first-grade-preparation-morning-routine",
+        "/blog/toddler-independence-morning-struggles",
+        "/blog/marshmallow-test-environmental-reliability",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "winter-potty-training-clothes-kindergarten",
+      "title": "גמילה מחיתולים בחורף: איך מתארגנים בגן ובבית בלי שכל פספוס יהפוך למשבר?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1730,
+        "comment_id": null,
+        "json_block_index": 4
+      },
+      "original_target": "2027-01-20",
+      "proposed_pilot_date": null,
+      "word_count": 1017,
+      "internal_links": [
+        "/blog/potty-training-age-3-problems",
+        "/blog/potty-training-regression",
+        "/blog/nighttime-potty-training",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "explicit_overlap_hold"
+      ]
+    },
+    {
+      "slug": "family-vacation-with-friends-agreements",
+      "title": "חופשה משפחתית עם חברים: מה כדאי לסכם מראש כדי לחזור גם חברים וגם זוג?",
+      "category": "ייעוץ זוגי",
+      "source": {
+        "issue": 1730,
+        "comment_id": null,
+        "json_block_index": 5
+      },
+      "original_target": "2027-01-24",
+      "proposed_pilot_date": null,
+      "word_count": 1010,
+      "internal_links": [
+        "/blog/money-fights-communication",
+        "/blog/boundaries-extended-family",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "family-day-child-feels-less-important",
+      "title": "הילד מרגיש פחות חשוב מאחיו? יום המשפחה כהזדמנות לחזק שייכות",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1730,
+        "comment_id": null,
+        "json_block_index": 6
+      },
+      "original_target": "2027-02-02",
+      "proposed_pilot_date": null,
+      "word_count": 1015,
+      "internal_links": [
+        "/blog/siblings-fairness-vs-equality",
+        "/blog/sibling-rivalry-parent-intervention",
+        "/blog/connecting-with-withdrawn-teenager",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "family-dinner-conversation-with-children",
+      "title": "ארוחת ערב משפחתית: איך יוצרים שיחה שהילדים רוצים להשתתף בה?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1733,
+        "comment_id": 8161401926,
+        "json_block_index": 0
+      },
+      "original_target": "2027-02-04",
+      "proposed_pilot_date": "2027-01-04",
+      "word_count": 1006,
+      "internal_links": [
+        "/blog/connecting-with-withdrawn-teenager",
+        "/blog/child-refuses-homework",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "choosing-high-school-major-parent-support",
+      "title": "בחירת מגמה בתיכון: איך עוזרים למתבגר לבחור בלי להחליט במקומו?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1733,
+        "comment_id": 8161454465,
+        "json_block_index": 0
+      },
+      "original_target": "2027-02-08",
+      "proposed_pilot_date": null,
+      "word_count": 1004,
+      "internal_links": [
+        "/blog/child-refuses-homework",
+        "/blog/child-perfectionism-fear-of-failure",
+        "/blog/connecting-with-withdrawn-teenager",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "child-refuses-hug-kiss-family-boundaries",
+      "title": "הילד לא רוצה לתת נשיקה לדודה? איך מכבדים את הגוף שלו בלי לפגוע במשפחה",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1733,
+        "comment_id": 8161507021,
+        "json_block_index": 0
+      },
+      "original_target": "2027-02-10",
+      "proposed_pilot_date": "2027-01-11",
+      "word_count": 1007,
+      "internal_links": [
+        "/blog/toddler-independence-morning-struggles",
+        "/blog/boundaries-extended-family",
+        "/blog/siblings-fairness-vs-equality",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "children-sharing-bedroom-privacy-boundaries",
+      "title": "ילדים שחולקים חדר: איך שומרים על פרטיות כשאין לכל ילד חדר משלו?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1733,
+        "comment_id": 8161557443,
+        "json_block_index": 0
+      },
+      "original_target": "2027-02-12",
+      "proposed_pilot_date": "2027-01-06",
+      "word_count": 1004,
+      "internal_links": [
+        "/blog/siblings-fairness-vs-equality",
+        "/blog/sibling-rivalry-parent-intervention",
+        "/blog/connecting-with-withdrawn-teenager",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "couples-separate-friendships-social-time",
+      "title": "בילוי עם חברים בנפרד בזוגיות: איך שומרים על חברות ועל זמן זוגי בלי רגשות אשם?",
+      "category": "ייעוץ זוגי",
+      "source": {
+        "issue": 1733,
+        "comment_id": 8161607911,
+        "json_block_index": 0
+      },
+      "original_target": "2027-02-14",
+      "proposed_pilot_date": null,
+      "word_count": 1007,
+      "internal_links": [
+        "/blog/unspoken-expectations-in-relationships",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/blog/jealousy-in-relationships",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "explicit_overlap_hold"
+      ]
+    },
+    {
+      "slug": "working-from-home-children-parent-availability",
+      "title": "עבודה מהבית עם ילדים: איך מסבירים מתי אתם פנויים ומתי לא?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1733,
+        "comment_id": 8161654217,
+        "json_block_index": 0
+      },
+      "original_target": "2027-02-16",
+      "proposed_pilot_date": "2027-01-07",
+      "word_count": 1012,
+      "internal_links": [
+        "/blog/breaking-the-yelling-cycle",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/blog/surviving-the-after-work-transition",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "child-bored-despite-many-toys",
+      "title": "הילד משתעמם למרות שיש לו הרבה צעצועים? איך מעודדים משחק עצמאי בלי לקנות עוד",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1733,
+        "comment_id": 8161702001,
+        "json_block_index": 0
+      },
+      "original_target": "2027-02-18",
+      "proposed_pilot_date": "2027-01-09",
+      "word_count": 1039,
+      "internal_links": [
+        "/blog/toddler-independence-morning-struggles",
+        "/blog/child-perfectionism-fear-of-failure",
+        "/blog/sibling-rivalry-parent-intervention",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ]
+    },
+    {
+      "slug": "purim-costume-child-sensory-sensitivity",
+      "title": "הילד לא רוצה להתחפש בפורים? איך בוחרים תחפושת שמתאימה גם לרגישות תחושתית",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1737,
+        "comment_id": 8162106438,
+        "json_block_index": 0
+      },
+      "original_target": "2027-02-28",
+      "proposed_pilot_date": null,
+      "word_count": 1013,
+      "internal_links": [
+        "/blog/siblings-different-temperaments-goodness-of-fit",
+        "/blog/parenting-clothing-boundaries-by-age",
+        "/blog/hanukkah-adhd-children-sensory-overload",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "gifted-children-academic-acceleration-decisions",
+      "title": "הקפצת כיתה לילד מחונן: מתי לשקול האצה לימודית, ומה לבדוק לפני ההחלטה?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1737,
+        "comment_id": 8162161931,
+        "json_block_index": 0
+      },
+      "original_target": "2027-03-04",
+      "proposed_pilot_date": null,
+      "word_count": 1000,
+      "internal_links": [
+        "/blog/gifted-children-asynchronous-development",
+        "/blog/gifted-adhd-executive-functions-struggle",
+        "/blog/gifted-children-first-days-adjustment",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "job-loss-couples-support-without-control",
+      "title": "פיטורים בזוגיות: איך תומכים בבן הזוג שאיבד עבודה בלי לנהל לו את החיים?",
+      "category": "ייעוץ זוגי",
+      "source": {
+        "issue": 1737,
+        "comment_id": 8162211508,
+        "json_block_index": 0
+      },
+      "original_target": "2027-03-09",
+      "proposed_pilot_date": null,
+      "word_count": 1004,
+      "internal_links": [
+        "/blog/listening-vs-fixing-relationship-communication",
+        "/blog/money-fights-communication",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "purim-mishloach-manot-child-exclusion",
+      "title": "הילד לא קיבל משלוח מנות בפורים? איך עוזרים לו להתמודד עם תחושת דחייה",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1737,
+        "comment_id": 8162259717,
+        "json_block_index": 0
+      },
+      "original_target": "2027-03-14",
+      "proposed_pilot_date": null,
+      "word_count": 1004,
+      "internal_links": [
+        "/blog/teaching-children-assertiveness-without-aggression",
+        "/blog/siblings-fairness-vs-equality",
+        "/blog/adhd-peer-rejection-emotional-regulation",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "passover-seder-children-participation-patience",
+      "title": "ליל הסדר עם ילדים: איך מאפשרים להם להשתתף בלי לדרוש מהם לשבת כל הערב?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1737,
+        "comment_id": 8162310277,
+        "json_block_index": 0
+      },
+      "original_target": "2027-04-05",
+      "proposed_pilot_date": null,
+      "word_count": 1001,
+      "internal_links": [
+        "/blog/siblings-different-temperaments-goodness-of-fit",
+        "/blog/boundaries-without-punishments",
+        "/blog/family-gathering-conflict-children",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "passover-seder-couples-different-traditions",
+      "title": "מנהגים שונים בליל הסדר בזוגיות: איך מחברים בין המסורות בלי להפוך את החג למאבק?",
+      "category": "ייעוץ זוגי",
+      "source": {
+        "issue": 1737,
+        "comment_id": 8162356377,
+        "json_block_index": 0
+      },
+      "original_target": "2027-04-11",
+      "proposed_pilot_date": null,
+      "word_count": 1002,
+      "internal_links": [
+        "/blog/first-year-boundaries-origin-families",
+        "/blog/boundaries-extended-family",
+        "/blog/hanukkah-couples-shared-rituals",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "passover-vacation-adhd-children-routine",
+      "title": "חופשת פסח עם ילד עם ADHD: איך בונים ימים גמישים כשאין בית ספר?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1737,
+        "comment_id": 8162405439,
+        "json_block_index": 0
+      },
+      "original_target": "2027-04-15",
+      "proposed_pilot_date": null,
+      "word_count": 1008,
+      "internal_links": [
+        "/blog/adhd-waiting-mode",
+        "/blog/adhd-hyperfocus-screen-time-transitions",
+        "/blog/hanukkah-adhd-children-sensory-overload",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "personal-ai-agent-couple-messages-authenticity",
+      "title": "סוכן אישי ותקשורת זוגית: מתי אפשר להיעזר ב-AI בניסוח הודעה, ומתי עדיף לדבר בעצמנו?",
+      "category": "ייעוץ זוגי",
+      "source": {
+        "issue": 1746,
+        "comment_id": 8178384475,
+        "json_block_index": 0
+      },
+      "original_target": "2026-12-31",
+      "proposed_pilot_date": "2026-12-31",
+      "word_count": 1002,
+      "internal_links": [
+        "/blog/unspoken-expectations-in-relationships",
+        "/blog/listening-vs-fixing-relationship-communication",
+        "/blog/managing-personal-boundaries-marriage",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "current_product_fact_check",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "ai-agents-gifted-children-research-projects",
+      "title": "סוכני AI לילדים מחוננים: איך מטפחים פרויקט חקר בלי שהסוכן יעשה אותו במקום הילד?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1746,
+        "comment_id": 8178426558,
+        "json_block_index": 0
+      },
+      "original_target": "2027-01-02",
+      "proposed_pilot_date": "2027-01-02",
+      "word_count": 1002,
+      "internal_links": [
+        "/blog/smart-youth-focus-tasks-organization",
+        "/blog/ai-homework-independent-learning",
+        "/blog/gifted-children-perfectionism-tears",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "current_product_fact_check",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "ai-agent-family-budget-purchase-approvals",
+      "title": "סוכן AI לניהול תקציב משפחתי: מי מאשר את הקניות והמנויים?",
+      "category": "ייעוץ זוגי",
+      "source": {
+        "issue": 1746,
+        "comment_id": 8178467153,
+        "json_block_index": 0
+      },
+      "original_target": "2027-01-08",
+      "proposed_pilot_date": "2027-01-08",
+      "word_count": 1002,
+      "internal_links": [
+        "/blog/money-fights-communication",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/blog/unspoken-expectations-in-relationships",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "current_product_fact_check",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "shared-new-experiences-couples-relationship-boredom",
+      "title": "חוויות חדשות בזוגיות: איך יוצאים מהשגרה בלי להפוך את הזמן המשותף לעוד מטלה?",
+      "category": "ייעוץ זוגי",
+      "source": {
+        "issue": 1746,
+        "comment_id": 8178514702,
+        "json_block_index": 0
+      },
+      "original_target": "2027-04-28",
+      "proposed_pilot_date": "2027-01-13",
+      "word_count": 1002,
+      "internal_links": [
+        "/blog/exhausted-couple-communication",
+        "/blog/unspoken-expectations-in-relationships",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "first-grade-asking-teacher-for-help",
+      "title": "בקשת עזרה בכיתה א׳: איך מכינים ילד לפנות למורה כשהוא לא יודע מה לעשות?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1746,
+        "comment_id": 8178552505,
+        "json_block_index": 0
+      },
+      "original_target": "2027-05-03",
+      "proposed_pilot_date": null,
+      "word_count": 1003,
+      "internal_links": [
+        "/blog/first-grade-readiness",
+        "/blog/prepare-for-first-grade",
+        "/blog/child-perfectionism-fear-of-failure",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "explicit_overlap_hold",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "independence-day-children-noise-sensitive-celebrations",
+      "title": "יום העצמאות עם ילדים שרגישים לרעש: איך מתכננים חגיגה שאפשר ליהנות ממנה?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1746,
+        "comment_id": 8178589762,
+        "json_block_index": 0
+      },
+      "original_target": "2027-05-06",
+      "proposed_pilot_date": null,
+      "word_count": 1004,
+      "internal_links": [
+        "/blog/siblings-fairness-vs-equality",
+        "/blog/boundaries-without-punishments",
+        "/blog/child-after-school-restraint-collapse",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    },
+    {
+      "slug": "lag-baomer-teens-peer-pressure-parent-agreements",
+      "title": "לחץ חברתי בל״ג בעומר: איך מסכמים עם מתבגרים כללים בלי להפוך את החג למאבק?",
+      "category": "הדרכת הורים",
+      "source": {
+        "issue": 1746,
+        "comment_id": 8178632952,
+        "json_block_index": 0
+      },
+      "original_target": "2027-05-18",
+      "proposed_pilot_date": null,
+      "word_count": 1053,
+      "internal_links": [
+        "/blog/boundaries-without-punishments",
+        "/blog/teaching-children-assertiveness-without-aggression",
+        "/blog/connecting-with-withdrawn-teenager",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "verify_backlog_mapping_or_custom_intake"
+      ]
+    }
+  ]
+}
