@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 from pathlib import Path
 
 from scripts.kesher_editorial_quality import load_catalog, identity
@@ -128,8 +129,44 @@ def rehearse(catalog, historical, bindings, predecessor, candidate, *,
         "prior_media_binding": copy.deepcopy(binding),
         "replacement_media_review_targets": review["replacement_media_review_targets"],
         "rollback_verified_in_memory": True,
+        "release_quality": release_quality_review(catalog, revised),
         "publication_authorized": False, "provider_mutations": False,
         "contract_complete": False,
+    }
+
+
+def release_quality_review(catalog, candidate):
+    """Apply existing full editorial rules to a historical revision, not the
+    latest-date-only production scan. No provider or publication authority."""
+    from scripts.article_claim_quality import full_article_violations
+    from scripts.kesher_editorial_quality import words
+    errors = list(full_article_violations(candidate))
+    content = str(candidate.get("content") or "")
+    if not all(str(candidate.get(k) or "").strip() for k in (
+            "title", "excerpt", "directAnswer", "category", "subcategory")):
+        errors.append("required_editorial_fields_missing")
+    if len(words(content)) < 500 or len(re.findall(r"<h3(?:\\s|>)", content, re.I)) < 5:
+        errors.append("article_length_or_sections")
+    if re.search(r"[A-Za-z]", re.sub(r"<[^>]+>", " ", content)):
+        errors.append("forbidden_latin_prose")
+    targets = sorted(set(re.findall(r'href=["\'](/blog/[^"\'#?]+)["\']', content)))
+    published = {"/blog/" + identity(p) for p in catalog}
+    missing = sorted(set(targets) - published)
+    errors.extend("missing_internal_target:" + target for target in missing)
+    if len(targets) < 3:
+        errors.append("three_distinct_internal_links_required")
+    if not candidate.get("evidence"):
+        errors.append("evidence_missing")
+    source_url = str(candidate.get("imageSourceUrl") or "")
+    hero_hold = (not source_url or "fallback/" in source_url.lower()
+                 or candidate.get("imageIsFallback") is True)
+    return {
+        "editorial_errors": sorted(set(errors)),
+        "internal_blog_targets": targets,
+        "hero_requires_topic_specific_review": True,
+        "generic_or_unknown_hero_provenance": hero_hold,
+        "hero_approved": False,
+        "publication_authorized": False,
     }
 
 
