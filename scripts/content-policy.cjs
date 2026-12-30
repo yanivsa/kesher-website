@@ -1,5 +1,6 @@
 const path = require('path');
 const { getFaqRoutes } = require('./load-faqs.cjs');
+const { publishedPrintableRoutes } = require('./printables-release.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const FAQ_ROUTES = getFaqRoutes();
@@ -10,6 +11,7 @@ const STATIC_ROUTES = [
   '/services/family-financial-guidance', '/blog/category/family-finances', '/financial-guidance-couples', '/family-budget-guidance',
   '/services/late-singleness', '/services/finding-relationship', '/blog', '/blog/category/parenting-coordination', '/faq',
   ...FAQ_ROUTES,
+  ...publishedPrintableRoutes,
   '/couples-counseling-ashdod', '/parenting-guidance-ashdod', '/couples-mediation-ashdod',
   '/couples-crisis-ashdod', '/parenting-adhd-ashdod', '/couples-counseling-gan-yavne',
   '/couples-counseling-after-infidelity', '/parenting-guidance-divorce',
