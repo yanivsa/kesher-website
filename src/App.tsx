@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout/Layout'
 import ScrollToTop from './components/ScrollToTop'
+import { hasPrintables } from './features/printables/registry'
 
 type PageModule = { default: React.ComponentType };
 const loadable = (loader: () => Promise<PageModule>) => {
@@ -69,6 +70,7 @@ const labRegulation = loadable(() => import('./pages/Tools/RegulationPage'));
 const labFamily = loadable(() => import('./pages/Tools/FamilyPage'));
 const labBalance = loadable(() => import('./pages/Tools/BalancePage'));
 const labJourney = loadable(() => import('./pages/Tools/JourneyPage'));
+const printables = loadable(() => import('./pages/Tools/PrintablesPage'));
 const notFound = loadable(() => import('./pages/NotFound/NotFound'));
 
 const { Page: ParentingCoordinationPage } = parentingCoordination;
@@ -86,6 +88,7 @@ const { Page: FinancialCouplesLandingPage } = financialCouplesLanding;
 const { Page: FinancialBudgetLandingPage } = financialBudgetLanding;
 const routeLoaders: Array<[RegExp, () => Promise<void>]> = [
   [/^\/services\/?$/, servicesHub.preload],
+  ...(hasPrintables ? [[/^\/tools\/printables(?:\/[^/]+)?\/?$/, printables.preload] as [RegExp, () => Promise<void>]] : []),
   [/^\/tools\/?$/, labHub.preload], [/^\/tools\/conflict-cycle\/?$/, labConflict.preload], [/^\/tools\/emotional-regulation\/?$/, labRegulation.preload], [/^\/tools\/family-connections\/?$/, labFamily.preload], [/^\/tools\/couple-balance\/?$/, labBalance.preload], [/^\/tools\/change-journey\/?$/, labJourney.preload],
   [/^\/$/, home.preload], [/^\/services\/family-financial-guidance\/?$/, financialGuidance.preload], [/^\/blog\/category\/family-finances\/?$/, familyFinances.preload], [/^\/financial-guidance-couples\/?$/, financialCouplesLanding.preload], [/^\/family-budget-guidance\/?$/, financialBudgetLanding.preload], [/^\/couples-counseling-ashdod\/?$/, couplesCounselingAshdod.preload], [/^\/parenting-guidance-ashdod\/?$/, parentingGuidanceAshdod.preload], [/^\/couples-mediation-ashdod\/?$/, couplesMediationAshdod.preload], [/^\/couples-crisis-ashdod\/?$/, couplesCrisisAshdod.preload], [/^\/parenting-adhd-ashdod\/?$/, parentingAdhdAshdod.preload], [/^\/couples-counseling-gan-yavne\/?$/, couplesCounselingGanYavne.preload],
   [/^\/couples-counseling-after-infidelity\/?$/, couplesAfterInfidelity.preload], [/^\/parenting-guidance-divorce\/?$/, parentingDivorce.preload], [/^\/parenting-guidance-early-childhood\/?$/, parentingEarlyChildhood.preload], [/^\/couples-adhd\/?$/, couplesAdhd.preload], [/^\/couples-second-chapter\/?$/, couplesSecondChapter.preload],
@@ -100,6 +103,8 @@ function App() {
     <Route path="/" element={<Home />} />
     <Route path="/services" element={<servicesHub.Page />} />
     <Route path="/tools" element={<labHub.Page />} />
+    {hasPrintables && <Route path="/tools/printables" element={<printables.Page />} />}
+    {hasPrintables && <Route path="/tools/printables/:slug" element={<printables.Page />} />}
     <Route path="/tools/conflict-cycle" element={<labConflict.Page />} />
     <Route path="/tools/emotional-regulation" element={<labRegulation.Page />} />
     <Route path="/tools/family-connections" element={<labFamily.Page />} />
