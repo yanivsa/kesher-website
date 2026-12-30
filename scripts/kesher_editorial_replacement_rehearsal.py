@@ -145,7 +145,7 @@ def release_quality_review(catalog, candidate):
     if not all(str(candidate.get(k) or "").strip() for k in (
             "title", "excerpt", "directAnswer", "category", "subcategory")):
         errors.append("required_editorial_fields_missing")
-    if len(words(content)) < 500 or len(re.findall(r"<h3(?:\\s|>)", content, re.I)) < 5:
+    if len(words(content)) < 500 or len(re.findall(r"<h3(?:\s|>)", content, re.I)) < 5:
         errors.append("article_length_or_sections")
     if re.search(r"[A-Za-z]", re.sub(r"<[^>]+>", " ", content)):
         errors.append("forbidden_latin_prose")
