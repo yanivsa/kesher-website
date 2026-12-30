@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
-import { realpathSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { generatePilot, worksheets } from './printables-pilot.mjs';
@@ -50,4 +50,4 @@ export async function prepareReviewPack({ releaseCandidate = false } = {}) {
   await writeFile(join(out,'review-manifest.json'),JSON.stringify({status:'awaiting-review',resources:records},null,2)+'\n','utf8');
   return out;
 }
-if(process.argv[1] && import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href) console.log(await prepareReviewPack({ releaseCandidate: process.argv.includes('--release-candidate') }));
+if(process.argv[1] && existsSync(process.argv[1]) && import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href) console.log(await prepareReviewPack({ releaseCandidate: process.argv.includes('--release-candidate') }));
