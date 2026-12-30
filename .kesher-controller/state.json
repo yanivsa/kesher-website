@@ -1985,7 +1985,7 @@
         "same_failure_streak": 0,
         "failure_count_by_type": {},
         "attempts": 0,
-        "deploy_attempts": 2,
+        "deploy_attempts": 3,
         "normalization_status": "complete",
         "pr_number": 1740,
         "pr_url": "https://github.com/yanivsa/kesher-website/pull/1740",
@@ -2011,7 +2011,7 @@
         "live": false,
         "deploy_run_id": 52620587225,
         "next_deploy_retry_at": "2026-12-29T21:59:02.242407+00:00",
-        "last_deploy_dispatch_at": "2026-12-29T22:21:37.153265+00:00"
+        "last_deploy_dispatch_at": "2026-12-30T01:51:27.197228+00:00"
       },
       "long_video": {
         "attempt_count": 0,
@@ -2061,7 +2061,7 @@
         "article_url": "https://kesher.saharoni.com/blog/year-end-parenting-reflection-without-guilt",
         "article_live": false,
         "article_deploy_status": "running",
-        "article_last_deploy_dispatch_at": "2026-12-29T22:21:37.153280+00:00",
+        "article_last_deploy_dispatch_at": "2026-12-30T01:51:27.197247+00:00",
         "last_error": null
       }
     }
@@ -3719,10 +3719,11 @@
       "cycle": "2026-12-30",
       "inputs": {},
       "intent_at": "2026-12-30T01:50:50.584286+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 52652649751,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "55953ee45a8b29594efd9d54a35b4f8302059a29"
+      "observed_active_run_id": 52657966229,
+      "dispatch_head_sha": "55953ee45a8b29594efd9d54a35b4f8302059a29",
+      "dispatched_at": "2026-12-30T01:50:50.584286+00:00"
     }
   },
   "last_child_notification": {
