@@ -1357,6 +1357,281 @@
         "latin_tokens": []
       },
       "revision_status": "text_corrected_readback_verified_not_approved"
+    },
+    {
+      "slug": "travel-vaccination-child-needle-fear",
+      "title": "פחד מחיסונים אצל ילדים: איך מתכוננים לחיסונים לפני טיול לתאילנד בלי לשקר שלא יכאב?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "פחד מחיסונים אצל ילדים",
+      "backlog_id": "KB-284",
+      "source": {
+        "issue": 1769,
+        "comment_id": 8224802097,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-05",
+      "proposed_pilot_date": null,
+      "word_count": 1009,
+      "internal_links": [
+        "/blog/siblings-different-temperaments-goodness-of-fit",
+        "/blog/child-tantrums-emotional-meltdown-co-regulation",
+        "/blog/family-emotion-labeling-child-resilience",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "professional_review_hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "professional_review_required"
+      ],
+      "structural_preflight": {
+        "word_count": 1009,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "child-new-neighborhood-making-friends",
+      "title": "מעבר דירה עם ילדים: איך עוזרים לילד למצוא חברים בשכונה החדשה?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "מעבר דירה עם ילדים",
+      "backlog_id": "KB-143",
+      "source": {
+        "issue": 1769,
+        "comment_id": 8224880016,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-06",
+      "proposed_pilot_date": null,
+      "word_count": 1025,
+      "internal_links": [
+        "/blog/gifted-children-social-difficulties",
+        "/blog/child-bullied-at-school-what-parents-can-do",
+        "/blog/connecting-with-withdrawn-teenager",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1025,
+        "h3_count": 7,
+        "flags": [
+          "keyword_opening_review"
+        ],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "social-media-comparing-couples-relationships",
+      "title": "השוואת הזוגיות ברשתות חברתיות: איך מפסיקים למדוד את הקשר לפי התמונות של אחרים?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "השוואת הזוגיות ברשתות חברתיות",
+      "backlog_id": "KB-087",
+      "source": {
+        "issue": 1769,
+        "comment_id": 8224930542,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "proposed_pilot_date": null,
+      "word_count": 1002,
+      "internal_links": [
+        "/blog/unspoken-expectations-in-relationships",
+        "/blog/screens-relationship-intimacy",
+        "/blog/couples-rough-patch-or-real-crisis",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1002,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "couples-exercise-different-fitness-levels",
+      "title": "אימון זוגי כשיש פער בכושר: איך מתאמנים ביחד בלי להפוך את בן הזוג למאמן אישי?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "אימון זוגי כשיש פער בכושר",
+      "backlog_id": "KB-152",
+      "source": {
+        "issue": 1769,
+        "comment_id": 8224997325,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "proposed_pilot_date": null,
+      "word_count": 1002,
+      "internal_links": [
+        "/blog/listening-vs-fixing-relationship-communication",
+        "/blog/invisible-support-couples-responsive-help",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1002,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "couples-vacation-different-travel-styles",
+      "title": "חופשה זוגית כשיש פער בציפיות: איך מתכננים טיול כשאחד רוצה לנוח והשני רוצה להספיק הכול?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "חופשה זוגית כשיש פער בציפיות",
+      "backlog_id": "KB-027",
+      "source": {
+        "issue": 1769,
+        "comment_id": 8225052322,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-06",
+      "proposed_pilot_date": null,
+      "word_count": 1009,
+      "internal_links": [
+        "/blog/managing-personal-boundaries-marriage",
+        "/blog/money-fights-communication",
+        "/blog/unspoken-expectations-in-relationships",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1009,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "filtered-photos-teen-body-image-conversations",
+      "title": "תמונות מסוננות ודימוי גוף אצל מתבגרים: איך מדברים על מה שרואים ברשת בלי להגביר את הלחץ?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "תמונות מסוננות ודימוי גוף אצל מתבגרים",
+      "backlog_id": "KB-157",
+      "source": {
+        "issue": 1769,
+        "comment_id": 8225118864,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "proposed_pilot_date": null,
+      "word_count": 1003,
+      "internal_links": [
+        "/blog/child-photo-consent-sharenting-family-privacy",
+        "/blog/parenting-clothing-boundaries-by-age",
+        "/blog/connecting-with-withdrawn-teenager",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "professional_review_hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "professional_review_required"
+      ],
+      "structural_preflight": {
+        "word_count": 1003,
+        "h3_count": 7,
+        "flags": [
+          "keyword_opening_review"
+        ],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "child-secret-parent-sharing-trust-safety",
+      "title": "הילד מבקש לשמור סוד מההורה השני: איך מכבדים פרטיות בלי לוותר על האחריות לבטיחותו?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "הילד מבקש לשמור סוד מההורה השני",
+      "backlog_id": "KB-173",
+      "source": {
+        "issue": 1769,
+        "comment_id": 8225181558,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "proposed_pilot_date": null,
+      "word_count": 1006,
+      "internal_links": [
+        "/blog/boundaries-without-punishments",
+        "/blog/parenting-style-differences",
+        "/blog/connecting-with-withdrawn-teenager",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "professional_review_hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "professional_review_required"
+      ],
+      "structural_preflight": {
+        "word_count": 1006,
+        "h3_count": 7,
+        "flags": [
+          "keyword_opening_review"
+        ],
+        "latin_tokens": []
+      }
     }
   ],
   "preflight_scope": "Read-only JS structural checks on all original issue drafts and exact current packet; approximates selected gates, not canonical Python validation, source relevance review, live HTTP, image approval, CI or release authorization. Flags require review; zero flags is not approval.",
@@ -1366,5 +1641,13 @@
     "corrected_original_drafts": 16,
     "additional_corrected_packet": 1760,
     "scope": "Readback verified text revisions only. No runtime gate/CI, factual review, semantic overlap approval, hero, production schedule or authority. Keep original source links."
+  },
+  "stock_extension": {
+    "date": "2026-12-30",
+    "issue": 1769,
+    "added": 7,
+    "unique_total": 38,
+    "professional_review_holds": 3,
+    "scope": "Source references and structural readback only; not approved, no dates assigned, no change to existing pilot rows. No canonical validator or live HTTP verification."
   }
 }
