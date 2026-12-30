@@ -3,12 +3,14 @@ const path = require('path');
 const { spawn } = require('child_process');
 const { chromium } = require('playwright');
 const { ROOT, STATIC_ROUTES, isPublishable, blogRoute } = require('./content-policy.cjs');
+const { publishedPrintableRoutes } = require('./printables-release.cjs');
 const { loadPosts } = require('./load-posts.cjs');
 
 const dist = path.join(ROOT, 'dist');
 const posts = loadPosts();
 const routes = [
   ...STATIC_ROUTES.filter(r => r !== '/'),
+  ...publishedPrintableRoutes,
   ...new Set(posts.filter(isPublishable).flatMap(post => [blogRoute(post), `/blog/${post.slug || post.id}`])),
   '/'
 ];
