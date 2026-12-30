@@ -652,13 +652,9 @@ def handle_daily(
             print(f"Staging researched daily article from TrendBrief #{issue_number}")
             if checkpoint:
                 checkpoint(stage_only=True, trend_brief_issue=issue_number)
-            return handle_run_now(slot, client, article_json=post, stage_only=stage_only, checkpoint=checkpoint)
-    from scripts.kesher_autonomous_writer import generate_autonomous_article
-    from scripts.kesher_cloud_article_generator import load_all_posts
-    auto_post = generate_autonomous_article(slot, existing_posts=load_all_posts())
-    if auto_post:
-        print(f"Autonomous daily article prepared: {auto_post.get('slug')}")
-        return handle_run_now(slot, client, article_json=auto_post, stage_only=stage_only, checkpoint=checkpoint)
+            # The daily intake supplies reviewed text, never release authority.
+            result = handle_run_now(slot, client, article_json=post, stage_only=True, checkpoint=checkpoint)
+            return {**result, "stage_only": True, "contract_complete": False}
     # No actor name, manual dispatch, or dry-run flag supplies editorial input.
     # Curated fallback research must arrive in the same validated TrendBrief.
     return {"action": "daily", "slot": slot, "status": "validated_editorial_input_required",
