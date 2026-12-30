@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ROOT, FAQ_ROUTES, STATIC_ROUTES, isPublishable, blogRoute } = require('./content-policy.cjs');
+const { publishedPrintableRoutes } = require('./printables-release.cjs');
 const { loadPosts } = require('./load-posts.cjs');
 
 const legalRoutes = new Set(['/accessibility', '/privacy', '/terms']);
@@ -17,7 +18,7 @@ const noindexRoutes = new Set(['/thank-you-booked','/thank-you-contact','/couple
 const buildSitemap = (posts) => {
   const published = posts.filter(isPublishable);
   const newestPostDate = published.reduce((latest, post) => { const effectiveDate = (post.updatedAt && post.updatedAt > post.date) ? post.updatedAt : post.date; return effectiveDate > latest ? effectiveDate : latest; }, '');
-  const staticEntries = STATIC_ROUTES.filter((route) => !noindexRoutes.has(route)).map((route) => ({ route, lastmod: route === '/blog' ? newestPostDate : '', changefreq: route === '/' || route === '/blog' ? 'weekly' : legalRoutes.has(route) ? 'yearly' : 'monthly', priority: route === '/' ? '1.0' : conversionLandingRoutes.has(route) ? '0.95' : route === '/blog' ? '0.9' : serviceRoutes.has(route) ? '0.8' : '0.3' }));
+  const staticEntries = [...STATIC_ROUTES, ...publishedPrintableRoutes].filter((route) => !noindexRoutes.has(route)).map((route) => ({ route, lastmod: route === '/blog' ? newestPostDate : '', changefreq: route === '/' || route === '/blog' ? 'weekly' : legalRoutes.has(route) ? 'yearly' : 'monthly', priority: route === '/' ? '1.0' : conversionLandingRoutes.has(route) ? '0.95' : route === '/blog' ? '0.9' : serviceRoutes.has(route) ? '0.8' : '0.3' }));
   const postEntries = published.map((post) => ({ route: blogRoute(post), lastmod: (post.updatedAt && typeof post.updatedAt === 'string' && post.updatedAt.trim()) ? post.updatedAt.trim() : post.date, changefreq: 'monthly', priority: '0.7' }));
   const entries = [...staticEntries, ...postEntries].map(({ route, lastmod, changefreq, priority }) => ['  <url>',`    <loc>https://kesher.saharoni.com${route === '/' ? '' : route}</loc>`,...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),`    <changefreq>${changefreq}</changefreq>`,`    <priority>${priority}</priority>`,'  </url>'].join('\n')).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
