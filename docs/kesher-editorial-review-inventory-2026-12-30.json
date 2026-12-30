@@ -398,7 +398,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1733,
+        "comment_id": 8219628139,
+        "json_block_index": 0
+      },
+      "revised_structural_preflight": {
+        "word_count": 1006,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "choosing-high-school-major-parent-support",
@@ -434,7 +446,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1733,
+        "comment_id": 8219628139,
+        "json_block_index": 1
+      },
+      "revised_structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "child-refuses-hug-kiss-family-boundaries",
@@ -470,7 +494,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1733,
+        "comment_id": 8219628139,
+        "json_block_index": 2
+      },
+      "revised_structural_preflight": {
+        "word_count": 1007,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "children-sharing-bedroom-privacy-boundaries",
@@ -575,7 +611,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1733,
+        "comment_id": 8219628139,
+        "json_block_index": 3
+      },
+      "revised_structural_preflight": {
+        "word_count": 1012,
+        "h3_count": 8,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "child-bored-despite-many-toys",
@@ -611,7 +659,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1733,
+        "comment_id": 8219628139,
+        "json_block_index": 4
+      },
+      "revised_structural_preflight": {
+        "word_count": 1039,
+        "h3_count": 8,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "purim-costume-child-sensory-sensitivity",
@@ -648,7 +708,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1737,
+        "comment_id": 8219629221,
+        "json_block_index": 0
+      },
+      "revised_structural_preflight": {
+        "word_count": 1013,
+        "h3_count": 8,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "gifted-children-academic-acceleration-decisions",
@@ -720,7 +792,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1737,
+        "comment_id": 8219629221,
+        "json_block_index": 1
+      },
+      "revised_structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "purim-mishloach-manot-child-exclusion",
@@ -760,7 +844,19 @@
         "latin_tokens": [
           "ADHD"
         ]
-      }
+      },
+      "revised_source": {
+        "issue": 1737,
+        "comment_id": 8219629221,
+        "json_block_index": 2
+      },
+      "revised_structural_preflight": {
+        "word_count": 1005,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "passover-seder-children-participation-patience",
@@ -797,7 +893,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1737,
+        "comment_id": 8219629221,
+        "json_block_index": 3
+      },
+      "revised_structural_preflight": {
+        "word_count": 1001,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "passover-seder-couples-different-traditions",
@@ -834,7 +942,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1737,
+        "comment_id": 8219629221,
+        "json_block_index": 4
+      },
+      "revised_structural_preflight": {
+        "word_count": 1002,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "passover-vacation-adhd-children-routine",
@@ -875,7 +995,19 @@
           "ADHD",
           "CDC"
         ]
-      }
+      },
+      "revised_source": {
+        "issue": 1737,
+        "comment_id": 8219629221,
+        "json_block_index": 5
+      },
+      "revised_structural_preflight": {
+        "word_count": 1014,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "personal-ai-agent-couple-messages-authenticity",
@@ -930,7 +1062,8 @@
           "latin_tokens": []
         },
         "status": "intake_pending_not_approved"
-      }
+      },
+      "revision_status": "corrected_in_current_packet_1760"
     },
     {
       "slug": "ai-agents-gifted-children-research-projects",
@@ -973,7 +1106,19 @@
           "Dots",
           "ChatGPT"
         ]
-      }
+      },
+      "revised_source": {
+        "issue": 1746,
+        "comment_id": 8219630409,
+        "json_block_index": 0
+      },
+      "revised_structural_preflight": {
+        "word_count": 1006,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "ai-agent-family-budget-purchase-approvals",
@@ -1016,7 +1161,19 @@
           "Dots",
           "Gemini"
         ]
-      }
+      },
+      "revised_source": {
+        "issue": 1746,
+        "comment_id": 8219630409,
+        "json_block_index": 1
+      },
+      "revised_structural_preflight": {
+        "word_count": 1007,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "shared-new-experiences-couples-relationship-boredom",
@@ -1089,7 +1246,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1746,
+        "comment_id": 8219630409,
+        "json_block_index": 2
+      },
+      "revised_structural_preflight": {
+        "word_count": 1003,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "independence-day-children-noise-sensitive-celebrations",
@@ -1126,7 +1295,19 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1746,
+        "comment_id": 8219630409,
+        "json_block_index": 3
+      },
+      "revised_structural_preflight": {
+        "word_count": 1004,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     },
     {
       "slug": "lag-baomer-teens-peer-pressure-parent-agreements",
@@ -1163,9 +1344,27 @@
           "direct_answer_keyword_review"
         ],
         "latin_tokens": []
-      }
+      },
+      "revised_source": {
+        "issue": 1746,
+        "comment_id": 8219630409,
+        "json_block_index": 4
+      },
+      "revised_structural_preflight": {
+        "word_count": 1053,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      },
+      "revision_status": "text_corrected_readback_verified_not_approved"
     }
   ],
   "preflight_scope": "Read-only JS structural checks on all original issue drafts and exact current packet; approximates selected gates, not canonical Python validation, source relevance review, live HTTP, image approval, CI or release authorization. Flags require review; zero flags is not approval.",
-  "preflight_checked_at": "2026-12-30"
+  "preflight_checked_at": "2026-12-30",
+  "revision_checkpoint": {
+    "date": "2026-12-30",
+    "corrected_original_drafts": 16,
+    "additional_corrected_packet": 1760,
+    "scope": "Readback verified text revisions only. No runtime gate/CI, factual review, semantic overlap approval, hero, production schedule or authority. Keep original source links."
+  }
 }
