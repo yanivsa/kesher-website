@@ -439,6 +439,76 @@ class KesherSocialMetaTests(unittest.TestCase):
             self.assertEqual(report["published"], [])
 
 
+
+    def test_article_post_only_executes_with_utm_while_reel_stays_blocked(self):
+        article_only_receipt = {
+            "contract_complete": False,
+            "article_verified": True,
+            "hero_verified": True,
+            "status": "article_verified",
+            "action": "daily",
+            "stage_only": False,
+            "dry_run": False,
+            "slug": VALID_RECEIPT["slug"],
+            "source_sha256": VALID_RECEIPT["source_sha256"],
+            "article_url": VALID_RECEIPT["article_url"],
+            "long_video_url": "",
+            "short_video_url": "",
+        }
+        client = FakeMetaClient()
+        # Reel remains strictly blocked without complete triad
+        reel_rep = meta.execute_social_distribution(
+            receipt=article_only_receipt,
+            post=SAMPLE_POST,
+            ledger={},
+            client=client,
+            platform_filter="facebook",
+            slot_kind_filter="reel",
+            ignore_schedule=True,
+            verify_public_url_fn=lambda _u: True,
+        )
+        self.assertEqual(reel_rep["status"], "blocked")
+        self.assertEqual(reel_rep["reason"], "contract_complete_triad_required")
+        self.assertEqual(len([c for c in client.calls if c[0] == "POST"]), 0)
+
+        # article_post executes cleanly with UTM-tagged link
+        ledger = {}
+        art_rep = meta.execute_social_distribution(
+            receipt=article_only_receipt,
+            post=SAMPLE_POST,
+            ledger=ledger,
+            client=client,
+            platform_filter="facebook",
+            slot_kind_filter="article_post",
+            ignore_schedule=True,
+            verify_public_url_fn=lambda _u: True,
+        )
+        self.assertEqual(art_rep["status"], "published_verified")
+        self.assertEqual(art_rep["authorization_scope"], "article_post_only")
+        self.assertEqual(len(art_rep["published"]), 1)
+        fb_form = [c[2] for c in client.calls if c[0] == "POST"][0]
+        self.assertIn("utm_source=facebook", fb_form["link"])
+        self.assertIn("utm_campaign=article_post", fb_form["link"])
+        self.assertIn(VALID_RECEIPT["slug"], fb_form["link"])
+
+    def test_reconcile_adopts_utm_tagged_facebook_article_post(self):
+        utm_link = f"{VALID_RECEIPT['article_url']}?utm_source=facebook&utm_medium=organic_social&utm_campaign=article_post&utm_content={VALID_RECEIPT['slug']}"
+        client = FakeMetaClient(existing_feed=[{
+            "id": "fb_utm_123",
+            "link": utm_link,
+            "permalink_url": "https://www.facebook.com/fb_utm_123",
+        }])
+        adopted = meta.reconcile_unknown_submission(
+            client,
+            platform="facebook",
+            destination_id="1436293349576707",
+            kind="article_post",
+            article_url=VALID_RECEIPT["article_url"],
+            caption_prefix="unrelated",
+        )
+        self.assertIsNotNone(adopted)
+        self.assertEqual(adopted["post_id"], "fb_utm_123")
+
 if __name__ == "__main__":
     unittest.main()
 

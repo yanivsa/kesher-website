@@ -1,6 +1,6 @@
 import unittest
 from copy import deepcopy
-from scripts.kesher_social_plan import plan
+from scripts.kesher_social_plan import article_post_receipt, build_hebrew_caption, plan
 
 RECEIPT = {
     "contract_complete": True, "status": "success", "action": "daily",
@@ -66,6 +66,78 @@ class SocialPlanTests(unittest.TestCase):
         original = deepcopy(RECEIPT)
         plan(RECEIPT)
         self.assertEqual(RECEIPT, original)
+
+
+    def test_article_post_only_authorized_without_full_triad(self):
+        article_only = {
+            "contract_complete": False,
+            "article_verified": True,
+            "hero_verified": True,
+            "status": "article_verified",
+            "action": "daily",
+            "stage_only": False,
+            "dry_run": False,
+            "slug": "test-article",
+            "source_sha256": "a" * 64,
+            "article_url": "https://kesher.saharoni.com/blog/test-article",
+            "long_video_url": "",
+            "short_video_url": "",
+        }
+        self.assertTrue(article_post_receipt(article_only))
+        # Default (full triad) and reel remain strictly blocked
+        self.assertEqual(plan(article_only)["status"], "blocked")
+        self.assertEqual(plan(article_only, slot_kind_filter="reel")["status"], "blocked")
+        # article_post authorizes only the 2 article_post slots, never reels
+        out = plan(article_only, slot_kind_filter="article_post")
+        self.assertEqual(out["status"], "qa_pending")
+        self.assertEqual(out["authorization_scope"], "article_post_only")
+        self.assertEqual(len(out["items"]), 2)
+        self.assertTrue(all(i["kind"] == "article_post" for i in out["items"]))
+        fb = next(i for i in out["items"] if i["platform"] == "facebook")
+        self.assertIn("utm_source=facebook", fb["utm_url"])
+        self.assertIn("utm_medium=organic_social", fb["utm_url"])
+        self.assertIn("utm_campaign=article_post", fb["utm_url"])
+        self.assertIn("utm_content=test-article", fb["utm_url"])
+        self.assertEqual(fb["source_url"], article_only["article_url"])
+
+    def test_article_post_receipt_rejects_unverified_hero_or_article(self):
+        base = {
+            "contract_complete": False,
+            "article_verified": True,
+            "hero_verified": True,
+            "status": "article_verified",
+            "action": "daily",
+            "stage_only": False,
+            "dry_run": False,
+            "slug": "test-article",
+            "source_sha256": "a" * 64,
+            "article_url": "https://kesher.saharoni.com/blog/test-article",
+        }
+        for patch in (
+            {"article_verified": False},
+            {"hero_verified": False},
+            {"dry_run": True},
+            {"stage_only": True},
+            {"status": "incomplete"},
+            {"article_url": "https://example.org/blog/test-article"},
+        ):
+            with self.subTest(patch=patch):
+                bad = {**base, **patch}
+                self.assertFalse(article_post_receipt(bad))
+                self.assertEqual(plan(bad, slot_kind_filter="article_post")["status"], "blocked")
+
+    def test_facebook_caption_has_utm_and_instagram_uses_bio_link(self):
+        post = {
+            "slug": "test-article",
+            "title": "איך לשמור על תקשורת זוגית פתוחה",
+            "excerpt": "כלים מעשיים לשיחה רגועה בבית",
+            "category": "ייעוץ זוגי",
+        }
+        fb_cap = build_hebrew_caption(post, platform="facebook", kind="article_post")
+        ig_cap = build_hebrew_caption(post, platform="instagram", kind="article_post")
+        self.assertIn("https://kesher.saharoni.com/blog/test-article?utm_source=facebook", fb_cap)
+        self.assertIn("קישור בביו", ig_cap)
+        self.assertNotIn("https://kesher.saharoni.com/blog/test-article", ig_cap)
 
 if __name__ == "__main__":
     unittest.main()

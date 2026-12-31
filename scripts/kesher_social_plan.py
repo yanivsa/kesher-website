@@ -1,9 +1,12 @@
 """Plan, schedule, and caption organic KESHER distribution from a canonical receipt.
 
 Preserves strict separation between planning and external Meta Graph API calls:
-- Only `contract_complete=True` canonical triads (Article + 16:9 Overview + 9:16 Short)
-  are eligible for organic Facebook/Instagram distribution.
-- Reels strictly bind to the original 9:16 Short with original Hebrew NotebookLM audio.
+- Full-triad distribution requires a `contract_complete=True` canonical triad
+  (Article + 16:9 Overview + 9:16 Short).
+- `article_post` distribution may be authorized independently from a verified
+  article/hero/source receipt (`article_verified=True`, `hero_verified=True`)
+  without fabricating `contract_complete=True`; Reels remain strictly gated on
+  a verified complete triad and original 9:16 Short with Hebrew NotebookLM audio.
 - Supports Israel-daytime staggered scheduling, idempotent ledger keys, and partial
   recovery without duplicate posting.
 """
@@ -15,9 +18,15 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 from zoneinfo import ZoneInfo
 
 from scripts.kesher_publish_recovery import complete_receipt
+
+_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+_ARTICLE_POST_STATUSES = {"success", "already_complete", "article_verified", "article_live_media_pending"}
+_ARTICLE_POST_ACTIONS = {"daily", "run_now", "resume", "article_publish"}
 
 ISRAEL_TZ = ZoneInfo("Asia/Jerusalem")
 FACEBOOK_PAGE_ID = "1436293349576707"
@@ -117,6 +126,50 @@ def is_slot_due(
     return True, "due"
 
 
+def article_post_receipt(data: Any, *, issue: Any = None) -> bool:
+    """Validate an independently verified public article/hero/source receipt for article_post.
+
+    Accepts either a full `complete_receipt(data)` or an explicit article-first
+    receipt (`article_verified=True` and `hero_verified=True`, non-dry-run,
+    non-stage-only, canonical slug, source_sha256, and article_url).
+    Never fabricates `contract_complete` and never authorizes Reels.
+    """
+    if complete_receipt(data, issue=issue):
+        return True
+    if not isinstance(data, dict):
+        return False
+    if data.get("article_verified") is not True or data.get("hero_verified") is not True:
+        return False
+    if data.get("stage_only") is not False or data.get("dry_run") is not False:
+        return False
+    if data.get("status") not in _ARTICLE_POST_STATUSES:
+        return False
+    if data.get("action") not in _ARTICLE_POST_ACTIONS:
+        return False
+    if issue is not None and str(data.get("request_issue", "")) != str(issue):
+        return False
+    slug = data.get("slug")
+    source = data.get("source_sha256")
+    if not isinstance(slug, str) or not _SLUG_RE.fullmatch(slug):
+        return False
+    if not isinstance(source, str) or not _SHA256_RE.fullmatch(source):
+        return False
+    return data.get("article_url") == f"{BRAND_URL}/blog/{slug}"
+
+
+def build_article_utm_url(article_url: str, *, platform: str, kind: str, slug: str) -> str:
+    """Append clean organic-social UTM parameters to a canonical article URL."""
+    parts = urlsplit(article_url)
+    params = dict(parse_qsl(parts.query, keep_blank_values=False))
+    params.update(
+        utm_source=platform,
+        utm_medium="organic_social",
+        utm_campaign=kind,
+        utm_content=slug,
+    )
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(params), parts.fragment))
+
+
 def build_hebrew_caption(post: dict[str, Any], *, platform: str, kind: str) -> str:
     """Build a clean, readable Hebrew organic caption tailored to platform & kind."""
     slug = str(post.get("slug") or post.get("id") or "").strip()
@@ -146,10 +199,13 @@ def build_hebrew_caption(post: dict[str, Any], *, platform: str, kind: str) -> s
     else:
         lead = excerpt or title
         if platform == "facebook":
+            fb_article_url = build_article_utm_url(
+                article_url, platform="facebook", kind="article_post", slug=slug
+            ) if slug else article_url
             body = (
                 f"{title}\n\n"
                 f"{lead}\n\n"
-                f"קראו את המדריך המלא באתר קשר:\n{article_url}\n\n"
+                f"קראו את המדריך המלא באתר קשר:\n{fb_article_url}\n\n"
                 f"{hashtags}"
             )
         else:
@@ -201,12 +257,18 @@ def build_verified_receipt_from_catalog(
     sha = source_metadata(post)["content_sha256"]
 
     contract_ok = False
+    article_ok = False
+    hero_ok = False
     if isinstance(supervisor_report, dict):
         contract_ok = bool(supervisor_report.get("complete") is True)
+        article_ok = bool(contract_ok or supervisor_report.get("article_verified") is True)
+        hero_ok = bool(contract_ok or supervisor_report.get("hero_verified") is True)
 
     return {
         "contract_complete": contract_ok,
-        "status": "success" if contract_ok else "incomplete",
+        "article_verified": article_ok,
+        "hero_verified": hero_ok,
+        "status": "success" if contract_ok else ("article_verified" if (article_ok and hero_ok) else "incomplete"),
         "action": "daily",
         "stage_only": False,
         "dry_run": False,
@@ -226,8 +288,9 @@ def plan(
     facebook_page_id: str = FACEBOOK_PAGE_ID,
     instagram_username: str = INSTAGRAM_USERNAME,
     base_utc: datetime | None = None,
+    slot_kind_filter: str = "all",
 ) -> dict:
-    """Create only QA-pending work for a valid live triad, never publish.
+    """Create only QA-pending work for a valid live triad or verified article_post, never publish.
 
     Keys are stable across content revisions. Revisions or uncertain previous
     submissions route to review; the publisher must reconcile them with
@@ -235,24 +298,43 @@ def plan(
     """
     result = {"schema": "kesher-social-plan-v1", "publication_enabled": False,
               "status": "blocked", "items": [], "review": []}
-    if not complete_receipt(receipt):
-        result["reason"] = "canonical_publisher_receipt_required"
+    triad_ok = complete_receipt(receipt)
+    article_only_ok = (slot_kind_filter == "article_post" and article_post_receipt(receipt))
+    if not triad_ok and not article_only_ok:
+        result["reason"] = (
+            "verified_article_receipt_required"
+            if slot_kind_filter == "article_post"
+            else "canonical_publisher_receipt_required"
+        )
         return result
     if ledger is not None and not isinstance(ledger, dict):
         result["reason"] = "invalid_ledger"
         return result
     ledger = ledger or {}
     slug, sha = receipt["slug"], receipt["source_sha256"]
-    article, long, short = (receipt[k] for k in
-                            ("article_url", "long_video_url", "short_video_url"))
-    result.update(slug=slug, source_sha256=sha, article_url=article,
-                  long_video_url=long, short_video_url=short)
-    destinations = (
-        ("facebook", facebook_page_id, "article_post"),
-        ("instagram", instagram_username, "article_post"),
-        ("facebook", facebook_page_id, "reel"),
-        ("instagram", instagram_username, "reel"),
+    article = receipt["article_url"]
+    long = str(receipt.get("long_video_url") or "")
+    short = str(receipt.get("short_video_url") or "")
+    result.update(
+        slug=slug,
+        source_sha256=sha,
+        article_url=article,
+        long_video_url=long,
+        short_video_url=short,
+        authorization_scope="full_triad" if triad_ok else "article_post_only",
     )
+    if triad_ok:
+        destinations = (
+            ("facebook", facebook_page_id, "article_post"),
+            ("instagram", instagram_username, "article_post"),
+            ("facebook", facebook_page_id, "reel"),
+            ("instagram", instagram_username, "reel"),
+        )
+    else:
+        destinations = (
+            ("facebook", facebook_page_id, "article_post"),
+            ("instagram", instagram_username, "article_post"),
+        )
     schedule_map = compute_schedule_slots(base_utc)
     for platform, destination, kind in destinations:
         key = f"{platform}:{destination}:{slug}:{kind}"
@@ -292,6 +374,7 @@ def plan(
                                      "destination_preview", "verified_official_account"])
         else:
             item.update(long_video_url=long,
+                        utm_url=build_article_utm_url(article, platform=platform, kind="article_post", slug=slug),
                         target_aspect_ratio="4:5" if platform == "instagram" else "link_preview",
                         qa_required=["canonical_article", "reviewed_platform_caption",
                                      "relevant_visual_or_link_preview",

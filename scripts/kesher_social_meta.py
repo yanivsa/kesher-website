@@ -37,6 +37,7 @@ from scripts.kesher_social_media_assets import (
     verify_reel_mp4_qa,
 )
 from scripts.kesher_social_plan import (
+    article_post_receipt,
     BRAND_URL,
     INSTAGRAM_USERNAME,
     build_hebrew_caption,
@@ -536,9 +537,13 @@ def reconcile_unknown_submission(
                     if isinstance(a, dict)
                 ]
                 msg = str(row.get("message") or "")
+                row_link_base = str(row.get("link") or "").split("?", 1)[0]
+                att_bases = [u.split("?", 1)[0] for u in att_urls]
                 if (
                     row.get("link") == article_url
+                    or row_link_base == article_url
                     or article_url in att_urls
+                    or article_url in att_bases
                     or article_url in msg
                     or (needle and needle in msg)
                 ):
@@ -743,9 +748,16 @@ def execute_social_distribution(
         "review_required": [],
     }
 
-    if not complete_receipt(receipt):
-        result["reason"] = "contract_complete_triad_required"
+    triad_ok = complete_receipt(receipt)
+    article_only_ok = (slot_kind_filter == "article_post" and article_post_receipt(receipt))
+    if not triad_ok and not article_only_ok:
+        result["reason"] = (
+            "verified_article_receipt_required"
+            if slot_kind_filter == "article_post"
+            else "contract_complete_triad_required"
+        )
         return result
+    result["authorization_scope"] = "full_triad" if triad_ok else "article_post_only"
 
     verify = verify_meta_connection(client, ig_client=ig_client)
     result["meta_verify"] = verify
@@ -785,6 +797,7 @@ def execute_social_distribution(
         facebook_page_id=page_id,
         instagram_username=ig_username,
         base_utc=now,
+        slot_kind_filter=slot_kind_filter,
     )
 
     # First reconcile any `submission_unknown` slots before retrying anything
@@ -888,6 +901,9 @@ def execute_social_distribution(
                 result["skipped"].append({"key": key, "reason": existing["last_error"]})
                 continue
         elif kind == "reel":
+            if not triad_ok:
+                result["skipped"].append({"key": key, "reason": "contract_complete_triad_required"})
+                continue
             if reel_mp4_path is None or reel_manifest is None:
                 existing["state"] = "qa_pending"
                 existing["last_error"] = "missing_verified_original_9_16_short_mp4"
@@ -932,7 +948,8 @@ def execute_social_distribution(
         try:
             if plat == "facebook" and kind == "article_post":
                 assert client is not None
-                pub = _publish_facebook_article_post(client, page_id, caption=caption, article_url=receipt["article_url"])
+                fb_link = str(item.get("utm_url") or receipt["article_url"])
+                pub = _publish_facebook_article_post(client, page_id, caption=caption, article_url=fb_link)
             elif plat == "instagram" and kind == "article_post":
                 assert active_ig_client is not None
                 pub = _publish_instagram_article_post(active_ig_client, ig_id, caption=caption, image_url=ig_image_url)

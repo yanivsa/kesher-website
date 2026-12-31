@@ -4492,9 +4492,9 @@
           "scripts/kesher_editorial_quality.py": "a4fd48e3771649f37c0a1371ee9141dbd5b41f3e8ec13dcd0485cca4548ae6ca",
           "scripts/kesher_primary_keyword_contract.py": "3e21efa1e47cc6fd347692d15de9263425c76da15e33d79742e6fecd1d076112",
           "scripts/load-posts.cjs": "20e299049b483a8db5c082b39ebccc463b86ad5d33c6630e1251780d9458338b",
-          "scripts/kesher_social_plan.py": "babb6562639ac7de2d0c0190406db1872d69d7ef5ff5f9dad3fdc71f5ef0bfbb",
+          "scripts/kesher_social_plan.py": "459f8d616f45ff3649fc1b1dfa8106fd6c84af12b5c6404800397373a18af990",
           "scripts/kesher_social_media_assets.py": "8a7bf901ce3fc4427b62d91da9ba806d7c38f31c4e6abc1392d31e49f2efb612",
-          "scripts/kesher_social_meta.py": "7c7f16a9b8aaf110909fa16b92fc10125ac4bd464c16253d595edda0e8a2673f"
+          "scripts/kesher_social_meta.py": "956ba308b5a1e7115584c533a504f0211bbb69aae2d4e82b8a94215ff38d8c79"
         },
         "credential_services": {
           "GITHUB_TOKEN": "github"
