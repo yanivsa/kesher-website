@@ -2057,15 +2057,9 @@
     "stage": "article",
     "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
     "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)",
-    "at": "2026-12-31T08:21:05.843991+00:00"
+    "at": "2026-12-31T08:26:01.355212+00:00"
   },
   "history": [
-    {
-      "at": "2026-12-30T22:00:50.409207+00:00",
-      "from": "article_needed",
-      "to": "article_needed",
-      "reason": "controller state migrated from schema 3 to schema v4"
-    },
     {
       "at": "2026-12-30T22:00:50.410473+00:00",
       "from": "article_needed",
@@ -2949,9 +2943,18 @@
       "details": {
         "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
       }
+    },
+    {
+      "at": "2026-12-31T08:26:01.355232+00:00",
+      "from": "blocked",
+      "to": "blocked",
+      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
+      }
     }
   ],
-  "updated_at": "2026-12-31T08:21:05.844009+00:00",
+  "updated_at": "2026-12-31T08:26:01.355237+00:00",
   "image": {
     "attempt_count": 1,
     "status": "complete",
