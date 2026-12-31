@@ -1922,6 +1922,629 @@
         "flags": [],
         "latin_tokens": []
       }
+    },
+    {
+      "slug": "child-not-reading-before-first-grade",
+      "title": "הילד עדיין לא קורא לפני כיתה א׳? איך מטפחים שפה וסקרנות בלי להפוך את הקיץ לשיעור קריאה",
+      "category": "הדרכת הורים",
+      "primary_keyword": "הילד עדיין לא קורא לפני כיתה א׳",
+      "backlog_id": "KB-256",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1776,
+        "comment_id": 8234102730,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-08",
+      "suggested_editorial_date": "2027-08-24",
+      "proposed_pilot_date": null,
+      "word_count": 1019,
+      "internal_links": [
+        "/blog/first-grade-readiness",
+        "/blog/child-perfectionism-fear-of-failure",
+        "/blog/prepare-for-first-grade",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1019,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "adhd-child-first-parent-teacher-meeting",
+      "title": "שיחה עם המחנכת על ילד עם הפרעת קשב: מה כדאי לסכם בתחילת שנת הלימודים?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "שיחה עם המחנכת על ילד עם הפרעת קשב",
+      "backlog_id": null,
+      "backlog_mapping_state": "new_topic_mapping_required",
+      "source": {
+        "issue": 1776,
+        "comment_id": 8234150226,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-08",
+      "suggested_editorial_date": "2027-08-31",
+      "proposed_pilot_date": null,
+      "word_count": 1012,
+      "internal_links": [
+        "/blog/adhd-morning-routine",
+        "/blog/adhd-demand-avoidance-parenting",
+        "/blog/adhd-peer-rejection-emotional-regulation",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review",
+        "backlog_mapping_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1012,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "class-group-chat-cyberbullying-parent-response",
+      "title": "הודעות פוגעניות בקבוצת הכיתה: איך מגיבים כשהבריונות ממשיכה אחרי שעות הלימודים?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "הודעות פוגעניות בקבוצת הכיתה",
+      "backlog_id": "KB-191",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1776,
+        "comment_id": 8234197685,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-09",
+      "suggested_editorial_date": "2027-09-07",
+      "proposed_pilot_date": null,
+      "word_count": 1006,
+      "internal_links": [
+        "/blog/child-bullied-at-school-what-parents-can-do",
+        "/blog/connecting-with-withdrawn-teenager",
+        "/blog/social-media-age-limits-parental-mediation",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1006,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "tishrei-holidays-couples-childcare-leave-planning",
+      "title": "חלוקת ימי חופש בחגים בין בני זוג: איך מתכננים את חגי תשרי בלי שאחד נשאר עם כל האחריות?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "חלוקת ימי חופש בחגים",
+      "backlog_id": null,
+      "backlog_mapping_state": "new_topic_mapping_required",
+      "source": {
+        "issue": 1776,
+        "comment_id": 8234292091,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-09",
+      "suggested_editorial_date": "2027-09-16",
+      "proposed_pilot_date": null,
+      "word_count": 1010,
+      "internal_links": [
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/blog/exhausted-couple-communication",
+        "/blog/unspoken-expectations-in-relationships",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review",
+        "backlog_mapping_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1010,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "rosh-hashanah-child-personal-goal-setting",
+      "title": "מטרות לשנה החדשה לילדים: איך עוזרים לילד לבחור יעד קטן שהוא באמת רוצה?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "מטרות לשנה החדשה לילדים",
+      "backlog_id": "KB-292",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1776,
+        "comment_id": 8234341198,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-09",
+      "suggested_editorial_date": "2027-09-23",
+      "proposed_pilot_date": null,
+      "word_count": 1015,
+      "internal_links": [
+        "/blog/child-perfectionism-fear-of-failure",
+        "/blog/child-led-play-10-minutes-connection",
+        "/blog/family-emotion-labeling-child-resilience",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1015,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "yom-kippur-sibling-apology-making-amends",
+      "title": "סליחה בין אחים לקראת יום כיפור: איך מלמדים לתקן פגיעה בלי להכריח את הילד לסלוח?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "סליחה בין אחים",
+      "backlog_id": null,
+      "backlog_mapping_state": "new_topic_mapping_required",
+      "source": {
+        "issue": 1776,
+        "comment_id": 8234389815,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-10",
+      "suggested_editorial_date": "2027-10-05",
+      "proposed_pilot_date": null,
+      "word_count": 1008,
+      "internal_links": [
+        "/blog/sibling-rivalry-parent-intervention",
+        "/blog/family-emotion-labeling-child-resilience",
+        "/blog/parent-apology-without-but",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review",
+        "backlog_mapping_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1008,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "sukkot-hosting-family-different-eating-habits",
+      "title": "אירוח בסוכות עם הרגלי אכילה שונים במשפחה: איך מתאמים ציפיות בלי לפגוע באורחים או בזוגיות?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "אירוח בסוכות עם הרגלי אכילה שונים",
+      "backlog_id": "KB-236",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1776,
+        "comment_id": 8234437833,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": "2027-10",
+      "suggested_editorial_date": "2027-10-12",
+      "proposed_pilot_date": null,
+      "word_count": 1015,
+      "internal_links": [
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/blog/boundaries-extended-family",
+        "/blog/family-gathering-conflict-children",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1015,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "couples-repeated-last-minute-plan-cancellations",
+      "title": "ביטול תוכניות ברגע האחרון בזוגיות: מה עושים כשאי אפשר לסמוך על הזמן שקבענו יחד?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "ביטול תוכניות ברגע האחרון בזוגיות",
+      "backlog_id": "KB-171",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1778,
+        "comment_id": 8235641957,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "suggested_editorial_date": null,
+      "proposed_pilot_date": null,
+      "word_count": 1008,
+      "internal_links": [
+        "/blog/unspoken-expectations-in-relationships",
+        "/blog/managing-personal-boundaries-marriage",
+        "/blog/repairing-relationship-after-resentment",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1008,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "couples-sharing-small-home-workspace",
+      "title": "פינת עבודה בבית קטן בזוגיות: איך מחלקים מקום ושקט כששניכם עובדים מהבית?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "פינת עבודה בבית קטן",
+      "backlog_id": "KB-221",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1778,
+        "comment_id": 8235687653,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "suggested_editorial_date": null,
+      "proposed_pilot_date": null,
+      "word_count": 1006,
+      "internal_links": [
+        "/blog/unspoken-expectations-in-relationships",
+        "/blog/managing-personal-boundaries-marriage",
+        "/blog/newlyweds-domestic-duties-sharing",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1006,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "romantic-gifts-price-personal-meaning",
+      "title": "מתנות בזוגיות: האם המחיר באמת קובע כמה בן הזוג ירגיש אהוב?",
+      "category": "ייעוץ זוגי",
+      "primary_keyword": "מתנות בזוגיות",
+      "backlog_id": "KB-222",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1778,
+        "comment_id": 8235728536,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "suggested_editorial_date": null,
+      "proposed_pilot_date": null,
+      "word_count": 1008,
+      "internal_links": [
+        "/blog/unspoken-expectations-in-relationships",
+        "/blog/money-fights-communication",
+        "/blog/gratitude-relationship-genuine-thank-you",
+        "/services/couples"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1008,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "paying-children-for-household-chores",
+      "title": "תשלום לילדים על מטלות הבית: האם כדאי לשלם, או ללמד אחריות בלי תמורה?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "תשלום לילדים על מטלות הבית",
+      "backlog_id": "KB-099",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1778,
+        "comment_id": 8235770967,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "suggested_editorial_date": null,
+      "proposed_pilot_date": null,
+      "word_count": 1005,
+      "internal_links": [
+        "/blog/talking-money-with-kids-by-age",
+        "/blog/family-chores-quality-time-with-kids",
+        "/blog/boundaries-without-punishments",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "review_required",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority"
+      ],
+      "structural_preflight": {
+        "word_count": 1005,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "teen-hobby-earning-money-parent-support",
+      "title": "מתבגר שרוצה להפוך תחביב להכנסה: איך תומכים בו בלי שהתחביב יהפוך לעוד חובה?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "מתבגר שרוצה להפוך תחביב להכנסה",
+      "backlog_id": "KB-122",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1778,
+        "comment_id": 8235817528,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "suggested_editorial_date": null,
+      "proposed_pilot_date": null,
+      "word_count": 1001,
+      "internal_links": [
+        "/blog/child-led-play-10-minutes-connection",
+        "/blog/child-perfectionism-fear-of-failure",
+        "/blog/talking-money-with-kids-by-age",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1001,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "child-unauthorized-in-game-purchases-parent-response",
+      "title": "רכישות במשחק ללא רשות: מה עושים כשהילד הוציא כסף אמיתי בלי לשאול?",
+      "category": "הדרכת הורים",
+      "primary_keyword": "רכישות במשחק ללא רשות",
+      "backlog_id": "KB-183",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1778,
+        "comment_id": 8235856868,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "suggested_editorial_date": null,
+      "proposed_pilot_date": null,
+      "word_count": 1007,
+      "internal_links": [
+        "/blog/online-gaming-safety-parenting-boundaries",
+        "/blog/talking-money-with-kids-by-age",
+        "/blog/child-purchase-demands-boundaries",
+        "/services/parenting"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1007,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "siblings-inherited-home-family-mediation",
+      "title": "אחים שירשו דירה: איך מנהלים מחלוקת על הבית המשפחתי בלי לפרק את הקשר?",
+      "category": "גישור משפחתי",
+      "primary_keyword": "אחים שירשו דירה",
+      "backlog_id": "KB-141",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1778,
+        "comment_id": 8235899734,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "suggested_editorial_date": null,
+      "proposed_pilot_date": null,
+      "word_count": 1003,
+      "internal_links": [
+        "/blog/boundaries-extended-family",
+        "/blog/family-mediation-clear-agreements",
+        "/blog/family-mediation-safety-screening-readiness",
+        "/services/mediation"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1003,
+        "h3_count": 7,
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
+        "latin_tokens": []
+      }
+    },
+    {
+      "slug": "ai-assisted-family-mediation-human-decisions",
+      "title": "בינה מלאכותית בגישור משפחתי: איך נעזרים בה לארגון חלופות בלי לתת לה להכריע במחלוקת?",
+      "category": "גישור משפחתי",
+      "primary_keyword": "בינה מלאכותית בגישור משפחתי",
+      "backlog_id": "KB-310",
+      "backlog_mapping_state": "proposed_mapping",
+      "source": {
+        "issue": 1778,
+        "comment_id": 8235940856,
+        "json_block_index": 0
+      },
+      "original_target": null,
+      "preferred_month": null,
+      "suggested_editorial_date": null,
+      "proposed_pilot_date": null,
+      "word_count": 1010,
+      "internal_links": [
+        "/blog/family-mediation-clear-agreements",
+        "/blog/boundaries-extended-family",
+        "/blog/family-mediation-safety-screening-readiness",
+        "/services/mediation"
+      ],
+      "missing_from_main_sitemap": [],
+      "existing_prs": [],
+      "state": "hold",
+      "blockers": [
+        "canonical_editorial_review",
+        "live_source_and_link_verification",
+        "hero_provenance",
+        "exact_source_approval",
+        "release_authority",
+        "source_comment_explicit_hold_review"
+      ],
+      "structural_preflight": {
+        "word_count": 1010,
+        "h3_count": 7,
+        "flags": [],
+        "latin_tokens": []
+      }
     }
   ],
   "preflight_scope": "Read-only JS structural checks on all original issue drafts and exact current packet; approximates selected gates, not canonical Python validation, source relevance review, live HTTP, image approval, CI or release authorization. Flags require review; zero flags is not approval.",
@@ -1947,5 +2570,16 @@
     "unique_total": 45,
     "additional_holds": 4,
     "scope": "Review references only, no scheduled release; preferred dates are editorial suggestions, not runtime slots. Existing pilot dates untouched; no canonical validator or live HTTP verification."
+  },
+  "stock_extension_group07_08": {
+    "date": "2026-12-31",
+    "issues": [
+      1776,
+      1778
+    ],
+    "added": 15,
+    "unique_total": 60,
+    "additional_holds": 10,
+    "scope": "Exact source references and narrow structural readback only. No approval, no actual scheduled release, no canonical validation, no live HTTP verification. Original pilot dates and existing rows unchanged; all explicit source holds preserved."
   }
 }
