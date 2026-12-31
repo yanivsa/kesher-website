@@ -47,8 +47,11 @@
     "updatedAt": "2026-12-31",
     "author": "שירה סהרוני",
     "controllerManaged": true,
-    "imageProvider": "Pollinations",
-    "imageIsFallback": false
+    "imageProvider": "Local",
+    "imageIsFallback": true,
+    "image": "/images/generated/blog/personal-ai-agent-couple-messages-authenticity.jpg",
+    "imageAlt": "צילום מציאותי של בני זוג בשיחת בוקר רגועה במטבח ביתי מואר עם כוס קפה, המבטא קרבה ותקשורת יומיומית",
+    "imageSourceUrl": "local://public/images/fallback/couples/couples_morning_kitchen_talk.jpg"
   },
   {
     "id": "teen-new-years-eve-party-boundaries",
