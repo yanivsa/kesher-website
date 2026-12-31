@@ -17,19 +17,19 @@
     "normalization_status": "complete",
     "pr_number": 1780,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1780",
-    "current_pr_head_sha": "6dd7c713879ef731fc8220c8c234ba54930ce694",
+    "current_pr_head_sha": "918760b926b618064135e5a191e4f4bb8082a0cf",
     "jules_head_sha": "59587f1c7146fb7a8dcdb0934b152a57a8519836",
     "normalization_slot": "2026-12-31",
     "normalization_dispatched_at": "2026-12-31T00:21:16.632356+00:00",
     "normalization_run_id": 52869626598,
     "normalization_drift_count": 0,
-    "merge_dispatch_count": 1,
-    "merge_dispatch_at": "2026-12-31T11:09:26.275599+00:00",
+    "merge_dispatch_count": 0,
+    "merge_dispatch_at": null,
     "last_normalization_drift_head_sha": "78e0b701de82eade85dde787b8b7dedad6ff82cf",
-    "normalized_head_sha": "6dd7c713879ef731fc8220c8c234ba54930ce694",
+    "normalized_head_sha": "918760b926b618064135e5a191e4f4bb8082a0cf",
     "last_error": null,
-    "image_head_sha": "6dd7c713879ef731fc8220c8c234ba54930ce694",
-    "merge_candidate_sha": "6dd7c713879ef731fc8220c8c234ba54930ce694"
+    "image_head_sha": "918760b926b618064135e5a191e4f4bb8082a0cf",
+    "merge_candidate_sha": "918760b926b618064135e5a191e4f4bb8082a0cf"
   },
   "backlog": [
     {
@@ -2955,7 +2955,7 @@
       "reason": "normalized article PR has required trusted image"
     }
   ],
-  "updated_at": "2026-12-31T11:09:22.764557+00:00",
+  "updated_at": "2026-12-31T11:11:47.863690+00:00",
   "image": {
     "attempt_count": 2,
     "status": "complete",
@@ -3622,11 +3622,10 @@
         "pr_number": "1780",
         "slot": "2026-12-31"
       },
-      "intent_at": "2026-12-31T11:08:48.524918+00:00",
-      "status": "dispatched",
+      "intent_at": "2026-12-31T11:10:50.232637+00:00",
+      "status": "intent",
       "previous_run_id": null,
-      "observed_active_run_id": 52953794480,
-      "dispatched_at": "2026-12-31T11:08:48.524918+00:00"
+      "observed_active_run_id": null
     }
   },
   "last_child_notification": {
@@ -3640,5 +3639,17 @@
     "Kesher Normalize Article PR:52869626598",
     "Kesher Trusted Article Image:52869887487",
     "Kesher Trusted Article Image:52953408648"
-  ]
+  ],
+  "video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
+  }
 }
