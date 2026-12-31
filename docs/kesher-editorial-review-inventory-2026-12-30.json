@@ -1960,7 +1960,9 @@
       "structural_preflight": {
         "word_count": 1019,
         "h3_count": 7,
-        "flags": [],
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
         "latin_tokens": []
       }
     },
@@ -2043,7 +2045,9 @@
       "structural_preflight": {
         "word_count": 1006,
         "h3_count": 7,
-        "flags": [],
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
         "latin_tokens": []
       }
     },
@@ -2410,7 +2414,9 @@
       "structural_preflight": {
         "word_count": 1001,
         "h3_count": 7,
-        "flags": [],
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
         "latin_tokens": []
       }
     },
@@ -2451,7 +2457,9 @@
       "structural_preflight": {
         "word_count": 1007,
         "h3_count": 7,
-        "flags": [],
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
         "latin_tokens": []
       }
     },
@@ -2493,7 +2501,9 @@
       "structural_preflight": {
         "word_count": 1003,
         "h3_count": 7,
-        "flags": [],
+        "flags": [
+          "direct_answer_keyword_review"
+        ],
         "latin_tokens": []
       }
     },
@@ -2572,6 +2582,8 @@
     "added": 15,
     "unique_total": 60,
     "additional_holds": 10,
-    "scope": "Exact issue references and structural checks only. No approved release, runtime schedule, hero, media or live HTTP verification; all existing pilot dates unchanged."
+    "scope": "Exact issue references and structural checks only. No approved release, runtime schedule, hero, media or live HTTP verification; all existing pilot dates unchanged.",
+    "consolidation": "Preserves earlier index state and mapping review blockers from #1783, plus five direct-answer opening review flags from #1784. No release approval; keep all original holds and dates.",
+    "direct_answer_opening_review_count": 5
   }
 }
