@@ -1,11 +1,10 @@
 {
   "schema_version": 5,
   "cycle": "2026-12-31",
-  "status": "blocked",
+  "status": "article_pr_open",
   "article": {
     "attempt_count": 0,
-    "status": "exhausted",
-    "last_error": null,
+    "status": "running",
     "next_retry_at": null,
     "run_id": null,
     "processed_run_id": null,
@@ -18,17 +17,16 @@
     "normalization_status": "complete",
     "pr_number": 1780,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1780",
-    "current_pr_head_sha": "7eb4cdd6fb4ebad6c3cefc026586882cd0821391",
+    "current_pr_head_sha": "78e0b701de82eade85dde787b8b7dedad6ff82cf",
     "jules_head_sha": "59587f1c7146fb7a8dcdb0934b152a57a8519836",
     "normalization_slot": "2026-12-31",
     "normalization_dispatched_at": "2026-12-31T00:21:16.632356+00:00",
     "normalization_run_id": 52869626598,
-    "normalized_head_sha": "7eb4cdd6fb4ebad6c3cefc026586882cd0821391",
-    "image_head_sha": "7eb4cdd6fb4ebad6c3cefc026586882cd0821391",
-    "merge_candidate_sha": "7eb4cdd6fb4ebad6c3cefc026586882cd0821391",
-    "normalization_drift_count": 0,
-    "merge_dispatch_count": 3,
-    "merge_dispatch_at": "2026-12-31T00:36:19.947928+00:00"
+    "normalization_drift_count": 1,
+    "merge_dispatch_count": 0,
+    "merge_dispatch_at": null,
+    "last_normalization_drift_head_sha": "78e0b701de82eade85dde787b8b7dedad6ff82cf",
+    "normalized_head_sha": "78e0b701de82eade85dde787b8b7dedad6ff82cf"
   },
   "backlog": [
     {
@@ -2964,10 +2962,9 @@
   "updated_at": "2026-12-31T11:01:17.116076+00:00",
   "image": {
     "attempt_count": 1,
-    "status": "complete",
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": 52869887487,
     "processed_run_id": null,
     "provider_id": "Local",
     "failure_fingerprint": null,
@@ -3621,18 +3618,16 @@
     "short_origin_verified": false
   },
   "pending_dispatches": {
-    "auto-merge-article-prs.yml": {
-      "workflow": "auto-merge-article-prs.yml",
+    "kesher-article-image.yml": {
+      "workflow": "kesher-article-image.yml",
       "cycle": "2026-12-31",
       "inputs": {
-        "pr_number": "1780",
-        "slot": "2026-12-31"
+        "pr_number": "1780"
       },
-      "intent_at": "2026-12-31T00:35:51.831334+00:00",
-      "status": "dispatched",
+      "intent_at": "2026-12-31T11:05:54.919027+00:00",
+      "status": "intent",
       "previous_run_id": null,
-      "observed_active_run_id": 52871762583,
-      "dispatched_at": "2026-12-31T00:35:51.831334+00:00"
+      "observed_active_run_id": null
     }
   },
   "last_child_notification": {
@@ -3645,5 +3640,17 @@
   "processed_child_notifications": [
     "Kesher Normalize Article PR:52869626598",
     "Kesher Trusted Article Image:52869887487"
-  ]
+  ],
+  "video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": null,
+    "run_id": null,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
+  }
 }
