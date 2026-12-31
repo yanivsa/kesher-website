@@ -26,7 +26,8 @@
     "merge_dispatch_count": 0,
     "merge_dispatch_at": null,
     "last_normalization_drift_head_sha": "78e0b701de82eade85dde787b8b7dedad6ff82cf",
-    "normalized_head_sha": "78e0b701de82eade85dde787b8b7dedad6ff82cf"
+    "normalized_head_sha": "78e0b701de82eade85dde787b8b7dedad6ff82cf",
+    "last_error": null
   },
   "backlog": [
     {
@@ -3614,23 +3615,10 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "kesher-article-image.yml": {
-      "workflow": "kesher-article-image.yml",
-      "cycle": "2026-12-31",
-      "inputs": {
-        "pr_number": "1780"
-      },
-      "intent_at": "2026-12-31T11:05:54.919027+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 52953408648,
-      "dispatched_at": "2026-12-31T11:05:54.919027+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "last_child_notification": {
     "workflow": "Kesher Trusted Article Image",
-    "run_id": 52869887487,
+    "run_id": 52953408648,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2026-12-31"
