@@ -2968,7 +2968,8 @@
     "failure_count_by_type": {},
     "last_dispatch_at": "2026-12-31T11:06:43.207691+00:00",
     "artifact_sha256": "6188811300653002ec15f3a156a1c1d14e81b507b9b595c1b0315220a252a603",
-    "source_id": "local://public/images/fallback/couples/couples_morning_kitchen_talk.jpg"
+    "source_id": "local://public/images/fallback/couples/couples_morning_kitchen_talk.jpg",
+    "run_id": 52953408648
   },
   "long_video": {
     "attempt_count": 0,
