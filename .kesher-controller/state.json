@@ -27,8 +27,8 @@
     "image_head_sha": "7eb4cdd6fb4ebad6c3cefc026586882cd0821391",
     "merge_candidate_sha": "7eb4cdd6fb4ebad6c3cefc026586882cd0821391",
     "normalization_drift_count": 0,
-    "merge_dispatch_count": 1,
-    "merge_dispatch_at": "2026-12-31T00:25:30.489507+00:00"
+    "merge_dispatch_count": 2,
+    "merge_dispatch_at": "2026-12-31T00:31:48.436585+00:00"
   },
   "backlog": [
     {
@@ -3254,9 +3254,10 @@
         "slot": "2026-12-31"
       },
       "intent_at": "2026-12-31T00:30:58.428365+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 52871110514,
+      "dispatched_at": "2026-12-31T00:30:58.428365+00:00"
     }
   },
   "last_child_notification": {
@@ -3269,17 +3270,5 @@
   "processed_child_notifications": [
     "Kesher Normalize Article PR:52869626598",
     "Kesher Trusted Article Image:52869887487"
-  ],
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": null,
-    "run_id": null,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
-  }
+  ]
 }
