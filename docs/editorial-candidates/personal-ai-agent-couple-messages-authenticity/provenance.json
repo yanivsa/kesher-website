@@ -1,0 +1,24 @@
+{
+  "status": "editorial_review_candidate_not_release_approved",
+  "slot": "2026-12-31",
+  "slug": "personal-ai-agent-couple-messages-authenticity",
+  "pr": 1780,
+  "source_sha256": "f63b28a7fd296a2cffb32f9ab8e30e377d0950f74cca89a482bcfe9c86712cc4",
+  "provider": "Adobe Firefly",
+  "generation_request": "94bfcb0f-e4f5-4c53-a3cb-edbed5ba84b6",
+  "crop_request": "8f586a85-e89e-4fb6-9e3b-57ced62a2e0a",
+  "format": "JPEG rendition re-encoded from Adobe 1200x675 crop",
+  "width": 1200,
+  "height": 675,
+  "bytes": 152220,
+  "sha256": "13403f88761e5cc3fab8da0d0fa3fc541e8bba51fc568e7929747acbe1cceccd",
+  "git_blob": "488b53733c9fde816517084ef02966659ed6d4c0",
+  "imageAlt": "בני זוג משוחחים פנים אל פנים ליד שולחן במטבח, כשהטלפון מונח ביניהם",
+  "visual_review": "Both fictional adult subjects visible, natural-looking editorial photo; phone on table, no text/brand overlays.",
+  "pending": [
+    "Independent rights and cross-catalog image uniqueness check",
+    "Authorized trusted image attachment to exact existing PR; fresh head evidence and CI",
+    "Protected publication approval; source-bound NotebookLM media after public article"
+  ],
+  "note": "Review-only branch; no publication or workflow change. Do not treat this as trusted worker evidence."
+}
