@@ -1,10 +1,11 @@
 {
   "schema_version": 5,
-  "cycle": "2026-12-31",
-  "status": "blocked",
+  "cycle": "2027-01-01",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
-    "status": "exhausted",
+    "status": "pending",
+    "last_error": null,
     "next_retry_at": null,
     "run_id": null,
     "processed_run_id": null,
@@ -14,184 +15,9 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "complete",
-    "pr_number": 1780,
-    "pr_url": "https://github.com/yanivsa/kesher-website/pull/1780",
-    "current_pr_head_sha": "918760b926b618064135e5a191e4f4bb8082a0cf",
-    "jules_head_sha": "59587f1c7146fb7a8dcdb0934b152a57a8519836",
-    "normalization_slot": "2026-12-31",
-    "normalization_dispatched_at": "2026-12-31T00:21:16.632356+00:00",
-    "normalization_run_id": 52869626598,
-    "normalization_drift_count": 0,
-    "merge_dispatch_count": 3,
-    "merge_dispatch_at": "2026-12-31T11:21:40.536935+00:00",
-    "last_normalization_drift_head_sha": "78e0b701de82eade85dde787b8b7dedad6ff82cf",
-    "normalized_head_sha": "918760b926b618064135e5a191e4f4bb8082a0cf",
-    "last_error": null,
-    "image_head_sha": "918760b926b618064135e5a191e4f4bb8082a0cf",
-    "merge_candidate_sha": "918760b926b618064135e5a191e4f4bb8082a0cf"
+    "normalization_status": "pending"
   },
   "backlog": [
-    {
-      "cycle": "2026-10-15",
-      "status": "blocked",
-      "exact_slug": "returning-to-israel-relationship-struggles",
-      "content_sha256": null,
-      "article": {
-        "attempt_count": 0,
-        "status": "pending",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 38646235123,
-        "processed_run_id": null,
-        "provider_id": null,
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "attempts": 0,
-        "deploy_attempts": 0,
-        "normalization_status": "complete",
-        "last_dispatch_at": "2026-10-14T22:14:26.528204+00:00",
-        "pr_number": 1122,
-        "pr_url": "https://github.com/yanivsa/kesher-website/pull/1122",
-        "normalization_slot": "2026-10-15",
-        "normalization_dispatched_at": "2026-10-15T10:27:43.844892+00:00",
-        "normalization_run_id": 38720420098,
-        "deploy_run_id": 38724886297,
-        "next_deploy_retry_at": null,
-        "slug": "returning-to-israel-relationship-struggles",
-        "title": "חוזרים לארץ אחרי רילוקיישן? למה החזרה הביתה מטלטלת את הזוגיות – ואיך מתמודדים",
-        "url": "https://kesher.saharoni.com/blog/returning-to-israel-relationship-struggles",
-        "published_date": "2026-10-15",
-        "quality_content_sha256": "f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223",
-        "reconciled_existing_article": true,
-        "quality_status": "passed",
-        "quality_checked_at": "2026-10-15T19:35:43.996615+00:00",
-        "quality_violations": [],
-        "live": true,
-        "live_verified_at": "2026-10-15T19:35:45.745647+00:00"
-      },
-      "long_video": {
-        "attempt_count": 2,
-        "status": "complete",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 38754142368,
-        "processed_run_id": 38725623691,
-        "provider_id": "bae96c13-cab7-4fb5-9f67-4dd154e68d59",
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "overview_evidence_required": true,
-        "last_dispatch_at": "2026-10-15T14:44:50.833533+00:00",
-        "attempts": 1,
-        "last_run_conclusion": "success",
-        "item_id": "video-20261015-141328-f1d702122f",
-        "source_slug": "returning-to-israel-relationship-struggles",
-        "source_content_sha256": "f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223",
-        "content_sha256": "f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223",
-        "source_id": "d39569b2-6f46-434f-9ea8-bcaff69a74f5",
-        "task_id": "bae96c13-cab7-4fb5-9f67-4dd154e68d59",
-        "artifact_id": "bae96c13-cab7-4fb5-9f67-4dd154e68d59",
-        "provider_status": "pending",
-        "verified": true,
-        "watchdog": {
-          "identity": "long_video:returning-to-israel-relationship-struggles:f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223:video-20261015-141328-f1d702122f",
-          "hard_started_at": "2026-10-15T11:13:34.660634+00:00",
-          "last_progress_at": "2026-10-15T13:40:57.092699+00:00",
-          "last_fingerprint": "a3a6abb6b210fdaac564804400da3f9243f3ed9c45dff55759b4bb8ec2be4a99",
-          "recovery_count": 0,
-          "last_recovery_at": null
-        },
-        "controller_recovery_required": {
-          "incident_key": "v5|returning-to-israel-relationship-struggles|f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223|long_video",
-          "reason": "media provider hard timeout",
-          "requested_at": "2026-10-15T13:41:20.776880+00:00"
-        },
-        "youtube_id": "JzKDQLWHHW8",
-        "youtube_url": "https://www.youtube.com/watch?v=JzKDQLWHHW8",
-        "resume_dispatches": 1,
-        "technical_verified": true,
-        "visual_pipeline": "remotion-v1-notebooklm-audio",
-        "codec": "h264",
-        "width": 1280,
-        "height": 720,
-        "duration": 116.867,
-        "content_duration_seconds": 116.875,
-        "signature_duration_seconds": 3.0,
-        "signature_overlay": true,
-        "signature_fullscreen": true,
-        "signature_asset_sha256": "1aef56215bd8374d37b621154e33ba5b8353c78d601ee264731a23384cee7642"
-      },
-      "short": {
-        "attempt_count": 1,
-        "status": "blocked",
-        "last_error": null,
-        "next_retry_at": null,
-        "run_id": 38759538995,
-        "processed_run_id": null,
-        "provider_id": "bae96c13-cab7-4fb5-9f67-4dd154e68d59",
-        "failure_fingerprint": null,
-        "same_failure_streak": 0,
-        "failure_count_by_type": {},
-        "last_dispatch_at": "2026-10-15T15:21:06.220042+00:00",
-        "artifact_id": "bae96c13-cab7-4fb5-9f67-4dd154e68d59",
-        "source_id": "d39569b2-6f46-434f-9ea8-bcaff69a74f5",
-        "adopted_from_long_item_id": "video-20261015-141328-f1d702122f",
-        "watchdog": {
-          "identity": "short:returning-to-israel-relationship-struggles:f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223:video-20261015-182530-f1d702122f",
-          "hard_started_at": "2026-10-15T15:25:44.896260+00:00",
-          "last_progress_at": "2026-10-15T18:42:36.518993+00:00",
-          "last_fingerprint": "ce3ad81fc8a002dcca39ac0ed219fd219a2c556391ea51ff9ae9f6505bc5119c",
-          "recovery_count": 0,
-          "last_recovery_at": null
-        },
-        "controller_recovery_required": {
-          "incident_key": "v5|returning-to-israel-relationship-struggles|f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223|short",
-          "reason": "media provider hard timeout",
-          "requested_at": "2026-10-15T19:35:58.757031+00:00"
-        }
-      },
-      "media_identities": {
-        "long_video_id": "JzKDQLWHHW8",
-        "short_video_id": null
-      },
-      "counters": {
-        "article_attempts": 0,
-        "article_generation_attempts": 0,
-        "merge_dispatch_count": 0,
-        "deploy_attempts": 0,
-        "long_attempts": 1,
-        "short_attempts": 0
-      },
-      "terminal_state": {
-        "blocked": true,
-        "article_exhausted": false
-      },
-      "archived_at": "2026-10-15T21:38:11.847469+00:00",
-      "media": {
-        "source_slug": "returning-to-israel-relationship-struggles",
-        "source_content_sha256": "f1d702122f80554bb5a50ef8953f256d4b9e2cf79387a75a1c22a495c9dc8223",
-        "article_title": "חוזרים לארץ אחרי רילוקיישן? למה החזרה הביתה מטלטלת את הזוגיות – ואיך מתמודדים",
-        "article_url": "https://kesher.saharoni.com/blog/returning-to-israel-relationship-struggles",
-        "article_live": true,
-        "article_deploy_status": "complete",
-        "long_status": "complete",
-        "long_item_id": "video-20261015-141328-f1d702122f",
-        "long_youtube_url": "https://www.youtube.com/watch?v=JzKDQLWHHW8",
-        "long_youtube_id": "JzKDQLWHHW8",
-        "short_status": "complete",
-        "short_dispatch_count": 1,
-        "short_last_dispatch_at": "2026-10-15T21:38:38.074239+00:00",
-        "short_item_id": "video-20261015-182530-f1d702122f",
-        "short_youtube_url": "https://www.youtube.com/watch?v=OVWw2wu0LOo",
-        "short_youtube_id": "OVWw2wu0LOo",
-        "short_width": 1080,
-        "short_height": 1920,
-        "complete": true,
-        "completed_at": "2026-10-15T21:43:04.268452+00:00"
-      }
-    },
     {
       "cycle": "2026-10-16",
       "status": "blocked",
@@ -2052,195 +1878,86 @@
         "article_last_deploy_dispatch_at": "2026-12-30T01:51:27.197247+00:00",
         "last_error": "BACKLOG_ARTICLE_DEPLOY_ATTEMPTS_EXHAUSTED"
       }
+    },
+    {
+      "cycle": "2026-12-31",
+      "status": "blocked",
+      "exact_slug": null,
+      "content_sha256": null,
+      "article": {
+        "attempt_count": 0,
+        "status": "exhausted",
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {},
+        "attempts": 0,
+        "deploy_attempts": 0,
+        "normalization_status": "complete",
+        "pr_number": 1780,
+        "pr_url": "https://github.com/yanivsa/kesher-website/pull/1780",
+        "current_pr_head_sha": "918760b926b618064135e5a191e4f4bb8082a0cf",
+        "jules_head_sha": "59587f1c7146fb7a8dcdb0934b152a57a8519836",
+        "normalization_slot": "2026-12-31",
+        "normalization_dispatched_at": "2026-12-31T00:21:16.632356+00:00",
+        "normalization_run_id": 52869626598,
+        "normalization_drift_count": 0,
+        "merge_dispatch_count": 3,
+        "merge_dispatch_at": "2026-12-31T11:21:40.536935+00:00",
+        "last_normalization_drift_head_sha": "78e0b701de82eade85dde787b8b7dedad6ff82cf",
+        "normalized_head_sha": "918760b926b618064135e5a191e4f4bb8082a0cf",
+        "last_error": null,
+        "image_head_sha": "918760b926b618064135e5a191e4f4bb8082a0cf",
+        "merge_candidate_sha": "918760b926b618064135e5a191e4f4bb8082a0cf"
+      },
+      "long_video": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "short": {
+        "attempt_count": 0,
+        "status": "pending",
+        "last_error": null,
+        "next_retry_at": null,
+        "run_id": null,
+        "processed_run_id": null,
+        "provider_id": null,
+        "failure_fingerprint": null,
+        "same_failure_streak": 0,
+        "failure_count_by_type": {}
+      },
+      "media_identities": {
+        "long_video_id": null,
+        "short_video_id": null
+      },
+      "counters": {
+        "article_attempts": 0,
+        "article_generation_attempts": 0,
+        "merge_dispatch_count": 3,
+        "deploy_attempts": 0,
+        "long_attempts": 0,
+        "short_attempts": 0
+      },
+      "terminal_state": {
+        "blocked": true,
+        "article_exhausted": true
+      },
+      "archived_at": "2026-12-31T22:00:43.674803+00:00"
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "ARTICLE_ATTEMPTS_EXHAUSTED",
-    "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)",
-    "at": "2026-12-31T21:56:21.488147+00:00"
-  },
+  "last_error": null,
   "history": [
-    {
-      "at": "2026-12-31T13:46:31.533369+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T13:51:23.522403+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T13:56:05.884940+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:01:08.434976+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:06:13.528561+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:10:52.318705+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:16:29.450228+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:21:25.265389+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:26:16.469006+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:31:13.250150+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:36:09.054469+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:41:19.612308+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:45:58.121873+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:51:19.266876+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T14:56:24.243095+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T15:01:04.230892+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T15:06:10.185584+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T15:11:06.702195+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T15:16:04.423451+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
-    {
-      "at": "2026-12-31T15:21:31.066856+00:00",
-      "from": "blocked",
-      "to": "blocked",
-      "reason": "ARTICLE_ATTEMPTS_EXHAUSTED",
-      "details": {
-        "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
-      }
-    },
     {
       "at": "2026-12-31T15:26:23.907708+00:00",
       "from": "blocked",
@@ -2960,23 +2677,38 @@
       "details": {
         "message": "PR #1780 exceeded maximum auto-merge dispatch budget (3 dispatches)"
       }
+    },
+    {
+      "at": "2026-12-31T22:00:43.674835+00:00",
+      "from": null,
+      "to": "article_needed",
+      "reason": "controller state initialized at schema v3"
+    },
+    {
+      "at": "2026-12-31T22:00:43.674839+00:00",
+      "from": "article_needed",
+      "to": "article_needed",
+      "reason": "controller state migrated from schema 3 to schema v4"
+    },
+    {
+      "at": "2026-12-31T22:00:43.675603+00:00",
+      "from": "article_needed",
+      "to": "v5_migrated",
+      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
     }
   ],
-  "updated_at": "2026-12-31T21:56:21.488168+00:00",
+  "updated_at": "2026-12-31T22:00:43.674823+00:00",
   "image": {
-    "attempt_count": 2,
-    "status": "complete",
+    "attempt_count": 0,
+    "status": "pending",
     "last_error": null,
     "next_retry_at": null,
+    "run_id": null,
     "processed_run_id": null,
-    "provider_id": "Local",
+    "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {},
-    "last_dispatch_at": "2026-12-31T11:06:43.207691+00:00",
-    "artifact_sha256": "6188811300653002ec15f3a156a1c1d14e81b507b9b595c1b0315220a252a603",
-    "source_id": "local://public/images/fallback/couples/couples_morning_kitchen_talk.jpg",
-    "run_id": 52953408648
+    "failure_count_by_type": {}
   },
   "long_video": {
     "attempt_count": 0,
@@ -3611,41 +3343,5 @@
       "prior_article_attempts": 0
     }
   ],
-  "active_idea": null,
-  "deliverables": {
-    "article_url": null,
-    "overview_youtube_url": null,
-    "short_youtube_url": null,
-    "overview_edit_verified": false,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
-  },
-  "pending_dispatches": {
-    "auto-merge-article-prs.yml": {
-      "workflow": "auto-merge-article-prs.yml",
-      "cycle": "2026-12-31",
-      "inputs": {
-        "pr_number": "1780",
-        "slot": "2026-12-31"
-      },
-      "intent_at": "2026-12-31T11:20:51.603613+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 52955507885,
-      "dispatched_at": "2026-12-31T11:20:51.603613+00:00"
-    }
-  },
-  "last_child_notification": {
-    "workflow": "Kesher Trusted Article Image",
-    "run_id": 52953408648,
-    "conclusion": "success",
-    "source_slug": null,
-    "slot": "2026-12-31"
-  },
-  "processed_child_notifications": [
-    "Kesher Normalize Article PR:52869626598",
-    "Kesher Trusted Article Image:52869887487",
-    "Kesher Trusted Article Image:52953408648"
-  ]
+  "active_idea": null
 }
