@@ -3421,5 +3421,8 @@
     "conclusion": "success",
     "source_slug": null,
     "slot": "2027-01-01"
-  }
+  },
+  "processed_child_notifications": [
+    "Kesher Normalize Article PR:53122831829"
+  ]
 }
