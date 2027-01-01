@@ -29,7 +29,16 @@
     "merge_dispatch_count": 0,
     "merge_dispatch_at": null,
     "last_normalization_drift_head_sha": "111c853fa23672a24e2c9325ed0debfa9789562a",
-    "normalized_head_sha": "111c853fa23672a24e2c9325ed0debfa9789562a"
+    "normalized_head_sha": "111c853fa23672a24e2c9325ed0debfa9789562a",
+    "slug": "children-independent-study-habits",
+    "title": "הרגלי למידה אצל ילדים: איך מעבירים את האחריות בהדרגה בלי להפוך למורים פרטיים?",
+    "url": "https://kesher.saharoni.com/blog/children-independent-study-habits",
+    "published_date": "2027-01-01",
+    "quality_content_sha256": "03749ac96f78f84a5d2086584c4ccad2e603efc913a53f14b719db73a5aef366",
+    "quality_status": "passed",
+    "quality_checked_at": "2027-01-01T10:13:37.089826+00:00",
+    "quality_violations": [],
+    "live": false
   },
   "backlog": [
     {
@@ -3424,22 +3433,20 @@
     "short_origin_verified": false
   },
   "pending_dispatches": {
-    "kesher-article-image.yml": {
-      "workflow": "kesher-article-image.yml",
+    "deploy.yml": {
+      "workflow": "deploy.yml",
       "cycle": "2027-01-01",
-      "inputs": {
-        "pr_number": "1789"
-      },
-      "intent_at": "2027-01-01T10:10:47.944892+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 53123907630,
-      "dispatched_at": "2027-01-01T10:10:47.944892+00:00"
+      "inputs": {},
+      "intent_at": "2027-01-01T10:13:31.251146+00:00",
+      "status": "intent",
+      "previous_run_id": 53102757877,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "73e918c7472fcdd5f5da045d47b950861696235f"
     }
   },
   "last_child_notification": {
     "workflow": "Kesher Trusted Article Image",
-    "run_id": 53123038795,
+    "run_id": 53123907630,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2027-01-01"
