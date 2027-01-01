@@ -2744,7 +2744,7 @@
     "status": "pending",
     "last_error": null,
     "next_retry_at": null,
-    "run_id": null,
+    "run_id": 53098325079,
     "processed_run_id": null,
     "provider_id": null,
     "failure_fingerprint": null,
@@ -3384,8 +3384,8 @@
     }
   },
   "last_child_notification": {
-    "workflow": "Kesher Daily NotebookLM Video Overview",
-    "run_id": 53098322523,
+    "workflow": "Kesher Daily Article Short V4",
+    "run_id": 53098325079,
     "conclusion": "success",
     "source_slug": "personal-ai-agent-couple-messages-authenticity",
     "slot": "2027-01-01"
