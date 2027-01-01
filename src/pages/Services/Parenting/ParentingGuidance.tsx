@@ -124,6 +124,7 @@ const ParentingGuidance: React.FC = () => {
           <p style={{ marginTop: '1.5rem' }}>
             ההדרכה מותאמת לשלב ההתפתחותי של הילדים — מהגיל הרך (שגרה, שינה, גמילה מחיתולים, גבולות והתפרצויות), דרך שנות בית הספר היסודי ועד הדרכת הורים למתבגרים — ומתקיימת באשדוד (נגיש גם למשפחות מאשקלון, גן יבנה והסביבה) או כהדרכת הורים אונליין בזום. למענה ממוקד יותר, אפשר לקרוא על <Link to="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</Link> ועל <Link to="/parenting-adhd-ashdod">הדרכת הורים לילדים עם ADHD</Link>, וכן במדריכי האתר על <Link to="/blog/potty-training-toddlers">גמילה מטיטול</Link>, <Link to="/blog/stool-withholding-potty-training">התאפקות בגמילה</Link> ו<Link to="/blog/teen-parental-authority-psychological-reactance">סמכות הורית בגיל ההתבגרות</Link>.
           </p>
+          <p>למשפחות מהאזור: <Link to="/parenting-guidance-gan-yavne-shfela">הדרכת הורים בגן יבנה ובשפלה</Link>. אם הקושי קשור במיוחד לרעש, שינויים או הצפה, קראו על <Link to="/highly-sensitive-child-parenting">הדרכת הורים לילד עם רגישות גבוהה והתקפי זעם</Link>.</p>
         </div>
       </section>
 

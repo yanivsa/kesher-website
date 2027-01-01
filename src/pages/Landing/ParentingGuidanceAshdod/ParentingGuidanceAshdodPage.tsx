@@ -488,6 +488,8 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
               להורים שמחפשים מענה ממוקד יותר לקשיי קשב והתארגנות, אפשר לקרוא על <a href="/parenting-adhd-ashdod">הדרכת הורים ל-ADHD באשדוד ובזום</a>. להורים לילדים צעירים סביב שינה, גמילה מחיתולים, התפרצויות וגבולות ראשונים, אפשר לעיין גם בעמוד <a href="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</a> וב<a href="/services/parenting">עמוד הדרכת ההורים המלא</a>.
             </p>
 
+            <p>גרים בגן יבנה או בשפלה? קראו על <a href="/parenting-guidance-gan-yavne-shfela">בחירת הדרכת הורים באזור</a>. להורים שמתמודדים עם הצפה סביב רעש, מעברים ותסכול, יש גם <a href="/highly-sensitive-child-parenting">מדריך להדרכת הורים לילדים עם רגישות גבוהה</a>.</p>
+
             <ul className={styles.trustPointsList}>
               <li>
                 <strong>חזית הורית משותפת:</strong>

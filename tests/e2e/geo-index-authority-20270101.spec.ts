@@ -86,3 +86,42 @@ test.describe('expanded GEO service intent', () => {
     await expect(details).toContainText('50 דקות');
   });
 });
+
+
+for (const path of ['/parenting-guidance-gan-yavne-shfela', '/highly-sensitive-child-parenting']) {
+  test.describe(path + ' static service acceptance', () => {
+    test.use({javaScriptEnabled:false});
+    test('canonical, matching FAQ schema, booking links and sitemap', async ({page, request}) => {
+      expect((await page.goto(path))?.status()).toBe(200);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('h1 + h2')).toContainText('בקצרה');
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://kesher.saharoni.com'+path);
+      await expect(page.locator('main a[href="/appointment"]').first()).toBeVisible();
+      await expect(page.locator('main a[href^="https://wa.me/972502763802"]').first()).toBeVisible();
+      await expect(page.locator('main a[href="tel:0502763802"]').first()).toBeVisible();
+      const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+      const faq = scripts.flatMap(raw => { const parsed = JSON.parse(raw); return parsed['@graph'] || [parsed]; }).find(node => node['@type'] === 'FAQPage');
+      expect(faq.mainEntity).toHaveLength(5);
+      for (const item of faq.mainEntity) {
+        const d = page.locator('main details').filter({has: page.locator('summary').filter({hasText:item.name})});
+        await expect(d).toHaveCount(1);
+        await d.locator('summary').click();
+        await expect(d.locator('p')).toHaveText(item.acceptedAnswer.text);
+      }
+      expect(await (await request.get('/sitemap.xml')).text()).toContain('https://kesher.saharoni.com'+path);
+      expect(await (await request.get('/llms-full.txt')).text()).toContain('https://kesher.saharoni.com'+path);
+    });
+  });
+  test(path+' has no serious accessibility or overflow issues',async({page})=>{
+    await page.goto(path);
+    const results=await new AxeBuilder({page}).analyze();
+    expect(results.violations.filter(v=>['critical','serious'].includes(v.impact||''))).toEqual([]);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  });
+}
+for(const path of ['/services/parenting','/parenting-guidance-ashdod']){
+  test(path+' links to both parenting intent pages',async({page})=>{
+    await page.goto(path);
+    for(const href of ['/parenting-guidance-gan-yavne-shfela','/highly-sensitive-child-parenting']) await expect(page.locator('main a[href="'+href+'"]').first()).toBeVisible();
+  });
+}

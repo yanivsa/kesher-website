@@ -23,6 +23,8 @@ const home = loadable(() => import('./pages/Home/Home'));
 const couples = loadable(() => import('./pages/Services/Couples/CouplesCounseling'));
 const premarital = loadable(() => import('./pages/Services/Premarital/PremaritalFirstYearPage'));
 const parenting = loadable(() => import('./pages/Services/Parenting/ParentingGuidance'));
+const regionalParenting = loadable(() => import('./pages/Services/Parenting/GanYavneParentingPage'));
+const sensitiveParenting = loadable(() => import('./pages/Services/Parenting/SensitiveChildParentingPage'));
 const mediation = loadable(() => import('./pages/Services/Mediation/MediationPage'));
 const parentingCoordination = loadable(() => import('./pages/Services/ParentingCoordination/ParentingCoordinationPage'));
 const parentingCoordinationCategory = loadable(() => import('./pages/Blog/ParentingCoordinationCategory'));
@@ -88,6 +90,8 @@ const { Page: FinancialCouplesLandingPage } = financialCouplesLanding;
 const { Page: FinancialBudgetLandingPage } = financialBudgetLanding;
 const routeLoaders: Array<[RegExp, () => Promise<void>]> = [
   [/^\/services\/?$/, servicesHub.preload],
+  [/^\/parenting-guidance-gan-yavne-shfela\/?$/, regionalParenting.preload],
+  [/^\/highly-sensitive-child-parenting\/?$/, sensitiveParenting.preload],
   ...(hasPrintables ? [[/^\/tools\/printables(?:\/[^/]+)?\/?$/, printables.preload] as [RegExp, () => Promise<void>]] : []),
   [/^\/tools\/?$/, labHub.preload], [/^\/tools\/conflict-cycle\/?$/, labConflict.preload], [/^\/tools\/emotional-regulation\/?$/, labRegulation.preload], [/^\/tools\/family-connections\/?$/, labFamily.preload], [/^\/tools\/couple-balance\/?$/, labBalance.preload], [/^\/tools\/change-journey\/?$/, labJourney.preload],
   [/^\/$/, home.preload], [/^\/services\/family-financial-guidance\/?$/, financialGuidance.preload], [/^\/blog\/category\/family-finances\/?$/, familyFinances.preload], [/^\/financial-guidance-couples\/?$/, financialCouplesLanding.preload], [/^\/family-budget-guidance\/?$/, financialBudgetLanding.preload], [/^\/couples-counseling-ashdod\/?$/, couplesCounselingAshdod.preload], [/^\/parenting-guidance-ashdod\/?$/, parentingGuidanceAshdod.preload], [/^\/couples-mediation-ashdod\/?$/, couplesMediationAshdod.preload], [/^\/couples-crisis-ashdod\/?$/, couplesCrisisAshdod.preload], [/^\/parenting-adhd-ashdod\/?$/, parentingAdhdAshdod.preload], [/^\/couples-counseling-gan-yavne\/?$/, couplesCounselingGanYavne.preload],
@@ -102,6 +106,8 @@ function App() {
   return <Router><ScrollToTop /><Layout><Routes>
     <Route path="/" element={<Home />} />
     <Route path="/services" element={<servicesHub.Page />} />
+    <Route path="/parenting-guidance-gan-yavne-shfela" element={<regionalParenting.Page />} />
+    <Route path="/highly-sensitive-child-parenting" element={<sensitiveParenting.Page />} />
     <Route path="/tools" element={<labHub.Page />} />
     {hasPrintables && <Route path="/tools/printables" element={<printables.Page />} />}
     {hasPrintables && <Route path="/tools/printables/:slug" element={<printables.Page />} />}
