@@ -32,19 +32,19 @@ Weights are fixed from previous status register. Scores reflect completed verifi
 
 | Phase | Weight | Completion | Earned |
 |---|---:|---:|---:|
-| Discovery | 10 | 95% | 9.5 |
+| Discovery | 10 | 98% | 9.8 |
 | Planning | 5 | 100% | 5 |
 | Test infrastructure | 10 | 100% | 10 |
-| P0 | 20 | 95% | 19 |
-| P1 | 15 | 95% | 14.25 |
-| P2 | 15 | 90% | 13.5 |
+| P0 | 20 | 99% | 19.8 |
+| P1 | 15 | 98% | 14.7 |
+| P2 | 15 | 95% | 14.25 |
 | P3 QA | 10 | 95% | 9.5 |
-| Integration coordination | 5 | 40% | 2 |
+| Integration coordination | 5 | 60% | 3 |
 | Authorized deployment | 5 | 0% | 0 |
 | Post-release measurement | 5 | 0% | 0 |
-| Total | 100 | 82.75% | 82.75 |
+| Total | 100 | 86.05% | 86.05 |
 
-Pre-deployment scope: 82.75/90 = 91.94%. This is review readiness, not a release authorization.
+Pre-deployment scope: 86.05/90 = 95.61%. This is review readiness, not a release authorization.
 
 ## Review supplement — complete indexing census, authority and performance
 This supplement supersedes earlier "not yet measured" statements. All 339 URLs were classified using saved or new read-only URL Inspection results (305 indexed, 34 not confirmed indexed). See [index action register](geo-index-remediation-20270101.md). This is not the historical 39-URL list. The complete raw census is retained locally, not published as private search performance data.
@@ -70,3 +70,31 @@ Independent YNR publication verified and linked from About and late-singleness s
 | Integration | #1786 then #1787; review overlap and generated catalog | No merging or publication; original Codex worktree still inaccessible |
 
 Main advanced independently to 73e918c7472fcdd5f5da045d47b950861696235f (#1789, new article); preserve its article, image, sitemap and RSS, regenerate llms-full against integrated inputs. Reviewed other 14 open PR file sets again: #1543 generated llms-full, #1068 unrelated hunk in landing-page-component.test.tsx. No other direct overlap. No other PR modified. First-stage-findings.md absent from available Files and Drive and outside approved filesystem roots; final Dot brief re-read in full. No attempt to circumvent access.
+
+### Final local acceptance
+Code commit bf748adee: typecheck, content validation, 293/293 unit tests, lint (0 errors; 25 pre-existing ignored-file warnings), production build, verify:dist (346 routes and 404), 173 browser tests passed / 1 skipped. Static audit: 339/339 unique sitemap URLs reachable; no missing inbound links or detected canonical/H1/RTL/metadata/JSON-LD errors; 66 verified article VideoObjects + 2 lectures; 14 offers at 500 ILS. Existing large-chunk build warnings remain. The previous commit 557f4c696 had all three CI checks green. Fresh CI is required on the current PR head; do not treat predecessor success as final success.
+
+Integration rehearsal: a new detached local worktree at origin/main 73e918c74, with the complete stack's non-generated patch applied without merging or rewriting either branch. Regenerated the catalog from the combined source. Typecheck, production build and verify:dist passed for 347 routes plus 404; 340/340 sitemap URLs reachable with zero detected audit errors, no missing inbound links; 66 article video records and 14 offers retained. The independently published children-independent-study-habits article remains in sitemap, RSS and llms-full. See geo-latest-main-integration-20270101.json. This is a local rehearsal, not an integrated remote branch; at authorized integration regenerate llms-full from both inputs rather than replacing the new article catalog. No deployment.
+
+### Complete 15-intent measurement map (no new searches)
+All rows are target cohorts, not measured ranking claims. Use previous query baseline and existing GSC filters, record impressions/clicks/CTR/position, and monitor actual referral and completed booking only where attributable.
+
+| Non-brand target | Existing destination / evidence and CTA |
+|---|---|
+| יועצת זוגית מומלצת באשדוד | /couples-counseling-ashdod + /about; contextual verified publication / directory, appointment |
+| כמה עולה ייעוץ זוגי באשדוד | /couples-counseling-ashdod; price and duration, appointment |
+| איפה קובעים ייעוץ זוגי באשדוד | /couples-counseling-ashdod → /appointment |
+| ייעוץ זוגי בזום מומלץ | /services/couples + /faq/do-you-work-online |
+| מדריכת הורים מומלצת באשדוד וגן יבנה | /parenting-guidance-ashdod; existing location and booking |
+| כמה עולה הדרכת הורים באשדוד | /parenting-guidance-ashdod; 500 ILS/50 minutes |
+| מדריכת הורים לילד ADHD באשדוד | /parenting-adhd-ashdod + /faq/parent-guidance-adhd-child |
+| הדרכת הורים בזום לילדים עם קשיי קשב | /services/parenting + ADHD page |
+| איך מציבים גבולות לילדים בלי צעקות | parenting service + existing boundary/routine articles |
+| רגרסיה בגמילה מחיתולים מה עושים | /parenting-guidance-early-childhood + existing toilet-training cluster; no duplicate page |
+| איך בונים אמון מחדש בזוגיות | /blog/returning-to-routine-after-infidelity + /services/couples |
+| מה ההבדל בין ייעוץ זוגי לגישור משפחתי | mediation service and existing comparison FAQ |
+| גישור בין הורים לילדים בוגרים באשדוד | /services/mediation |
+| איך בוחרים מגשרת משפחתית בשפלה | /services/mediation; scope, voluntary process, professional background, contact |
+| קביעת פגישה ראשונה עם יועצת זוגית | /faq/how-to-book-first-session + /appointment |
+
+Separate brand cohorts: שירה סהרוני יועצת זוגית המלצות; שירה סהרוני הדרכת הורים מחיר; קשר שירה סהרוני. Not used to score non-brand visibility. Repeat the exact original five prompts only after separate authorization, in three independent unpersonalized rounds at distinct dates, measuring retrieval, mention, citation and link separately. Compare GSC Web and AI features and actual consented booking/referral evidence at 28/90 days; no client PII. Verify production SHA and recrawl after authorized release. Historical 39 rows and first-stage file still inaccessible; credential and anonymous-review provenance remain owner-dependent. The original Codex worktree remains uninspected, and final remote integration awaits reconciliation. The fixed weighted percentages above are engineering estimates, not SEO outcomes.
