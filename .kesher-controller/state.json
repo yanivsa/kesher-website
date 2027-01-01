@@ -3637,11 +3637,11 @@
   "deliverables": {
     "article_url": "https://kesher.saharoni.com/blog/children-independent-study-habits",
     "overview_youtube_url": "https://youtu.be/H19iOs_DYNE",
-    "short_youtube_url": null,
+    "short_youtube_url": "https://youtu.be/MUxO5ttBOy4",
     "overview_edit_verified": true,
-    "short_portrait_verified": false,
-    "short_signature_verified": false,
-    "short_origin_verified": false
+    "short_portrait_verified": true,
+    "short_signature_verified": true,
+    "short_origin_verified": true
   },
   "pending_dispatches": {
     "deploy.yml": {
