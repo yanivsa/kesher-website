@@ -40,7 +40,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2027-01-01T10:13:43.950835+00:00",
-    "live_verified_at": "2027-01-01T10:30:54.568851+00:00"
+    "live_verified_at": "2027-01-01T10:31:31.641903+00:00"
   },
   "backlog": [
     {
@@ -2795,9 +2795,21 @@
       "from": "article_live",
       "to": "video_running",
       "reason": "video workflow already active"
+    },
+    {
+      "at": "2027-01-01T10:31:31.641934+00:00",
+      "from": "long_video_running",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2027-01-01T10:31:33.861825+00:00",
+      "from": "article_live",
+      "to": "video_running",
+      "reason": "video workflow already active"
     }
   ],
-  "updated_at": "2027-01-01T10:26:30.304629+00:00",
+  "updated_at": "2027-01-01T10:31:33.861848+00:00",
   "image": {
     "attempt_count": 2,
     "status": "running",
