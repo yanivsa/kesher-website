@@ -1,6 +1,6 @@
 {
   "schema": "kesher-editorial-review-inventory-v1",
-  "checked_at": "2026-12-30",
+  "checked_at": "2027-01-01T14:00:00Z",
   "purpose": "Review inventory only; not a runtime release queue, schedule, approval or publication request. Public repository: references to already public issues only, never unpublished article bodies or secrets. Proposed dates require reconciliation with live catalog, active requests, source approval and canonical authority. No early release.",
   "timezone": "Asia/Jerusalem",
   "source_issue": 1756,
@@ -24,14 +24,11 @@
         "/services/parenting"
       ],
       "missing_from_main_sitemap": [],
-      "existing_prs": [],
-      "state": "review_required",
-      "blockers": [
-        "canonical_editorial_review",
-        "hero_provenance",
-        "exact_source_approval",
-        "release_authority"
+      "existing_prs": [
+        1789
       ],
+      "state": "published_verified_triad",
+      "blockers": [],
       "structural_preflight": {
         "word_count": 1069,
         "h3_count": 7,
@@ -54,6 +51,20 @@
         ],
         "intake_window_start": "2026-12-31",
         "status": "structural_and_source_readback_done_pending_due_window_and_canonical_review"
+      },
+      "published_receipt": {
+        "slot": "2027-01-01",
+        "contract_complete": true,
+        "status": "success",
+        "article_url": "https://kesher.saharoni.com/blog/children-independent-study-habits",
+        "hero_url": "https://kesher.saharoni.com/images/generated/blog/children-independent-study-habits.jpg",
+        "overview_url": "https://www.youtube.com/watch?v=H19iOs_DYNE",
+        "short_url": "https://www.youtube.com/shorts/MUxO5ttBOy4",
+        "merged_pr_url": "https://github.com/yanivsa/kesher-website/pull/1789",
+        "trend_brief_issue": 1788,
+        "source_sha256": "03749ac96f78f84a5d2086584c4ccad2e603efc913a53f14b719db73a5aef366",
+        "audit_run_url": "https://github.com/yanivsa/kesher-website/actions/runs/53127658882",
+        "receipt_comment_url": "https://github.com/yanivsa/kesher-website/issues/1463#issuecomment-8279269567"
       }
     },
     {
@@ -1029,15 +1040,8 @@
       ],
       "missing_from_main_sitemap": [],
       "existing_prs": [],
-      "state": "review_required",
-      "blockers": [
-        "canonical_editorial_review",
-        "hero_provenance",
-        "exact_source_approval",
-        "release_authority",
-        "current_product_fact_check",
-        "verify_backlog_mapping_or_custom_intake"
-      ],
+      "state": "published_verified_triad",
+      "blockers": [],
       "structural_preflight": {
         "word_count": 1002,
         "h3_count": 7,
@@ -1063,7 +1067,17 @@
         },
         "status": "intake_pending_not_approved"
       },
-      "revision_status": "corrected_in_current_packet_1760"
+      "revision_status": "corrected_in_current_packet_1760",
+      "published_receipt": {
+        "slot": "2026-12-31",
+        "contract_complete": true,
+        "status": "success",
+        "article_url": "https://kesher.saharoni.com/blog/personal-ai-agent-couple-messages-authenticity",
+        "overview_url": "https://www.youtube.com/watch?v=1Z48VUqlBdo",
+        "short_url": "https://www.youtube.com/shorts/2zkbhEtpcdI",
+        "audit_run_url": "https://github.com/yanivsa/kesher-website/actions/runs/53113085882",
+        "receipt_comment_url": "https://github.com/yanivsa/kesher-website/issues/1463#issuecomment-8277005717"
+      }
     },
     {
       "slug": "ai-agents-gifted-children-research-projects",
