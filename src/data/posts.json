@@ -43,8 +43,11 @@
     "updatedAt": "2027-01-01",
     "author": "שירה סהרוני",
     "controllerManaged": true,
-    "imageProvider": "local-unused:daycare-adjustment-difficulties.png",
-    "imageIsFallback": true
+    "imageProvider": "Local",
+    "imageIsFallback": true,
+    "image": "/images/generated/blog/children-independent-study-habits.jpg",
+    "imageAlt": "צילום מציאותי של אם ובת קוראות יחד בשלווה על ספה ביתית חמימה, המדגיש קשר הורי רגוע וזמן איכות",
+    "imageSourceUrl": "local://public/images/fallback/parenting/parenting_sofa_reading_together.jpg"
   },
   {
     "serviceUrl": "/services/couples",
