@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2027-01-01",
-  "status": "article_deploying",
+  "status": "article_live",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -17,7 +17,7 @@
     "deploy_attempts": 1,
     "normalization_status": "complete",
     "deploy_run_id": 53102757877,
-    "next_deploy_retry_at": "2027-01-01T10:18:31.251146+00:00",
+    "next_deploy_retry_at": null,
     "pr_number": 1789,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1789",
     "current_pr_head_sha": "111c853fa23672a24e2c9325ed0debfa9789562a",
@@ -36,10 +36,11 @@
     "published_date": "2027-01-01",
     "quality_content_sha256": "03749ac96f78f84a5d2086584c4ccad2e603efc913a53f14b719db73a5aef366",
     "quality_status": "passed",
-    "quality_checked_at": "2027-01-01T10:21:00.395646+00:00",
+    "quality_checked_at": "2027-01-01T10:25:56.895125+00:00",
     "quality_violations": [],
-    "live": false,
-    "last_deploy_dispatch_at": "2027-01-01T10:13:43.950835+00:00"
+    "live": true,
+    "last_deploy_dispatch_at": "2027-01-01T10:13:43.950835+00:00",
+    "live_verified_at": "2027-01-01T10:25:58.211401+00:00"
   },
   "backlog": [
     {
@@ -2782,9 +2783,15 @@
         "http_status": 404,
         "attempt": 1
       }
+    },
+    {
+      "at": "2027-01-01T10:25:58.211430+00:00",
+      "from": "article_deploying",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
     }
   ],
-  "updated_at": "2027-01-01T10:21:02.267763+00:00",
+  "updated_at": "2027-01-01T10:25:58.211436+00:00",
   "image": {
     "attempt_count": 2,
     "status": "running",
@@ -2810,7 +2817,8 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "overview_evidence_required": true
   },
   "short": {
     "attempt_count": 0,
