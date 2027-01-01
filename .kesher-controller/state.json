@@ -40,7 +40,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2027-01-01T10:13:43.950835+00:00",
-    "live_verified_at": "2027-01-01T14:50:57.368394+00:00"
+    "live_verified_at": "2027-01-01T14:51:17.557111+00:00"
   },
   "backlog": [
     {
@@ -2007,24 +2007,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2027-01-01T12:01:11.388192+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
-    {
-      "at": "2027-01-01T12:05:59.987695+00:00",
-      "from": "complete",
-      "to": "article_live",
-      "reason": "HTTP 200 and expected title verified"
-    },
-    {
-      "at": "2027-01-01T12:06:00.561192+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
-    {
       "at": "2027-01-01T12:06:01.149368+00:00",
       "from": "long_video_complete",
       "to": "complete",
@@ -2605,9 +2587,27 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2027-01-01T14:51:17.557146+00:00",
+      "from": "complete",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2027-01-01T14:51:18.807988+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2027-01-01T14:51:20.131298+00:00",
+      "from": "long_video_complete",
+      "to": "complete",
+      "reason": "article, long-form video and derivative Short verified public"
     }
   ],
-  "updated_at": "2027-01-01T14:46:14.425998+00:00",
+  "updated_at": "2027-01-01T14:51:20.131319+00:00",
   "image": {
     "attempt_count": 2,
     "status": "complete",
