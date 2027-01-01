@@ -51,7 +51,8 @@
     "imageIsFallback": true,
     "image": "/images/generated/blog/personal-ai-agent-couple-messages-authenticity.jpg",
     "imageAlt": "צילום מציאותי של בני זוג בשיחת בוקר רגועה במטבח ביתי מואר עם כוס קפה, המבטא קרבה ותקשורת יומיומית",
-    "imageSourceUrl": "local://public/images/fallback/couples/couples_morning_kitchen_talk.jpg"
+    "imageSourceUrl": "local://public/images/fallback/couples/couples_morning_kitchen_talk.jpg",
+    "youtubeVideoId": "1Z48VUqlBdo"
   },
   {
     "id": "teen-new-years-eve-party-boundaries",
