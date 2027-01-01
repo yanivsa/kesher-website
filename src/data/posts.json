@@ -47,7 +47,8 @@
     "imageIsFallback": true,
     "image": "/images/generated/blog/children-independent-study-habits.jpg",
     "imageAlt": "צילום מציאותי של אם ובת קוראות יחד בשלווה על ספה ביתית חמימה, המדגיש קשר הורי רגוע וזמן איכות",
-    "imageSourceUrl": "local://public/images/fallback/parenting/parenting_sofa_reading_together.jpg"
+    "imageSourceUrl": "local://public/images/fallback/parenting/parenting_sofa_reading_together.jpg",
+    "youtubeVideoId": "H19iOs_DYNE"
   },
   {
     "serviceUrl": "/services/couples",
