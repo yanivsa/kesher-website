@@ -368,6 +368,9 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
               <li><a href="/blog/potty-training-age-3-problems">גמילה בגיל שלוש כשהתהליך נתקע</a></li>
               <li><a href="/blog/nighttime-potty-training">גמילת לילה</a></li>
               <li><a href="/blog/boundaries-without-punishments">הצבת גבולות בלי עונשים</a></li>
+              <li><a href="/blog/bedtime-delay-tactics-parenting-boundaries">איך מתמודדים עם דחיית שעת השינה?</a></li>
+              <li><a href="/blog/pacifier-weaning-age-four">גמילה ממוצץ בגיל ארבע</a></li>
+              <li><a href="/blog/picky-eating-children-calm-mealtimes">פחות מאבקי כוח סביב ארוחות</a></li>
               <li><a href="https://me.health.gov.il/parenting/learn-more/growth-and-development/toilet-training/" target="_blank" rel="noopener noreferrer">משרד הבריאות — מוכנות לגמילה ומתי להתייעץ</a></li>
             </ul>
           </div>

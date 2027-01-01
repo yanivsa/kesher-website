@@ -673,7 +673,7 @@ const Home: React.FC = () => {
                 קבוצתית ופרטנית, עם מקום מרכזי למשפחות לילדים עם ADHD, ובגישור.
               </p>
               <small>
-                ההכשרות כוללות לימודים מקצועיים, תעודות ופרקטיקום מעשי.
+                פרטים על מוסדות הלימוד ועל כתיבה מקצועית שפורסמה מחוץ לאתר מופיעים ב<Link to="/about">דף האודות</Link>.
               </small>
             </aside>
             <SignatureMark tone="homeAbout" animated className={styles.aboutSignature} />

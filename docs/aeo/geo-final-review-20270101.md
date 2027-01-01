@@ -45,3 +45,28 @@ Weights are fixed from previous status register. Scores reflect completed verifi
 | Total | 100 | 82.75% | 82.75 |
 
 Pre-deployment scope: 82.75/90 = 91.94%. This is review readiness, not a release authorization.
+
+## Review supplement — complete indexing census, authority and performance
+This supplement supersedes earlier "not yet measured" statements. All 339 URLs were classified using saved or new read-only URL Inspection results (305 indexed, 34 not confirmed indexed). See [index action register](geo-index-remediation-20270101.md). This is not the historical 39-URL list. The complete raw census is retained locally, not published as private search performance data.
+
+The [controlled 20-navigation benchmark](geo-video-performance-20270101.json) compares pre-VideoObject cd830f0ed and 557f4c696 in the same local Chromium settings. Median load/LCP with video: 429/152 ms → 426/140 ms; without video: 366/124 ms → 373/124 ms. JS transfer increases from 189989 to 199357 bytes. No material degradation observed in this small synthetic sample; retain verified metadata. This does not measure production CWV, and later content-only edits are not the benchmarked SHA.
+
+Independent YNR publication verified and linked from About and late-singleness service (see [authority matrix](geo-authority-review-20270101.md)); not proof of credentials, membership or reviews. Existing Easy match remains. No new registrations or contacts. Added static tool instructions, contextual service/FAQ/article links and natural financial cluster links, tailored next steps for generic/relationship articles, and local Ashdod mediation intent, pricing, voluntary agreement, safety and legal-scope copy. No article-source or publisher/media pipeline edits.
+
+### Traceability for intent requirements
+| Requirement | Route / evidence | Conversion / verification |
+|---|---|---|
+| Local couples, costs, Gan Yavne accessibility | /couples-counseling-ashdod; local intent, pricing, no invented office | Appointment and contact CTA; prerender regression |
+| Local parenting, authority, toilet training | /parenting-guidance-ashdod, /parenting-guidance-early-childhood | Booking, contextual article clusters |
+| ADHD | /parenting-adhd-ashdod, /faq/parent-guidance-adhd-child | Explicit nonclinical scope, official guidance, relevant service CTA |
+| Online couples and parenting | /services/couples, /services/parenting, /faq/do-you-work-online | Remote-service clarification and booking path |
+| Intra-family mediation | /services/mediation, /couples-mediation-ashdod | Voluntary practical agreements, legal disclaimer, existing booking CTA |
+| Professional identity | /about, /services/late-singleness, home | Public publication and Easy, no unverified credential or recommendation claim |
+| Article discovery | /blog, /tools, related links and article next steps | Static links, native navigation, scope and limits |
+| Structured data and pricing | Service and article prerender output, 66 verified article videos and 2 lectures | Consistent 500 ILS / 50 minutes, no invented metadata |
+| Canonical duplicate | /links and /friends | Distinct content and self canonical; Google recrawl still required |
+| Technical acceptance | Tests in #1786 and #1787, static audit, synthetic timing | Local and CI evidence, no live outcome claim |
+| Measurement | #1669 cohorts, previous five searches and GSC evidence | 28/90-day measurement only after approved release; no additional AI search |
+| Integration | #1786 then #1787; review overlap and generated catalog | No merging or publication; original Codex worktree still inaccessible |
+
+Main advanced independently to 73e918c7472fcdd5f5da045d47b950861696235f (#1789, new article); preserve its article, image, sitemap and RSS, regenerate llms-full against integrated inputs. Reviewed other 14 open PR file sets again: #1543 generated llms-full, #1068 unrelated hunk in landing-page-component.test.tsx. No other direct overlap. No other PR modified. First-stage-findings.md absent from available Files and Drive and outside approved filesystem roots; final Dot brief re-read in full. No attempt to circumvent access.

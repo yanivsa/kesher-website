@@ -94,5 +94,138 @@
     "related": [
       "20-second-hug-relationship-stress"
     ]
+  },
+  "family-mediation-safety-screening-readiness": {
+    "related": [
+      "family-mediation-clear-agreements"
+    ]
+  },
+  "family-mediation-clear-agreements": {
+    "related": [
+      "family-mediation-safety-screening-readiness"
+    ]
+  },
+  "adhd-demand-avoidance-parenting": {
+    "related": [
+      "ai-homework-independent-learning",
+      "productive-failure-parents-learning-resilience"
+    ]
+  },
+  "productive-failure-parents-learning-resilience": {
+    "related": [
+      "ai-homework-independent-learning",
+      "children-curiosity-learning-through-discovery"
+    ]
+  },
+  "ai-homework-independent-learning": {
+    "related": [
+      "productive-failure-parents-learning-resilience"
+    ]
+  },
+  "children-curiosity-learning-through-discovery": {
+    "related": [
+      "productive-failure-parents-learning-resilience",
+      "hanukkah-gifted-children-curiosity-without-pressure"
+    ]
+  },
+  "hanukkah-gifted-children-curiosity-without-pressure": {
+    "related": [
+      "children-curiosity-learning-through-discovery"
+    ]
+  },
+  "child-quitting-sports-when-to-insist": {
+    "related": [
+      "exam-anxiety-children-coping-tools"
+    ]
+  },
+  "exam-anxiety-children-coping-tools": {
+    "related": [
+      "productive-failure-parents-learning-resilience"
+    ]
+  },
+  "bedtime-delay-tactics-parenting-boundaries": {
+    "related": [
+      "guidance-75a5ccf5-189"
+    ]
+  },
+  "guidance-75a5ccf5-189": {
+    "related": [
+      "bedtime-delay-tactics-parenting-boundaries",
+      "black-friday-kids-shopping-boundaries"
+    ]
+  },
+  "black-friday-kids-shopping-boundaries": {
+    "related": [
+      "guidance-75a5ccf5-189",
+      "child-purchase-demands-boundaries"
+    ]
+  },
+  "relationship-code-7500": {
+    "related": [
+      "marital-satisfaction-choosing-your-partner",
+      "silent-treatment-emotional-distance-repair"
+    ]
+  },
+  "marital-satisfaction-choosing-your-partner": {
+    "related": [
+      "relationship-code-7500"
+    ]
+  },
+  "returning-to-routine-after-infidelity": {
+    "related": [
+      "marital-satisfaction-choosing-your-partner"
+    ]
+  },
+  "parents-financial-help-couples-boundaries": {
+    "related": [
+      "good-income-negative-balance"
+    ]
+  },
+  "good-income-negative-balance": {
+    "related": [
+      "income-expense-gap-first-steps"
+    ]
+  },
+  "income-expense-gap-first-steps": {
+    "related": [
+      "good-income-negative-balance",
+      "planning-budget-new-baby"
+    ]
+  },
+  "planning-budget-new-baby": {
+    "related": [
+      "income-expense-gap-first-steps"
+    ]
+  },
+  "child-purchase-demands-boundaries": {
+    "related": [
+      "black-friday-kids-shopping-boundaries"
+    ]
+  },
+  "couples-longing-novelty-shared-routine": {
+    "related": [
+      "marital-satisfaction-choosing-your-partner",
+      "marriage-hack-7-minutes"
+    ]
+  },
+  "silent-treatment-emotional-distance-repair": {
+    "related": [
+      "relationship-code-7500"
+    ]
+  },
+  "pacifier-weaning-age-four": {
+    "related": [
+      "bedtime-delay-tactics-parenting-boundaries"
+    ]
+  },
+  "picky-eating-children-calm-mealtimes": {
+    "related": [
+      "guidance-75a5ccf5-189"
+    ]
+  },
+  "child-photo-consent-sharenting-family-privacy": {
+    "related": [
+      "ai-homework-independent-learning"
+    ]
   }
 }

@@ -180,6 +180,8 @@ const CouplesCounseling: React.FC = () => {
               <li>יצירת זמן וקביעות לקשר בתוך שגרה עמוסה.</li>
               <li>ליווי רגיש בשיקום אמון אחרי משברים עמוקים.</li>
             </ul>
+            <p>אפשר להתחיל גם בתרגול קצר, ללא הרשמה: <Link to="/tools/conflict-cycle">איך יוצאים ממעגל המריבות</Link> או <Link to="/tools/couple-balance">שיחה על איזון, עומס והקשבה בזוגיות</Link>. אם הפגיעה באמון מעסיקה אתכם, קראו גם על <Link to="/blog/returning-to-routine-after-infidelity">ההבדל בין חזרה לשגרה לבין חזרת האמון</Link>.</p>
+            <p>לזוגות שמרגישים שהשגרה הרחיקה ביניהם, אפשר לקרוא על <Link to="/blog/couples-longing-novelty-shared-routine">געגוע וקרבה בתוך שגרה משותפת</Link> ועל <Link to="/blog/silent-treatment-emotional-distance-repair">חזרה לשיחה אחרי שתיקה ממושכת</Link>. כשעזרה כלכלית ממשפחת המוצא מעוררת מחלוקות, קראו על <Link to="/blog/parents-financial-help-couples-boundaries">הצבת גבולות סביב עזרה מההורים</Link>.</p>
           </div>
         </div>
       </section>

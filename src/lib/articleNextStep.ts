@@ -32,6 +32,16 @@ export function getArticleNextStep(post: ArticleNextStepInput): ArticleNextStep 
   const tagsText = Array.isArray(post.tags) ? post.tags.join(' ') : '';
   const context = `${post.category} ${post.subcategory ?? ''} ${post.title} ${tagsText}`;
 
+  if (post.id === 'relationship-code-7500' || post.id === 'silent-treatment-emotional-distance-repair') {
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'צעד קטן לשיחה בטוחה',
+      title: 'להבחין בין הפסקה מוסכמת לבין ניתוק ממושך',
+      description: 'אפשר לומר שצריך הפסקה ולתאם מתי חוזרים לדבר. שתיקה יכולה לנבוע מסיבות שונות; אין להסיק ממנה כוונה או אבחנה. כאשר יש פחד, איומים או שימוש בשתיקה כאמצעי כפייה, בטיחות קודמת לתרגול זוגי.',
+      primaryLink: { to: '/tools/conflict-cycle', label: 'תרגול תגובות במעגל המריבות' },
+      secondaryLink: { to: '/services/couples', label: 'על ייעוץ זוגי' },
+    };
+  }
   if (post.id === 'gifted-test-first-emotional-preparation-parents') {
     return {
       showConflictLeadMagnet: false,
@@ -105,6 +115,26 @@ export function getArticleNextStep(post: ArticleNextStepInput): ArticleNextStep 
   }
 
   if (PARENTING_CATEGORY.test(post.category)) {
+    if (post.id === 'exam-anxiety-children-coping-tools') {
+      return {
+        showConflictLeadMagnet: false,
+        eyebrow: 'צעד מעשי לפני מבחן',
+        title: 'להכין שגרה קצרה במקום עוד מבחן בבית',
+        description: 'בחרו יחד זמן קצר לתרגול, ארגנו ציוד מראש ושאלו מה יכול לעזור אם הילד נתקע בשאלה. אחרי המבחן דברו על מה שעזר, לא רק על הציון. חשש מתמשך שפוגע בשינה, בהגעה לבית הספר או בתפקוד מצריך בירור מקצועי מתאים.',
+        primaryLink: { to: '/services/parenting', label: 'על הדרכת הורים' },
+        secondaryLink: { to: '/blog/productive-failure-parents-learning-resilience', label: 'לתמוך בילד בזמן למידה מאתגרת' },
+      };
+    }
+    if (post.id === 'guidance-75a5ccf5-189') {
+      return {
+        showConflictLeadMagnet: false,
+        eyebrow: 'תרגול שיתוף פעולה',
+        title: 'לבחור בקשה אחת שאפשר לנסח אחרת',
+        description: 'במקום רשימת הוראות ברגע לחוץ, פנו לילד בשמו, תארו פעולה אחת שאפשר לבצע עכשיו והציעו בחירה אמיתית כשיש מרחב לכך. בדקו אם השינוי עוזר, והתאימו את הציפיות לגיל ולמצב.',
+        primaryLink: { to: '/services/parenting', label: 'על הדרכת הורים וגבולות' },
+        secondaryLink: { to: '/blog/bedtime-delay-tactics-parenting-boundaries', label: 'דוגמה מגבולות בשעת ההשכבה' },
+      };
+    }
     if (['potty-training-toddlers', 'potty-training-regression', 'potty-training-age-3-problems', 'potty-training-age-4', 'nighttime-potty-training', 'toilet-fear-children', 'stool-withholding-potty-training'].includes(post.id)) {
       return {
         showConflictLeadMagnet: false,
