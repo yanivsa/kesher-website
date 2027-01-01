@@ -40,7 +40,7 @@
     "quality_violations": [],
     "live": true,
     "last_deploy_dispatch_at": "2027-01-01T10:13:43.950835+00:00",
-    "live_verified_at": "2027-01-01T13:05:55.074215+00:00"
+    "live_verified_at": "2027-01-01T13:06:26.659587+00:00"
   },
   "backlog": [
     {
@@ -2007,24 +2007,6 @@
   "last_error": null,
   "history": [
     {
-      "at": "2026-12-31T22:00:43.674839+00:00",
-      "from": "article_needed",
-      "to": "article_needed",
-      "reason": "controller state migrated from schema 3 to schema v4"
-    },
-    {
-      "at": "2026-12-31T22:00:43.675603+00:00",
-      "from": "article_needed",
-      "to": "v5_migrated",
-      "reason": "controller state migrated from schema 5 to V5 long_video + short stages"
-    },
-    {
-      "at": "2026-12-31T22:00:58.114105+00:00",
-      "from": "article_needed",
-      "to": "waiting_for_article_window",
-      "reason": "publication slot has not opened"
-    },
-    {
       "at": "2027-01-01T10:01:34.100092+00:00",
       "from": "waiting_for_article_window",
       "to": "article_normalizing",
@@ -2625,9 +2607,27 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2027-01-01T13:06:26.659616+00:00",
+      "from": "complete",
+      "to": "article_live",
+      "reason": "HTTP 200 and expected title verified"
+    },
+    {
+      "at": "2027-01-01T13:06:28.236918+00:00",
+      "from": "article_live",
+      "to": "complete",
+      "reason": "public article and YouTube video verified"
+    },
+    {
+      "at": "2027-01-01T13:06:29.776560+00:00",
+      "from": "long_video_complete",
+      "to": "complete",
+      "reason": "article, long-form video and derivative Short verified public"
     }
   ],
-  "updated_at": "2027-01-01T13:01:00.518162+00:00",
+  "updated_at": "2027-01-01T13:06:29.776583+00:00",
   "image": {
     "attempt_count": 2,
     "status": "complete",
