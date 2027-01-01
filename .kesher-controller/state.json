@@ -15,16 +15,17 @@
     "failure_count_by_type": {},
     "attempts": 0,
     "deploy_attempts": 0,
-    "normalization_status": "running",
+    "normalization_status": "complete",
     "deploy_run_id": 53102757877,
     "next_deploy_retry_at": "2027-01-01T07:04:22.196167+00:00",
     "pr_number": 1789,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1789",
-    "current_pr_head_sha": "8f0ebdaedaf78f025fa4513052bc1893a791b7b4",
+    "current_pr_head_sha": "91768a1e18db4fcd78415ab70ec6ba34f0eddf34",
     "jules_head_sha": "8f0ebdaedaf78f025fa4513052bc1893a791b7b4",
     "normalization_slot": "2027-01-01",
     "normalization_dispatched_at": "2027-01-01T10:01:34.100061+00:00",
-    "normalization_run_id": 53122831829
+    "normalization_run_id": 53122831829,
+    "normalized_head_sha": "91768a1e18db4fcd78415ab70ec6ba34f0eddf34"
   },
   "backlog": [
     {
@@ -3389,12 +3390,36 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {},
+  "pending_dispatches": {
+    "kesher-article-image.yml": {
+      "workflow": "kesher-article-image.yml",
+      "cycle": "2027-01-01",
+      "inputs": {
+        "pr_number": "1789"
+      },
+      "intent_at": "2027-01-01T10:02:54.824190+00:00",
+      "status": "intent",
+      "previous_run_id": null,
+      "observed_active_run_id": null
+    }
+  },
   "last_child_notification": {
     "workflow": "Kesher Normalize Article PR",
     "run_id": 53122831829,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2027-01-01"
+  },
+  "video": {
+    "attempt_count": 0,
+    "status": "pending",
+    "last_error": null,
+    "next_retry_at": "2027-01-01T06:20:32.777732+00:00",
+    "run_id": 53098322523,
+    "processed_run_id": null,
+    "provider_id": null,
+    "failure_fingerprint": null,
+    "same_failure_streak": 0,
+    "failure_count_by_type": {}
   }
 }
