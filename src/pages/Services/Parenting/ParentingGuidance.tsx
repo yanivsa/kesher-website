@@ -44,8 +44,8 @@ const schemaData = {
       ],
       "offers": {
         "@type": "Offer",
-        "price": "500",
-        "priceCurrency": "ILS",
+        "price": String(SERVICE_FACTS.standardPriceAmount),
+        "priceCurrency": SERVICE_FACTS.standardCurrency,
         "url": `${SITE_CONFIG.url}/services/parenting`
       },
       "description": "הדרכת הורים באשדוד ובאונליין לגיל הרך, לילדים ולמתבגרים: סמכות הורית רגועה, גבולות, ויסות, ADHD, מחוננים והכנה לכיתה א'. פגישה בת 50 דקות, 500 ₪.",
@@ -160,6 +160,14 @@ const ParentingGuidance: React.FC = () => {
               <p>בפגישה הבאה נבדוק מה עזר, מה לא היה ישים ומה כדאי לשנות.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.howItWorks} aria-labelledby="parenting-online-heading">
+        <div className="container">
+          <h2 id="parenting-online-heading">איך מתקיימת הדרכת הורים אונליין בזום?</h2>
+          <p>נפגשים עם אחד ההורים או שניהם, גם כשגרים מחוץ לאשדוד. בפגישה הראשונה מתארים רגע שחוזר בבית, למשל התארגנות בוקר עם ילד עם קשיי קשב, בוחרים תגובה אחת לתרגול ומבררים איך לבדוק אם היא עזרה. מומלץ להכין מקום שקט ופרטי ולפנות את זמן השיחה.</p>
+          <p>המחיר ומשך הפגישה זהים לקליניקה: {SERVICE_FACTS.standardPrice}, {SERVICE_FACTS.standardDuration}. הדרכה אינה מחליפה אבחון או טיפול בילד. אפשר לקרוא <Link to="/faq/do-you-work-online">עוד על מפגש בזום</Link>, <Link to="/faq/parent-guidance-adhd-child">על ליווי הורים לילד עם ADHD</Link> או <Link to="/appointment">לבחור מועד לפגישה</Link>.</p>
         </div>
       </section>
 

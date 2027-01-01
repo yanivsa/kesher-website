@@ -13,6 +13,7 @@ import CalendlyBookingEmbed from '../../../components/Booking/CalendlyBookingEmb
 import MetaTags from '../../../components/SEO/MetaTags';
 import SchemaOrg from '../../../components/SEO/SchemaOrg';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
+import { SERVICE_FACTS } from '../../../data/serviceFacts';
 import { useLandingPageAnalytics } from '../../../hooks/useLandingPageAnalytics';
 import styles from './ParentingGuidanceAshdodPage.module.css';
 
@@ -118,8 +119,8 @@ const schemaData = {
       },
       offers: {
         '@type': 'Offer',
-        price: '500',
-        priceCurrency: 'ILS',
+        price: String(SERVICE_FACTS.standardPriceAmount),
+        priceCurrency: SERVICE_FACTS.standardCurrency,
         url: `${SITE_CONFIG.url}/parenting-guidance-ashdod`,
       },
       areaServed: [

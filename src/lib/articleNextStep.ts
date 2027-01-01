@@ -32,6 +32,26 @@ export function getArticleNextStep(post: ArticleNextStepInput): ArticleNextStep 
   const tagsText = Array.isArray(post.tags) ? post.tags.join(' ') : '';
   const context = `${post.category} ${post.subcategory ?? ''} ${post.title} ${tagsText}`;
 
+  if (post.id === 'gifted-test-first-emotional-preparation-parents') {
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'המשך מעשי',
+      title: 'להתכונן למבחן בלי להעמיס על הילד',
+      description: 'נסו להפריד בשיחה בין התוצאה לבין המאמץ והסקרנות של הילד. אם החשש מהמבחן משפיע על השגרה, אפשר לברר כלים מותאמים למשפחה.',
+      primaryLink: { to: '/services/gifted-parenting', label: 'הדרכת הורים לילדים מחוננים' },
+      secondaryLink: { to: '/services/parenting', label: 'על הדרכת הורים' },
+    };
+  }
+  if (['20-second-hug-relationship-stress', 'roommates-syndrome-emotional-distance-marriage', 'marriage-hack-7-minutes'].includes(post.id)) {
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'מצעד קטן לשיחה משותפת',
+      title: 'להחזיר זמן וקשר לשגרת היום',
+      description: 'בחרו רגע קצר שבו שניכם פנויים לדבר, בלי מסכים ובלי לנסות לפתור הכול בבת אחת. קרבה גופנית רק אם היא רצויה לשניכם. אם הריחוק נמשך, אפשר לברר יחד מה מתאים לכם.',
+      primaryLink: { to: '/services/couples', label: 'על ייעוץ זוגי באשדוד ובזום' },
+      secondaryLink: { to: '/tools/couple-balance', label: 'תרגיל איזון בזוגיות' },
+    };
+  }
   if (post.category === 'תיאום הורי') {
     return {
       showConflictLeadMagnet: false,

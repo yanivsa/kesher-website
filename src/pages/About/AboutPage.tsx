@@ -5,6 +5,8 @@ import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import SignatureMark from '../../components/Signature/SignatureMark';
 import { SITE_CONFIG } from '../../constants/siteConfig';
+import { PROFESSIONAL_IDENTITY } from '../../constants/professionalIdentity';
+import { SERVICE_FACTS } from '../../data/serviceFacts';
 import styles from './AboutPage.module.css';
 
 const schemaData = {
@@ -16,8 +18,7 @@ const schemaData = {
       "url": `${SITE_CONFIG.url}/about`,
       "name": "אודות שירה סהרוני | יועצת זוגית, מנחת הורים ומגשרת",
       "description": "הכירו את שירה סהרוני — עורכת דין בהכשרתה, מגשרת מוסמכת, יועצת זוגית ומנחת הורים באשדוד ובאונליין.",
-      "dateCreated": "2024-01-01",
-      "dateModified": "2026-07-23",
+      "dateModified": "2027-01-01",
       "mainEntity": {
         "@type": "Person",
         "@id": `${SITE_CONFIG.url}/#shira`,
@@ -26,12 +27,7 @@ const schemaData = {
         "jobTitle": ["יועצת זוגית", "מנחת הורים", "מגשרת מוסמכת"],
         "description": "שירה סהרוני היא יועצת זוגית, מנחת הורים ומגשרת מוסמכת, עורכת דין בהכשרתה, המלווה זוגות ומשפחות באשדוד ובאונליין.",
         "url": `${SITE_CONFIG.url}/about`,
-        "sameAs": [
-          SITE_CONFIG.links.facebook,
-          SITE_CONFIG.links.instagram,
-          "https://www.youtube.com/channel/UCx5fEFvdVf28HLAR2dFW64Q",
-          "https://www.bizmakebiz.co.il/Members/834eeffb-4cb4-4e7e-af3e-41470d372ea6/"
-        ],
+        "sameAs": PROFESSIONAL_IDENTITY.sameAs,
         "image": `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
         "knowsAbout": [
           "ייעוץ זוגי",
@@ -50,7 +46,7 @@ const schemaData = {
         "worksFor": {
           "@type": "LocalBusiness",
           "@id": `${SITE_CONFIG.url}/#business`,
-          "name": SITE_CONFIG.brand
+          "name": PROFESSIONAL_IDENTITY.businessName
         }
       }
     },
@@ -89,8 +85,8 @@ const AboutPage: React.FC = () => {
       <header className={styles.header}>
         <div className="container">
           <span>נעים מאוד</span>
-          <h1>אני שירה סהרוני</h1>
-          <p>יועצת זוגית, מנחת הורים ומגשרת מוסמכת.</p>
+          <h1>שירה סהרוני — יועצת זוגית, מנחת הורים ומגשרת מוסמכת</h1>
+          <p>ליווי מעשי לזוגות ולהורים. {SERVICE_FACTS.standardSummaryLine}.</p>
         </div>
       </header>
 
@@ -121,6 +117,7 @@ const AboutPage: React.FC = () => {
             <p>
               הרקע הלימודי שלי כולל משפטים בשערי משפט, ייעוץ זוגי במרכז י.נ.ר, הנחיית הורים קבוצתית ופרטנית במרכז להורות משמעותית באשדוד, וגישור במוסד הארצי לגישור של לשכת עורכי הדין. בנוסף, לימודי M.Teach (תואר שני בהוראה) בסמינר הקיבוצים.
             </p>
+            <p>הייעוץ וההדרכה כאן אינם אבחון, טיפול פסיכולוגי או תחליף לטיפול רפואי. אפשר להכיר את אופי הליווי ב<Link to="/lectures">הרצאות הקיימות באתר</Link> ולברר התאמה ב<Link to="/faq/how-to-book-first-session">פגישה ראשונה</Link>. אין צורך להתחייב מראש לתהליך ממושך.</p>
           </div>
         </div>
       </section>

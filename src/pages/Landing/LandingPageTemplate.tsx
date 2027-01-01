@@ -133,7 +133,7 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
           }
           return {
             '@type': type,
-            name: area,
+            name: type === 'Country' ? 'ישראל' : area,
           };
         }),
         offers: {
@@ -230,6 +230,7 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
               {config.hero.subheadline}
             </p>
 
+            <p>{config.pricing.amount} ₪ כולל מע״מ · {config.pricing.duration} · באשדוד או בזום</p>
             <div className={styles.heroCtaGroup}>
               <button
                 type="button"

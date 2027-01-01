@@ -26,8 +26,8 @@ const schemaData = {
       image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       offers: {
         '@type': 'Offer',
-        price: '500',
-        priceCurrency: 'ILS',
+        price: String(SERVICE_FACTS.standardPriceAmount),
+        priceCurrency: SERVICE_FACTS.standardCurrency,
         url: `${SITE_CONFIG.url}/services/mediation`,
       },
       areaServed: [

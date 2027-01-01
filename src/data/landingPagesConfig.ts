@@ -1,3 +1,4 @@
+import { SERVICE_FACTS } from './serviceFacts';
 export interface LandingPageTrustPoint {
   icon: 'map-pin' | 'clock' | 'shield' | 'check' | 'heart' | 'user';
   text: string;
@@ -204,8 +205,8 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
       image: '/images/shira-saharoni-about.webp'
     },
     pricing: {
-      amount: 500,
-      currency: 'ILS',
+      amount: SERVICE_FACTS.standardPriceAmount,
+      currency: SERVICE_FACTS.standardCurrency,
       title: 'פגישת ייעוץ זוגי ממוקדת',
       duration: '50 דקות מלאות',
       description: 'לפגישה בת 50 דקות (כולל מע״מ כחוק). ללא תשלום מראש וללא התחייבות לסדרת מפגשים.'
@@ -357,8 +358,8 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
       image: '/images/shira-saharoni-about.webp'
     },
     pricing: {
-      amount: 500,
-      currency: 'ILS',
+      amount: SERVICE_FACTS.standardPriceAmount,
+      currency: SERVICE_FACTS.standardCurrency,
       title: 'פגישת הדרכת הורים ממוקדת',
       duration: '50 דקות מלאות',
       description: 'לפגישה בת 50 דקות (כולל מע״מ). ללא התחייבות מראש למספר פגישות.'
@@ -516,8 +517,8 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
       image: '/images/shira-saharoni-about.webp'
     },
     pricing: {
-      amount: 500,
-      currency: 'ILS',
+      amount: SERVICE_FACTS.standardPriceAmount,
+      currency: SERVICE_FACTS.standardCurrency,
       title: 'פגישת ייעוץ זוגי ממוקדת',
       duration: '50 דקות מלאות',
       description: 'לפגישה בת 50 דקות (כולל מע״מ). ללא תשלום מראש וללא התחייבות לסדרת מפגשים.'
@@ -669,8 +670,8 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
       image: '/images/shira-saharoni-about.webp'
     },
     pricing: {
-      amount: 500,
-      currency: 'ILS',
+      amount: SERVICE_FACTS.standardPriceAmount,
+      currency: SERVICE_FACTS.standardCurrency,
       title: 'פגישת גישור זוגי ממוקדת',
       duration: '50 דקות מלאות',
       description: 'לפגישת גישור זוגי בת 50 דקות (כולל מע״מ). שינוי או ביטול ללא חיוב עד 24 שעות מראש; לאחר מכן בכפוף למדיניות הביטול ולדין. ניסוח הסכם משפטי אינו חלק מהשירות.'

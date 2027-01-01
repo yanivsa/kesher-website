@@ -21,6 +21,7 @@ import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import SignatureMark from '../../components/Signature/SignatureMark';
 import { SITE_CONFIG } from '../../constants/siteConfig';
+import { PROFESSIONAL_IDENTITY } from '../../constants/professionalIdentity';
 import { SERVICE_FACTS } from '../../data/serviceFacts';
 import ContactSection from './ContactSection';
 import BlogPreview from './BlogPreview';
@@ -33,10 +34,11 @@ const schemaData = {
     {
       "@type": "LocalBusiness",
       "@id": `${SITE_CONFIG.url}/#business`,
-      "name": SITE_CONFIG.author,
-      "alternateName": "Shira Saharoni",
+      "name": PROFESSIONAL_IDENTITY.businessName,
+      "alternateName": PROFESSIONAL_IDENTITY.businessAlternateName,
       "url": SITE_CONFIG.url,
-      "telephone": SITE_CONFIG.contact.phone,
+      "telephone": PROFESSIONAL_IDENTITY.telephone,
+      "sameAs": PROFESSIONAL_IDENTITY.businessSameAs,
       "description": SITE_CONFIG.description,
       "areaServed": [
         {
@@ -80,7 +82,7 @@ const schemaData = {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-      "@id": `${SITE_CONFIG.url}#service`,
+            "@id": `${SITE_CONFIG.url}/services/premarital-first-year#service`,
             "name": "ייעוץ זוגי לפני חתונה והכנה לנישואים",
             "url": `${SITE_CONFIG.url}/services/premarital-first-year`,
             "description": "פגישות הכנה זוגיות סביב כסף, בית, משפחות, אינטימיות, חלוקת אחריות ותקשורת."
@@ -204,6 +206,7 @@ const schemaData = {
       "@id": `${SITE_CONFIG.url}/#shira`,
       "name": SITE_CONFIG.author,
       "alternateName": "Shira Saharoni",
+      "sameAs": PROFESSIONAL_IDENTITY.sameAs,
       "url": `${SITE_CONFIG.url}/about`,
       "image": `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
       "jobTitle": [

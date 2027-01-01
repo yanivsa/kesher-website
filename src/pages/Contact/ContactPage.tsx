@@ -4,6 +4,7 @@ import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import ContactSection from '../Home/ContactSection';
 import { SITE_CONFIG } from '../../constants/siteConfig';
+import { PROFESSIONAL_IDENTITY } from '../../constants/professionalIdentity';
 import { resolveContactService } from '../../lib/contactServices';
 import { PARENTING_COORDINATION_CONTACT_URL } from '../../lib/parentingCoordination';
 import styles from './ContactPage.module.css';
@@ -19,8 +20,8 @@ const schemaData = {
       "mainEntity": {
         "@type": "LocalBusiness",
         "@id": `${SITE_CONFIG.url}/#business`,
-        "name": SITE_CONFIG.brand,
-        "telephone": SITE_CONFIG.contact.phone,
+        "name": PROFESSIONAL_IDENTITY.businessName,
+        "telephone": PROFESSIONAL_IDENTITY.telephone,
         "email": SITE_CONFIG.contact.email,
         "address": {
           "@type": "PostalAddress",

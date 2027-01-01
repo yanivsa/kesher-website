@@ -1,3 +1,4 @@
+import { SERVICE_FACTS } from './serviceFacts';
 import type { LandingPageConfig } from './landingPagesConfig';
 
 const sharedBio: LandingPageConfig['bio'] = {
@@ -9,8 +10,8 @@ const sharedBio: LandingPageConfig['bio'] = {
 };
 
 const pricing = (title: string): LandingPageConfig['pricing'] => ({
-  amount: 500,
-  currency: 'ILS',
+  amount: SERVICE_FACTS.standardPriceAmount,
+  currency: SERVICE_FACTS.standardCurrency,
   title,
   duration: '50 דקות מלאות',
   description: 'לפגישה בת 50 דקות (כולל מע״מ). ללא התחייבות מראש לסדרת מפגשים.',
