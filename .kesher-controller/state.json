@@ -1985,10 +1985,22 @@
         "source_content_sha256": "f63b28a7fd296a2cffb32f9ab8e30e377d0950f74cca89a482bcfe9c86712cc4",
         "article_title": "סוכן אישי ותקשורת זוגית: מתי אפשר להיעזר בבינה מלאכותית בניסוח הודעה, ומתי עדיף לדבר בעצמנו?",
         "article_url": "https://kesher.saharoni.com/blog/personal-ai-agent-couple-messages-authenticity",
-        "article_live": false,
-        "article_deploy_status": "running",
+        "article_live": true,
+        "article_deploy_status": "complete",
         "article_last_deploy_dispatch_at": "2027-01-01T05:50:48.012556+00:00",
-        "last_error": null
+        "last_error": null,
+        "long_status": "complete",
+        "long_item_id": "video-20270101-080651-f63b28a7fd",
+        "long_youtube_url": "https://youtu.be/1Z48VUqlBdo",
+        "long_youtube_id": "1Z48VUqlBdo",
+        "short_status": "complete",
+        "short_item_id": "video-20270101-080908-f63b28a7fd",
+        "short_youtube_url": "https://youtu.be/2zkbhEtpcdI",
+        "short_youtube_id": "2zkbhEtpcdI",
+        "short_width": 720,
+        "short_height": 1280,
+        "complete": true,
+        "completed_at": "2027-01-01T10:46:48.228868+00:00"
       }
     }
   ],
@@ -2843,9 +2855,19 @@
       "from": "long_video_complete",
       "to": "complete",
       "reason": "article, long-form video and derivative Short verified public"
+    },
+    {
+      "at": "2027-01-01T10:46:48.228901+00:00",
+      "from": "complete",
+      "to": "complete",
+      "reason": "prior-cycle article media delivery verified without disturbing current cycle",
+      "details": {
+        "backlog_cycle": "2026-12-31",
+        "source_slug": "personal-ai-agent-couple-messages-authenticity"
+      }
     }
   ],
-  "updated_at": "2027-01-01T10:46:40.404980+00:00",
+  "updated_at": "2027-01-01T10:46:48.228908+00:00",
   "image": {
     "attempt_count": 2,
     "status": "complete",
