@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import ParentingIntentPage from './ParentingIntentPage';
 import { SERVICE_FACTS } from '../../../data/serviceFacts';
