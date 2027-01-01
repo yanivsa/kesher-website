@@ -93,7 +93,7 @@ const CouplesCounseling: React.FC = () => {
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
             <Link to="/couples-counseling-ashdod" className={styles.badge}>לייעוץ זוגי באשדוד ←</Link>
-            <h1>ייעוץ זוגי – לדבר על מה שקורה <br /><span>לפני ששוברים את הכלים</span></h1>
+            <h1>ייעוץ זוגי באונליין ובאשדוד <br /><span>לדבר ולהתקרב מחדש</span></h1>
             <p className={styles.subtitle}>ייעוץ זוגי באונליין (Zoom) ובקליניקה באשדוד, סביב מתחים וקשיי תקשורת בזוגיות. מזהים יחד את מעגל הוויכוחים, מפנים מקום לקרבה ומתרגלים דרך אחרת לתקשר — בלי להאשים.</p>
             <div className={styles.heroActions}>
               <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>
@@ -213,6 +213,7 @@ const CouplesCounseling: React.FC = () => {
             <h2>איך עובד ייעוץ זוגי אונליין?</h2>
             <p>ייעוץ זוגי אונליין הוא פגישת ייעוץ של 50 דקות בזום, שבה עובדים על דפוסי שיחה שחוזרים על עצמם, קונפליקטים, ריחוק, תיאום ציפיות וקבלת החלטות משותפת. הפורמט מתאים במיוחד כשקשה להגיע לקליניקה באשדוד בגלל מרחק, שעות עבודה, מגורים בחו״ל או תקופה של רילוקיישן.</p>
             
+            <p>פגישה בזום עולה 500 ₪ כולל מע״מ ונמשכת 50 דקות, כמו בקליניקה. כשבוחרים יועצת זוגית אונליין, כדאי לבדוק את ההכשרה, את אופי העבודה, את האפשרות לדבר בפרטיות ואת ההתאמה לצורך שלכם. אין צורך להתחייב מראש למספר פגישות. אפשר לקרוא <Link to="/faq/do-you-work-online">איך מתקיימת פגישה אונליין</Link> או <Link to="/appointment">לבחור מועד לפגישה</Link>.</p>
             <h3 style={{ marginTop: '2rem', marginBottom: '0.75rem' }}>איך מתכוננים לפגישה אונליין?</h3>
             <ul className={styles.approachList}>
               <li>בחרו מקום שבו שניכם יכולים לדבר בפרטיות וללא הפרעות.</li>

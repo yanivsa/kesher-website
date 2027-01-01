@@ -123,9 +123,6 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
         provider: {
           '@type': 'LocalBusiness',
           '@id': `${SITE_CONFIG.url}/#business`,
-          name: 'קשר - שירה סהרוני',
-          url: SITE_CONFIG.url,
-          telephone: SITE_CONFIG.contact.phone,
         },
         areaServed: config.schema.areaServed.map((area) => {
           let type = 'City';
@@ -360,6 +357,34 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
         </div>
       </section>
 
+      {config.slug === '/parenting-guidance-early-childhood' && (
+        <section className={styles.sectionAlt} aria-labelledby="early-childhood-guides">
+          <div className="container">
+            <h2 id="early-childhood-guides">גמילה מחיתולים וסמכות הורית: מאיפה מתחילים?</h2>
+            <p>כשילד חוזר לפספס, כדאי לבדוק מה השתנה, להגיב בלי בושה או עונש ולהציע שגרה פשוטה. אם יש כאב, עצירות או חזרה להרטבה אחרי תקופה ממושכת של יובש, פנו לרופא הילדים. בגבולות יומיומיים נסו משפט קצר ובחירה שמתאימה לגיל, למשל לבחור בין שתי חולצות לפני היציאה.</p>
+            <ul>
+              <li><a href="/blog/potty-training-regression">רגרסיה בגמילה מחיתולים</a></li>
+              <li><a href="/blog/potty-training-age-3-problems">גמילה בגיל שלוש כשהתהליך נתקע</a></li>
+              <li><a href="/blog/nighttime-potty-training">גמילת לילה</a></li>
+              <li><a href="/blog/boundaries-without-punishments">הצבת גבולות בלי עונשים</a></li>
+              <li><a href="https://me.health.gov.il/parenting/learn-more/growth-and-development/toilet-training/" target="_blank" rel="noopener noreferrer">משרד הבריאות — מוכנות לגמילה ומתי להתייעץ</a></li>
+            </ul>
+          </div>
+        </section>
+      )}
+      {config.slug === '/parenting-adhd-ashdod' && (
+        <section className={styles.sectionAlt} aria-labelledby="adhd-guides">
+          <div className="container">
+            <h2 id="adhd-guides">איך בוחרים הדרכת הורים לילדים עם קשיי קשב?</h2>
+            <p>בררו מה ההכשרה של המדריכה ומה כוללת העבודה. בהדרכה מתרגלים כלים בבית, למשל בקשה אחת בכל פעם ושגרת בוקר עם תזכורת חזותית. אם נדרשים אבחון, CBT או טיפול התנהגותי מובנה, יש לפנות לגורם מתאים. הליווי אצל שירה אינו מחליף טיפול קליני.</p>
+            <ul>
+              <li><a href="/faq/parent-guidance-adhd-child">מה כוללת הדרכת הורים לילד עם ADHD?</a></li>
+              <li><a href="/blog/adhd-demand-avoidance-parenting">כשכל בקשה הופכת למאבק</a></li>
+              <li><a href="https://www.cdc.gov/adhd/treatment/behavior-therapy.html" target="_blank" rel="noopener noreferrer">CDC — מידע על הדרכת הורים התנהגותית כחלק מטיפול ב-ADHD</a></li>
+            </ul>
+          </div>
+        </section>
+      )}
       {/* 6. Bio Section (Grounding & Human Connection) */}
       <section className={styles.sectionAlt}>
         <div className="container">

@@ -115,10 +115,6 @@ const schemaData = {
       provider: {
         '@type': 'LocalBusiness',
         '@id': `${SITE_CONFIG.url}/#business`,
-        name: 'שירה סהרוני — קשר',
-        url: SITE_CONFIG.url,
-        telephone: '+972-50-2763802',
-        email: SITE_CONFIG.contact.email,
       },
       offers: {
         '@type': 'Offer',
@@ -287,7 +283,7 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
               הדרכת הורים באשדוד – כלים מעשיים ושקט בבית
             </h1>
             <p className={styles.heroSubtitle}>
-              הדרכת הורים באשדוד עם שירה סהרוני מתאימה להורים שמתמודדים עם מאבקי כוח, גבולות, מסכים, התארגנות או פערים בין ההורים. בפגישה ממפים את הדפוסים שחוזרים בבית ובוחרים כלי מעשי שאפשר לנסות בשגרה; אפשר להתחיל בקביעת פגישה או בשאלה קצרה ב-WhatsApp.
+              הדרכת הורים באשדוד עם שירה סהרוני, מנחת הורים, מתאימה למשפחות המתמודדות עם קשיי גמילה מחיתולים, סמכות הורית, גבולות, מסכים, התארגנות או פערים בין ההורים. בפגישה ממפים את הדפוסים שחוזרים בבית ובוחרים כלי מעשי שאפשר לנסות בשגרה; אפשר להתחיל בקביעת פגישה או בשאלה קצרה ב-WhatsApp.
             </p>
 
             <div className={styles.heroCtas}>
@@ -313,7 +309,7 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
               </a>
             </div>
             <div className={styles.heroMicrocopy}>
-              50 דקות · קליניקה באשדוד או פגישה אונליין · ללא התחייבות לתהליך ארוך
+              500 ₪ כולל מע״מ · 50 דקות · קליניקה באשדוד או פגישה בזום · ללא התחייבות לתהליך ארוך
             </div>
 
             <div className={styles.trustPoints} aria-label="נקודות אמון">

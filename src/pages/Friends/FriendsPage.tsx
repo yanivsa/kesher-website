@@ -201,6 +201,7 @@ const FriendsPage: React.FC = () => {
           </div>
         </section>
 
+        <p>For topic-specific guidance and official information, see <Link to="/links">מקורות מקצועיים ושימושיים</Link>. Links here are not evidence of professional affiliation or accreditation.</p>
         {/* Community & Professional Resources */}
         {communityResources.map((sec, idx) => (
           <section key={idx} className={styles.categorySection}>

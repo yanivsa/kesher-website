@@ -344,6 +344,7 @@ const CalendlyBookingEmbed: React.FC<CalendlyBookingEmbedProps> = ({
       <div
         ref={containerRef}
         className={styles.embedContainer}
+        role="group"
         aria-label={ariaLabel}
       />
       <p className={styles.status} role={loadFailed ? 'status' : undefined}>

@@ -44,6 +44,28 @@ const LinksPage: React.FC = () => (
     </header>
 
     <main className={`container ${styles.content}`}>
+      <section aria-labelledby="choose-resource-heading">
+        <h2 id="choose-resource-heading">איזה מקור מתאים לשאלה שלכם?</h2>
+        <div className={styles.grid}>
+          <article className={styles.card}>
+            <h3>גמילה, גבולות והתפתחות ילדים</h3>
+            <p>למידע על סימני מוכנות לגמילה ומתי לפנות לבדיקה רפואית, קראו את <a href="https://me.health.gov.il/parenting/learn-more/growth-and-development/toilet-training/" target="_blank" rel="noopener noreferrer">הנחיות משרד הבריאות</a>. לשאלות על שגרה וגבולות בבית, אפשר להיעזר גם ב<a href="/parenting-guidance-early-childhood">עמוד הדרכת הורים לגיל הרך</a>.</p>
+          </article>
+          <article className={styles.card}>
+            <h3>קשב וריכוז והדרכת הורים</h3>
+            <p>ה-<a href="https://www.cdc.gov/adhd/treatment/behavior-therapy.html" target="_blank" rel="noopener noreferrer">CDC</a> מסביר על הדרכה התנהגותית כחלק מהטיפול ב-ADHD. מידע זה אינו מעיד על הסמכה קלינית של קשר. קראו גם על <a href="/parenting-adhd-ashdod">ליווי הורים לילדים עם קשיי קשב</a> ועל גבולות השירות.</p>
+          </article>
+          <article className={styles.card}>
+            <h3>בחירת אשת מקצוע בתחום הזוגיות</h3>
+            <p>בדקו הכשרה, סוג הליווי, התאמה למצב, מחיר ומשך מפגש. כשנדרש טיפול קליני, יש לברר הסמכה מתאימה. <a href="/services/couples">ייעוץ זוגי בקשר</a> הוא ליווי מעשי ולא טיפול קליני.</p>
+          </article>
+          <article className={styles.card}>
+            <h3>מחלוקות בתוך המשפחה</h3>
+            <p>לפני מפגש משותף חשוב לברר רצון חופשי, בטיחות והתאמה. קראו על <a href="/services/mediation">גישור משפחתי</a> ועל <a href="/blog/family-mediation-safety-screening-readiness">מצבים שבהם נדרש בירור בטיחות מוקדם</a>.</p>
+          </article>
+        </div>
+        <p>מחפשים אתרים אישיים והשראה? אלה מופיעים בנפרד ב<a href="/friends">עמוד Friends</a>.</p>
+      </section>
       <section aria-labelledby="resources-heading">
         <h2 id="resources-heading">ארגונים ומקורות מידע</h2>
         <div className={styles.grid}>
@@ -67,7 +89,7 @@ const LinksPage: React.FC = () => (
         </p>
       </aside>
 
-      <p className={styles.updated}>עודכן לאחרונה: 1 בספטמבר 2026</p>
+      <p className={styles.updated}>עודכן לאחרונה: 1 בינואר 2027</p>
     </main>
   </div>
 );

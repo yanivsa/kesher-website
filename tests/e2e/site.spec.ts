@@ -206,7 +206,8 @@ test('unknown routes render the noindex 404 page', async ({ page }) => {
 
 test('the promoted homepage is indexable and uses the standalone design', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /אפשר לבחור לבנות/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /ייעוץ זוגי והדרכת הורים.*באשדוד ובאונליין/ })).toBeVisible();
+  await expect(page.getByText('אפשר לבחור לבנות את הקשר אחרת. יחד.', { exact: true })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
@@ -227,7 +228,8 @@ test('homepage mounts cleanly with reduced motion enabled', async ({ page }) => 
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /אפשר לבחור לבנות/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /ייעוץ זוגי והדרכת הורים.*באשדוד ובאונליין/ })).toBeVisible();
+  await expect(page.getByText('אפשר לבחור לבנות את הקשר אחרת. יחד.', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -586,7 +588,7 @@ test('couples before-separation landing page (/services/couples/before-separatio
 
 test('couples counseling page (/services/couples) hero renders appointment CTA and secondary WhatsApp CTA', async ({ page }) => {
   await page.goto('/services/couples');
-  await expect(page.getByRole('heading', { name: /לדבר על מה שקורה/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /ייעוץ זוגי באונליין ובאשדוד/ })).toBeVisible();
 
   const appointmentBtn = page.getByRole('link', { name: 'קביעת פגישת ייעוץ' }).first();
   await expect(appointmentBtn).toHaveAttribute('href', '/appointment');

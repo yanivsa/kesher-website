@@ -85,6 +85,26 @@ export function getArticleNextStep(post: ArticleNextStepInput): ArticleNextStep 
   }
 
   if (PARENTING_CATEGORY.test(post.category)) {
+    if (['potty-training-toddlers', 'potty-training-regression', 'potty-training-age-3-problems', 'potty-training-age-4', 'nighttime-potty-training', 'toilet-fear-children', 'stool-withholding-potty-training'].includes(post.id)) {
+      return {
+        showConflictLeadMagnet: false,
+        eyebrow: 'המשך לפי נושא המאמר',
+        title: 'כשהגמילה הופכת למאבק שחוזר בבית',
+        description: 'אם הקושי נמשך, אפשר לבחון את השגרה והתגובות בבית במסגרת הדרכת הורים לגיל הרך. כאב או עצירות מצריכים בירור רפואי.',
+        primaryLink: { to: '/parenting-guidance-early-childhood', label: 'על הדרכת הורים לגיל הרך' },
+        secondaryLink: { to: '/parenting-guidance-ashdod', label: 'הדרכת הורים באשדוד' },
+      };
+    }
+    if (['adhd-demand-avoidance-parenting', 'adhd-hyperfocus-screen-time-transitions', 'adhd-morning-routine'].includes(post.id)) {
+      return {
+        showConflictLeadMagnet: false,
+        eyebrow: 'המשך לפי נושא המאמר',
+        title: 'כלים להורים לילדים עם קשיי קשב',
+        description: 'אפשר לקרוא על הדרכת הורים המותאמת לשגרת המשפחה ולקשיי התארגנות ומעברים, לצד מענה רפואי או טיפולי לפי הצורך.',
+        primaryLink: { to: '/parenting-adhd-ashdod', label: 'על הדרכת הורים ל-ADHD' },
+        secondaryLink: { to: '/faq/parent-guidance-adhd-child', label: 'מה כוללת הדרכת הורים?' },
+      };
+    }
     if (FAMILY_RELATIONS_KEYWORDS.test(context)) {
       return {
         showConflictLeadMagnet: false,

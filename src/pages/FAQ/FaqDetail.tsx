@@ -73,6 +73,12 @@ const FaqDetail: React.FC = () => {
             <h2>רוצים להמשיך מכאן?</h2>
             <p>אם השאלה הזו מעסיקה אתכם, אפשר לקרוא עוד על הליווי שמתאים לנושא, או פשוט לקבוע פגישה ראשונה.</p>
             <Link className={styles.ctaBtn} to={faq.related.href}>{faq.related.label}</Link>
+            {['how-many-couples-counseling-sessions', 'do-you-work-online', 'mediation-session-price-and-duration', 'parent-guidance-adhd-child'].includes(faq.slug ?? '') && (
+              <p><Link to="/appointment">קביעת פגישה באשדוד או בזום</Link> · 500 ₪ כולל מע״מ, 50 דקות.</p>
+            )}
+            {faq.slug === 'parent-guidance-adhd-child' && (
+              <p>למידע על הדרכת הורים התנהגותית במסגרת טיפול מקצועי ב-ADHD: <a href="https://www.cdc.gov/adhd/treatment/behavior-therapy.html" target="_blank" rel="noopener noreferrer">CDC — הדרכת הורים בניהול התנהגות (אנגלית)</a>.</p>
+            )}
             {faq.additionalRelated && (
               <p>{faq.additionalRelated.intro} <Link to={faq.additionalRelated.href}>{faq.additionalRelated.label}</Link>.</p>
             )}

@@ -439,7 +439,7 @@ const Home: React.FC = () => {
     <div className={styles.page} dir="rtl">
       <MetaTags
         canonical={SITE_CONFIG.url}
-        title={SITE_CONFIG.title}
+        title="ייעוץ זוגי והדרכת הורים באשדוד ובאונליין | שירה סהרוני"
         description={SITE_CONFIG.description}
       />
       <SchemaOrg data={schemaData} />
@@ -508,9 +508,10 @@ const Home: React.FC = () => {
               פגישות {SERVICE_FACTS.locationShort}
             </div>
             <h1>
-              אפשר לבחור לבנות
-              <span> את הקשר אחרת. יחד.</span>
+              ייעוץ זוגי והדרכת הורים
+              <span> באשדוד ובאונליין</span>
             </h1>
+            <p className={styles.heroLead}><strong>אפשר לבחור לבנות את הקשר אחרת. יחד.</strong></p>
             <p className={styles.heroLead}>
               אני שירה סהרוני — יועצת זוגית, מנחת הורים ומגשרת מוסמכת {SERVICE_FACTS.locationShort}.
               אני מלווה זוגות והורים כשהתקשורת נתקעת, הקונפליקטים חוזרים או הבית עובר שינוי, כדי לזהות את הדפוס ולבחור צעדים מעשיים.
