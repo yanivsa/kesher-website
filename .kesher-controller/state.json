@@ -23,7 +23,8 @@
     "current_pr_head_sha": "8f0ebdaedaf78f025fa4513052bc1893a791b7b4",
     "jules_head_sha": "8f0ebdaedaf78f025fa4513052bc1893a791b7b4",
     "normalization_slot": "2027-01-01",
-    "normalization_dispatched_at": "2027-01-01T10:01:34.100061+00:00"
+    "normalization_dispatched_at": "2027-01-01T10:01:34.100061+00:00",
+    "normalization_run_id": 53122831829
   },
   "backlog": [
     {
@@ -3388,24 +3389,10 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "normalize-article-pr.yml": {
-      "workflow": "normalize-article-pr.yml",
-      "cycle": "2027-01-01",
-      "inputs": {
-        "pr_number": "1789",
-        "slot": "2027-01-01"
-      },
-      "intent_at": "2027-01-01T10:01:05.310819+00:00",
-      "status": "dispatched",
-      "previous_run_id": null,
-      "observed_active_run_id": 53122831829,
-      "dispatched_at": "2027-01-01T10:01:05.310819+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "last_child_notification": {
-    "workflow": "Deploy to Cloudflare Pages",
-    "run_id": 53102757877,
+    "workflow": "Kesher Normalize Article PR",
+    "run_id": 53122831829,
     "conclusion": "success",
     "source_slug": null,
     "slot": "2027-01-01"
