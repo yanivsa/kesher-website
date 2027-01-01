@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2027-01-01",
-  "status": "article_image_running",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,10 +14,10 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 0,
+    "deploy_attempts": 1,
     "normalization_status": "complete",
     "deploy_run_id": 53102757877,
-    "next_deploy_retry_at": "2027-01-01T07:04:22.196167+00:00",
+    "next_deploy_retry_at": "2027-01-01T10:18:31.251146+00:00",
     "pr_number": 1789,
     "pr_url": "https://github.com/yanivsa/kesher-website/pull/1789",
     "current_pr_head_sha": "111c853fa23672a24e2c9325ed0debfa9789562a",
@@ -38,7 +38,8 @@
     "quality_status": "passed",
     "quality_checked_at": "2027-01-01T10:13:37.089826+00:00",
     "quality_violations": [],
-    "live": false
+    "live": false,
+    "last_deploy_dispatch_at": "2027-01-01T10:13:43.950835+00:00"
   },
   "backlog": [
     {
@@ -2771,9 +2772,19 @@
         "attempt": 2,
         "pr_number": 1789
       }
+    },
+    {
+      "at": "2027-01-01T10:13:43.950880+00:00",
+      "from": "article_image_running",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 404,
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2027-01-01T10:11:41.432734+00:00",
+  "updated_at": "2027-01-01T10:13:43.950886+00:00",
   "image": {
     "attempt_count": 2,
     "status": "running",
@@ -3424,7 +3435,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/children-independent-study-habits",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
@@ -3438,10 +3449,11 @@
       "cycle": "2027-01-01",
       "inputs": {},
       "intent_at": "2027-01-01T10:13:31.251146+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 53102757877,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "73e918c7472fcdd5f5da045d47b950861696235f"
+      "observed_active_run_id": 53124124163,
+      "dispatch_head_sha": "73e918c7472fcdd5f5da045d47b950861696235f",
+      "dispatched_at": "2027-01-01T10:13:31.251146+00:00"
     }
   },
   "last_child_notification": {
