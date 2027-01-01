@@ -1,0 +1,321 @@
+{
+  "date": "2027-01-01",
+  "scope": "local production preview, not production CWV",
+  "method": "5 cold contexts per variant/route; alternating order; same Chromium, mobile 390x844, CPU 2x, CDP latency 20ms / 12 Mbps down / 4 Mbps up, third-party traffic blocked, no user actions. Before is pre-VideoObject candidate, after is 557f4c696. Transfer bytes are browser-observed local preview transfers, not production CDN measurements. LCP is synthetic.",
+  "variants": [
+    {
+      "name": "before",
+      "sha": "cd830f0ed"
+    },
+    {
+      "name": "after",
+      "sha": "557f4c696"
+    }
+  ],
+  "summary": [
+    {
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "before": {
+        "dcl": 369,
+        "load": 429,
+        "lcp": 152,
+        "longTask": 0,
+        "transferBytes": 382595,
+        "jsBytes": 189989,
+        "videoObjects": 0
+      },
+      "after": {
+        "dcl": 369,
+        "load": 426,
+        "lcp": 140,
+        "longTask": 0,
+        "transferBytes": 392666,
+        "jsBytes": 199357,
+        "videoObjects": 1
+      }
+    },
+    {
+      "route": "/blog/nighttime-potty-training",
+      "before": {
+        "dcl": 365,
+        "load": 366,
+        "lcp": 124,
+        "longTask": 0,
+        "transferBytes": 329063,
+        "jsBytes": 189989,
+        "videoObjects": 0
+      },
+      "after": {
+        "dcl": 372,
+        "load": 373,
+        "lcp": 124,
+        "longTask": 0,
+        "transferBytes": 338433,
+        "jsBytes": 199357,
+        "videoObjects": 0
+      }
+    }
+  ],
+  "results": [
+    {
+      "variant": "before",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 1,
+      "dcl": 376,
+      "load": 436,
+      "lcp": 168,
+      "longTask": 51,
+      "transferBytes": 382595,
+      "jsBytes": 189989,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "after",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 1,
+      "dcl": 372,
+      "load": 427,
+      "lcp": 140,
+      "longTask": 0,
+      "transferBytes": 392666,
+      "jsBytes": 199357,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 1
+    },
+    {
+      "variant": "after",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 2,
+      "dcl": 374,
+      "load": 435,
+      "lcp": 156,
+      "longTask": 0,
+      "transferBytes": 392666,
+      "jsBytes": 199357,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 1
+    },
+    {
+      "variant": "before",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 2,
+      "dcl": 372,
+      "load": 432,
+      "lcp": 156,
+      "longTask": 0,
+      "transferBytes": 382595,
+      "jsBytes": 189989,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "before",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 3,
+      "dcl": 356,
+      "load": 417,
+      "lcp": 140,
+      "longTask": 0,
+      "transferBytes": 382595,
+      "jsBytes": 189989,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "after",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 3,
+      "dcl": 367,
+      "load": 424,
+      "lcp": 140,
+      "longTask": 0,
+      "transferBytes": 392666,
+      "jsBytes": 199357,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 1
+    },
+    {
+      "variant": "after",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 4,
+      "dcl": 367,
+      "load": 422,
+      "lcp": 136,
+      "longTask": 0,
+      "transferBytes": 392666,
+      "jsBytes": 199357,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 1
+    },
+    {
+      "variant": "before",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 4,
+      "dcl": 362,
+      "load": 419,
+      "lcp": 136,
+      "longTask": 0,
+      "transferBytes": 382595,
+      "jsBytes": 189989,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "before",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 5,
+      "dcl": 369,
+      "load": 429,
+      "lcp": 152,
+      "longTask": 0,
+      "transferBytes": 382595,
+      "jsBytes": 189989,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "after",
+      "route": "/blog/roommates-syndrome-emotional-distance-marriage",
+      "round": 5,
+      "dcl": 369,
+      "load": 426,
+      "lcp": 140,
+      "longTask": 0,
+      "transferBytes": 392666,
+      "jsBytes": 199357,
+      "h1": "שותפים לדירה במקום בני זוג: למה זה קורה — ואיך מחזירים את החום והקרבה?",
+      "videoObjects": 1
+    },
+    {
+      "variant": "before",
+      "route": "/blog/nighttime-potty-training",
+      "round": 1,
+      "dcl": 355,
+      "load": 355,
+      "lcp": 112,
+      "longTask": 0,
+      "transferBytes": 329063,
+      "jsBytes": 189989,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "after",
+      "route": "/blog/nighttime-potty-training",
+      "round": 1,
+      "dcl": 368,
+      "load": 369,
+      "lcp": 112,
+      "longTask": 0,
+      "transferBytes": 338433,
+      "jsBytes": 199357,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "after",
+      "route": "/blog/nighttime-potty-training",
+      "round": 2,
+      "dcl": 378,
+      "load": 378,
+      "lcp": 128,
+      "longTask": 0,
+      "transferBytes": 338433,
+      "jsBytes": 199357,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "before",
+      "route": "/blog/nighttime-potty-training",
+      "round": 2,
+      "dcl": 365,
+      "load": 366,
+      "lcp": 124,
+      "longTask": 0,
+      "transferBytes": 329063,
+      "jsBytes": 189989,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "before",
+      "route": "/blog/nighttime-potty-training",
+      "round": 3,
+      "dcl": 361,
+      "load": 361,
+      "lcp": 112,
+      "longTask": 0,
+      "transferBytes": 329063,
+      "jsBytes": 189989,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "after",
+      "route": "/blog/nighttime-potty-training",
+      "round": 3,
+      "dcl": 365,
+      "load": 366,
+      "lcp": 112,
+      "longTask": 0,
+      "transferBytes": 338433,
+      "jsBytes": 199357,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "after",
+      "route": "/blog/nighttime-potty-training",
+      "round": 4,
+      "dcl": 375,
+      "load": 375,
+      "lcp": 128,
+      "longTask": 0,
+      "transferBytes": 338433,
+      "jsBytes": 199357,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "before",
+      "route": "/blog/nighttime-potty-training",
+      "round": 4,
+      "dcl": 366,
+      "load": 370,
+      "lcp": 140,
+      "longTask": 0,
+      "transferBytes": 329063,
+      "jsBytes": 189989,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "before",
+      "route": "/blog/nighttime-potty-training",
+      "round": 5,
+      "dcl": 372,
+      "load": 373,
+      "lcp": 128,
+      "longTask": 0,
+      "transferBytes": 329063,
+      "jsBytes": 189989,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    },
+    {
+      "variant": "after",
+      "route": "/blog/nighttime-potty-training",
+      "round": 5,
+      "dcl": 372,
+      "load": 373,
+      "lcp": 124,
+      "longTask": 0,
+      "transferBytes": 338433,
+      "jsBytes": 199357,
+      "h1": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?",
+      "videoObjects": 0
+    }
+  ]
+}

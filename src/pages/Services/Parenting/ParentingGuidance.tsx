@@ -44,8 +44,8 @@ const schemaData = {
       ],
       "offers": {
         "@type": "Offer",
-        "price": "500",
-        "priceCurrency": "ILS",
+        "price": String(SERVICE_FACTS.standardPriceAmount),
+        "priceCurrency": SERVICE_FACTS.standardCurrency,
         "url": `${SITE_CONFIG.url}/services/parenting`
       },
       "description": "הדרכת הורים באשדוד ובאונליין לגיל הרך, לילדים ולמתבגרים: סמכות הורית רגועה, גבולות, ויסות, ADHD, מחוננים והכנה לכיתה א'. פגישה בת 50 דקות, 500 ₪.",
@@ -88,7 +88,7 @@ const ParentingGuidance: React.FC = () => {
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
             <div className={styles.badge}>אונליין (Zoom) ובאשדוד • מחוננים • ADHD • מעברים חינוכיים</div>
-            <h1>הדרכת הורים — <br /><span>להבין מה מקשה ולבחור תגובה שעוזרת</span></h1>
+            <h1>הדרכת הורים באשדוד ובאונליין <br /><span>להבין מה מקשה ולבחור תגובה שעוזרת</span></h1>
             <p className={styles.subtitle}>הדרכת הורים במפגשי אונליין (Zoom) או בקליניקה (<Link to="/parenting-guidance-ashdod" style={{ color: 'inherit', textDecoration: 'underline' }}>להדרכת הורים באשדוד</Link>): מזהים מה מפעיל את החיכוך, בונים גבולות ושגרה ובוחרים תגובות מעשיות שמתאימות לגיל הילד ולבית. בדרך כלל נפגשים עם ההורים, ובהתאם לצורך אפשר לשלב גם מפגש עם הילד.</p>
             <Link to={SITE_CONFIG.links.appointment} className={styles.ctaBtn}>{SERVICE_FACTS.appointmentCtaLabel}</Link>
             <p style={{ marginTop: '0.65rem', fontSize: '0.92rem', opacity: 0.92 }}>{SERVICE_FACTS.standardSummaryLine}</p>
@@ -122,8 +122,9 @@ const ParentingGuidance: React.FC = () => {
             </div>
           </div>
           <p style={{ marginTop: '1.5rem' }}>
-            ההדרכה מותאמת לשלב ההתפתחותי של הילדים — מהגיל הרך (שגרה, שינה, גמילה מחיתולים, גבולות והתפרצויות), דרך שנות בית הספר היסודי ועד הדרכת הורים למתבגרים — ומתקיימת באשדוד (נגיש גם למשפחות מאשקלון, גן יבנה והסביבה) או כהדרכת הורים אונליין בזום. בתקופות או בגילים שדורשים מענה ממוקד יותר, אפשר לקרוא על <Link to="/parenting-guidance-divorce">הדרכת הורים בזמן פרידה וגירושין</Link>, על <Link to="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</Link>, וכן במדריכי האתר על <Link to="/blog/potty-training-toddlers">גמילה מטיטול</Link>, <Link to="/blog/stool-withholding-potty-training">התאפקות בגמילה</Link> ו<Link to="/blog/teen-parental-authority-psychological-reactance">סמכות הורית בגיל ההתבגרות</Link>. כשהמחלוקות נמשכות גם אחרי הפרידה סביב יישום הסדרי ההורות, כדאי להכיר גם את <Link to="/services/parenting-coordination">התיאום ההורי</Link> — תהליך נפרד שמחייב בירור התאמה.
+            ההדרכה מותאמת לשלב ההתפתחותי של הילדים — מהגיל הרך (שגרה, שינה, גמילה מחיתולים, גבולות והתפרצויות), דרך שנות בית הספר היסודי ועד הדרכת הורים למתבגרים — ומתקיימת באשדוד (נגיש גם למשפחות מאשקלון, גן יבנה והסביבה) או כהדרכת הורים אונליין בזום. למענה ממוקד יותר, אפשר לקרוא על <Link to="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</Link> ועל <Link to="/parenting-adhd-ashdod">הדרכת הורים לילדים עם ADHD</Link>, וכן במדריכי האתר על <Link to="/blog/potty-training-toddlers">גמילה מטיטול</Link>, <Link to="/blog/stool-withholding-potty-training">התאפקות בגמילה</Link> ו<Link to="/blog/teen-parental-authority-psychological-reactance">סמכות הורית בגיל ההתבגרות</Link>.
           </p>
+          <p>למשפחות מהאזור: <Link to="/parenting-guidance-gan-yavne-shfela">הדרכת הורים בגן יבנה ובשפלה</Link>. אם הקושי קשור במיוחד לרעש, שינויים או הצפה, קראו על <Link to="/highly-sensitive-child-parenting">הדרכת הורים לילד עם רגישות גבוהה והתקפי זעם</Link>.</p>
         </div>
       </section>
 
@@ -160,6 +161,14 @@ const ParentingGuidance: React.FC = () => {
               <p>בפגישה הבאה נבדוק מה עזר, מה לא היה ישים ומה כדאי לשנות.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.howItWorks} aria-labelledby="parenting-online-heading">
+        <div className="container">
+          <h2 id="parenting-online-heading">איך מתקיימת הדרכת הורים אונליין בזום?</h2>
+          <p>נפגשים עם אחד ההורים או שניהם, גם כשגרים מחוץ לאשדוד. בפגישה הראשונה מתארים רגע שחוזר בבית, למשל התארגנות בוקר עם ילד עם קשיי קשב, בוחרים תגובה אחת לתרגול ומבררים איך לבדוק אם היא עזרה. מומלץ להכין מקום שקט ופרטי ולפנות את זמן השיחה.</p>
+          <p>המחיר ומשך הפגישה זהים לקליניקה: {SERVICE_FACTS.standardPrice}, {SERVICE_FACTS.standardDuration}. הדרכה אינה מחליפה אבחון או טיפול בילד. אפשר לקרוא <Link to="/faq/do-you-work-online">עוד על מפגש בזום</Link>, <Link to="/faq/parent-guidance-adhd-child">על ליווי הורים לילד עם ADHD</Link> או <Link to="/appointment">לבחור מועד לפגישה</Link>.</p>
         </div>
       </section>
 
@@ -207,6 +216,7 @@ const ParentingGuidance: React.FC = () => {
               <li>כאשר עולה צורך בבירור התפתחותי, רגשי, לימודי או רפואי.</li>
               <li>כאשר הילד או ההורים נמצאים במצוקה שדורשת טיפול ישיר ומותאם.</li>
             </ul>
+            <p>למשפחות שכבר מתמודדות עם שינוי במבנה המשפחה, קיים באתר מידע נפרד על <Link to="/parenting-guidance-divorce">הדרכת הורים במצב זה</Link> ועל <Link to="/services/parenting-coordination">תיאום הורי</Link>. אלה אינם מוקד הליווי המתואר כאן; תיאום הורי מחייב בירור התאמה נפרד.</p>
           </div>
         </div>
       </section>
@@ -241,6 +251,26 @@ const ParentingGuidance: React.FC = () => {
           <Link to="/blog?category=הדרכת הורים&subcategory=הכנה לכיתה א' ו-ADHD" className={styles.specializationLink}>
             למאמרים על הכנה לכיתה א', תפקודים ניהוליים ו-ADHD
           </Link>
+        </div>
+      </section>
+
+      <section className={styles.specialization} aria-labelledby="parenting-reading">
+        <div className="container">
+          <h2 id="parenting-reading">מדריכים להורים לפי המצב בבית</h2>
+          <div className={styles.specializationGrid}>
+            <article>
+              <h3>למידה ועצמאות</h3>
+              <p>אם הילד מחכה שנפתור עבורו כל משימה, נסו לתת זמן לניסיון עצמאי ואז רמז קצר. קראו על <Link to="/blog/productive-failure-parents-learning-resilience">למידה מתוך ניסיון וקושי</Link>, <Link to="/blog/ai-homework-independent-learning">שימוש בבינה מלאכותית בשיעורי בית</Link> ו<Link to="/blog/exam-anxiety-children-coping-tools">חשש ממבחנים</Link>.</p>
+            </article>
+            <article>
+              <h3>גבולות בשגרה ובחוגים</h3>
+              <p>כדאי לברר אם מדובר בעייפות, קושי או צורך בקשר לפני שמחליטים איך להגיב. קראו על <Link to="/blog/bedtime-delay-tactics-parenting-boundaries">דחיית שעת השינה</Link>, <Link to="/blog/child-quitting-sports-when-to-insist">רצון לפרוש מחוג ספורט</Link> ו<Link to="/blog/black-friday-kids-shopping-boundaries">גבולות בקניות</Link>.</p>
+            </article>
+            <article>
+              <h3>סקרנות ושיתוף פעולה</h3>
+              <p>הציעו לילד משימה בטוחה שיש בה בחירה והקשבה. קראו על <Link to="/blog/children-curiosity-learning-through-discovery">למידה דרך התנסות</Link> ועל <Link to="/blog/guidance-75a5ccf5-189">שיתוף פעולה ותקשורת בבית</Link>. כשמשתפים תמונות ברשת, אפשר להיעזר במדריך על <Link to="/blog/child-photo-consent-sharenting-family-privacy">שמירה על פרטיות הילדים וכיבוד בקשתם</Link>.</p>
+            </article>
+          </div>
         </div>
       </section>
 

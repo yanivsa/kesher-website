@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from './siteConfig';
+import { PROFESSIONAL_IDENTITY } from './professionalIdentity';
 
 const services = [
   {
@@ -49,17 +50,12 @@ export const homeSchema = {
     {
       '@type': 'LocalBusiness',
       '@id': `${SITE_CONFIG.url}/#business`,
-      name: SITE_CONFIG.author,
-      alternateName: 'Shira Saharoni',
+      name: PROFESSIONAL_IDENTITY.businessName,
+      alternateName: PROFESSIONAL_IDENTITY.businessAlternateName,
       url: SITE_CONFIG.url,
-      telephone: SITE_CONFIG.contact.phone,
+      telephone: PROFESSIONAL_IDENTITY.telephone,
       description: SITE_CONFIG.description,
-      sameAs: [
-        SITE_CONFIG.links.facebook,
-        SITE_CONFIG.links.instagram,
-        SITE_CONFIG.links.youtube,
-        'https://www.bizmakebiz.co.il/Members/834eeffb-4cb4-4e7e-af3e-41470d372ea6/',
-      ],
+      sameAs: PROFESSIONAL_IDENTITY.businessSameAs,
       image: `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
       priceRange: '$$',
       areaServed: [
@@ -120,12 +116,7 @@ export const homeSchema = {
       name: SITE_CONFIG.author,
       alternateName: 'Shira Saharoni',
       url: `${SITE_CONFIG.url}/about`,
-      sameAs: [
-        SITE_CONFIG.links.facebook,
-        SITE_CONFIG.links.instagram,
-        SITE_CONFIG.links.youtube,
-        'https://www.bizmakebiz.co.il/Members/834eeffb-4cb4-4e7e-af3e-41470d372ea6/',
-      ],
+      sameAs: PROFESSIONAL_IDENTITY.sameAs,
       image: `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
       jobTitle: ['יועצת זוגית', 'מנחת הורים'],
       worksFor: { '@id': `${SITE_CONFIG.url}/#business` },
@@ -134,7 +125,7 @@ export const homeSchema = {
         'הדרכת הורים',
         'הנחיית הורים קבוצתית ופרטנית',
         'תיאום הורי',
-        'הנחיית הורים עם התמחות ב־ADHD',
+        'הנחיית הורים לילדים עם קשיי קשב',
       ],
     },
   ],

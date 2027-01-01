@@ -15,19 +15,19 @@ const schemaData = {
       '@type': 'Service',
       '@id': `${SITE_CONFIG.url}/services/mediation#service`,
       name: 'גישור',
-      alternateName: 'גישור משפחתי וגישור גירושין',
-      serviceType: 'גישור משפחתי, זוגי וגישור גירושין',
+      alternateName: 'גישור תוך-משפחתי וגישור בין-דורי',
+      serviceType: 'גישור משפחתי וזוגי',
       url: `${SITE_CONFIG.url}/services/mediation`,
       provider: {
         '@type': 'LocalBusiness',
         '@id': `${SITE_CONFIG.url}/#business`,
       },
-      description: 'גישור באשדוד, בשפלה ובאונליין לבני זוג, משפחות והורים, כולל גישור גירושין והגעה להסכמות בנושאי הורות, אחריות, כסף והתנהלות משותפת. פגישה בת 50 דקות, 500 ₪.',
+      description: 'גישור משפחתי באשדוד, בשפלה ובאונליין לבני זוג, להורים ולילדיהם הבוגרים ולבני משפחה אחרים. שיחה מונחית סביב גבולות, אחריות והסכמות. פגישה בת 50 דקות, 500 ₪ כולל מע״מ.',
       image: `${SITE_CONFIG.url}/images/shira-saharoni-about.webp`,
       offers: {
         '@type': 'Offer',
-        price: '500',
-        priceCurrency: 'ILS',
+        price: String(SERVICE_FACTS.standardPriceAmount),
+        priceCurrency: SERVICE_FACTS.standardCurrency,
         url: `${SITE_CONFIG.url}/services/mediation`,
       },
       areaServed: [
@@ -63,8 +63,8 @@ const MediationPage: React.FC = () => {
     <div className={styles.page}>
       <MetaTags
         canonical={`${SITE_CONFIG.url}/services/mediation`}
-        title="גישור זוגי ומשפחתי – בניית הסכמות"
-        description="גישור זוגי, משפחתי וגישור גירושין באשדוד, בשפלה ובאונליין עם מגשרת מוסמכת (עורכת דין בהכשרתה, ללא ייעוץ משפטי או ניסוח הסכמים). פגישה בת 50 דקות, 500 ₪."
+        title="גישור משפחתי ובין-דורי באשדוד | שירה סהרוני"
+        description="גישור בתוך המשפחה ובין הורים לילדים בוגרים באשדוד ובזום. שירה סהרוני, מגשרת מוסמכת. פגישה של 50 דקות, 500 ₪ כולל מע״מ. ללא ייעוץ משפטי."
         image="/images/shira-saharoni-about.webp"
       />
       <SchemaOrg data={schemaData} />
@@ -73,9 +73,9 @@ const MediationPage: React.FC = () => {
         <div className={`container ${styles.heroGrid}`}>
           <div>
             <span className={styles.eyebrow}><FiMessageCircle aria-hidden="true" /> גישור בגובה העיניים</span>
-            <h1>גישור זוגי, משפחתי וגירושין – בניית הסכמות</h1>
+            <h1>גישור משפחתי ובין-דורי באשדוד ובאונליין</h1>
             <p className={styles.lead}>
-              גישור משפחתי וגישור גירושין הם תהליכים שבהם צדדים שמתקשים להגיע להסכמה מנהלים שיחה מסודרת בנוכחות מגשרת ניטרלית. המגשרת מסייעת למפות את הנושאים, לשמוע את הצרכים של כל צד ולבנות הסכמות מעשיות — בלי להכריע במקומם. אם אתם מתלבטים בין מסגרות, קראו גם <Link to="/faq/couples-mediation-vs-couples-counseling">מה ההבדל בין גישור זוגי לייעוץ זוגי?</Link>
+              גישור תוך-משפחתי מתאים לבני משפחה שרוצים לשמור על הקשר אך מתקשים להגיע להבנות, למשל הורים וילדים בוגרים, אחים או בני זוג. בשיחה מסודרת עם שירה סהרוני, מגשרת מוסמכת, אפשר לברר את הצרכים ולבחון הסכמות מרצון. המגשרת מסייעת למפות את הנושאים, לשמוע את הצרכים של כל צד ולבנות הסכמות מעשיות — בלי להכריע במקומם. אם אתם מתלבטים בין מסגרות, קראו גם <Link to="/faq/couples-mediation-vs-couples-counseling">מה ההבדל בין גישור זוגי לייעוץ זוגי?</Link>
             </p>
             <div className={styles.heroActions}>
               <Link to={SITE_CONFIG.links.appointment} className={styles.primaryButton}>קביעת פגישת ייעוץ</Link>
@@ -101,16 +101,16 @@ const MediationPage: React.FC = () => {
       <section className={styles.softSection}>
         <div className="container">
           <div className={styles.sectionHeader}>
-            <h2>מה זה גישור גירושין?</h2>
+            <h2>מתי מתאים גישור בין הורים לילדים בוגרים?</h2>
             <p>
-              גישור גירושין הוא תהליך שבו בני זוג שנפרדים מנסים להגיע בהסכמה להחלטות שיאפשרו להם להמשיך הלאה בצורה ברורה ומעשית. הנושאים יכולים לכלול הורות משותפת, חלוקת אחריות, התנהלות כלכלית, רכוש והדרך שבה מתקשרים מול הילדים וביניהם.
+              כשהוויכוחים על עצמאות, ביקורים, חלוקת אחריות בטיפול בהורה מבוגר או גבולות מול המשפחה המורחבת חוזרים שוב ושוב, גישור בין-דורי יכול להציע מסגרת לשיחה. אין צורך להסכים מראש על הפתרון, אבל חשוב שכל המשתתפים יוכלו לדבר בחופשיות ולבחור אם להשתתף.
             </p>
           </div>
           <div className={styles.cardGrid}>
             <article className={styles.card}>
               <span className={styles.cardIcon}><FiUsers aria-hidden="true" /></span>
               <h3>על אילו נושאים אפשר להגיע להסכמות?</h3>
-              <p>ממפים את הנושאים שדורשים החלטה ובונים הסכמות שמתאימות למשפחה: הורות, שגרה וזמני שהות, אחריות, כסף ורכוש, וכן דרך תקשורת שתאפשר ליישם את ההסכמות ביום־יום.</p>
+              <p>בוחרים נושא אחד, למשל תיאום ביקורים או חלוקת משימות בין אחים, ומבררים מה חשוב לכל צד. מסכמים מי עושה מה, מתי ואיך בודקים שההסכמה עובדת. קראו גם על <Link to="/blog/family-mediation-clear-agreements">בניית הסכמות במשפחה</Link>.</p>
             </article>
             <article className={styles.card}>
               <span className={styles.cardIcon}><FiMessageCircle aria-hidden="true" /></span>
@@ -119,12 +119,9 @@ const MediationPage: React.FC = () => {
             </article>
             <article className={styles.card}>
               <span className={styles.cardIcon}><FiHome aria-hidden="true" /></span>
-              <h3>מה קורה כשמגיעים להסכם?</h3>
+              <h3>איך בוחרים מגשרת ומתי גישור אינו מתאים?</h3>
               <p>
-                אני מסייעת בגישור לגבש הסכמות, אך איני מנסחת הסכמי גירושין משפטיים ואיני מספקת ייעוץ או ייצוג משפטי. לצורך ניסוח הסכם פורמלי אפשר לפנות לעורך דין לפי בחירתכם. כדי שהסכם גירושין יקבל תוקף של פסק דין יש להביאו לאישור ערכאה שיפוטית מוסמכת. למידע רשמי ראו{' '}
-                <a href="https://www.gov.il/he/service/couple-family-agreement" target="_blank" rel="noopener noreferrer">
-                  אישור הסכם גירושין באתר gov.il
-                </a>.
+                כדאי לברר הכשרה, ניטרליות, עלות וכללי השתתפות. גישור אינו מתאים לכל מצב: כשיש פחד, איומים או קושי לדבר בחופשיות, יש לברר בטיחות והתאמה לפני מפגש משותף. קראו על <Link to="/blog/family-mediation-safety-screening-readiness">בדיקת התאמה ובטיחות בגישור</Link>. איני מספקת ייעוץ או ייצוג משפטי ואיני מנסחת הסכמים משפטיים.
               </p>
             </article>
           </div>
@@ -142,7 +139,7 @@ const MediationPage: React.FC = () => {
               <span className={styles.cardIcon}><FiMessageCircle aria-hidden="true" /></span>
               <h3>גישור בין בני זוג</h3>
               <p>שיח סביב החלטות משותפות, תקשורת, חלוקת אחריות, כסף, משפחות מוצא ונושאים שחוזרים שוב ושוב ללא פתרון.</p>
-              <p>למידע נוסף אפשר לקרוא בעמוד <Link to="/couples-mediation-ashdod">גישור זוגי, שלום בית ופרידה בהסכמה באשדוד</Link>.</p>
+              <p>למידע נוסף אפשר לקרוא בעמוד <Link to="/couples-mediation-ashdod">גישור זוגי באשדוד</Link>.</p>
             </article>
             <article className={styles.card}>
               <span className={styles.cardIcon}><FiUsers aria-hidden="true" /></span>

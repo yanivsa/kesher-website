@@ -21,6 +21,7 @@ import MetaTags from '../../components/SEO/MetaTags';
 import SchemaOrg from '../../components/SEO/SchemaOrg';
 import SignatureMark from '../../components/Signature/SignatureMark';
 import { SITE_CONFIG } from '../../constants/siteConfig';
+import { PROFESSIONAL_IDENTITY } from '../../constants/professionalIdentity';
 import { SERVICE_FACTS } from '../../data/serviceFacts';
 import ContactSection from './ContactSection';
 import BlogPreview from './BlogPreview';
@@ -33,10 +34,11 @@ const schemaData = {
     {
       "@type": "LocalBusiness",
       "@id": `${SITE_CONFIG.url}/#business`,
-      "name": SITE_CONFIG.author,
-      "alternateName": "Shira Saharoni",
+      "name": PROFESSIONAL_IDENTITY.businessName,
+      "alternateName": PROFESSIONAL_IDENTITY.businessAlternateName,
       "url": SITE_CONFIG.url,
-      "telephone": SITE_CONFIG.contact.phone,
+      "telephone": PROFESSIONAL_IDENTITY.telephone,
+      "sameAs": PROFESSIONAL_IDENTITY.businessSameAs,
       "description": SITE_CONFIG.description,
       "areaServed": [
         {
@@ -80,7 +82,7 @@ const schemaData = {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-      "@id": `${SITE_CONFIG.url}#service`,
+            "@id": `${SITE_CONFIG.url}/services/premarital-first-year#service`,
             "name": "ייעוץ זוגי לפני חתונה והכנה לנישואים",
             "url": `${SITE_CONFIG.url}/services/premarital-first-year`,
             "description": "פגישות הכנה זוגיות סביב כסף, בית, משפחות, אינטימיות, חלוקת אחריות ותקשורת."
@@ -204,6 +206,7 @@ const schemaData = {
       "@id": `${SITE_CONFIG.url}/#shira`,
       "name": SITE_CONFIG.author,
       "alternateName": "Shira Saharoni",
+      "sameAs": PROFESSIONAL_IDENTITY.sameAs,
       "url": `${SITE_CONFIG.url}/about`,
       "image": `${SITE_CONFIG.url}/images/shira-saharoni.webp`,
       "jobTitle": [
@@ -439,7 +442,7 @@ const Home: React.FC = () => {
     <div className={styles.page} dir="rtl">
       <MetaTags
         canonical={SITE_CONFIG.url}
-        title={SITE_CONFIG.title}
+        title="ייעוץ זוגי והדרכת הורים באשדוד ובאונליין | שירה סהרוני"
         description={SITE_CONFIG.description}
       />
       <SchemaOrg data={schemaData} />
@@ -508,9 +511,10 @@ const Home: React.FC = () => {
               פגישות {SERVICE_FACTS.locationShort}
             </div>
             <h1>
-              אפשר לבחור לבנות
-              <span> את הקשר אחרת. יחד.</span>
+              ייעוץ זוגי והדרכת הורים
+              <span> באשדוד ובאונליין</span>
             </h1>
+            <p className={styles.heroLead}><strong>אפשר לבחור לבנות את הקשר אחרת. יחד.</strong></p>
             <p className={styles.heroLead}>
               אני שירה סהרוני — יועצת זוגית, מנחת הורים ומגשרת מוסמכת {SERVICE_FACTS.locationShort}.
               אני מלווה זוגות והורים כשהתקשורת נתקעת, הקונפליקטים חוזרים או הבית עובר שינוי, כדי לזהות את הדפוס ולבחור צעדים מעשיים.
@@ -669,7 +673,7 @@ const Home: React.FC = () => {
                 קבוצתית ופרטנית, עם מקום מרכזי למשפחות לילדים עם ADHD, ובגישור.
               </p>
               <small>
-                ההכשרות כוללות לימודים מקצועיים, תעודות ופרקטיקום מעשי.
+                פרטים על מוסדות הלימוד ועל כתיבה מקצועית שפורסמה מחוץ לאתר מופיעים ב<Link to="/about">דף האודות</Link>.
               </small>
             </aside>
             <SignatureMark tone="homeAbout" animated className={styles.aboutSignature} />

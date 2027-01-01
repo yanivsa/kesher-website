@@ -246,6 +246,20 @@
   line-height: 1.8;
 }
 
+/* Inline references must remain readable on the dark highlight surface. */
+.highlight p a,
+.highlight p a:hover,
+.highlight p a:visited {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.highlight p a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
 .processGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

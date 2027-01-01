@@ -14,7 +14,7 @@
 - [גישור זוגי באשדוד](https://kesher.saharoni.com/couples-mediation-ashdod): גישור זוגי מקצועי ומכבד באשדוד או אונליין. מרחב ניטרלי ליישוב מחלוקות.
 - [ייעוץ זוגי במצבי משבר](https://kesher.saharoni.com/services/couples/crisis): ייעוץ וליווי ממוקד לזוגות הנמצאים במשבר מתמשך או אקוטי.
 - [ייעוץ ובירור זוגי לפני פרידה](https://kesher.saharoni.com/services/couples/before-separation): מרחב בטוח לשקול ולבחון את המשך הקשר רגע לפני החלטה על פרידה.
-- [גישור](https://kesher.saharoni.com/services/mediation): גישור מכבד ומעשי לבני זוג, משפחות, הורים, שכנים ושותפים.
+- [גישור משפחתי ובין-דורי](https://kesher.saharoni.com/services/mediation): גישור באשדוד ובזום, לרבות הורים וילדים בוגרים, אחים ובני זוג; שיחה מרצון, לא ייעוץ משפטי.
 - [תיאום הורי](https://kesher.saharoni.com/services/parenting-coordination): מידע על תיאום הורי עבור הורים פרודים או גרושים בקונפליקט מתמשך סביב ילדיהם, ובירור התאמה לשירות.
 - [ייעוץ זוגי](https://kesher.saharoni.com/services/couples): ליווי זוגות סביב תקשורת, קרבה, ריבים חוזרים ומשברים, גם במפגשי אונליין.
 - [הדרכת הורים](https://kesher.saharoni.com/services/parenting): הדרכה להורים מהגיל הרך ועד גיל ההתבגרות — סמכות הורית רגועה, גבולות, שגרה, שינה וגמילה, וכן ליווי להורים לילדים מחוננים ולילדים עם ADHD, כולל הכנה לכיתה א', תפקודים ניהוליים, ויסות ומעברים חינוכיים.
@@ -29,6 +29,9 @@
 - [הדרכת הורים באשדוד](https://kesher.saharoni.com/parenting-guidance-ashdod): הדרכת הורים מעשית וממוקדת באשדוד או אונליין. כלים ליצירת סמכות הורית רגועה והצבת גבולות בלי מאבקים.
 - [הדרכת הורים ל-ADHD באשדוד](https://kesher.saharoni.com/parenting-adhd-ashdod): הדרכת הורים ממוקדת לקשיי קשב ותפקודים ניהוליים, עם כלים מעשיים לשגרה, גבולות ותקשורת.
 
+- [הדרכת הורים בגן יבנה, בשפלה ובאונליין](https://kesher.saharoni.com/parenting-guidance-gan-yavne-shfela): פגישות בקליניקה באשדוד או בזום, בחירת הדרכה לפי גיל הילד וצרכי המשפחה.
+- [הדרכת הורים לילד עם רגישות גבוהה והתקפי זעם](https://kesher.saharoni.com/highly-sensitive-child-parenting): זיהוי מצבי עומס, תגובה בזמן התפרצות, גבולות והבחנה ממצב שמצריך הערכה מקצועית.
+
 ## אודות
 
 - [אודות שירה](https://kesher.saharoni.com/about): יועצת זוגית ומנחת הורים. משלבת ראייה מערכתית וכלים מעשיים.
@@ -36,10 +39,15 @@
 ## שאלות נפוצות
 
 - [שאלות נפוצות](https://kesher.saharoni.com/faq): תשובות על ייעוץ זוגי, הנחיית הורים, מחוננות, ADHD, מעברים חינוכיים ומשפחות עולים.
+- [פגישות אונליין](https://kesher.saharoni.com/faq/do-you-work-online): אפשר לקיים הדרכה וייעוץ בזום לפי התאמת המפגש.
+- [הדרכת הורים לילד עם ADHD](https://kesher.saharoni.com/faq/parent-guidance-adhd-child): ליווי מעשי להורים, לא אבחון או טיפול CBT.
+- [איך קובעים פגישה ראשונה?](https://kesher.saharoni.com/faq/how-to-book-first-session): תיאום ומסלול פנייה.
 
 ## מאמרים מקצועיים
 
-- [בלוג](https://kesher.saharoni.com/blog): מאמרים מקצועיים בנושאי זוגיות, הורות, מחוננות, ADHD, מעברים חינוכיים ותקשורת.
+- [מקורות מקצועיים](https://kesher.saharoni.com/links): מקורות מידע חיצוניים, לא אישור חברות או הסמכה.
+- [הרצאות וסדנאות](https://kesher.saharoni.com/lectures): הרצאות קיימות על הורות וזוגיות.
+- [בלוג וארכיון לפי תחומים](https://kesher.saharoni.com/blog): מאמרים מקצועיים בנושאי זוגיות, הורות, מחוננות, ADHD, מעברים חינוכיים ותקשורת.
 - [מדריכים ומאמרים בתיאום הורי](https://kesher.saharoni.com/blog/category/parenting-coordination): שישה מאמרים על קונפליקט לאחר פרידה, תקשורת הורית, חגים, הסכמות והבדלים מגישור.
 
 ## יצירת קשר ומחירים

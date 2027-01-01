@@ -88,6 +88,7 @@ const GiftedParentingPage: React.FC = () => {
             <p>
               בהנחיית ההורים נבנה דרך שמתאימה לילד שלכם — בלי להקטין את היכולות שלו ובלי להעמיס עליו ציפיות שאינן מותאמות לגילו ולצרכיו.
             </p>
+            <p>רעיונות לתרגול בבית: <Link to="/blog/children-curiosity-learning-through-discovery">עידוד סקרנות דרך התנסות</Link>, <Link to="/blog/hanukkah-gifted-children-curiosity-without-pressure">פעילויות בלי לחץ להצטיין</Link> ו<Link to="/blog/productive-failure-parents-learning-resilience">איך לתמוך בילד כשהלמידה קשה</Link>.</p>
           </div>
           <div className={styles.cardGrid}>
             <article className={styles.card}>

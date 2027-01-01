@@ -1,0 +1,58 @@
+{
+  "date": "2027-01-01",
+  "scope": "local final prerendered build; not public deployment or index proof",
+  "urls": 340,
+  "unique_urls": 340,
+  "reachable": 340,
+  "no_incoming": [],
+  "issues": {},
+  "verified_article_video_records": 66,
+  "rendered_verified_video_objects": 66,
+  "video_errors": [],
+  "lecture_video_objects": [
+    {
+      "name": "הורים כזרקור ומגדלור: לגדל ילד עם ADHD",
+      "duration": "PT2M44S",
+      "uploadDate": "2026-12-16T20:53:10Z",
+      "embedUrl": "https://www.youtube.com/embed/kIMnnrSOEQE"
+    },
+    {
+      "name": "להיות מגדלור בעת סערה: הנחיית הורים וחוסן משפחתי",
+      "duration": "PT1M15S",
+      "uploadDate": "2026-12-16T20:55:28Z",
+      "embedUrl": "https://www.youtube.com/embed/zd3xEtMxock"
+    }
+  ],
+  "entity_fields": {
+    "('https://kesher.saharoni.com/#business', 'name')": [
+      "שירה סהרוני"
+    ],
+    "('https://kesher.saharoni.com/#business', 'telephone')": [
+      "+972502763802"
+    ],
+    "('https://kesher.saharoni.com/#business', '@type')": [
+      "LocalBusiness"
+    ],
+    "('https://kesher.saharoni.com/#shira', 'name')": [
+      "שירה סהרוני"
+    ],
+    "('https://kesher.saharoni.com/#shira', '@type')": [
+      "Person"
+    ]
+  },
+  "offers": {
+    "('500', 'ILS')": 14
+  },
+  "llms": {
+    "llms.txt": {
+      "unique_internal_markdown_routes": 31,
+      "missing": [],
+      "bytes": 8931
+    },
+    "llms-full.txt": {
+      "unique_internal_markdown_routes": 324,
+      "missing": [],
+      "bytes": 2529047
+    }
+  }
+}

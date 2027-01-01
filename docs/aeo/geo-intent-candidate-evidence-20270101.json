@@ -1,0 +1,783 @@
+{
+  "date": "2027-01-01",
+  "base": "370fd3e7c2499d2c636fd062721437afbd3140cd",
+  "method": "Before: previous live HTML snapshot; after: local prerendered dist HTML (not deployed). Link graph limited to sitemap URLs, excludes dynamic links, query page variants and external links. No actual bot IP or new AI search tests.",
+  "before": {
+    "urls": 339,
+    "issue_counts": {
+      "http_errors": 0,
+      "redirects": 0,
+      "canonical_mismatch": 0,
+      "h1_count": 0,
+      "rtl_lang": 0,
+      "noindex": 0,
+      "invalid_jsonld": 0,
+      "missing_main": 0,
+      "possible_soft404": 0,
+      "unreachable_from_home": 80,
+      "no_incoming_links": 60,
+      "duplicate_titles": 0,
+      "duplicate_h1": 0,
+      "duplicate_main_hash": 0
+    }
+  },
+  "after": {
+    "urls": 339,
+    "unique_urls": 339,
+    "lastmod": 261,
+    "issue_counts": {
+      "missing_html": 0,
+      "canonical_mismatch": 0,
+      "h1_count": 0,
+      "rtl_lang": 0,
+      "noindex": 0,
+      "invalid_jsonld": 0,
+      "missing_main": 0,
+      "possible_soft404": 0,
+      "unreachable_from_home": 0,
+      "no_incoming_links": 0,
+      "duplicate_titles": 0,
+      "duplicate_h1": 0,
+      "duplicate_main_hash": 0
+    },
+    "issues": {
+      "missing_html": [],
+      "canonical_mismatch": [],
+      "h1_count": [],
+      "rtl_lang": [],
+      "noindex": [],
+      "invalid_jsonld": [],
+      "missing_main": [],
+      "possible_soft404": [],
+      "unreachable_from_home": [],
+      "no_incoming_links": [],
+      "duplicate_titles": [],
+      "duplicate_h1": [],
+      "duplicate_main_hash": []
+    }
+  },
+  "targets": [
+    {
+      "path": "/",
+      "before": {
+        "title": "שירה סהרוני | ייעוץ זוגי והנחיית הורים",
+        "h1": [
+          "אפשר לבחור לבנות את הקשר אחרת. יחד."
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com"
+        ],
+        "main_chars": 6243,
+        "incoming": 338,
+        "incoming_main": 14,
+        "depth": 0,
+        "schema_types": [
+          "LocalBusiness",
+          "WebSite",
+          "Person",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "ייעוץ זוגי והדרכת הורים באשדוד ובאונליין | שירה סהרוני",
+        "h1": [
+          "ייעוץ זוגי והדרכת הורים באשדוד ובאונליין"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com"
+        ],
+        "main_chars": 6284,
+        "incoming": 338,
+        "incoming_main": 14,
+        "depth": 0,
+        "schema_types": [
+          "LocalBusiness",
+          "WebSite",
+          "Person",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 55215
+      }
+    },
+    {
+      "path": "/blog",
+      "before": {
+        "title": "מאמרים וקריאה מעשירה | שירה סהרוני — ייעוץ זוגי והדרכת הורים",
+        "h1": [
+          "מאמרים וקריאה מעשירה"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog"
+        ],
+        "main_chars": 5097,
+        "incoming": 336,
+        "incoming_main": 285,
+        "depth": 1,
+        "schema_types": [
+          "CollectionPage",
+          "Blog",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "מאמרים וקריאה מעשירה | שירה סהרוני — ייעוץ זוגי והדרכת הורים",
+        "h1": [
+          "מאמרים וקריאה מעשירה"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog"
+        ],
+        "main_chars": 21262,
+        "incoming": 336,
+        "incoming_main": 285,
+        "depth": 1,
+        "schema_types": [
+          "CollectionPage",
+          "Blog",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 100080
+      }
+    },
+    {
+      "path": "/couples-counseling-ashdod",
+      "before": {
+        "title": "ייעוץ זוגי באשדוד | שירה סהרוני",
+        "h1": [
+          "ייעוץ זוגי באשדוד – ליווי וחיבור מחדש לזוגיות"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/couples-counseling-ashdod"
+        ],
+        "main_chars": 6961,
+        "incoming": 329,
+        "incoming_main": 54,
+        "depth": 2,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "ייעוץ זוגי באשדוד | שירה סהרוני",
+        "h1": [
+          "ייעוץ זוגי באשדוד – ליווי וחיבור מחדש לזוגיות"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/couples-counseling-ashdod"
+        ],
+        "main_chars": 7008,
+        "incoming": 329,
+        "incoming_main": 54,
+        "depth": 2,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 42659
+      }
+    },
+    {
+      "path": "/parenting-guidance-ashdod",
+      "before": {
+        "title": "הדרכת הורים באשדוד | שירה סהרוני",
+        "h1": [
+          "הדרכת הורים באשדוד – כלים מעשיים ושקט בבית"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/parenting-guidance-ashdod"
+        ],
+        "main_chars": 7488,
+        "incoming": 328,
+        "incoming_main": 32,
+        "depth": 2,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "הדרכת הורים באשדוד | שירה סהרוני",
+        "h1": [
+          "הדרכת הורים באשדוד – כלים מעשיים ושקט בבית"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/parenting-guidance-ashdod"
+        ],
+        "main_chars": 7540,
+        "incoming": 328,
+        "incoming_main": 39,
+        "depth": 2,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 43376
+      }
+    },
+    {
+      "path": "/parenting-guidance-early-childhood",
+      "before": {
+        "title": "הדרכת הורים לגיל הרך | שירה סהרוני",
+        "h1": [
+          "הדרכת הורים לגיל הרך — גבולות, התקפי זעם ושגרה רגועה יותר"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/parenting-guidance-early-childhood"
+        ],
+        "main_chars": 3055,
+        "incoming": 5,
+        "incoming_main": 5,
+        "depth": 2,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "הדרכת הורים לגיל הרך | שירה סהרוני",
+        "h1": [
+          "הדרכת הורים לגיל הרך — גבולות, התקפי זעם ושגרה רגועה יותר"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/parenting-guidance-early-childhood"
+        ],
+        "main_chars": 3492,
+        "incoming": 13,
+        "incoming_main": 13,
+        "depth": 2,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 36425
+      }
+    },
+    {
+      "path": "/parenting-adhd-ashdod",
+      "before": {
+        "title": "הדרכת הורים ל-ADHD באשדוד | שירה סהרוני",
+        "h1": [
+          "הדרכת הורים ל-ADHD וקשיי קשב באשדוד — שקט ושגרה עובדת"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/parenting-adhd-ashdod"
+        ],
+        "main_chars": 4828,
+        "incoming": 11,
+        "incoming_main": 11,
+        "depth": 2,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "הדרכת הורים ל-ADHD באשדוד | שירה סהרוני",
+        "h1": [
+          "הדרכת הורים ל-ADHD וקשיי קשב באשדוד — שקט ושגרה עובדת"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/parenting-adhd-ashdod"
+        ],
+        "main_chars": 5243,
+        "incoming": 14,
+        "incoming_main": 14,
+        "depth": 2,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 40689
+      }
+    },
+    {
+      "path": "/faq/parent-guidance-adhd-child",
+      "before": {
+        "title": "הדרכת הורים לילדים עם הפרעת קשב וריכוז (ADHD) | שירה סהרוני",
+        "h1": [
+          "איך הדרכת הורים יכולה לעזור לילד עם ADHD?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/faq/parent-guidance-adhd-child"
+        ],
+        "main_chars": 1270,
+        "incoming": 9,
+        "incoming_main": 9,
+        "depth": 2,
+        "schema_types": [
+          "FAQPage",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "הדרכת הורים לילדים עם הפרעת קשב וריכוז (ADHD) | שירה סהרוני",
+        "h1": [
+          "איך הדרכת הורים יכולה לעזור לילד עם ADHD?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/faq/parent-guidance-adhd-child"
+        ],
+        "main_chars": 1581,
+        "incoming": 13,
+        "incoming_main": 13,
+        "depth": 2,
+        "schema_types": [
+          "FAQPage",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 21378
+      }
+    },
+    {
+      "path": "/faq/do-you-work-online",
+      "before": {
+        "title": "האם את עובדת גם אונליין? | שירה סהרוני",
+        "h1": [
+          "האם את עובדת גם אונליין?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/faq/do-you-work-online"
+        ],
+        "main_chars": 824,
+        "incoming": 3,
+        "incoming_main": 3,
+        "depth": 2,
+        "schema_types": [
+          "FAQPage",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "האם את עובדת גם אונליין? | שירה סהרוני",
+        "h1": [
+          "האם את עובדת גם אונליין?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/faq/do-you-work-online"
+        ],
+        "main_chars": 937,
+        "incoming": 4,
+        "incoming_main": 4,
+        "depth": 2,
+        "schema_types": [
+          "FAQPage",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 19326
+      }
+    },
+    {
+      "path": "/services/couples",
+      "before": {
+        "title": "ייעוץ זוגי אונליין – ליווי זוגות ותקשורת | שירה סהרוני",
+        "h1": [
+          "ייעוץ זוגי – לדבר על מה שקורה לפני ששוברים את הכלים"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/services/couples"
+        ],
+        "main_chars": 8163,
+        "incoming": 338,
+        "incoming_main": 129,
+        "depth": 1,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "ייעוץ זוגי אונליין – ליווי זוגות ותקשורת | שירה סהרוני",
+        "h1": [
+          "ייעוץ זוגי באונליין ובאשדוד לדבר ולהתקרב מחדש"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/services/couples"
+        ],
+        "main_chars": 8430,
+        "incoming": 338,
+        "incoming_main": 130,
+        "depth": 1,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 45476
+      }
+    },
+    {
+      "path": "/services/parenting",
+      "before": {
+        "title": "הדרכת הורים אונליין – ADHD, מחוננים וכיתה א׳ | שירה סהרוני",
+        "h1": [
+          "הדרכת הורים — להבין מה מקשה ולבחור תגובה שעוזרת"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/services/parenting"
+        ],
+        "main_chars": 6223,
+        "incoming": 336,
+        "incoming_main": 146,
+        "depth": 1,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "הדרכת הורים אונליין – ADHD, מחוננים וכיתה א׳ | שירה סהרוני",
+        "h1": [
+          "הדרכת הורים באשדוד ובאונליין להבין מה מקשה ולבחור תגובה שעוזרת"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/services/parenting"
+        ],
+        "main_chars": 6238,
+        "incoming": 336,
+        "incoming_main": 146,
+        "depth": 1,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 38443
+      }
+    },
+    {
+      "path": "/services/mediation",
+      "before": {
+        "title": "גישור זוגי ומשפחתי – בניית הסכמות | שירה סהרוני",
+        "h1": [
+          "גישור זוגי, משפחתי וגירושין – בניית הסכמות"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/services/mediation"
+        ],
+        "main_chars": 3701,
+        "incoming": 336,
+        "incoming_main": 20,
+        "depth": 1,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "גישור משפחתי ובין-דורי באשדוד | שירה סהרוני",
+        "h1": [
+          "גישור משפחתי ובין-דורי באשדוד ובאונליין"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/services/mediation"
+        ],
+        "main_chars": 3800,
+        "incoming": 336,
+        "incoming_main": 21,
+        "depth": 1,
+        "schema_types": [
+          "Service",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 31052
+      }
+    },
+    {
+      "path": "/links",
+      "before": {
+        "title": "קישורים ומקורות מקצועיים | שירה סהרוני",
+        "h1": [
+          "קישורים ומקורות מקצועיים"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/links"
+        ],
+        "main_chars": 701,
+        "incoming": 336,
+        "incoming_main": 10,
+        "depth": 1,
+        "schema_types": []
+      },
+      "after": {
+        "title": "קישורים ומקורות מקצועיים | שירה סהרוני",
+        "h1": [
+          "קישורים ומקורות מקצועיים"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/links"
+        ],
+        "main_chars": 1466,
+        "incoming": 336,
+        "incoming_main": 11,
+        "depth": 1,
+        "schema_types": [],
+        "html_bytes": 18707
+      }
+    },
+    {
+      "path": "/friends",
+      "before": {
+        "title": "Friends & Sites I Like (/friends) | שירה סהרוני",
+        "h1": [
+          "Friends & Sites I Like (/friends)"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/friends"
+        ],
+        "main_chars": 2884,
+        "incoming": 1,
+        "incoming_main": 1,
+        "depth": 2,
+        "schema_types": [
+          "CollectionPage",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "Friends & Sites I Like (/friends) | שירה סהרוני",
+        "h1": [
+          "Friends & Sites I Like (/friends)"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/friends"
+        ],
+        "main_chars": 3044,
+        "incoming": 2,
+        "incoming_main": 2,
+        "depth": 2,
+        "schema_types": [
+          "CollectionPage",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 32040
+      }
+    },
+    {
+      "path": "/blog/potty-training-regression",
+      "before": {
+        "title": "רגרסיה בגמילה מחיתולים: הילד כבר נגמל וחזר לפספס? | שירה סהרוני",
+        "h1": [
+          "רגרסיה בגמילה מחיתולים: הילד כבר נגמל וחזר לפספס?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/potty-training-regression"
+        ],
+        "main_chars": 6758,
+        "incoming": 4,
+        "incoming_main": 4,
+        "depth": 3,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "רגרסיה בגמילה מחיתולים: הילד כבר נגמל וחזר לפספס? | שירה סהרוני",
+        "h1": [
+          "רגרסיה בגמילה מחיתולים: הילד כבר נגמל וחזר לפספס?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/potty-training-regression"
+        ],
+        "main_chars": 6772,
+        "incoming": 6,
+        "incoming_main": 6,
+        "depth": 2,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 53961
+      }
+    },
+    {
+      "path": "/blog/nighttime-potty-training",
+      "before": {
+        "title": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול? | שירה סהרוני",
+        "h1": [
+          "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/nighttime-potty-training"
+        ],
+        "main_chars": 7038,
+        "incoming": 4,
+        "incoming_main": 4,
+        "depth": 3,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול? | שירה סהרוני",
+        "h1": [
+          "גמילה מחיתולים בלילה: מתי הילד מוכן לישון בלי חיתול?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/nighttime-potty-training"
+        ],
+        "main_chars": 7052,
+        "incoming": 6,
+        "incoming_main": 6,
+        "depth": 2,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 54927
+      }
+    },
+    {
+      "path": "/blog/potty-training-age-3-problems",
+      "before": {
+        "title": "גמילה מחיתולים בגיל 3: מה עושים כשהתהליך נתקע? | שירה סהרוני",
+        "h1": [
+          "גמילה מחיתולים בגיל 3: מה עושים כשהתהליך נתקע?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/potty-training-age-3-problems"
+        ],
+        "main_chars": 6590,
+        "incoming": 4,
+        "incoming_main": 4,
+        "depth": 3,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "גמילה מחיתולים בגיל 3: מה עושים כשהתהליך נתקע? | שירה סהרוני",
+        "h1": [
+          "גמילה מחיתולים בגיל 3: מה עושים כשהתהליך נתקע?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/potty-training-age-3-problems"
+        ],
+        "main_chars": 6604,
+        "incoming": 6,
+        "incoming_main": 6,
+        "depth": 2,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 53574
+      }
+    },
+    {
+      "path": "/blog/adhd-demand-avoidance-parenting",
+      "before": {
+        "title": "הימנעות מדרישות אצל ילדים עם הפרעת קשב: למה כל בקשה הופכת למאבק? | שירה סהרוני",
+        "h1": [
+          "הימנעות מדרישות אצל ילדים עם הפרעת קשב: למה כל בקשה הופכת למאבק?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/adhd-demand-avoidance-parenting"
+        ],
+        "main_chars": 8229,
+        "incoming": 1,
+        "incoming_main": 1,
+        "depth": 3,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "הימנעות מדרישות אצל ילדים עם הפרעת קשב: למה כל בקשה הופכת למאבק? | שירה סהרוני",
+        "h1": [
+          "הימנעות מדרישות אצל ילדים עם הפרעת קשב: למה כל בקשה הופכת למאבק?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/adhd-demand-avoidance-parenting"
+        ],
+        "main_chars": 8238,
+        "incoming": 3,
+        "incoming_main": 3,
+        "depth": 2,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 59043
+      }
+    },
+    {
+      "path": "/blog/family-mediation-clear-agreements",
+      "before": {
+        "title": "הסכמות במשפחה: איך מנהלים שיחה על הסדרים וגבולות בלי לחזור לאותו ויכוח? | שירה סהרוני",
+        "h1": [
+          "הסכמות במשפחה: איך מנהלים שיחה על הסדרים וגבולות בלי לחזור לאותו ויכוח?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/family-mediation-clear-agreements"
+        ],
+        "main_chars": 7917,
+        "incoming": 2,
+        "incoming_main": 2,
+        "depth": null,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "הסכמות במשפחה: איך מנהלים שיחה על הסדרים וגבולות בלי לחזור לאותו ויכוח? | שירה סהרוני",
+        "h1": [
+          "הסכמות במשפחה: איך מנהלים שיחה על הסדרים וגבולות בלי לחזור לאותו ויכוח?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/family-mediation-clear-agreements"
+        ],
+        "main_chars": 7917,
+        "incoming": 4,
+        "incoming_main": 4,
+        "depth": 2,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 57755
+      }
+    },
+    {
+      "path": "/blog/family-mediation-safety-screening-readiness",
+      "before": {
+        "title": "בטיחות בגישור משפחתי: מתי גישור משותף אינו מתאים בלי הערכת בטיחות מוקדמת? | שירה סהרוני",
+        "h1": [
+          "בטיחות בגישור משפחתי: מתי גישור משותף אינו מתאים בלי הערכת בטיחות מוקדמת?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/family-mediation-safety-screening-readiness"
+        ],
+        "main_chars": 7997,
+        "incoming": 0,
+        "incoming_main": 0,
+        "depth": null,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "after": {
+        "title": "בטיחות בגישור משפחתי: מתי גישור משותף אינו מתאים בלי הערכת בטיחות מוקדמת? | שירה סהרוני",
+        "h1": [
+          "בטיחות בגישור משפחתי: מתי גישור משותף אינו מתאים בלי הערכת בטיחות מוקדמת?"
+        ],
+        "canonical": [
+          "https://kesher.saharoni.com/blog/family-mediation-safety-screening-readiness"
+        ],
+        "main_chars": 7997,
+        "incoming": 3,
+        "incoming_main": 3,
+        "depth": 2,
+        "schema_types": [
+          "Article",
+          "BreadcrumbList"
+        ],
+        "html_bytes": 58216
+      }
+    }
+  ]
+}

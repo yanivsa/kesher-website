@@ -25,6 +25,8 @@ faqs.forEach((faq) => {
 // Add Service Pages Content
 fullContent += '## עמודי שירות מפורטים (Detailed Services)\n\n';
 const services = [
+  { name: 'הדרכת הורים בגן יבנה ובשפלה', url: '/parenting-guidance-gan-yavne-shfela', path: path.join(__dirname, '../src/pages/Services/Parenting/GanYavneParentingPage.tsx') },
+  { name: 'הדרכת הורים לילד עם רגישות גבוהה', url: '/highly-sensitive-child-parenting', path: path.join(__dirname, '../src/pages/Services/Parenting/SensitiveChildParentingPage.tsx') },
   { name: 'ליווי כלכלי לזוגות ומשפחות', url: '/services/family-financial-guidance', path: path.join(__dirname, '../src/pages/Services/FinancialGuidance/FinancialGuidancePage.tsx') },
   { name: 'ייעוץ זוגי', url: '/services/couples', path: path.join(__dirname, '../src/pages/Services/Couples/CouplesCounseling.tsx') },
   { name: 'הדרכת הורים', url: '/services/parenting', path: path.join(__dirname, '../src/pages/Services/Parenting/ParentingGuidance.tsx') },

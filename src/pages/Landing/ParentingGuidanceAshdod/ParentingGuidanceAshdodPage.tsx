@@ -13,6 +13,7 @@ import CalendlyBookingEmbed from '../../../components/Booking/CalendlyBookingEmb
 import MetaTags from '../../../components/SEO/MetaTags';
 import SchemaOrg from '../../../components/SEO/SchemaOrg';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
+import { SERVICE_FACTS } from '../../../data/serviceFacts';
 import { useLandingPageAnalytics } from '../../../hooks/useLandingPageAnalytics';
 import styles from './ParentingGuidanceAshdodPage.module.css';
 
@@ -115,15 +116,11 @@ const schemaData = {
       provider: {
         '@type': 'LocalBusiness',
         '@id': `${SITE_CONFIG.url}/#business`,
-        name: 'שירה סהרוני — קשר',
-        url: SITE_CONFIG.url,
-        telephone: '+972-50-2763802',
-        email: SITE_CONFIG.contact.email,
       },
       offers: {
         '@type': 'Offer',
-        price: '500',
-        priceCurrency: 'ILS',
+        price: String(SERVICE_FACTS.standardPriceAmount),
+        priceCurrency: SERVICE_FACTS.standardCurrency,
         url: `${SITE_CONFIG.url}/parenting-guidance-ashdod`,
       },
       areaServed: [
@@ -287,7 +284,7 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
               הדרכת הורים באשדוד – כלים מעשיים ושקט בבית
             </h1>
             <p className={styles.heroSubtitle}>
-              הדרכת הורים באשדוד עם שירה סהרוני מתאימה להורים שמתמודדים עם מאבקי כוח, גבולות, מסכים, התארגנות או פערים בין ההורים. בפגישה ממפים את הדפוסים שחוזרים בבית ובוחרים כלי מעשי שאפשר לנסות בשגרה; אפשר להתחיל בקביעת פגישה או בשאלה קצרה ב-WhatsApp.
+              הדרכת הורים באשדוד עם שירה סהרוני, מנחת הורים, מתאימה למשפחות המתמודדות עם קשיי גמילה מחיתולים, סמכות הורית, גבולות, מסכים, התארגנות או פערים בין ההורים. בפגישה ממפים את הדפוסים שחוזרים בבית ובוחרים כלי מעשי שאפשר לנסות בשגרה; אפשר להתחיל בקביעת פגישה או בשאלה קצרה ב-WhatsApp.
             </p>
 
             <div className={styles.heroCtas}>
@@ -313,7 +310,7 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
               </a>
             </div>
             <div className={styles.heroMicrocopy}>
-              50 דקות · קליניקה באשדוד או פגישה אונליין · ללא התחייבות לתהליך ארוך
+              500 ₪ כולל מע״מ · 50 דקות · קליניקה באשדוד או פגישה בזום · ללא התחייבות לתהליך ארוך
             </div>
 
             <div className={styles.trustPoints} aria-label="נקודות אמון">
@@ -490,6 +487,8 @@ const ParentingGuidanceAshdodPage: React.FC = () => {
             <p>
               להורים שמחפשים מענה ממוקד יותר לקשיי קשב והתארגנות, אפשר לקרוא על <a href="/parenting-adhd-ashdod">הדרכת הורים ל-ADHD באשדוד ובזום</a>. להורים לילדים צעירים סביב שינה, גמילה מחיתולים, התפרצויות וגבולות ראשונים, אפשר לעיין גם בעמוד <a href="/parenting-guidance-early-childhood">הדרכת הורים לגיל הרך</a> וב<a href="/services/parenting">עמוד הדרכת ההורים המלא</a>.
             </p>
+
+            <p>גרים בגן יבנה או בשפלה? קראו על <a href="/parenting-guidance-gan-yavne-shfela">בחירת הדרכת הורים באזור</a>. להורים שמתמודדים עם הצפה סביב רעש, מעברים ותסכול, יש גם <a href="/highly-sensitive-child-parenting">מדריך להדרכת הורים לילדים עם רגישות גבוהה</a>.</p>
 
             <ul className={styles.trustPointsList}>
               <li>

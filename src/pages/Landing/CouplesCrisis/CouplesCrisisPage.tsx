@@ -16,6 +16,7 @@ import MetaTags from '../../../components/SEO/MetaTags';
 import SchemaOrg from '../../../components/SEO/SchemaOrg';
 import CalendlyBookingEmbed from '../../../components/Booking/CalendlyBookingEmbed';
 import { SITE_CONFIG } from '../../../constants/siteConfig';
+import { SERVICE_FACTS } from '../../../data/serviceFacts';
 import { useLandingPageAnalytics } from '../../../hooks/useLandingPageAnalytics';
 import styles from './CouplesCrisisPage.module.css';
 
@@ -108,21 +109,15 @@ const CouplesCrisisPage: React.FC = () => {
         name: 'ייעוץ זוגי במצבי משבר',
         serviceType: 'Couples Crisis Counseling',
         url: `${SITE_CONFIG.url}/services/couples/crisis`,
-        provider: {
-          '@type': 'Person',
-          name: 'שירה סהרוני',
-          jobTitle: 'יועצת זוגית ומנחת הורים מוסמכת',
-          url: 'https://kesher.saharoni.com',
-          telephone: '+972-50-2763802',
-        },
+        provider: { '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business` },
         areaServed: [
           { '@type': 'City', name: 'אשדוד' },
           { '@type': 'Country', name: 'ישראל' },
         ],
         offers: {
           '@type': 'Offer',
-          price: '500',
-          priceCurrency: 'ILS',
+          price: String(SERVICE_FACTS.standardPriceAmount),
+          priceCurrency: SERVICE_FACTS.standardCurrency,
           availability: 'https://schema.org/InStock',
         },
       },

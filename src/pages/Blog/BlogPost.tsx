@@ -5,6 +5,8 @@ import { FiCalendar } from 'react-icons/fi';
 import DOMPurify from 'dompurify';
 import posts from '../../data/publishedPosts';
 import articleVideos from '../../data/articleVideos.json';
+import verifiedArticleVideoMetadata from '../../data/verifiedArticleVideoMetadata.json';
+import { getVerifiedArticleVideoSchema } from '../../lib/verifiedArticleVideoSchema';
 import articleSearchPresentation from '../../data/articleSearchPresentation.json';
 import ArticleVideoCard from '../../components/ArticleVideoCard/ArticleVideoCard';
 import MetaTags from '../../components/SEO/MetaTags';
@@ -59,6 +61,8 @@ const BlogPost: React.FC = () => {
     ? (articleVideos as Record<string, { youtubeId?: string; youtubeShortId?: string; shortYoutubeId?: string; title?: string }>)[post.id]
     : undefined;
 
+  const videoSchema = useMemo(() => getVerifiedArticleVideoSchema(canonicalRouteKey, articleVideo?.youtubeId, verifiedArticleVideoMetadata), [canonicalRouteKey, articleVideo?.youtubeId]);
+
   const schemaData = useMemo(() => ({
     "@context": "https://schema.org",
     "@graph": [
@@ -73,7 +77,7 @@ const BlogPost: React.FC = () => {
           ? post.updatedAt.trim()
           : (post?.date || ""),
         "author": post?.category === 'כלכלת המשפחה' && post.author === 'מערכת אתר קשר'
-          ? { "@type": "Organization", "@id": `${SITE_CONFIG.url}/#business`, "name": "מערכת אתר קשר", "url": SITE_CONFIG.url }
+          ? { "@type": "Organization", "@id": `${SITE_CONFIG.url}/#editorial-team`, "name": "מערכת אתר קשר", "url": SITE_CONFIG.url, "parentOrganization": { "@id": `${SITE_CONFIG.url}/#business` } }
           : { "@type": "Person", "@id": `${SITE_CONFIG.url}/#shira`, "name": SITE_CONFIG.author, "url": `${SITE_CONFIG.url}/about` },
         "publisher": {
           "@type": "LocalBusiness",
@@ -90,8 +94,10 @@ const BlogPost: React.FC = () => {
         } : {}),
         "inLanguage": "he",
         "description": post?.excerpt || "",
-        "articleBody": post?.content?.replace(/<[^>]+>/g, ' ') || ""
+        "articleBody": post?.content?.replace(/<[^>]+>/g, ' ') || "",
+        ...(videoSchema ? { "video": { "@id": videoSchema['@id'] } } : {})
       },
+      ...(videoSchema ? [videoSchema] : []),
       {
         "@type": "BreadcrumbList",
       "@id": `${SITE_CONFIG.url}/blog/${canonicalRouteKey}#breadcrumb`,
@@ -124,7 +130,7 @@ const BlogPost: React.FC = () => {
         ]
       }
     ]
-  }), [post, canonicalRouteKey]);
+  }), [post, canonicalRouteKey, videoSchema]);
 
   if (!post) {
     return <NotFound />;

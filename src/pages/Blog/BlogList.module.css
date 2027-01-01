@@ -364,3 +364,39 @@
   border-color: var(--color-primary);
   color: #fff !important;
 }
+
+.archive {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.archiveGroup {
+  margin-block: .75rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.archiveGroup summary {
+  padding: .75rem .25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.archiveGroup ul {
+  padding-inline-start: 1.5rem;
+  line-height: 1.8;
+}
+
+.archiveGroup a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.archiveGroup :focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}

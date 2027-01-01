@@ -12,6 +12,7 @@ const STATIC_ROUTES = [
   ...FAQ_ROUTES,
   '/couples-counseling-ashdod', '/parenting-guidance-ashdod', '/couples-mediation-ashdod',
   '/couples-crisis-ashdod', '/parenting-adhd-ashdod', '/couples-counseling-gan-yavne',
+  '/parenting-guidance-gan-yavne-shfela', '/highly-sensitive-child-parenting',
   '/couples-counseling-after-infidelity', '/parenting-guidance-divorce',
   '/parenting-guidance-early-childhood', '/couples-adhd', '/couples-second-chapter',
   '/services/couples/crisis', '/services/couples/before-separation', '/thank-you-booked',

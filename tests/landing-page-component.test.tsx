@@ -76,7 +76,10 @@ describe('LandingPageTemplate Component', () => {
     expect(screen.getByText(config.bio.role)).toBeDefined();
 
     // Pricing
-    expect(screen.getByText(/500 ₪/)).toBeDefined();
+    const priceElements = screen.getAllByText(/500 ₪/);
+    expect(priceElements.length).toBeGreaterThanOrEqual(2);
+    expect(priceElements.some(element => element.textContent?.includes('500 ₪ כולל מע״מ'))).toBe(true);
+    expect(priceElements.some(element => element.textContent?.trim() === '500 ₪')).toBe(true);
     expect(screen.getByText(config.pricing.title)).toBeDefined();
   });
 

@@ -123,9 +123,6 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
         provider: {
           '@type': 'LocalBusiness',
           '@id': `${SITE_CONFIG.url}/#business`,
-          name: 'קשר - שירה סהרוני',
-          url: SITE_CONFIG.url,
-          telephone: SITE_CONFIG.contact.phone,
         },
         areaServed: config.schema.areaServed.map((area) => {
           let type = 'City';
@@ -136,7 +133,7 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
           }
           return {
             '@type': type,
-            name: area,
+            name: type === 'Country' ? 'ישראל' : area,
           };
         }),
         offers: {
@@ -233,6 +230,7 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
               {config.hero.subheadline}
             </p>
 
+            <p>{config.pricing.amount} ₪ כולל מע״מ · {config.pricing.duration} · באשדוד או בזום</p>
             <div className={styles.heroCtaGroup}>
               <button
                 type="button"
@@ -360,6 +358,41 @@ export const LandingPageTemplate: React.FC<LandingPageTemplateProps> = ({ config
         </div>
       </section>
 
+      {config.slug === '/parenting-guidance-early-childhood' && (
+        <section className={styles.sectionAlt} aria-labelledby="early-childhood-guides">
+          <div className="container">
+            <h2 id="early-childhood-guides">גמילה מחיתולים וסמכות הורית: מאיפה מתחילים?</h2>
+            <p>כשילד חוזר לפספס, כדאי לבדוק מה השתנה, להגיב בלי בושה או עונש ולהציע שגרה פשוטה. אם יש כאב, עצירות או חזרה להרטבה אחרי תקופה ממושכת של יובש, פנו לרופא הילדים. בגבולות יומיומיים נסו משפט קצר ובחירה שמתאימה לגיל, למשל לבחור בין שתי חולצות לפני היציאה.</p>
+            <ul>
+              <li><a href="/blog/potty-training-regression">רגרסיה בגמילה מחיתולים</a></li>
+              <li><a href="/blog/potty-training-age-3-problems">גמילה בגיל שלוש כשהתהליך נתקע</a></li>
+              <li><a href="/blog/nighttime-potty-training">גמילת לילה</a></li>
+              <li><a href="/blog/boundaries-without-punishments">הצבת גבולות בלי עונשים</a></li>
+              <li><a href="/blog/bedtime-delay-tactics-parenting-boundaries">איך מתמודדים עם דחיית שעת השינה?</a></li>
+              <li><a href="/blog/pacifier-weaning-age-four">גמילה ממוצץ בגיל ארבע</a></li>
+              <li><a href="/blog/picky-eating-children-calm-mealtimes">פחות מאבקי כוח סביב ארוחות</a></li>
+              <li><a href="https://me.health.gov.il/parenting/learn-more/growth-and-development/toilet-training/" target="_blank" rel="noopener noreferrer">משרד הבריאות — מוכנות לגמילה ומתי להתייעץ</a></li>
+            </ul>
+          </div>
+        </section>
+      )}
+      {config.slug === '/parenting-adhd-ashdod' && (
+        <section className={styles.sectionAlt} aria-labelledby="adhd-guides">
+          <div className="container">
+            <h2 id="adhd-guides">איך בוחרים הדרכת הורים לילדים עם קשיי קשב?</h2>
+            <h3>מה עושים כשהילד מתפרץ?</h3>
+            <p>אם אפשר לעשות זאת בבטחה, נסו להפחית רעש ודרישות באותו רגע, לדבר בקול שקט ובמשפטים קצרים ולשמור על גבול ברור בלי להתווכח. אחרי הרגיעה אפשר לברר מה הקשה על הילד ולבחור פעולה אחת לפעם הבאה. אין צורך לדרוש ממנו להסביר את עצמו כשהוא עדיין נסער.</p>
+            <h3>מתי צריך הערכה מקצועית נוספת?</h3>
+            <p>התפרצויות אינן מעידות לבדן על ADHD. כשהקושי תכוף, מחמיר, פוגע בתפקוד בבית או בבית הספר, או מעלה חשש לפגיעה בילד או באחרים, כדאי לפנות לרופא הילדים או לגורם מוסמך בבריאות הנפש. במקרה של סכנה מיידית יש לפנות לעזרה דחופה. הדרכת הורים יכולה להשתלב במענה מתאים, אך אינה מחליפה הערכה רפואית או פסיכולוגית.</p>
+            <p>בררו מה ההכשרה של המדריכה ומה כוללת העבודה. בהדרכה מתרגלים כלים בבית, למשל בקשה אחת בכל פעם ושגרת בוקר עם תזכורת חזותית. אם נדרשים אבחון, CBT או טיפול התנהגותי מובנה, יש לפנות לגורם מתאים. הליווי אצל שירה אינו מחליף טיפול קליני.</p>
+            <ul>
+              <li><a href="/faq/parent-guidance-adhd-child">מה כוללת הדרכת הורים לילד עם ADHD?</a></li>
+              <li><a href="/blog/adhd-demand-avoidance-parenting">כשכל בקשה הופכת למאבק</a></li>
+              <li><a href="https://www.cdc.gov/adhd/treatment/behavior-therapy.html" target="_blank" rel="noopener noreferrer">CDC — מידע על הדרכת הורים התנהגותית כחלק מטיפול ב-ADHD</a></li>
+            </ul>
+          </div>
+        </section>
+      )}
       {/* 6. Bio Section (Grounding & Human Connection) */}
       <section className={styles.sectionAlt}>
         <div className="container">

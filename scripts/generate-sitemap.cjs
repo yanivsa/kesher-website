@@ -6,6 +6,7 @@ const { loadPosts } = require('./load-posts.cjs');
 
 const legalRoutes = new Set(['/accessibility', '/privacy', '/terms']);
 const serviceRoutes = new Set([
+  '/parenting-guidance-gan-yavne-shfela', '/highly-sensitive-child-parenting',
   '/services/family-financial-guidance','/blog/category/family-finances',
   '/about','/now','/friends','/links','/lectures','/contact','/appointment','/services','/services/couples','/services/parenting','/services/mediation','/services/parenting-coordination','/services/gifted-parenting','/services/aliyah-families','/services/couples-aliyah-relocation','/services/premarital-first-year','/services/late-singleness','/services/finding-relationship','/couples-counseling-ashdod','/parenting-guidance-ashdod','/couples-mediation-ashdod','/parenting-adhd-ashdod','/services/couples/crisis','/services/couples/before-separation','/faq',
   ...FAQ_ROUTES,

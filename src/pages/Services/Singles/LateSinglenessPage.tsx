@@ -130,6 +130,7 @@ const LateSinglenessPage: React.FC = () => (
         <div className={styles.highlight}>
           <h2>מאמרים על רווקות מאוחרת</h2>
           <p>מאמרים על שחיקה, בדידות, לחץ מהסביבה, דחייה והיכולת לשמור על חיים מלאים לצד הרצון בזוגיות.</p>
+          <p>בגיליון 85 של <em>כלים שלובים</em> (מרכז י.נ.ר, עמ׳ 23–25) כתבתי על בירור הרצונות בתקופת ההיכרות. אפשר <a href="https://www.ynrcollege.org/Downloads/KS/85/Issue85.pdf#page=23" target="_blank" rel="noopener noreferrer">לקרוא את המאמר המקורי (PDF)</a> או להכיר <Link to="/about">את הרקע המקצועי שלי</Link>.</p>
           <Link to={blogHref} className={styles.secondaryButton}>למאמרים בנושא</Link>
         </div>
       </div>

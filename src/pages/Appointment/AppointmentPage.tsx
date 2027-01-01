@@ -22,7 +22,6 @@ const schemaData = {
       provider: {
         '@type': 'LocalBusiness',
         '@id': `${SITE_CONFIG.url}/#business`,
-        name: SITE_CONFIG.author,
       },
       areaServed: 'אשדוד וישראל באונליין',
     },

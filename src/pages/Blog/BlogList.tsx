@@ -403,6 +403,20 @@ const BlogList: React.FC = () => {
             </button>
           </div>
         )}
+        {isUnfilteredOverview && currentPage === 1 && (
+          <section className={styles.archive} aria-labelledby="archive-heading">
+            <h2 id="archive-heading">ארכיון המאמרים לפי תחום</h2>
+            <p>אפשר לפתוח תחום ולעבור ישירות למאמרים נוספים, גם בלי חיפוש או סינון.</p>
+            {CATEGORIES.filter(category => category !== 'הכל').map(category => (
+              <details key={category} className={styles.archiveGroup}>
+                <summary>{category}</summary>
+                <ul>{orderedPosts.filter(post => normalizeCategory(post.category) === category).map(post => (
+                  <li key={post.id}><Link to={`/blog/${post.id}`}>{post.title}</Link></li>
+                ))}</ul>
+              </details>
+            ))}
+          </section>
+        )}
       </main>
     </div>
   );

@@ -32,6 +32,36 @@ export function getArticleNextStep(post: ArticleNextStepInput): ArticleNextStep 
   const tagsText = Array.isArray(post.tags) ? post.tags.join(' ') : '';
   const context = `${post.category} ${post.subcategory ?? ''} ${post.title} ${tagsText}`;
 
+  if (post.id === 'relationship-code-7500' || post.id === 'silent-treatment-emotional-distance-repair') {
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'צעד קטן לשיחה בטוחה',
+      title: 'להבחין בין הפסקה מוסכמת לבין ניתוק ממושך',
+      description: 'אפשר לומר שצריך הפסקה ולתאם מתי חוזרים לדבר. שתיקה יכולה לנבוע מסיבות שונות; אין להסיק ממנה כוונה או אבחנה. כאשר יש פחד, איומים או שימוש בשתיקה כאמצעי כפייה, בטיחות קודמת לתרגול זוגי.',
+      primaryLink: { to: '/tools/conflict-cycle', label: 'תרגול תגובות במעגל המריבות' },
+      secondaryLink: { to: '/services/couples', label: 'על ייעוץ זוגי' },
+    };
+  }
+  if (post.id === 'gifted-test-first-emotional-preparation-parents') {
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'המשך מעשי',
+      title: 'להתכונן למבחן בלי להעמיס על הילד',
+      description: 'נסו להפריד בשיחה בין התוצאה לבין המאמץ והסקרנות של הילד. אם החשש מהמבחן משפיע על השגרה, אפשר לברר כלים מותאמים למשפחה.',
+      primaryLink: { to: '/services/gifted-parenting', label: 'הדרכת הורים לילדים מחוננים' },
+      secondaryLink: { to: '/services/parenting', label: 'על הדרכת הורים' },
+    };
+  }
+  if (['20-second-hug-relationship-stress', 'roommates-syndrome-emotional-distance-marriage', 'marriage-hack-7-minutes'].includes(post.id)) {
+    return {
+      showConflictLeadMagnet: false,
+      eyebrow: 'מצעד קטן לשיחה משותפת',
+      title: 'להחזיר זמן וקשר לשגרת היום',
+      description: 'בחרו רגע קצר שבו שניכם פנויים לדבר, בלי מסכים ובלי לנסות לפתור הכול בבת אחת. קרבה גופנית רק אם היא רצויה לשניכם. אם הריחוק נמשך, אפשר לברר יחד מה מתאים לכם.',
+      primaryLink: { to: '/services/couples', label: 'על ייעוץ זוגי באשדוד ובזום' },
+      secondaryLink: { to: '/tools/couple-balance', label: 'תרגיל איזון בזוגיות' },
+    };
+  }
   if (post.category === 'תיאום הורי') {
     return {
       showConflictLeadMagnet: false,
@@ -85,6 +115,46 @@ export function getArticleNextStep(post: ArticleNextStepInput): ArticleNextStep 
   }
 
   if (PARENTING_CATEGORY.test(post.category)) {
+    if (post.id === 'exam-anxiety-children-coping-tools') {
+      return {
+        showConflictLeadMagnet: false,
+        eyebrow: 'צעד מעשי לפני מבחן',
+        title: 'להכין שגרה קצרה במקום עוד מבחן בבית',
+        description: 'בחרו יחד זמן קצר לתרגול, ארגנו ציוד מראש ושאלו מה יכול לעזור אם הילד נתקע בשאלה. אחרי המבחן דברו על מה שעזר, לא רק על הציון. חשש מתמשך שפוגע בשינה, בהגעה לבית הספר או בתפקוד מצריך בירור מקצועי מתאים.',
+        primaryLink: { to: '/services/parenting', label: 'על הדרכת הורים' },
+        secondaryLink: { to: '/blog/productive-failure-parents-learning-resilience', label: 'לתמוך בילד בזמן למידה מאתגרת' },
+      };
+    }
+    if (post.id === 'guidance-75a5ccf5-189') {
+      return {
+        showConflictLeadMagnet: false,
+        eyebrow: 'תרגול שיתוף פעולה',
+        title: 'לבחור בקשה אחת שאפשר לנסח אחרת',
+        description: 'במקום רשימת הוראות ברגע לחוץ, פנו לילד בשמו, תארו פעולה אחת שאפשר לבצע עכשיו והציעו בחירה אמיתית כשיש מרחב לכך. בדקו אם השינוי עוזר, והתאימו את הציפיות לגיל ולמצב.',
+        primaryLink: { to: '/services/parenting', label: 'על הדרכת הורים וגבולות' },
+        secondaryLink: { to: '/blog/bedtime-delay-tactics-parenting-boundaries', label: 'דוגמה מגבולות בשעת ההשכבה' },
+      };
+    }
+    if (['potty-training-toddlers', 'potty-training-regression', 'potty-training-age-3-problems', 'potty-training-age-4', 'nighttime-potty-training', 'toilet-fear-children', 'stool-withholding-potty-training'].includes(post.id)) {
+      return {
+        showConflictLeadMagnet: false,
+        eyebrow: 'המשך לפי נושא המאמר',
+        title: 'כשהגמילה הופכת למאבק שחוזר בבית',
+        description: 'אם הקושי נמשך, אפשר לבחון את השגרה והתגובות בבית במסגרת הדרכת הורים לגיל הרך. כאב או עצירות מצריכים בירור רפואי.',
+        primaryLink: { to: '/parenting-guidance-early-childhood', label: 'על הדרכת הורים לגיל הרך' },
+        secondaryLink: { to: '/parenting-guidance-ashdod', label: 'הדרכת הורים באשדוד' },
+      };
+    }
+    if (['adhd-demand-avoidance-parenting', 'adhd-hyperfocus-screen-time-transitions', 'adhd-morning-routine'].includes(post.id)) {
+      return {
+        showConflictLeadMagnet: false,
+        eyebrow: 'המשך לפי נושא המאמר',
+        title: 'כלים להורים לילדים עם קשיי קשב',
+        description: 'אפשר לקרוא על הדרכת הורים המותאמת לשגרת המשפחה ולקשיי התארגנות ומעברים, לצד מענה רפואי או טיפולי לפי הצורך.',
+        primaryLink: { to: '/parenting-adhd-ashdod', label: 'על הדרכת הורים ל-ADHD' },
+        secondaryLink: { to: '/faq/parent-guidance-adhd-child', label: 'מה כוללת הדרכת הורים?' },
+      };
+    }
     if (FAMILY_RELATIONS_KEYWORDS.test(context)) {
       return {
         showConflictLeadMagnet: false,
