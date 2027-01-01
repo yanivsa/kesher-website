@@ -2777,7 +2777,8 @@
     "failure_count_by_type": {},
     "last_dispatch_at": "2027-01-01T10:11:41.432694+00:00",
     "artifact_sha256": "de8836741cec8828f76dfcf3b7773c0927f5fd026d1d2a44e1f40985d027faf2",
-    "source_id": "local://public/images/fallback/parenting/parenting_sofa_reading_together.jpg"
+    "source_id": "local://public/images/fallback/parenting/parenting_sofa_reading_together.jpg",
+    "run_id": 53123907630
   },
   "long_video": {
     "attempt_count": 0,
