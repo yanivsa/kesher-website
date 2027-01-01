@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2027-01-01",
-  "status": "article_pr_open",
+  "status": "article_image_running",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -2752,12 +2752,22 @@
       "from": "article_image_running",
       "to": "article_pr_open",
       "reason": "normalized article PR has required trusted image"
+    },
+    {
+      "at": "2027-01-01T10:11:41.432727+00:00",
+      "from": "article_pr_open",
+      "to": "article_image_running",
+      "reason": "controller dispatched one trusted image worker attempt",
+      "details": {
+        "attempt": 2,
+        "pr_number": 1789
+      }
     }
   ],
-  "updated_at": "2027-01-01T10:05:35.208444+00:00",
+  "updated_at": "2027-01-01T10:11:41.432734+00:00",
   "image": {
-    "attempt_count": 1,
-    "status": "pending",
+    "attempt_count": 2,
+    "status": "running",
     "last_error": null,
     "next_retry_at": null,
     "processed_run_id": null,
@@ -2765,7 +2775,7 @@
     "failure_fingerprint": null,
     "same_failure_streak": 0,
     "failure_count_by_type": {},
-    "last_dispatch_at": "2027-01-01T10:03:31.060654+00:00",
+    "last_dispatch_at": "2027-01-01T10:11:41.432694+00:00",
     "artifact_sha256": "de8836741cec8828f76dfcf3b7773c0927f5fd026d1d2a44e1f40985d027faf2",
     "source_id": "local://public/images/fallback/parenting/parenting_sofa_reading_together.jpg"
   },
@@ -3420,9 +3430,10 @@
         "pr_number": "1789"
       },
       "intent_at": "2027-01-01T10:10:47.944892+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null
+      "observed_active_run_id": 53123907630,
+      "dispatched_at": "2027-01-01T10:10:47.944892+00:00"
     }
   },
   "last_child_notification": {
@@ -3435,17 +3446,5 @@
   "processed_child_notifications": [
     "Kesher Normalize Article PR:53122831829",
     "Kesher Trusted Article Image:53123038795"
-  ],
-  "video": {
-    "attempt_count": 0,
-    "status": "pending",
-    "last_error": null,
-    "next_retry_at": "2027-01-01T06:20:32.777732+00:00",
-    "run_id": 53098322523,
-    "processed_run_id": null,
-    "provider_id": null,
-    "failure_fingerprint": null,
-    "same_failure_streak": 0,
-    "failure_count_by_type": {}
-  }
+  ]
 }
