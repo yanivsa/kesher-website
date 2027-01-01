@@ -36,7 +36,7 @@
     "published_date": "2027-01-01",
     "quality_content_sha256": "03749ac96f78f84a5d2086584c4ccad2e603efc913a53f14b719db73a5aef366",
     "quality_status": "passed",
-    "quality_checked_at": "2027-01-01T10:15:48.038304+00:00",
+    "quality_checked_at": "2027-01-01T10:21:00.395646+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2027-01-01T10:13:43.950835+00:00"
@@ -2784,7 +2784,7 @@
       }
     }
   ],
-  "updated_at": "2027-01-01T10:15:49.277700+00:00",
+  "updated_at": "2027-01-01T10:21:02.267763+00:00",
   "image": {
     "attempt_count": 2,
     "status": "running",
