@@ -278,7 +278,7 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
     },
     hero: {
       badge: 'כלים מעשיים לאתגרי קשב ושגרה | אשדוד ובזום',
-      headline: 'הדרכת הורים ל-ADHD וקשיי קשב באשדוד — שקט ושגרה עובדת',
+      headline: 'הדרכת הורים לילד עם ADHD והתפרצויות זעם – אשדוד, שפלה, דרום ואונליין',
       subheadline: 'הדרכת הורים ל-ADHD עם שירה סהרוני באשדוד או בזום מתאימה להורים לילדי בית ספר ולמתבגרים שמתקשים בהתארגנות, במעברים או בוויסות. בוחרים יחד כלים לשגרה, לגבולות ולתקשורת; ההדרכה אינה אבחון או טיפול CBT.',
       primaryCtaText: 'קביעת פגישת הדרכה',
       whatsappCtaText: 'התייעצות מהירה ב-WhatsApp',
@@ -391,6 +391,10 @@ export const LANDING_PAGES_CONFIG: Record<string, LandingPageConfig> = {
         {
           question: 'האם הפגישות מתקיימות באשדוד או בזום?',
           answer: 'הפגישות מתקיימות בקליניקה באשדוד, וקיימת גם אפשרות מלאה לפגישות אונליין בזום להורים מכל רחבי הארץ.'
+        },
+        {
+          question: 'כמה זמן נמשכת פגישת הדרכת הורים ומה עלותה?',
+          answer: `פגישה נמשכת ${SERVICE_FACTS.standardDuration} ועולה ${SERVICE_FACTS.standardPrice}, בקליניקה באשדוד או בזום.`
         },
         {
           question: 'האם שירה סהרוני רושמת תרופות או מחליפה רופא?',

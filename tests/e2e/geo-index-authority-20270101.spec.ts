@@ -66,3 +66,23 @@ test('local mediation focuses on voluntary agreements and preserves price and ca
   expect(scripts.join(' ')).toContain('Couples Mediation');
   expect(scripts.join(' ')).not.toContain('Reconciliation Agreement');
 });
+
+
+test.describe('expanded GEO service intent', () => {
+  test.use({ javaScriptEnabled: false });
+  test('online couples selection checklist is rendered with the professional background link', async ({page}) => {
+    await page.goto('/services/couples');
+    await expect(page.getByRole('heading', {name: 'מה כדאי לבדוק לפני שבוחרים יועצת זוגית אונליין?'})).toBeVisible();
+    await expect(page.getByRole('link', {name: 'עמוד אודות', exact: true})).toHaveAttribute('href', '/about');
+  });
+  test('ADHD page provides escalation guidance and verified price without JavaScript', async ({page}) => {
+    await page.goto('/parenting-adhd-ashdod');
+    await expect(page.locator('h1')).toContainText('ADHD והתפרצויות זעם');
+    await expect(page.getByRole('heading', {name: 'מה עושים כשהילד מתפרץ?'})).toBeVisible();
+    await expect(page.getByRole('heading', {name: 'מתי צריך הערכה מקצועית נוספת?'})).toBeVisible();
+    const details = page.locator('details').filter({hasText: 'כמה זמן נמשכת פגישת הדרכת הורים ומה עלותה?'});
+    await details.locator('summary').click();
+    await expect(details).toContainText('500 ₪ כולל מע״מ');
+    await expect(details).toContainText('50 דקות');
+  });
+});
