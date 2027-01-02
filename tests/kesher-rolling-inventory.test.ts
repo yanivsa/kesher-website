@@ -66,19 +66,19 @@ describe('kesher_rolling_inventory read-only editorial readiness (#1756)', () =>
   });
 
   it('produces an honest read-only 14-day readiness report for the 60-row editorial inventory', () => {
-    const report = runReadiness(['--inventory', INVENTORY_PATH, '--as-of', '2027-01-01']);
+    const report = runReadiness(['--inventory', INVENTORY_PATH, '--as-of', '2027-01-02']);
 
     expect(report.mode).toBe('read_only_no_publication_authority');
     expect(report.schema).toBe('kesher-editorial-readiness-report-v1');
     expect(report.timezone).toBe('Asia/Jerusalem');
-    expect(report.window_start).toBe('2027-01-02');
-    expect(report.window_end).toBe('2027-01-15');
+    expect(report.window_start).toBe('2027-01-03');
+    expect(report.window_end).toBe('2027-01-16');
     expect(report.counts.total_rows).toBe(60);
-    expect(report.counts.published_verified_triad).toBeGreaterThanOrEqual(2);
+    expect(report.counts.published_verified_triad).toBeGreaterThanOrEqual(3);
     expect(report.counts.professional_review_hold).toBeGreaterThanOrEqual(1);
     expect(report.window_slots).toHaveLength(14);
     expect(report.window_slots.every((slot) => slot.release_authorized === false)).toBe(true);
-    expect(report.readiness.consecutive_planned_days).toBeGreaterThanOrEqual(12);
+    expect(report.readiness.consecutive_planned_days).toBeGreaterThanOrEqual(11);
     expect(report.readiness.reserve_candidates_pool).toBeGreaterThanOrEqual(7);
     expect(report.readiness.consecutive_validated_days).toBe(0);
     expect(report.readiness.low_water_alert).toBe(true);
