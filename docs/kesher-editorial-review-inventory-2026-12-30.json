@@ -99,6 +99,23 @@
         "h3_count": 7,
         "flags": [],
         "latin_tokens": []
+      },
+      "research_recheck": {
+        "date": "2027-01-02",
+        "verified_abstracts": [
+          "https://pubmed.ncbi.nlm.nih.gov/39286082/",
+          "https://journals.sagepub.com/doi/full/10.1177/02614294211050294",
+          "https://link.springer.com/article/10.1007/s11423-023-10337-7"
+        ],
+        "notes": "Heliyon 2024 systematic review (PMID 39286082 / PMC11402643) covers multiple internal and external factors in gifted underachievement (non-causal); Gifted Education International 2022 DOI 10.1177/02614294211050294 verified bibliographically (small qualitative sample of boys, Sage HTTP 403 to bots); Springer ETR&D 2024 gamification meta-analysis HTTP 200 (small intrinsic motivation effect, minimal competence effect).",
+        "live_link_readback": [
+          "https://kesher.saharoni.com/blog/gifted-adhd-executive-functions-struggle",
+          "https://kesher.saharoni.com/blog/gifted-children-framework-preparation",
+          "https://kesher.saharoni.com/blog/gifted-children-perfectionism-tears",
+          "https://kesher.saharoni.com/services/gifted-parenting"
+        ],
+        "intake_window_start": "2027-01-02",
+        "status": "structural_and_source_readback_done_pending_due_window_and_canonical_review"
       }
     },
     {
@@ -421,7 +438,24 @@
         "flags": [],
         "latin_tokens": []
       },
-      "revision_status": "text_corrected_readback_verified_not_approved"
+      "revision_status": "text_corrected_readback_verified_not_approved",
+      "research_recheck": {
+        "date": "2027-01-02",
+        "verified_abstracts": [
+          "https://pubmed.ncbi.nlm.nih.gov/31982371/",
+          "https://pubmed.ncbi.nlm.nih.gov/23601623/",
+          "https://pubmed.ncbi.nlm.nih.gov/32422173/"
+        ],
+        "notes": "Revised packet (#1733 comment 8219628139) verified: all 3 PubMed records live (31982371 systematic review/meta-analysis of observational studies; 23601623 ESM adolescent sample; 32422173 mixed-papers systematic review noting time/fatigue barriers and non-established causality).",
+        "live_link_readback": [
+          "https://kesher.saharoni.com/blog/child-refuses-homework",
+          "https://kesher.saharoni.com/blog/connecting-with-withdrawn-teenager",
+          "https://kesher.saharoni.com/blog/newlyweds-domestic-duties-sharing",
+          "https://kesher.saharoni.com/services/parenting"
+        ],
+        "intake_window_start": "2027-01-03",
+        "status": "structural_and_source_readback_done_pending_due_window_and_canonical_review"
+      }
     },
     {
       "slug": "choosing-high-school-major-parent-support",
