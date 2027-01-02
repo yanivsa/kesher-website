@@ -22,11 +22,12 @@
     "published_date": "2027-01-02",
     "quality_content_sha256": "d660f3ff1a6eca0b39b74aa7577d6829b58dddc24cf996c39d84d52e5f19dbb5",
     "quality_status": "passed",
-    "quality_checked_at": "2027-01-02T01:30:46.961977+00:00",
+    "quality_checked_at": "2027-01-02T01:35:59.573301+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2027-01-02T01:24:01.277216+00:00",
-    "next_deploy_retry_at": "2027-01-02T01:28:54.454823+00:00"
+    "next_deploy_retry_at": "2027-01-02T01:28:54.454823+00:00",
+    "deploy_run_id": 53229100112
   },
   "backlog": [
     {
@@ -3169,11 +3170,12 @@
       "cycle": "2027-01-02",
       "inputs": {},
       "intent_at": "2027-01-02T01:23:54.454823+00:00",
-      "status": "dispatched",
+      "status": "completed_success",
       "previous_run_id": null,
       "observed_active_run_id": 53229100112,
       "dispatch_head_sha": "79419f89972731aa53d7522ab7fe6608d21d0c18",
-      "dispatched_at": "2027-01-02T01:23:54.454823+00:00"
+      "dispatched_at": "2027-01-02T01:23:54.454823+00:00",
+      "conclusion": "success"
     }
   }
 }
