@@ -1,6 +1,6 @@
 {
   "schema": "kesher-editorial-review-inventory-v1",
-  "checked_at": "2027-01-02T03:00:00Z",
+  "checked_at": "2027-01-02T05:15:00Z",
   "purpose": "Review inventory only; not a runtime release queue, schedule, approval or publication request. Public repository: references to already public issues only, never unpublished article bodies or secrets. Proposed dates require reconciliation with live catalog, active requests, source approval and canonical authority. No early release.",
   "timezone": "Asia/Jerusalem",
   "source_issue": 1756,
@@ -1454,10 +1454,9 @@
       "structural_preflight": {
         "word_count": 1025,
         "h3_count": 7,
-        "flags": [
-          "keyword_opening_review"
-        ],
-        "latin_tokens": []
+        "flags": [],
+        "latin_tokens": [],
+        "rechecked_at": "2027-01-02"
       }
     },
     {
@@ -1860,10 +1859,9 @@
       "structural_preflight": {
         "word_count": 1001,
         "h3_count": 7,
-        "flags": [
-          "keyword_opening_review"
-        ],
-        "latin_tokens": []
+        "flags": [],
+        "latin_tokens": [],
+        "rechecked_at": "2027-01-02"
       }
     },
     {
