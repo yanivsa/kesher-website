@@ -3174,7 +3174,18 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {},
+  "pending_dispatches": {
+    "deploy.yml": {
+      "workflow": "deploy.yml",
+      "cycle": "2027-01-02",
+      "inputs": {},
+      "intent_at": "2027-01-02T04:10:59.334491+00:00",
+      "status": "intent",
+      "previous_run_id": 53233529441,
+      "observed_active_run_id": null,
+      "dispatch_head_sha": "8f61e66859bd9e008f601f415ba858083944ec24"
+    }
+  },
   "deploy_history": [
     {
       "workflow": "deploy.yml",
