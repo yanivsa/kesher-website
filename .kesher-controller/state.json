@@ -22,7 +22,7 @@
     "published_date": "2027-01-02",
     "quality_content_sha256": "d660f3ff1a6eca0b39b74aa7577d6829b58dddc24cf996c39d84d52e5f19dbb5",
     "quality_status": "passed",
-    "quality_checked_at": "2027-01-02T14:26:10.487740+00:00",
+    "quality_checked_at": "2027-01-02T14:30:51.475412+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2027-01-02T12:15:51.389665+00:00",
@@ -1997,15 +1997,9 @@
     "stage": "article",
     "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
     "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2027-01-02T14:26:12.565849+00:00"
+    "at": "2027-01-02T14:30:54.153817+00:00"
   },
   "history": [
-    {
-      "at": "2027-01-01T20:06:21.685897+00:00",
-      "from": "long_video_complete",
-      "to": "complete",
-      "reason": "article, long-form video and derivative Short verified public"
-    },
     {
       "at": "2027-01-01T20:11:30.928627+00:00",
       "from": "complete",
@@ -2691,9 +2685,18 @@
       "details": {
         "message": "Article deployment exhausted maximum allowed attempts (5)"
       }
+    },
+    {
+      "at": "2027-01-02T14:30:54.153830+00:00",
+      "from": "article_needed",
+      "to": "blocked",
+      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "Article deployment exhausted maximum allowed attempts (5)"
+      }
     }
   ],
-  "updated_at": "2027-01-02T14:26:12.565871+00:00",
+  "updated_at": "2027-01-02T14:30:54.153837+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
