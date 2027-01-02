@@ -22,7 +22,7 @@
     "published_date": "2027-01-02",
     "quality_content_sha256": "d660f3ff1a6eca0b39b74aa7577d6829b58dddc24cf996c39d84d52e5f19dbb5",
     "quality_status": "passed",
-    "quality_checked_at": "2027-01-02T14:51:01.904295+00:00",
+    "quality_checked_at": "2027-01-02T14:55:49.836374+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2027-01-02T12:15:51.389665+00:00",
@@ -1997,15 +1997,9 @@
     "stage": "article",
     "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
     "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2027-01-02T14:51:03.500276+00:00"
+    "at": "2027-01-02T14:55:52.028936+00:00"
   },
   "history": [
-    {
-      "at": "2027-01-01T20:15:59.805846+00:00",
-      "from": "article_live",
-      "to": "complete",
-      "reason": "public article and YouTube video verified"
-    },
     {
       "at": "2027-01-01T20:16:00.428145+00:00",
       "from": "long_video_complete",
@@ -2706,9 +2700,18 @@
       "details": {
         "message": "Article deployment exhausted maximum allowed attempts (5)"
       }
+    },
+    {
+      "at": "2027-01-02T14:55:52.028951+00:00",
+      "from": "article_needed",
+      "to": "blocked",
+      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "Article deployment exhausted maximum allowed attempts (5)"
+      }
     }
   ],
-  "updated_at": "2027-01-02T14:51:03.500297+00:00",
+  "updated_at": "2027-01-02T14:55:52.028957+00:00",
   "image": {
     "attempt_count": 0,
     "status": "complete",
