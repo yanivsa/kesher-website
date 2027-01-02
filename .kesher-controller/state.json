@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2027-01-02",
-  "status": "blocked",
+  "status": "article_needed",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -22,7 +22,7 @@
     "published_date": "2027-01-02",
     "quality_content_sha256": "d660f3ff1a6eca0b39b74aa7577d6829b58dddc24cf996c39d84d52e5f19dbb5",
     "quality_status": "passed",
-    "quality_checked_at": "2027-01-02T14:15:47.075406+00:00",
+    "quality_checked_at": "2027-01-02T14:20:47.892711+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2027-01-02T12:15:51.389665+00:00",
@@ -1993,12 +1993,7 @@
       }
     }
   ],
-  "last_error": {
-    "stage": "article",
-    "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
-    "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2027-01-02T14:15:49.484050+00:00"
-  },
+  "last_error": null,
   "history": [
     {
       "at": "2027-01-01T20:06:19.338148+00:00",
@@ -3344,19 +3339,7 @@
     "short_signature_verified": false,
     "short_origin_verified": false
   },
-  "pending_dispatches": {
-    "deploy.yml": {
-      "workflow": "deploy.yml",
-      "cycle": "2027-01-02",
-      "inputs": {},
-      "intent_at": "2027-01-02T12:15:42.686454+00:00",
-      "status": "dispatched",
-      "previous_run_id": 53254502512,
-      "observed_active_run_id": 53296024411,
-      "dispatch_head_sha": "dced4332431d4b249debe42ec983d613ff570982",
-      "dispatched_at": "2027-01-02T12:15:42.686454+00:00"
-    }
-  },
+  "pending_dispatches": {},
   "deploy_history": [
     {
       "workflow": "deploy.yml",
@@ -3393,6 +3376,15 @@
       "superseded_status": "completed_success",
       "superseded_run_id": 53254502512,
       "reason": "deploy for SHA c73ae274716a92d18580ec7ed9c865d22e6a861a superseded by newer main SHA dced4332431d4b249debe42ec983d613ff570982"
+    },
+    {
+      "workflow": "deploy.yml",
+      "superseded_sha": "dced4332431d4b249debe42ec983d613ff570982",
+      "current_sha": "cde614186448e5f41447018a2868809504f91655",
+      "superseded_at": "2027-01-02T14:20:49.438523+00:00",
+      "superseded_status": "dispatched",
+      "superseded_run_id": 53296024411,
+      "reason": "deploy for SHA dced4332431d4b249debe42ec983d613ff570982 superseded by newer main SHA cde614186448e5f41447018a2868809504f91655"
     }
   ]
 }
