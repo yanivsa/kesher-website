@@ -201,6 +201,23 @@
         "h3_count": 7,
         "flags": [],
         "latin_tokens": []
+      },
+      "research_recheck": {
+        "date": "2027-01-02",
+        "verified_abstracts": [
+          "https://pubmed.ncbi.nlm.nih.gov/27624285/",
+          "https://pubmed.ncbi.nlm.nih.gov/33446469/",
+          "https://pubmed.ncbi.nlm.nih.gov/35762311/"
+        ],
+        "notes": "All 3 PubMed citations from #1730 (json_block_index 0) verified live via NCBI E-utilities esummary (PMID 27624285 Chronobiol Int 2016; PMID 33446469 Sleep Health 2021; PMID 35762311 Chronobiol Int 2022). All 4 internal links verified HTTP 200 on kesher.saharoni.com.",
+        "live_link_readback": [
+          "https://kesher.saharoni.com/blog/exhausted-couple-communication",
+          "https://kesher.saharoni.com/blog/newlyweds-domestic-duties-sharing",
+          "https://kesher.saharoni.com/blog/why-couples-fight-at-night-fatigue",
+          "https://kesher.saharoni.com/services/couples"
+        ],
+        "intake_window_start": "2027-01-09",
+        "status": "structural_and_source_readback_done_pending_due_window_and_canonical_review"
       }
     },
     {
@@ -766,7 +783,23 @@
         "flags": [],
         "latin_tokens": []
       },
-      "revision_status": "text_corrected_readback_verified_not_approved"
+      "revision_status": "text_corrected_readback_verified_not_approved",
+      "research_recheck": {
+        "date": "2027-01-02",
+        "verified_abstracts": [
+          "https://pubmed.ncbi.nlm.nih.gov/29190457/",
+          "https://doi.org/10.1542/peds.2018-2058"
+        ],
+        "notes": "PMID 29190457 (Infant Behav Dev 2018) from revised comment 8219628139 (json_block_index 4) verified live via NCBI E-utilities esummary; AAP Pediatrics 2018 clinical report DOI 10.1542/peds.2018-2058 verified bibliographically (AAP publisher returns HTTP 403 to bots). All 4 internal links verified HTTP 200 on kesher.saharoni.com.",
+        "live_link_readback": [
+          "https://kesher.saharoni.com/blog/child-perfectionism-fear-of-failure",
+          "https://kesher.saharoni.com/blog/sibling-rivalry-parent-intervention",
+          "https://kesher.saharoni.com/blog/toddler-independence-morning-struggles",
+          "https://kesher.saharoni.com/services/parenting"
+        ],
+        "intake_window_start": "2027-01-08",
+        "status": "structural_and_source_readback_done_pending_due_window_and_canonical_review"
+      }
     },
     {
       "slug": "purim-costume-child-sensory-sensitivity",
@@ -1280,7 +1313,25 @@
         "flags": [],
         "latin_tokens": []
       },
-      "revision_status": "text_corrected_readback_verified_not_approved"
+      "revision_status": "text_corrected_readback_verified_not_approved",
+      "research_recheck": {
+        "date": "2027-01-02",
+        "verified_abstracts": [
+          "https://pubmed.ncbi.nlm.nih.gov/34298202/",
+          "https://pubmed.ncbi.nlm.nih.gov/25886768/",
+          "https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs",
+          "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        ],
+        "notes": "Both PubMed citations from revised comment 8219630409 (json_block_index 1) verified live via NCBI E-utilities esummary (PMID 34298202 Curr Opin Psychol 2022; PMID 25886768 Hum Factors 2015). Both product documentation links (OpenAI Help Center, Google Blog) verified live HTTP 200. All 4 internal links verified HTTP 200 on kesher.saharoni.com.",
+        "live_link_readback": [
+          "https://kesher.saharoni.com/blog/money-fights-communication",
+          "https://kesher.saharoni.com/blog/newlyweds-domestic-duties-sharing",
+          "https://kesher.saharoni.com/blog/unspoken-expectations-in-relationships",
+          "https://kesher.saharoni.com/services/couples"
+        ],
+        "intake_window_start": "2027-01-07",
+        "status": "structural_and_source_readback_done_pending_due_window_and_canonical_review"
+      }
     },
     {
       "slug": "shared-new-experiences-couples-relationship-boredom",
