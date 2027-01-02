@@ -56,7 +56,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Node.js for locked media inspection tools
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
       - name: Exercise exact locked binary preparation without provider credentials
@@ -207,7 +207,7 @@ jobs:
           python -m pip install google-api-python-client==2.181.0 google-auth==2.40.3
       - name: Set up Node.js for locked media inspection tools
         if: ${{ inputs.route == 'github_only_auth_probe' }}
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
       - name: Install locked FFmpeg and FFprobe before provider authentication
@@ -501,7 +501,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Set up Node for pinned ffmpeg binaries
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
           cache: npm
