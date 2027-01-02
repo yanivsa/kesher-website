@@ -5,10 +5,19 @@
     <link>https://kesher.saharoni.com/blog</link>
     <description>מאמרים מקצועיים, תובנות וכלים מעשיים בנושאי ייעוץ זוגי, הדרכת הורים וגישור משפחתי מאת שירה סהרוני.</description>
     <language>he-IL</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
     <managingEditor>shira@saharoni.com (Shira Saharoni)</managingEditor>
     <webMaster>shira@saharoni.com (Shira Saharoni)</webMaster>
     <atom:link href="https://kesher.saharoni.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>סוכני בינה מלאכותית לילדים מחוננים: איך מטפחים פרויקט חקר בלי שהסוכן יעשה אותו במקום הילד?</title>
+      <link>https://kesher.saharoni.com/blog/ai-agents-gifted-children-research-projects</link>
+      <guid isPermaLink="true">https://kesher.saharoni.com/blog/ai-agents-gifted-children-research-projects</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>סוכני בינה מלאכותית לילדים מחוננים יכולים לסייע בארגון פרויקט חקר. כך משאירים לילד את בחירת השאלה, בדיקת המקורות והסקת המסקנות.</description>
+      <category>הדרכת הורים</category>
+      <author>shira@saharoni.com (Shira Saharoni)</author>
+    </item>
     <item>
       <title>הרגלי למידה אצל ילדים: איך מעבירים את האחריות בהדרגה בלי להפוך למורים פרטיים?</title>
       <link>https://kesher.saharoni.com/blog/children-independent-study-habits</link>
