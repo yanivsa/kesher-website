@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "cycle": "2027-01-02",
-  "status": "waiting_for_article_window",
+  "status": "article_deploying",
   "article": {
     "attempt_count": 0,
     "status": "pending",
@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 0,
+    "deploy_attempts": 1,
     "normalization_status": "pending",
     "slug": "ai-agents-gifted-children-research-projects",
     "title": "סוכני בינה מלאכותית לילדים מחוננים: איך מטפחים פרויקט חקר בלי שהסוכן יעשה אותו במקום הילד?",
@@ -24,7 +24,9 @@
     "quality_status": "passed",
     "quality_checked_at": "2027-01-02T01:23:56.763514+00:00",
     "quality_violations": [],
-    "live": false
+    "live": false,
+    "last_deploy_dispatch_at": "2027-01-02T01:24:01.277216+00:00",
+    "next_deploy_retry_at": "2027-01-02T01:28:54.454823+00:00"
   },
   "backlog": [
     {
@@ -2493,9 +2495,19 @@
       "from": "article_needed",
       "to": "waiting_for_article_window",
       "reason": "publication slot has not opened"
+    },
+    {
+      "at": "2027-01-02T01:24:01.277254+00:00",
+      "from": "waiting_for_article_window",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 404,
+        "attempt": 1
+      }
     }
   ],
-  "updated_at": "2027-01-02T01:21:33.207993+00:00",
+  "updated_at": "2027-01-02T01:24:01.277260+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3143,7 +3155,7 @@
   ],
   "active_idea": null,
   "deliverables": {
-    "article_url": null,
+    "article_url": "https://kesher.saharoni.com/blog/ai-agents-gifted-children-research-projects",
     "overview_youtube_url": null,
     "short_youtube_url": null,
     "overview_edit_verified": false,
@@ -3157,10 +3169,11 @@
       "cycle": "2027-01-02",
       "inputs": {},
       "intent_at": "2027-01-02T01:23:54.454823+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": null,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "79419f89972731aa53d7522ab7fe6608d21d0c18"
+      "observed_active_run_id": 53229100112,
+      "dispatch_head_sha": "79419f89972731aa53d7522ab7fe6608d21d0c18",
+      "dispatched_at": "2027-01-02T01:23:54.454823+00:00"
     }
   }
 }
