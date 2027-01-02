@@ -14,7 +14,7 @@
     "same_failure_streak": 0,
     "failure_count_by_type": {},
     "attempts": 0,
-    "deploy_attempts": 4,
+    "deploy_attempts": 5,
     "normalization_status": "pending",
     "slug": "ai-agents-gifted-children-research-projects",
     "title": "סוכני בינה מלאכותית לילדים מחוננים: איך מטפחים פרויקט חקר בלי שהסוכן יעשה אותו במקום הילד?",
@@ -25,8 +25,8 @@
     "quality_checked_at": "2027-01-02T12:15:44.805077+00:00",
     "quality_violations": [],
     "live": false,
-    "last_deploy_dispatch_at": "2027-01-02T05:31:01.159857+00:00",
-    "next_deploy_retry_at": "2027-01-02T05:45:53.110850+00:00",
+    "last_deploy_dispatch_at": "2027-01-02T12:15:51.389665+00:00",
+    "next_deploy_retry_at": "2027-01-02T12:30:42.686454+00:00",
     "deploy_run_id": 53254502512
   },
   "backlog": [
@@ -2536,9 +2536,19 @@
         "http_status": 200,
         "attempt": 4
       }
+    },
+    {
+      "at": "2027-01-02T12:15:51.389700+00:00",
+      "from": "article_deploying",
+      "to": "article_deploying",
+      "reason": "public article check failed; recovery deploy dispatched",
+      "details": {
+        "http_status": 200,
+        "attempt": 5
+      }
     }
   ],
-  "updated_at": "2027-01-02T05:40:52.019913+00:00",
+  "updated_at": "2027-01-02T12:15:51.389706+00:00",
   "image": {
     "attempt_count": 0,
     "status": "pending",
@@ -3200,10 +3210,11 @@
       "cycle": "2027-01-02",
       "inputs": {},
       "intent_at": "2027-01-02T12:15:42.686454+00:00",
-      "status": "intent",
+      "status": "dispatched",
       "previous_run_id": 53254502512,
-      "observed_active_run_id": null,
-      "dispatch_head_sha": "dced4332431d4b249debe42ec983d613ff570982"
+      "observed_active_run_id": 53296024411,
+      "dispatch_head_sha": "dced4332431d4b249debe42ec983d613ff570982",
+      "dispatched_at": "2027-01-02T12:15:42.686454+00:00"
     }
   },
   "deploy_history": [
