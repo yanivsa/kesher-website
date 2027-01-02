@@ -22,13 +22,14 @@
     "published_date": "2027-01-02",
     "quality_content_sha256": "d660f3ff1a6eca0b39b74aa7577d6829b58dddc24cf996c39d84d52e5f19dbb5",
     "quality_status": "passed",
-    "quality_checked_at": "2027-01-02T12:35:46.324130+00:00",
+    "quality_checked_at": "2027-01-02T12:40:50.752468+00:00",
     "quality_violations": [],
     "live": false,
     "last_deploy_dispatch_at": "2027-01-02T12:15:51.389665+00:00",
     "next_deploy_retry_at": "2027-01-02T12:30:42.686454+00:00",
     "deploy_run_id": 53254502512,
-    "deploy_status": "exhausted"
+    "deploy_status": "exhausted",
+    "reconciled_existing_article": true
   },
   "backlog": [
     {
@@ -1996,7 +1997,7 @@
     "stage": "article",
     "code": "DEPLOY_ATTEMPTS_EXHAUSTED",
     "message": "Article deployment exhausted maximum allowed attempts (5)",
-    "at": "2027-01-02T12:35:47.965261+00:00"
+    "at": "2027-01-02T12:40:53.583863+00:00"
   },
   "history": [
     {
@@ -2570,12 +2571,21 @@
       "details": {
         "message": "Article deployment exhausted maximum allowed attempts (5)"
       }
+    },
+    {
+      "at": "2027-01-02T12:40:53.583880+00:00",
+      "from": "article_needed",
+      "to": "blocked",
+      "reason": "DEPLOY_ATTEMPTS_EXHAUSTED",
+      "details": {
+        "message": "Article deployment exhausted maximum allowed attempts (5)"
+      }
     }
   ],
-  "updated_at": "2027-01-02T12:35:47.965279+00:00",
+  "updated_at": "2027-01-02T12:40:53.583890+00:00",
   "image": {
     "attempt_count": 0,
-    "status": "pending",
+    "status": "complete",
     "last_error": null,
     "next_retry_at": null,
     "run_id": null,
@@ -2583,7 +2593,8 @@
     "provider_id": null,
     "failure_fingerprint": null,
     "same_failure_streak": 0,
-    "failure_count_by_type": {}
+    "failure_count_by_type": {},
+    "image_path": "/images/blog/ai-agents-gifted-children-research-projects.jpg"
   },
   "long_video": {
     "attempt_count": 0,
